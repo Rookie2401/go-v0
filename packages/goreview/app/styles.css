@@ -675,7 +675,7 @@ button.grade:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 /* the installed app uses a translucent status bar with light text: a band of ink behind the clock keeps it legible on the paper */
 html[data-edition="review"] body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--top-inset); background: var(--ink); z-index: 30; }
 @media (prefers-color-scheme: dark) { html[data-edition="review"] body::before { background: var(--paper); } }
-html[data-edition="review"] { overscroll-behavior-y: none; }
+html[data-edition="review"] { background: #211a15; overscroll-behavior-y: none; }
 
 @media (pointer: coarse), (display-mode: standalone) {
   button, .btn, .toggle-link, .linklike, .vocab-history, .update-link, #signin-not-now {

@@ -101,7 +101,12 @@ await writeFile(path.join(stageDir, 'app.json'), `${JSON.stringify(easApp, null,
 await mkdir(path.join(stageDir, 'assets'), { recursive: true });
 await cp(path.join(packageDir, 'assets', 'icon.png'), path.join(stageDir, 'assets', 'icon.png'));
 
-const capacitor = { appId: bundleId, appName: 'GoReview', webDir: 'web', ios: { contentInset: 'automatic', zoomEnabled: true } };
+const capacitor = {
+  appId: bundleId,
+  appName: 'GoReview',
+  webDir: 'web',
+  ios: { contentInset: 'never', backgroundColor: '#211a15', zoomEnabled: true },
+};
 await writeFile(path.join(stageDir, 'capacitor.config.json'), `${JSON.stringify(capacitor, null, 2)}\n`);
 const xcodeProjectPath = path.join(stageDir, 'ios', 'App', 'App.xcodeproj', 'project.pbxproj');
 let xcodeProject = await readFile(xcodeProjectPath, 'utf8');

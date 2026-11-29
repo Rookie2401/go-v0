@@ -20,7 +20,7 @@
  */
 'use strict';
 
-var BUILD_ID = '8fde5366dc0d';
+var BUILD_ID = '6665c799fe3d';
 var PRECACHE = [
   "./",
   "./EB-Garamond-OFL.txt",
@@ -64,7 +64,7 @@ var PRECACHE = [
   "./assets/shared-f3Tn5VdE.js",
   "./assets/sq-BV_-FP7T.js",
   "./assets/src-BhmRQ92X.js",
-  "./assets/style-DWNNuukK.css",
+  "./assets/style-fPEHlXe0.css",
   "./assets/syntax-CGmPxLTF.js",
   "./assets/th-DdOhrDRw.js",
   "./assets/valle-de-angeles-BxOTzEvC.webp",

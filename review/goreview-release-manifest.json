@@ -5,11 +5,11 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "4b8c76ed279677fe093a6dda96bcc91fa82a2670",
-    "tree": "2ced14786d1a3e2ce7de3701b72f531d1b14b72e",
+    "commit": "66d52d41849cc3b16e76240e69b94c28327b9f03",
+    "tree": "10a98afd2becbba19f9b79f2a9c5b150ea778d20",
     "dirty": false
   },
-  "sourceManifestSha256": "fe5966f57fec30c24359c439849d68561c844d396f33d4f3660ac11b99d7e1a5",
+  "sourceManifestSha256": "6eef96206fe2d4bfd75777a8c3fb267681845cf5bf6dae2e65b1c847611a85b1",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -277,7 +277,7 @@
     },
     {
       "path": "packages/goreview-ios/capacitor.config.ts",
-      "sha256": "d58d65412309e3e86d4846cf3501a69607a1b1d746bc6d3f1aa91167ac6300fc"
+      "sha256": "e4c8b2bf39cf2e4b282210b66d0e143984881b61271fa834850df4d82a93cfc9"
     },
     {
       "path": "packages/goreview-ios/eas.json",
@@ -297,7 +297,7 @@
     },
     {
       "path": "packages/goreview-ios/ios/App/App/GoReviewViewController.swift",
-      "sha256": "4284329cb4b200eafd9d76fca83fc5f2180d1b6c7d30660787799e11b9050156"
+      "sha256": "155441c29d87bf751c37079fd4889fd806e7144b370455f9abbf55ff0030adff"
     },
     {
       "path": "packages/goreview-ios/ios/App/App/Info.plist",
@@ -309,7 +309,7 @@
     },
     {
       "path": "packages/goreview-ios/ios/App/App/SceneDelegate.swift",
-      "sha256": "db2e4bea90ced5e542e072d20fdca22b3f8e136411f0b777de9de2a338c47c9a"
+      "sha256": "3c0691315eb254911619ec4201ea7be19f496c44a5bd9000be67d38ea2e50160"
     },
     {
       "path": "packages/goreview-ios/package-lock.json",
@@ -325,7 +325,7 @@
     },
     {
       "path": "packages/goreview-ios/scripts/build-eas-project.mjs",
-      "sha256": "d3c88cd556cd8a69fc2b48403d7e192d5b7e3d8f5b0eb6eff9b53ddef4ff841e"
+      "sha256": "59689838019b04349c626f7b360b480ccce83798cc522616620bae6ea8982d4a"
     },
     {
       "path": "packages/goreview-ios/scripts/native-payload.d.mts",
@@ -781,7 +781,7 @@
     },
     {
       "path": "packages/goreview/app/styles.css",
-      "sha256": "23132d51542ea38759327a0b500500b3d0d7bb88265cbc45ed52e0622a7d12d8"
+      "sha256": "0e22228c3b197a39df8bf6b731f1b2514495c7f8b93947adcf44b8f9d9e7395f"
     },
     {
       "path": "packages/goreview/app/tellEngine.ts",
@@ -8948,7 +8948,7 @@
     "algorithm": "FSRS-6.0",
     "sha256": "4968e995b7b7c3356cf843fc73c6f75cd5f2e1595315bde7caec9d2dd10bb287"
   },
-  "artifactManifestSha256": "a210e86e592e14fe9af459aa7db5a0008b7daa0c239f916f340d7634daf041c5",
+  "artifactManifestSha256": "7e847c3f7fef5dc330834a7e052faa8a0f4b131c978213f049fae159b2e26a3a",
   "artifactFiles": [
     {
       "path": "EB-Garamond-OFL.txt",
@@ -9231,8 +9231,8 @@
       "sha256": "aeca1c4f40e20e9177c12ccc4deb1b7c2f36bb7b12ee25fd846c85b228a540a5"
     },
     {
-      "path": "assets/style-DWNNuukK.css",
-      "sha256": "95ddaa44ce5876aa823fc952659de06a99f3b90ce7f849b74bf55139e57536de"
+      "path": "assets/style-fPEHlXe0.css",
+      "sha256": "95042e61cabc6dedf155a24bc2ee9f1e795b88eaed364a93c6a6d9ac6a050136"
     },
     {
       "path": "assets/syntax-CGmPxLTF.js",
@@ -9280,7 +9280,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "bda523fdbc24aa7d973b339e3b447abd1f410aa36e487ecfd54279e05731d34b"
+      "sha256": "1712330ac83d02d8d6b5457920f057a8d496805e4d6aeb26b77e2c42f255e136"
     },
     {
       "path": "lexicon/ar/standard/621.json.gz",
@@ -12924,7 +12924,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "0aba20553b1f44687e874c68a88c42a1817f74d2ce029a3c9e78aa73ab7eaf73"
+      "sha256": "450674ce41a6a1a237218b92c02b0e4a25e0a7e248830a53369b18216a59efa9"
     }
   ]
 }

@@ -26,6 +26,8 @@ import { ROOT } from './conformance.support';
 const abs = (r: string): string => path.join(ROOT, r);
 
 interface Dist { id: string; dir: string; builds: string; notices: string[]; dictDir: string }
+/** The extension's own builds name a data index index-manifest.json: the Chrome Web Store refuses a package with more than one manifest.json (2026-11-28, src/dict/manifest-name.ts). */
+const indexManifestOf = (dist: Dist): string => (dist.dir.startsWith('packages/golearn-extension/dist') ? 'index-manifest.json' : 'manifest.json');
 const DISTS: Dist[] = [
   {
     id: 'extension (dist)', dir: 'packages/golearn-extension/dist',
@@ -382,7 +384,7 @@ describe.each(DISTS)('$id', (dist) => {
     // 2026-11-26: the same tables under review/ (GoReview's copy inside the extension), the unsharded Koine index, and the OSHB
     // form-frequency table (checked by content, see OSHB_FREQUENCY) are the same kind.
     const shards = files.filter((f) => SHARD.test(f) && !OSHB_FREQUENCY.test(f));
-    for (const sh of shards) expect(files, `manifest beside ${sh}`).toContain(path.posix.join(path.posix.dirname(sh), 'manifest.json'));
+    for (const sh of shards) expect(files, `manifest beside ${sh}`).toContain(path.posix.join(path.posix.dirname(sh), indexManifestOf(dist)));
     const tables = files.filter((f) => KOINE_INDEX.test(f) || isOshbFrequency(dist.dir, f));
     // images: the owner's brand art and required icons, and photographs credited by name in a notice file of this build
     const notices = files.filter((f) => path.posix.basename(f) === 'THIRD-PARTY-NOTICES.md').map((f) => fs.readFileSync(path.join(abs(dist.dir), f), 'utf8')).join('\n');
@@ -451,7 +453,7 @@ describe.each(DISTS)('$id', (dist) => {
 
   it('ships the dictionary with its manifest, whose attribution and licence are the kaikki strings', (ctx) => {
     guard(ctx);
-    const manifestPath = `${dist.dictDir}/sq/manifest.json`;
+    const manifestPath = `${dist.dictDir}/sq/${indexManifestOf(dist)}`;
     expect(files, manifestPath).toContain(manifestPath);
     const m = JSON.parse(fs.readFileSync(path.join(abs(dist.dir), manifestPath), 'utf8'));
     expect(m.attribution).toBe(KAIKKI_ATTRIBUTION);

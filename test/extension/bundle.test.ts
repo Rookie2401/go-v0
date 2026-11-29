@@ -87,7 +87,8 @@ describe.skipIf(!have)('the built extension', () => {
     // master a822b1ab, built the same day). No Korean analyser, lexicon or Hangul table is in the worker: they are in analysers/ko.js (558 KB then; 609,722 bytes = 595.4 KB in the pack's final code, where background.js measured 1,342,910 bytes).
     // 2026-11-27, Korean on master 7a8ced80: measured 1,349,016 bytes = 1,317.4 KB (1,299,239 on that master): the Korean manifest, grammar explanations and orientation.
     // 2026-11-27, Arabic on top of Korean (merge of 63205859): 1318 -> 1348 KB. Measured 1,380,329 bytes = 1,347.9 KB on the ko + ar tree, +31,313 over Korean's own 1,349,016: the Arabic pack's manifest, grammar explanations, validation cases, orientation and voice registry; no Arabic analyser or lexicon is in it.
-    expect(sizes.get('background.js')!, 'background.js').toBeLessThanOrEqual(1348 * KB);
+    // 2026-11-28, one manifest.json in the store package (ff0bef60): 1348 -> 1349 KB. Measured 1,380,616 bytes, +287 for the data-index name helper the shard fetch uses.
+    expect(sizes.get('background.js')!, 'background.js').toBeLessThanOrEqual(1349 * KB);
     // 2026-10-21: 650 -> 760 KB; the GoTell redesign (aec73a36) and the GoListen playback refactor (9aae9cb0) brought app.js to 723 KB
     // (measured with the Biblia card of the reader screen, 0.8 KB, reverted). A ceiling again, not a target.
     // 2026-11-08: 760 -> 800 KB; master's build already measured 779 KB.

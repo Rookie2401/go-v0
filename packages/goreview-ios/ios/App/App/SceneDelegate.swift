@@ -8,6 +8,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
+        window?.backgroundColor = UIColor(red: 33.0 / 255.0, green: 26.0 / 255.0, blue: 21.0 / 255.0, alpha: 1)
         window?.rootViewController = GoReviewViewController()
         window?.makeKeyAndVisible()
 

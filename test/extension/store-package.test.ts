@@ -26,7 +26,7 @@ function goodPackage(): string {
     action: { default_popup: 'action/popup.html' }, icons: { 16: 'icons/icon-16.png' },
   }));
   write(root, 'build.json', '{"id":"abc"}');
-  for (const f of ['background.js', 'content.js', 'app/index.html', 'action/popup.html', 'icons/icon-16.png', 'review/index.html', 'app/dict/sq/manifest.json']) write(root, f);
+  for (const f of ['background.js', 'content.js', 'app/index.html', 'action/popup.html', 'icons/icon-16.png', 'review/index.html', 'app/dict/sq/index-manifest.json']) write(root, f);
   write(root, 'review/config.json', JSON.stringify({ serviceUrl: 'https://go-v0.onrender.com', assetBaseUrl: STORE_ASSET_BASE }));
   write(root, 'review/lexicon/ru/standard/й.json.gz', zlib.gzipSync('{}'));
   return root;
@@ -45,6 +45,27 @@ describe('the store package verification', () => {
     write(root, 'app/settings.local.json', '{}');
     const problems = verify(root);
     expect(problems.filter((p) => p.startsWith('private device file'))).toHaveLength(2);
+  });
+
+  it('refuses a second manifest.json anywhere: the store counts every file with that name', () => {
+    const root = goodPackage();
+    write(root, 'app/dict/sq/manifest.json', '{}');
+    write(root, 'lexicon/ru/standard/manifest.json', '{}');
+    expect(verify(root).join(' | ')).toMatch(/more than one manifest\.json in the package.*app\/dict\/sq\/manifest\.json, lexicon\/ru\/standard\/manifest\.json/);
+  });
+
+  it('accepts exactly one manifest.json, at the root, beside data indexes under their packaged name', () => {
+    const root = goodPackage();
+    write(root, 'lexicon/ru/standard/index-manifest.json', '{}');
+    expect(verify(root)).toEqual([]);
+  });
+
+  it('refuses a package whose only manifest.json is not at the root', () => {
+    const root = goodPackage();
+    fs.renameSync(path.join(root, 'manifest.json'), path.join(root, 'app', 'manifest.json'));
+    const problems = verify(root).join(' | ');
+    expect(problems).toMatch(/manifest\.json is missing/);
+    expect(problems).toMatch(/more than one manifest\.json/);
   });
 
   it('refuses a build made from uncommitted changes', () => {

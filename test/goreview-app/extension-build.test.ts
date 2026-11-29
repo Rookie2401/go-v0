@@ -40,7 +40,7 @@ describe('the extension build of GoReview', () => {
   });
 
   it('carries the dictionary the exercises read glosses from, and the fonts beside the stylesheet', () => {
-    expect(fs.existsSync(path.join(out, 'dict', 'sq', 'manifest.json'))).toBe(true);
+    expect(fs.existsSync(path.join(out, 'dict', 'sq', 'index-manifest.json'))).toBe(true);
     expect(fs.existsSync(path.join(out, 'dict', 'sq', 'frequency.json'))).toBe(false); // quarantined sidecar, never shipped
     expect(fs.readdirSync(path.join(out, 'assets', 'fonts')).some((f) => f.endsWith('.woff2'))).toBe(true);
   });
@@ -51,6 +51,14 @@ describe('the extension build of GoReview', () => {
     expect(code).toContain('chrome-extension:');
     expect(code).not.toMatch(/\beval\s*\(|new Function\s*\(/);
     expect(code).not.toMatch(/sendBeacon|WebSocket|XMLHttpRequest/);
+  });
+
+  it('ships no file named manifest.json: the Chrome Web Store counts every one, so the data indexes carry another name', () => {
+    const found: string[] = [];
+    const walk = (d: string): void => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'manifest.json') found.push(path.relative(out, f)); } };
+    walk(out);
+    expect(found).toEqual([]);
+    expect(fs.existsSync(path.join(out, 'lexicon', 'ru', 'standard', 'index-manifest.json'))).toBe(true);
   });
 
   it('leaves the rest of the extension’s dist alone (only dist/review is emptied)', () => {

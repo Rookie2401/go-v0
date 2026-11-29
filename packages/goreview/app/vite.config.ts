@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import { createReleaseManifest, normalizeCompiledModuleId, verifyReleaseArtifact } from '../../../scripts/goreview-release.mjs';
 import { gzipHebrewFormFrequency } from './hebrewFrequencyAssets.ts';
+import { renameDataManifests } from '../../golearn-extension/manifestNames.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../../..');
@@ -258,7 +259,7 @@ function devGreekKoine(): Plugin {
 }
 
 /** Files Vite does not process: config.json and the dictionaries. */
-function staticFiles(outDir: string, pwa = false): Plugin {
+function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
   return {
     name: 'goreview-app-static',
     apply: 'build',
@@ -298,6 +299,8 @@ function staticFiles(outDir: string, pwa = false): Plugin {
       copyRussianLexicon(outDir);
       copyKoreanLexicon(outDir);
       copyArabicLexicon(outDir);
+      // the extension package: the Chrome Web Store refuses more than one manifest.json, so the data indexes ship under another name (src/dict/manifest-name.ts)
+      if (extension) { renameDataManifests(path.join(outDir, 'dict')); renameDataManifests(path.join(outDir, 'lexicon')); }
       const notices = path.join(repoRoot, 'THIRD-PARTY-NOTICES.md');
       if (fs.existsSync(notices)) fs.copyFileSync(notices, path.join(outDir, 'THIRD-PARTY-NOTICES.md'));
       // the stylesheet is bundled into assets/, so its ./fonts/ URLs resolve to assets/fonts/
@@ -446,8 +449,8 @@ export default defineConfig(({ command, mode }) => {
     base: './',
     publicDir: false,
     logLevel: 'warn',
-    define: { 'process.env.NODE_ENV': '"production"' },
-    plugins: [...(extension ? [] : [leanBuiltins()]), staticFiles(outDir, review), ...(review ? [reviewHtml(), reviewProvenance(outDir)] : [])],
+    define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_EXTENSION_BUILD__: extension ? 'true' : 'false' },
+    plugins: [...(extension ? [] : [leanBuiltins()]), staticFiles(outDir, review, extension), ...(review ? [reviewHtml(), reviewProvenance(outDir)] : [])],
     build: {
       outDir, emptyOutDir: true, copyPublicDir: false, sourcemap: false, minify: true, target: extension ? 'chrome110' : 'es2022', cssCodeSplit: false, chunkSizeWarningLimit: 2500,
       // a language's analyser (leanBuiltins.ts) is named by its language, so the service worker can tell it from the shell's own files

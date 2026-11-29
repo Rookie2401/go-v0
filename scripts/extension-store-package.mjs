@@ -59,6 +59,10 @@ export function verifyStorePackage(dir) {
     const named = [manifest.background?.service_worker, manifest.options_page, manifest.action?.default_popup, ...Object.values(manifest.icons ?? {})].filter(Boolean);
     for (const f of named) if (!has(f)) problems.push(`manifest.json names a file that is not in the package: ${f}`);
   }
+  // the Chrome Web Store counts every file named manifest.json in the zip: exactly one, the extension's own at the root (the data indexes ship as index-manifest.json)
+  const manifests = files.filter((f) => path.posix.basename(f) === 'manifest.json');
+  const strays = manifests.filter((f) => f !== 'manifest.json');
+  if (strays.length) problems.push(`more than one manifest.json in the package (the store refuses it): ${strays.slice(0, 5).join(', ')}${strays.length > 5 ? ` and ${strays.length - 5} more` : ''}; data indexes must ship as index-manifest.json`);
   const build = has('build.json') ? readJson('build.json') : undefined;
   if (!build?.id) problems.push('build.json is missing or has no id (the build id shown in the popup)');
   else if (/dirty/i.test(build.id)) problems.push(`build.json says ${build.id}: the package was built from uncommitted changes; commit first`);

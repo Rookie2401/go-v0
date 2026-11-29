@@ -13,6 +13,7 @@ import { openLocalRepo } from './localBinding';
 import type { Deps } from './ports';
 import { createWebStorageArea } from './state';
 import { APP_VERSION } from './version';
+import { withDataManifestNames } from '../../../src/dict/manifest-name';
 
 function webArea(): StorageArea {
   try {
@@ -26,7 +27,7 @@ function webArea(): StorageArea {
 }
 
 export async function createRealDeps(): Promise<Deps> {
-  const doFetch: typeof fetch = (input, init) => globalThis.fetch(input, init);
+  const doFetch: typeof fetch = withDataManifestNames((input, init) => globalThis.fetch(input, init));
   const chrome = getChrome();
   return {
     win: window, doc: document, chrome, fetch: doFetch,

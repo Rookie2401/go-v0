@@ -10,6 +10,7 @@ import { languagesOf, tutorialOf } from './languages';
 import type { StorageArea } from '../src/platform';
 import { ensureAnalyser } from './analysers';
 import type { InstallOptions, PackBindings, PackView, TutorialView, VerifyCheck, VerifyView } from './ports';
+import { withDataManifestNames } from '../../../src/dict/manifest-name';
 
 /** Pack records are kept under the extension’s own `golearn:` prefix, in whichever storage area the app uses. */
 const PACK_PREFIX = 'golearn:';
@@ -86,7 +87,7 @@ export function createPackBindings(): PackBindings {
       if (!r.installed) return { ok: false, checks: [], message: r.detail };
       try { await ensureAnalyser(m.languageId); } catch { /* the record of the last install is used instead */ }
       // re-run every case through the analyser this build actually bundles, not only the record of the last install
-      const adapter = createPackRuntime(m, { fetch: globalThis.fetch.bind(globalThis), baseUrl: './' }).analyzer().adapter;
+      const adapter = createPackRuntime(m, { fetch: withDataManifestNames(globalThis.fetch.bind(globalThis)), baseUrl: './' }).analyzer().adapter;
       const cases = adapter ? m.validation.map((c) => runCase(adapter, c)) : r.record.verified.validation;
       const failures = cases.filter((c) => !c.pass).length;
       const stale = !r.current;

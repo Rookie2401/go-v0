@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type BuildEnvironmentOptions, type Plugin } from 'vite';
 import { leanBuiltins } from '../vite.config.ts';
+import { renameDataManifests } from '../manifestNames.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const extensionRoot = path.resolve(here, '..');
@@ -95,6 +96,8 @@ function staticFiles(outDir: string, classic: boolean): Plugin {
         // the shipped manifest must not promise the sidecar that was left out
         if (fs.existsSync(shipped)) fs.writeFileSync(shipped, JSON.stringify({ ...JSON.parse(fs.readFileSync(shipped, 'utf8')), hasFrequency: false }, null, 2));
       }
+      // the extension's options page: the Chrome Web Store refuses a package with more than one manifest.json, so the data indexes ship under another name (src/dict/manifest-name.ts)
+      if (classic) renameDataManifests(path.join(outDir, 'dict'));
       const notices = path.join(repoRoot, 'THIRD-PARTY-NOTICES.md');
       if (fs.existsSync(notices)) fs.copyFileSync(notices, path.join(outDir, 'THIRD-PARTY-NOTICES.md'));
       // options build: styles.css is copied as it is, so ./fonts/ sits beside it; web build: the stylesheet is bundled into assets/
@@ -119,7 +122,7 @@ export default defineConfig(({ mode, command }) => {
     publicDir: false,
     logLevel: 'warn',
     // the pack runtime's analysers: Albanian linked in, the others loaded on demand (see ../vite.config.ts leanBuiltins and analysers.ts)
-    define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_ANALYSERS__: options ? '"url"' : '"chunks"' },
+    define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_ANALYSERS__: options ? '"url"' : '"chunks"', __GOLEARN_EXTENSION_BUILD__: options ? 'true' : 'false' },
     plugins: [leanBuiltins(), staticFiles(outDir, options)],
     build: {
       outDir,

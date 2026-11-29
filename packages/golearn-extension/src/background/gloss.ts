@@ -19,6 +19,7 @@ import {
 import type { SessionManager } from './session';
 import { bytesToText } from '../../../../src/dict/gzip';
 import type { DictionaryStore } from './dictionaryStore';
+import { dataManifestUrl } from '../../../../src/dict/manifest-name';
 
 export const SHARD_PREFIX = 'pack:shard:';
 const MAX_SHARD_CHARS = 3_000_000;
@@ -72,7 +73,9 @@ export function createShardFetch(area: StorageArea, base: string, doFetch: typeo
       }
     }
     let res: Response;
-    try { res = await (init ? doFetch(url, init as RequestInit) : doFetch(url)); } catch (e) { shardFetch.failures += 1; throw e; }
+    // the cache key above keeps the dictionary's own name; only the request names the packaged file (the extension's own `manifest.json` ships as `index-manifest.json`)
+    const wire = dataManifestUrl(url);
+    try { res = await (init ? doFetch(wire, init as RequestInit) : doFetch(wire)); } catch (e) { shardFetch.failures += 1; throw e; }
     if (!res.ok) { if (res.status >= 500) shardFetch.failures += 1; return res; }
     const text = await bytesToText(new Uint8Array(await res.arrayBuffer()));
     if (text.length <= MAX_SHARD_CHARS) { try { await area.set({ [key]: { text, at: now(), url } satisfies ShardRow }); } catch { /* storage full: the shard is used this once */ } }

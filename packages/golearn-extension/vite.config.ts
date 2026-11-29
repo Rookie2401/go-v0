@@ -32,6 +32,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { renameDataManifests } from './manifestNames.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -101,7 +102,11 @@ function copyStatic(): Plugin {
       for (const set of ['el/ancient', 'el/modern', 'he/biblical', 'he/modern', 'ru/standard', 'ko/standard',
         'ar/standard']) {
         const from = path.join(here, '..', '..', 'public', 'lexicon', set);
-        if (fs.existsSync(path.join(from, 'manifest.json'))) fs.cpSync(from, path.join(dist, 'lexicon', set), { recursive: true });
+        if (fs.existsSync(path.join(from, 'manifest.json'))) {
+          fs.cpSync(from, path.join(dist, 'lexicon', set), { recursive: true });
+          // the Chrome Web Store refuses a package with more than one manifest.json: the data index ships under another name (src/dict/manifest-name.ts)
+          renameDataManifests(path.join(dist, 'lexicon', set));
+        }
         else console.warn(`[golearn] public/lexicon/${set} is not built (npm run lexicon:shard): the extension will read ${set.split('/')[0]} with its compiled core only`);
       }
     },
@@ -214,7 +219,7 @@ export default defineConfig(({ mode }) => {
       base: './',
       publicDir: false,
       logLevel: 'warn',
-      define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_HARNESS__: 'false' },
+      define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_HARNESS__: 'false', __GOLEARN_EXTENSION_BUILD__: 'true' },
       plugins: [cleanAnalysers()],
       build: {
         outDir: path.join(here, 'dist'),
@@ -239,7 +244,7 @@ export default defineConfig(({ mode }) => {
     publicDir: false,
     logLevel: 'warn',
     // only the harness build has the fixture hook (src/adapters/page.ts); everywhere else the flag is the literal false and the branch is removed
-    define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_HARNESS__: mode === 'content-harness' ? 'true' : 'false', ...stampDefine },
+    define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_HARNESS__: mode === 'content-harness' ? 'true' : 'false', __GOLEARN_EXTENSION_BUILD__: 'true', ...stampDefine },
     plugins: [stubServiceHandler(mode), leanBuiltins(), ...(mode === 'background' ? [leanSpanish(), leanAramaic(), leanAlbanian(), writeBuildJson()] : []), ...(mode === 'content' ? [cleanDistKeepingApp(), copyStatic()] : [])],
     build: {
       outDir: path.join(here, 'dist'),

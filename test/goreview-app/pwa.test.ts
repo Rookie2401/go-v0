@@ -32,11 +32,12 @@ describe('the bundled Hebrew and Greek lexicons', () => {
   it('ships both manifests and every manifest-named gzip shard in each app build', () => {
     for (const out of Object.values(outs)) for (const period of ['biblical', 'modern']) {
       const source = path.join(root, 'public', 'lexicon', 'he', period);
+      const name0 = out === outs.extension ? 'index-manifest.json' : 'manifest.json'; // the extension package ships its data indexes under another name (the Chrome Web Store allows one manifest.json)
       const target = path.join(out, 'lexicon', 'he', period);
-      const manifest = JSON.parse(read(target, 'manifest.json')) as { shards: Record<string, { file: string }> };
+      const manifest = JSON.parse(read(target, name0)) as { shards: Record<string, { file: string }> };
       const names = Object.values(manifest.shards).map((shard) => shard.file).sort();
       expect(names.length).toBeGreaterThan(0);
-      const expected = ['manifest.json', ...names];
+      const expected = [name0, ...names];
       if (period === 'biblical') expected.push('form-frequency.json.gz');
       expect(fs.readdirSync(target).sort()).toEqual(expected.sort());
       for (const name of names) {
@@ -64,11 +65,12 @@ describe('the bundled Hebrew and Greek lexicons', () => {
       expect(koine).toMatchObject({ id: 'morphgnt-sblgnt', period: 'el-koi', source: greekSource.source });
       for (const period of ['ancient', 'modern']) {
         const source = path.join(root, 'public', 'lexicon', 'el', period);
+        const name0 = out === outs.extension ? 'index-manifest.json' : 'manifest.json';
         const target = path.join(out, 'lexicon', 'el', period);
-        const manifest = JSON.parse(read(target, 'manifest.json')) as { shards: Record<string, { file: string }> };
+        const manifest = JSON.parse(read(target, name0)) as { shards: Record<string, { file: string }> };
         const names = Object.values(manifest.shards).map(shard => shard.file).sort();
         expect(names.length).toBeGreaterThan(0);
-        expect(fs.readdirSync(target).sort()).toEqual(['manifest.json', ...names].sort());
+        expect(fs.readdirSync(target).sort()).toEqual([name0, ...names].sort());
         const first = fs.readFileSync(path.join(target, names[0]!));
         expect(first.subarray(0, 2).toString('hex')).toBe('1f8b');
         expect(fs.statSync(path.join(source, names[0]!)).size).toBeGreaterThan(0);

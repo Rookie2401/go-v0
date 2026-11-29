@@ -14,6 +14,7 @@ import { createHebrewShardLoader } from '../../../../src/adapters/hebrew/shards'
 import { createRussianShardLoader } from '../../../../src/adapters/russian/shards';
 import type { UrlLoaderApi } from '../analysers/urlLoader';
 import { analyserExtras, getAnalyser, setLexiconNotLoaded } from '../parser/registry';
+import { dataManifestUrl } from '../../../../src/dict/manifest-name';
 
 /** The sets per language, in the order they are loaded. */
 export const LEXICON_SETS: Readonly<Record<string, readonly string[]>> = { el: ['el/ancient', 'el/modern'], he: ['he/biblical', 'he/modern'], ru: ['ru/standard'], ko: ['ko/standard'], ar: ['ar/standard'] };
@@ -45,8 +46,8 @@ export function createLexiconPreparer(chromeApi: UrlLoaderApi | undefined, fetch
   const loaders = new Map<string, Promise<ShardLoader | undefined>>();
   const unavailable = new Set<string>();
   const source: ShardSource = {
-    async fetchJson(path) { const r = await fetcher(lexiconUrl(chromeApi, base, path)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); },
-    async fetchBytes(path) { const r = await fetcher(lexiconUrl(chromeApi, base, path)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return new Uint8Array(await r.arrayBuffer()); },
+    async fetchJson(path) { const r = await fetcher(dataManifestUrl(lexiconUrl(chromeApi, base, path), undefined, !chromeApi?.runtime.getURL)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); },
+    async fetchBytes(path) { const r = await fetcher(dataManifestUrl(lexiconUrl(chromeApi, base, path), undefined, !chromeApi?.runtime.getURL)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return new Uint8Array(await r.arrayBuffer()); },
   };
   const loaderOf = (set: string): Promise<ShardLoader | undefined> => {
     let p = loaders.get(set);

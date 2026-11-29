@@ -18,6 +18,7 @@ import { createIndexedDbKeyValueArea, createWebKeyValueArea } from './state';
 import { createMobileRuntime } from './mobile';
 import { withRequestTimeout } from '../../repository-service/src/requestTimeout';
 import { resolveServiceUrl } from './config';
+import { withDataManifestNames } from '../../../src/dict/manifest-name';
 import { APP_VERSION } from './version';
 
 function storageArea(mobile: ReturnType<typeof createMobileRuntime>): Deps['area'] {
@@ -57,7 +58,7 @@ export function withApiRequestTimeout(fetcher: typeof fetch, timeoutMs = 8_000):
 export async function createRealDeps(fetcher?: typeof fetch): Promise<Deps> {
   const mobile = createMobileRuntime(window);
   if (mobile.native && !(await mobile.probe?.())) throw new NativeStorageUnavailableError();
-  const rawFetch: typeof fetch = fetcher ?? ((input, init) => globalThis.fetch(input, init));
+  const rawFetch: typeof fetch = withDataManifestNames(fetcher ?? ((input, init) => globalThis.fetch(input, init)));
   const doFetch: typeof fetch = (input, init = {}) => {
     const value = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     let path = value;

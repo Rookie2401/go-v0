@@ -1,0 +1,1 @@
+import{R as e}from"./index-CNds2v2X.js";export{e as adapter};

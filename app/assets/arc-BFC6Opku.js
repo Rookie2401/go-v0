@@ -1,0 +1,1 @@
+import{t as e}from"./arc-RICFo-lp.js";export{e as adapter};

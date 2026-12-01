@@ -61,14 +61,8 @@ describe('the GoReview home', () => {
   });
 
   it('has a bundled, credited photograph for every language pack', () => {
-    // Russian and French have no photograph yet: the owner has not supplied them (Wikimedia Commons refuses a scripted download). The home
-    // draws no hero photograph and no credit for a language without one (app.ts: `photo` stays undefined), and the assertions below make
-    // this exemption fail loudly as soon as a photograph is added for either.
-    const NO_PHOTO_YET = ['ru', 'fr', 'ko', 'ar']; // Korean: none supplied either
-    expect(homePhoto('ru')).toBeUndefined();
-    expect(homePhoto('fr')).toBeUndefined();
-    expect(homePhoto('ko')).toBeUndefined();
-    expect(homePhoto('ar')).toBeUndefined();
+    // Every pack has one since 2026-12-01 (Moscow, Paris, Seoul and Cairo were the last four): the home of each language shows a credited photograph.
+    const NO_PHOTO_YET: string[] = [];
     for (const language of Object.keys(PACKS).filter((l) => !NO_PHOTO_YET.includes(l))) {
       const photo = homePhoto(language);
       expect(photo?.image, language).toMatch(/\.webp$/);

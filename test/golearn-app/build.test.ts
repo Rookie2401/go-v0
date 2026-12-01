@@ -58,7 +58,9 @@ describe.skipIf(!has('dist/app/app.js'))('the options-page build (dist/app)', ()
   });
 
   it('carries the dictionary the installer fetches, and nothing of a planned language', () => {
-    expect(has('dist/app/dict/sq/manifest.json')).toBe(true);
+    // inside the extension the data index is index-manifest.json (the Chrome Web Store refuses a second manifest.json, 2026-11-28)
+    expect(has('dist/app/dict/sq/index-manifest.json')).toBe(true);
+    expect(has('dist/app/dict/sq/manifest.json')).toBe(false);
     expect(has('dist/app/dict/es')).toBe(false);
   });
 });

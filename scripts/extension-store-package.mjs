@@ -56,6 +56,12 @@ export function verifyStorePackage(dir) {
   else {
     if (manifest.manifest_version !== 3) problems.push('manifest.json is not Manifest V3');
     if (!/^\d+(\.\d+){0,3}$/.test(manifest.version ?? '')) problems.push(`manifest.json has no usable version: ${manifest.version}`);
+    else if (manifest.version.split('.').some((p) => Number(p) > 65535)) problems.push(`manifest.json version has a part over 65535: ${manifest.version}`);
+    // the Chrome Web Store's own field limits (2026-11-30: an upload was refused for a 175-character description)
+    if (typeof manifest.description !== 'string' || manifest.description.length > 132) problems.push(`manifest.json description is ${manifest.description?.length ?? 0} characters; the Chrome Web Store allows at most 132`);
+    if (typeof manifest.name !== 'string' || !manifest.name || manifest.name.length > 75) problems.push(`manifest.json name must be 1 to 75 characters (it is ${manifest.name?.length ?? 0})`);
+    if (manifest.short_name !== undefined && String(manifest.short_name).length > 12) problems.push('manifest.json short_name is over 12 characters');
+    if (typeof manifest.action?.default_title === 'string' && manifest.action.default_title.length > 75) problems.push('manifest.json action.default_title is over 75 characters');
     const named = [manifest.background?.service_worker, manifest.options_page, manifest.action?.default_popup, ...Object.values(manifest.icons ?? {})].filter(Boolean);
     for (const f of named) if (!has(f)) problems.push(`manifest.json names a file that is not in the package: ${f}`);
   }
@@ -66,6 +72,11 @@ export function verifyStorePackage(dir) {
   const build = has('build.json') ? readJson('build.json') : undefined;
   if (!build?.id) problems.push('build.json is missing or has no id (the build id shown in the popup)');
   else if (/dirty/i.test(build.id)) problems.push(`build.json says ${build.id}: the package was built from uncommitted changes; commit first`);
+
+  // Chrome reserves top-level names that begin with an underscore (only _locales is allowed there)
+  for (const top of new Set(files.map((f) => f.split('/')[0]))) {
+    if (top.startsWith('_') && top !== '_locales') problems.push(`top-level name begins with an underscore, which Chrome reserves: ${top}`);
+  }
 
   // nothing private, nothing for debugging
   for (const f of files) {

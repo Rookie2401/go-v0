@@ -22,7 +22,8 @@ function goodPackage(): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'golearn-store-'));
   temporary.push(root);
   write(root, 'manifest.json', JSON.stringify({
-    manifest_version: 3, version: '0.1.0', background: { service_worker: 'background.js' }, options_page: 'app/index.html',
+    manifest_version: 3, name: 'GoLearn reader', version: '0.1.0', description: 'Look up a word.',
+    background: { service_worker: 'background.js' }, options_page: 'app/index.html',
     action: { default_popup: 'action/popup.html' }, icons: { 16: 'icons/icon-16.png' },
   }));
   write(root, 'build.json', '{"id":"abc"}');
@@ -66,6 +67,27 @@ describe('the store package verification', () => {
     const problems = verify(root).join(' | ');
     expect(problems).toMatch(/manifest\.json is missing/);
     expect(problems).toMatch(/more than one manifest\.json/);
+  });
+
+  it('refuses what the Chrome Web Store refuses: a description over 132 characters, a missing or long name, a reserved top-level name', () => {
+    const root = goodPackage();
+    const m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+    write(root, 'manifest.json', JSON.stringify({ ...m, description: 'x'.repeat(133), name: '' }));
+    write(root, '_metadata/x.json', '{}');
+    const problems = verify(root).join(' | ');
+    expect(problems).toMatch(/description is 133 characters/);
+    expect(problems).toMatch(/name must be 1 to 75 characters/);
+    expect(problems).toMatch(/underscore, which Chrome reserves: _metadata/);
+    write(root, 'manifest.json', JSON.stringify({ ...m, description: 'x'.repeat(132) }));
+    fs.rmSync(path.join(root, '_metadata'), { recursive: true });
+    expect(verify(root)).toEqual([]);
+  });
+
+  it('the extension manifest itself fits the store: description at most 132 characters, name at most 75', () => {
+    const manifest = JSON.parse(fs.readFileSync(path.resolve('packages/golearn-extension/manifest.json'), 'utf8')) as { name: string; description: string };
+    expect(manifest.description.length).toBeLessThanOrEqual(132);
+    expect(manifest.name.length).toBeGreaterThan(0);
+    expect(manifest.name.length).toBeLessThanOrEqual(75);
   });
 
   it('refuses a build made from uncommitted changes', () => {

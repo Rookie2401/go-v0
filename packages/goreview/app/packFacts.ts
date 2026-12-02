@@ -29,6 +29,8 @@ import type { ShardSource } from '../../../src/adapters/shared/shards';
 import { builtInAdapter } from '../../language-packs/src/runtime';
 import { loadBuiltInAdapter } from '../../language-packs/src/builtins';
 import { readShardBytes } from '../../../src/adapters/shared/shards';
+// The extension's data-index names (index-manifest.json, ff0bef60): main.ts takes it from here so packFacts.ts stays the GoReview app's one door into src/.
+export { withDataManifestNames } from '../../../src/dict/manifest-name';
 import { createFormsSource } from '../../../src/dict/forms';
 import { featureKey, type Paradigm, type ParadigmCell } from '../../../src/core/paradigm';
 import type { PartOfSpeech } from '../../../src/core/model';

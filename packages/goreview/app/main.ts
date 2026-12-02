@@ -12,13 +12,12 @@ import { createAudioDeps } from './audio';
 import { getExtension, localRepoFor } from './localBinding';
 import { resolveConfig } from './config';
 import { createReviewEngine } from './engine';
-import { packFactsFor } from './packFacts';
+import { packFactsFor, withDataManifestNames } from './packFacts';
 import type { Deps } from './ports';
 import { createIndexedDbKeyValueArea, createWebKeyValueArea } from './state';
 import { createMobileRuntime } from './mobile';
 import { withRequestTimeout } from '../../repository-service/src/requestTimeout';
 import { resolveServiceUrl } from './config';
-import { withDataManifestNames } from '../../../src/dict/manifest-name';
 import { APP_VERSION } from './version';
 
 function storageArea(mobile: ReturnType<typeof createMobileRuntime>): Deps['area'] {

@@ -131,9 +131,11 @@ const addTo = (set: Set<string>, s: string): void => { if (s.length >= 2) set.ad
 function nounCandidates(w: string, o: string): string[] {
   const out = new Set<string>([o]);
   const deriveC = (s: string, withAa: boolean): void => {
+    // -ियाँ / -ियों give back the long vowel as the stem writes the short one: the sign after a consonant (लड़कि- → लड़की),
+    // the letter after a vowel (मिठाइ- → मिठाई, the inverse of `shorten`)
     addTo(out, s);
     if (withAa) addTo(out, s + 'ा');
-    if (s.endsWith('य') && s.length >= 3 && kindOf(s.slice(0, -1)) === 'i') { const b = s.slice(0, -1); addTo(out, b); addTo(out, b.slice(0, -1) + 'ी'); }
+    if (s.endsWith('य') && s.length >= 3 && kindOf(s.slice(0, -1)) === 'i') { const b = s.slice(0, -1); addTo(out, b); addTo(out, b.slice(0, -1) + (b.endsWith('इ') ? 'ई' : 'ी')); }
   };
   const deriveV = (s: string): void => {
     const k = kindOf(s);

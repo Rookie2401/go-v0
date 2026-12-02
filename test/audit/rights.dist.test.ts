@@ -419,15 +419,19 @@ describe.each(DISTS)('$id', (dist) => {
     expect([...langs]).toEqual(['sq']);
   });
 
-  it('contains none of the retired corpus, ladders, Stage 0 packs, library or Scripture text in any text file, and no catalogued title or author', (ctx) => {
+  it('contains none of the retired corpus, ladders, Stage 0 packs, library or Scripture text in any text file, and no catalogued title or author', async (ctx) => {
     guard(ctx);
     loadFingerprints();
     if (fp.windows.size === 0) ctx.skip('data/ is not checked out: no fingerprints to compare');
     const hits: string[] = [];
     let scanned = 0;
+    // The scan is synchronous and long. It hands the worker back to the runner a few times a second: without that the runner's own
+    // messages wait for over a minute, and vitest ends the whole run with "Timeout calling onTaskUpdate" and exit code 1 though no test failed.
+    let yielded = Date.now();
     for (const f of files.filter((x) => TEXT_EXT.test(x))) {
       scanText(fs.readFileSync(path.join(abs(dist.dir), f), 'utf8'), hits, f);
       scanned++;
+      if (Date.now() - yielded > 250) { await new Promise<void>((r) => setImmediate(r)); yielded = Date.now(); }
     }
     const unexplained = hits.filter((h) => !explained(h));
     console.info(`[dist] ${dist.dir}: ${scanned} text files compared against ${fp.windows.size} windows and ${names.titles.size} titles/authors; raw hits: ${hits.length}, examined overlaps: ${hits.length - unexplained.length}, unexplained: ${unexplained.length}`);

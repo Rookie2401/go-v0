@@ -110,7 +110,18 @@ for (const lang of languages) {
       rights.push(`- \`${set}/\`: id \`${m.id ?? '?'}\`, built ${m.built ?? '?'}. ${m.source?.label ?? ''}. Licence: ${m.source?.licence ?? '?'}.${m.source?.url ? ` Source: ${m.source.url}` : ''}${m.source?.sha256 ? `, SHA-256 \`${m.source.sha256}\`` : ''}`);
     }
     const loose = lexFiles.filter((f) => !f.includes('/'));
-    if (loose.length) { entry.lexicon._files = loose; rights.push(`- Whole (unsharded) indexes kept beside them: ${loose.map((f) => `\`${f}\``).join(', ')}. Same sources and licences as the sharded sets they belong to.`); }
+    if (loose.length) {
+      entry.lexicon._files = loose;
+      // <set>-index.json belongs to the sharded set of that name; an index with no such set (the Koine index of Greek) is a data set of
+      // its own and states its own source and licence in its header
+      const sets = new Set(dirs(lexRoot));
+      const belongs = loose.filter((f) => sets.has(f.replace(/-index\.json$/, '')));
+      if (belongs.length) rights.push(`- Whole (unsharded) indexes kept beside them: ${belongs.map((f) => `\`${f}\``).join(', ')}. Same sources and licences as the sharded sets they belong to.`);
+      for (const f of loose.filter((x) => !belongs.includes(x))) {
+        const m = readJson(path.join(lexRoot, f)) ?? {};
+        rights.push(`- \`${f}\` (a whole index with no sharded set): id \`${m.id ?? '?'}\`, built ${m.built ?? '?'}. ${m.source?.label ?? ''}. Licence: ${m.source?.licence ?? '?'}.${m.source?.url ? ` Source: ${m.source.url}` : ''}`);
+      }
+    }
     rights.push('');
   }
 

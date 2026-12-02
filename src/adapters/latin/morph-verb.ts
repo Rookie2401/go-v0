@@ -146,9 +146,9 @@ export function verbCells(row: VerbRow): Cell[] {
     if (shortStem && /iv$/.test(perfStem)) out.push({ form: shortStem + 'ere', features: { VerbForm: 'Fin', Mood: 'Ind', Tense: 'Perf', Voice: 'Act', Person: '3', Number: 'Plur' }, note: 'contracted' });
     // a compound of a reduplicating verb drops the reduplication (occurrit for occucurrit); some first-conjugation verbs have a perfect in -ui
     for (const [from, to] of REDUPLICATION) if (perfStem.endsWith(from) && perfStem.length > from.length) out.push(...perfectSystemCells(perfStem.slice(0, -from.length) + to, 'variant'));
-    if (conj === 1 && /(plic|crep|cub|son|ton|vet|dom|iuv)$/.test(root)) out.push(...perfectSystemCells(root + 'u', 'variant'));
+    if (conj === 1 && root && /(plic|crep|cub|son|ton|vet|dom|iuv)$/.test(root)) out.push(...perfectSystemCells(root + 'u', 'variant'));
     // a first-conjugation verb with an irregular perfect also takes the regular one in the Vulgate (cubavit, domavit)
-    if (conj === 1 && !/av$/.test(perfStem)) out.push(...perfectSystemCells(root + 'av', 'variant'));
+    if (conj === 1 && root && !/av$/.test(perfStem)) out.push(...perfectSystemCells(root + 'av', 'variant'));
     out.push({ form: perfStem + 'ere', features: { VerbForm: 'Fin', Mood: 'Ind', Tense: 'Perf', Voice: 'Act', Person: '3', Number: 'Plur' }, note: 'variant' });
     if (SYNC_SUFFIX.test(perfStem)) {
       const short = perfStem.slice(0, -2) + (perfStem.endsWith('iv') ? 'i' : perfStem.slice(-2, -1));
@@ -234,10 +234,13 @@ export function verbCells(row: VerbRow): Cell[] {
     out.push({ form: pppStem + 'u', features: { VerbForm: 'Sup', Case: 'Abl' } });
   }
 
+  // a verb with no present stem (commemini, novi, memordi; the impersonal collibuit) has only what its perfect stems give:
+  // nothing is built on a present stem that does not exist
+  const cells = inf ? out : out.filter((c) => c.features.Tense === 'Perf' || c.features.Tense === 'Pqp' || c.features.Tense === 'FutPerf');
   if (impers) {
     // an impersonal verb (oportet, licet, decet): only the third person singular, the infinitive and the non-finite forms
-    return out.filter((c) => c.features.VerbForm !== 'Fin' || (c.features.Person === '3' && c.features.Number === 'Sing' && c.features.Mood !== 'Imp'))
+    return cells.filter((c) => c.features.VerbForm !== 'Fin' || (c.features.Person === '3' && c.features.Number === 'Sing' && c.features.Mood !== 'Imp'))
       .filter((c) => c.features.VerbForm === 'Fin' || c.features.VerbForm === 'Inf' || c.features.VerbForm === 'Ger' || c.features.VerbForm === 'Part');
   }
-  return out;
+  return cells;
 }

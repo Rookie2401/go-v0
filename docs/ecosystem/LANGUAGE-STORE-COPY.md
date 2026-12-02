@@ -53,6 +53,11 @@ learner and not for a classroom behind one router.
   are not bundled).
 - `scripts/store-sources-copy.mjs`: each of the 13 dictionaries' inputs unpacks to the SHA-256 its dictionary manifest records.
   The two Greek extracts have no recorded checksum to compare with.
+- `scripts/store-read-check.mts`: the applications' own readers, given the Store's folder as their hosted address (served from
+  this machine), and then the original `public/` folder. One common word looked up in each of the 13 dictionaries through the pack
+  runtime (`createPackRuntime().gloss`), and two Russian forms through the chart's shard loader: the same answers from both, by
+  the same 35 request paths, every one under `dict/` or `lexicon/`. The same script takes an https address, so it is the check to
+  run against the published Store. Not checked this way: a real browser, the extension's own worker, the other four charts.
 
 ## Where the raw inputs were
 
@@ -72,6 +77,7 @@ node --max-old-space-size=8000 scripts/store-build.mjs --dict C:/Users/CJWal/dev
 node scripts/store-sources-copy.mjs --store C:/Users/CJWal/dev/language-store --dev C:/Users/CJWal/dev --dict C:/Users/CJWal/dev/go-v0/public/dict
 node scripts/store-recipes.mjs --store C:/Users/CJWal/dev/language-store --commit <commit>
 node --max-old-space-size=8000 scripts/store-verify.mjs --store C:/Users/CJWal/dev/language-store --dict C:/Users/CJWal/dev/go-v0/public/dict --lexicon C:/Users/CJWal/dev/go-v0/public/lexicon
+npx vite-node --config scripts/vite.config.ts scripts/store-read-check.mts -- --store C:/Users/CJWal/dev/language-store --original C:/Users/CJWal/dev/go-v0/public
 ```
 `store-build` replaces only its own outputs and leaves `sources/`. `scripts/store-sources.mjs` is the search that found the
 inputs by checksum.

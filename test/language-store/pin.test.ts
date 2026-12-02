@@ -41,5 +41,5 @@ describe('the Language Store pin', () => {
   it('is an address the applications accept as a hosted dictionary location', async () => {
     const { cleanFallbackUrl } = await import('../../packages/golearn-extension/src/background/gloss');
     expect(cleanFallbackUrl(pin.base)).toBe(pin.base);
-  });
+  }, 120_000); // the import compiles the extension's whole background (every analyser): more than the 20-second default on a cold run
 });

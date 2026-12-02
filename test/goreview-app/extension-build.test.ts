@@ -4,14 +4,21 @@
  * packages/golearn-extension/dist/review/: relative asset paths (the page is served from chrome-extension://<id>/review/index.html),
  * the fonts as for the web build, no dictionaries (read from the Language Store), the extension binding in the script, nothing else of
  * the extension's dist touched.
+ *
+ * The build runs in a scratch folder shaped like the extension's dist (GOREVIEW_OUT=<scratch>/dist/review) since 2026-12-02: built in
+ * the real dist, it emptied dist/review while test/audit/rights.dist, perf.engine and security.bundle were reading it, and those failed in
+ * every full run. That the build's own default folder is still dist/review is read from the resolved configuration instead.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { loadConfigFromFile } from 'vite';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'packages', 'golearn-extension', 'dist', 'review');
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'goreview-extension-build-'));
+const out = path.join(scratch, 'dist', 'review');
 const vite = path.join(root, 'node_modules', 'vite', 'bin', 'vite.js');
 const read = (...p: string[]): string => fs.readFileSync(path.join(out, ...p), 'utf8');
 const bundle = (): string => fs.readdirSync(path.join(out, 'assets')).filter((f) => f.endsWith('.js')).map((f) => read('assets', f)).join('\n');
@@ -20,14 +27,19 @@ describe('the extension build of GoReview', () => {
   let sibling = false;
 
   beforeAll(() => {
-    // a file of the extension's own dist that this build must leave alone
-    const marker = path.join(root, 'packages', 'golearn-extension', 'dist', '.goreview-app-build-test');
+    // a file beside review/, as the extension's own files are, that this build must leave alone
+    const marker = path.join(scratch, 'dist', '.goreview-app-build-test');
     fs.mkdirSync(path.dirname(marker), { recursive: true });
     fs.writeFileSync(marker, 'kept');
-    execFileSync(process.execPath, [vite, 'build', '-c', 'packages/goreview/app/vite.config.ts', '--mode', 'extension'], { cwd: root, stdio: 'pipe', timeout: 120_000 });
+    // the build's own defaults: no dictionary list and no asset base from the machine that runs the test
+    const env: NodeJS.ProcessEnv = { ...process.env, GOREVIEW_OUT: out };
+    delete env.GOREVIEW_DICT;
+    delete env.GOREVIEW_ASSET_BASE;
+    execFileSync(process.execPath, [vite, 'build', '-c', 'packages/goreview/app/vite.config.ts', '--mode', 'extension'], { cwd: root, stdio: 'pipe', timeout: 120_000, env });
     sibling = fs.existsSync(marker) && fs.readFileSync(marker, 'utf8') === 'kept';
     fs.rmSync(marker, { force: true });
   }, 150_000);
+  afterAll(() => { fs.rmSync(scratch, { recursive: true, force: true }); });
 
   it('writes the page, its script and stylesheet, config.json and the licence files to dist/review, with relative references only', () => {
     const html = read('index.html');
@@ -73,4 +85,14 @@ describe('the extension build of GoReview', () => {
   it('leaves the rest of the extension’s dist alone (only dist/review is emptied)', () => {
     expect(sibling).toBe(true);
   });
+
+  it('builds into packages/golearn-extension/dist/review when no other folder is named', async () => {
+    const kept = process.env.GOREVIEW_OUT;
+    delete process.env.GOREVIEW_OUT;
+    try {
+      const loaded = await loadConfigFromFile({ command: 'build', mode: 'extension' }, path.join(root, 'packages', 'goreview', 'app', 'vite.config.ts'), root, 'silent');
+      expect(path.resolve(loaded!.config.build!.outDir!)).toBe(path.join(root, 'packages', 'golearn-extension', 'dist', 'review'));
+      expect(loaded!.config.build!.emptyOutDir).toBe(true);
+    } finally { if (kept !== undefined) process.env.GOREVIEW_OUT = kept; }
+  }, 60_000);
 });

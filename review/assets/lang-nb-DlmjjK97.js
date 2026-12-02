@@ -1,0 +1,1 @@
+import{t as e}from"./lang-norwegian-Csxa3lGx.js";var t=e(`nb`);export{t as nbAdapter};

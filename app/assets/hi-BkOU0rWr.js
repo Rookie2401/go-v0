@@ -1,0 +1,1 @@
+import{t as e}from"./hi-Cw_3bJcl.js";export{e as adapter};

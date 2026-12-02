@@ -5,11 +5,11 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "d81c791d23ee2c3e07473eac70f376cd47556734",
-    "tree": "a830bd444b8ace3527d9d5ed30e244b9f9663cd4",
+    "commit": "29970036db687fb9d09896594d9ebe2a15718965",
+    "tree": "99673a9f990ed7465663ceee3f3c33179baf5820",
     "dirty": false
   },
-  "sourceManifestSha256": "1657890a0513110a1e82a10875b6c79dbb232ea7452252e5fe3508a2eb722374",
+  "sourceManifestSha256": "bb019fb51d3cd28fe18492e53354e7fb405d7afe19cd5b59eac8116fbfb0fafd",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -1513,7 +1513,7 @@
     },
     {
       "path": "packages/language-packs/src/runtime.ts",
-      "sha256": "a1b5933cc1c6b03a57831b07b8557294acbe40c6fa3ab042abaa3729e877dc3e"
+      "sha256": "8283f587cf26703d2ce6c9ae7852c1f86c352711a6fffe0d0adcac29942d343c"
     },
     {
       "path": "packages/language-packs/src/tutorial/ar.ts",
@@ -6229,7 +6229,7 @@
     },
     {
       "path": "src/adapters/greek/tags.ts",
-      "sha256": "2f682db3e04673c7ab3b20184e4f8458412fea4d4856e21917b6b52a67e33888"
+      "sha256": "40110b9039c731d20f763ff03ebbc83e1e206e46f2dbb7b233c4c24a7accae72"
     },
     {
       "path": "src/adapters/greek/text.ts",
@@ -6417,7 +6417,7 @@
     },
     {
       "path": "src/adapters/hindi/morph-noun.ts",
-      "sha256": "8f7ec667379820585556c88474aa646fdace777ea222b59dc7e8ea190ad313cf"
+      "sha256": "97c06cd1025a97a89d6d1d84563a6f27d644e40b41736208000dcf40b20138e4"
     },
     {
       "path": "src/adapters/hindi/morph-orth.ts",
@@ -6657,7 +6657,7 @@
     },
     {
       "path": "src/adapters/latin/lexicon-full-data.ts",
-      "sha256": "add6720c2443a3211a61b27767aef5ef8a049cac822cd92279b8cd96a3a90b9e"
+      "sha256": "ebeb1d31ffc10c437ebd90350812a1b3a7c3b5c89ee95764d585e79d89ceed88"
     },
     {
       "path": "src/adapters/latin/lexicon-load.ts",
@@ -6685,7 +6685,7 @@
     },
     {
       "path": "src/adapters/latin/morph-verb.ts",
-      "sha256": "bc44fe42cf6d68f99aca94212d8233ed26685aceaa93368b9945026c26036f8e"
+      "sha256": "173cc1cc12793bedf4f4af32179992884142cccde43677a34a250886c4c02018"
     },
     {
       "path": "src/adapters/latin/morphology.ts",
@@ -6781,7 +6781,7 @@
     },
     {
       "path": "src/adapters/norwegian/lexicon-adjectives-nb.ts",
-      "sha256": "fea31eaff885f649b3027f4bd601de3bc5bc2ebf558165c54e17ca306c6105e6"
+      "sha256": "c5a2596bce2c66cb5cb00f7e0e1c4fa3d975d7bb2b25926d5e2698f3f6763c76"
     },
     {
       "path": "src/adapters/norwegian/lexicon-adjectives-nn.ts",
@@ -6817,11 +6817,11 @@
     },
     {
       "path": "src/adapters/norwegian/lexicon-verbs-nb.ts",
-      "sha256": "efa954dac544df74f2779c093007638e86c8a23e86829665c21165a0a1a2baa0"
+      "sha256": "d279a67dab2df89d9d644f02f0beab24cd59a5c3c4dba1fb8f28a7a9965cd004"
     },
     {
       "path": "src/adapters/norwegian/lexicon-verbs-nn.ts",
-      "sha256": "335afb502356d4126cd3467512f9156f0b0d0b1503e552bbd3ea879eee73365b"
+      "sha256": "955b2d6caf0b012b14914cb6d16e76f3318526df98a58bb24d8535d63b8f3824"
     },
     {
       "path": "src/adapters/norwegian/lexicon.ts",
@@ -7189,7 +7189,7 @@
     },
     {
       "path": "src/core/paradigm.ts",
-      "sha256": "48de6a67cec1bed86a69857b0f013a8acb068745d6ad3ac250d95e8423bf47c0"
+      "sha256": "91bc8c90ab013d111cfc304f94941dcb86fcd6172708875f9df52bad64dff453"
     },
     {
       "path": "src/core/review-gate.ts",
@@ -8969,7 +8969,7 @@
     "algorithm": "FSRS-6.0",
     "sha256": "4968e995b7b7c3356cf843fc73c6f75cd5f2e1595315bde7caec9d2dd10bb287"
   },
-  "artifactManifestSha256": "b00aba7a6cf40b39116e6fbbb6bbde9eff5955ab11309613c366b0e8d5abf77a",
+  "artifactManifestSha256": "72b74dc2564c115784926cc08a6ae6f5c07f3f75d3703777b6b0dd097bb9045f",
   "artifactFiles": [
     {
       "path": "EB-Garamond-OFL.txt",
@@ -9068,16 +9068,16 @@
       "sha256": "d1940ad0216fb0cf1d4a01b60892734106d2e4ae35e21cfb695a57f04936a60d"
     },
     {
-      "path": "assets/index-BkNryNBa.js",
-      "sha256": "44d4cdfd61572e65ebb4a84aee7b24bd24719866624ee549c7e97e4e29286fe1"
+      "path": "assets/index-DKURD0c7.js",
+      "sha256": "b08bc6a7fc0a8301a83c68357a506e36657ee0e21ca4b8aeaf46f4d4d57a4f7f"
     },
     {
       "path": "assets/jerusalem-YWyJNBCG.webp",
       "sha256": "36c704fc57e2be69ac10118ef36f476414184c11e2613fa998fd54f6205bf02c"
     },
     {
-      "path": "assets/ko-DyS19k3u.js",
-      "sha256": "ed02665bc03e82df1bd7d94f24acc9185da1c9f070c620f96b32cb76367331a5"
+      "path": "assets/ko-YRqqDmiz.js",
+      "sha256": "816c6c92dbbae65a3c56ea4819f29ec13098c27cb280b78a90c3542fedbbea9c"
     },
     {
       "path": "assets/la-CwaQG1iI.js",
@@ -9088,8 +9088,8 @@
       "sha256": "3c89569476ea4d404faff5a14440b0cb581fdd7a07e475ecf81bfbda6794ba47"
     },
     {
-      "path": "assets/lang-ar-B4bE8qO5.js",
-      "sha256": "d321f7b8e09bfb331cd8c7385d7fa70a040e5a0ad15e8cb691ed3385e03b7398"
+      "path": "assets/lang-ar-DGO4ctt_.js",
+      "sha256": "fc5768396680a910c92d71e5a54ad0a97601a15f1fa222da389c91ecc096db56"
     },
     {
       "path": "assets/lang-arabic-DskV609w.js",
@@ -9100,20 +9100,20 @@
       "sha256": "c7324768bd26c74911f4d583d18cc3d0f62fcbbc14da15668ef4b4cb855bb868"
     },
     {
-      "path": "assets/lang-de-B_m550xl.js",
-      "sha256": "05444ffee44427abe82af48fe8834566aa6c3970d40159af9fb02bca90a64a39"
+      "path": "assets/lang-de-CWUEYW6q.js",
+      "sha256": "66789967a8be744114ab47eeaa2b5b13c3eeebe0e72425810ba4c32bfdba279e"
     },
     {
-      "path": "assets/lang-el-C9zt5sjb.js",
-      "sha256": "8aa3f921db6b9a8158668341e6d791b379a74a48e42e238d4d0601804a1a839a"
+      "path": "assets/lang-el-BgOnGyQR.js",
+      "sha256": "7482d2bc391fb1903c5c80028f86734e35b1836e5fe9a6575143bf1914150cd9"
     },
     {
-      "path": "assets/lang-es-l3Sc9_Mn.js",
-      "sha256": "0acdb67b9c954be192f225bb36b7e9c0bcefd4a09a4ba4aef7d904471d414f86"
+      "path": "assets/lang-es-B1ZsXEJt.js",
+      "sha256": "90f19ae14c6a4237e94686cee98e2e6b349a0fdcc0387ea90fccb6d8ec70a40a"
     },
     {
-      "path": "assets/lang-fr-DgTH4Ijg.js",
-      "sha256": "bab158e3ed5b3105b8af3a28094bb97daae0eabbb1dfa127835d89e4b5e47b09"
+      "path": "assets/lang-fr-DC46LH-K.js",
+      "sha256": "7979365b4f40e669077d399a5b1a2ec5ea2b040cc316b1131507fc03df29603a"
     },
     {
       "path": "assets/lang-french-CIGjcOcX.js",
@@ -9124,8 +9124,8 @@
       "sha256": "cacf110d70dd5bd5150466097d9412286d6cc2dbbbb96f617ea9a5754af36c82"
     },
     {
-      "path": "assets/lang-he-DTWJUKv3.js",
-      "sha256": "1672c8a791d149ff8bcc25336dbfd339af1ebdd1aa0c73317ec86d412c97878f"
+      "path": "assets/lang-he-B_-YWbjQ.js",
+      "sha256": "ec1302e5b7cea7596956632ddc9515b25f3c9b6382bd9c4ac1c6877a8ef0ca43"
     },
     {
       "path": "assets/lang-hebrew-Bsnip4qd.js",
@@ -9136,60 +9136,60 @@
       "sha256": "fa0a59464851c6d94c25e39cd9a1706bede329c8f8b6d856911a5a63912048a0"
     },
     {
-      "path": "assets/lang-hi-CvMBFRqT.js",
-      "sha256": "3de7f01ddbe17c2323f7d68885b209b3b40623fd1ca3ee591e55f7a94c3f17e7"
+      "path": "assets/lang-hi-D1KlEysg.js",
+      "sha256": "e2142b979e41561ce562471d678440f9b32f05b94fe07fc32e98b7eaeb808613"
     },
     {
       "path": "assets/lang-hindi-DyM6_O99.js",
       "sha256": "1c7e6f34552d45229be3030177ba78df56300e64ccadf5f6e454c34b24b54548"
     },
     {
-      "path": "assets/lang-ko-BYrKZpAw.js",
-      "sha256": "6de806b16193ab0c12e8924d0819e3b6d19feb0d7ef79b37d06e554f412644bd"
+      "path": "assets/lang-ko-6nn2QQD1.js",
+      "sha256": "1cf0f4c657ed083229085d2befae9c4a718230f1fe5fa98a6bb29d38e79b1be3"
     },
     {
       "path": "assets/lang-korean-C85yTfln.js",
       "sha256": "a124dd65e4bf88d023a69e582510a6e612a2d4bba7a2c479795d625ef50e3055"
     },
     {
-      "path": "assets/lang-la-Bicthdoo.js",
-      "sha256": "fa1293dc96e56158ab4495da7da2fe1c3f67b179eccdece38ef7b3843307dff8"
+      "path": "assets/lang-la-84fMDvY4.js",
+      "sha256": "0937e7c4480bb3da8d09e8dc0499f8e5e444ed732cb5b6194bb148a414127291"
     },
     {
       "path": "assets/lang-latin-BIDFCMcr.js",
       "sha256": "acc618d4a3e8f0714ca295d1089cf7f8640df1d791ec1a22297c07d625d4d3a9"
     },
     {
-      "path": "assets/lang-latin-BVNDi284.js",
-      "sha256": "40490417bd31fe79d8ca242e498a47d03558e8908d79a828e5c554b4a753dfd2"
+      "path": "assets/lang-latin-BJ7z0hPp.js",
+      "sha256": "4c7da569c5a9399071c48b75ceb43ca142bd860e75fa5abf61cae0348b2ba734"
     },
     {
-      "path": "assets/lang-latin-CdZiKPt5.js",
-      "sha256": "2f1e30a821ba2cdb261611bdc174c2a0108a903c321cb5768eb2277d6fdbe5d7"
+      "path": "assets/lang-latin-BVNDi284.js",
+      "sha256": "40490417bd31fe79d8ca242e498a47d03558e8908d79a828e5c554b4a753dfd2"
     },
     {
       "path": "assets/lang-latin-DuUtURpr.js",
       "sha256": "8ad39fe26f99b8746c6f6c847dc570015912211c130a986d9126f9db25d08d26"
     },
     {
-      "path": "assets/lang-nb-D3NTHWsc.js",
-      "sha256": "6a7c2431f3797487637a69ec414f57028afcb88e812a874f66c97d119ca443d8"
+      "path": "assets/lang-nb-DlmjjK97.js",
+      "sha256": "d43c8da3dd209ff99e59045315838e5065b6a9570f6c50dff87130401ab1b408"
     },
     {
-      "path": "assets/lang-nn-DPmoq_gB.js",
-      "sha256": "806061ee68bf4f93013273d7dd67e2d10e62aa9686e6e18295a252ae7563f701"
+      "path": "assets/lang-nn-ogcD39_f.js",
+      "sha256": "1d5dbd736664b7516324fce9eebc89dfc014a0ec165561157d7943455e87bf71"
     },
     {
-      "path": "assets/lang-norwegian-CA0YTyHl.js",
-      "sha256": "7fa401b9dbf00c406cdd926b8b417cac1a60f8d54d309ce04a9d1cca75203c2e"
+      "path": "assets/lang-norwegian-Csxa3lGx.js",
+      "sha256": "b1e62c2a1bd1261503ee576258a3b9b4062405edfa29ae39e968c76be68ba684"
     },
     {
-      "path": "assets/lang-ru-BWB2FJUJ.js",
-      "sha256": "a097f40a110d0c47969026b6e0552cf2609b5f9d223b0cd3fd838228ba025a4b"
+      "path": "assets/lang-ru-f-qhS2tG.js",
+      "sha256": "7912cd7ad7b70ebef59aa990fc4457a2a2a1692b03b205c83f15973a674b53bc"
     },
     {
-      "path": "assets/lang-sq-CG1K8VdI.js",
-      "sha256": "e0a9af720757d9838abc8ee20d4bcdbfe49c26c60e4da2fc21237ce4bdead45e"
+      "path": "assets/lang-sq-DSieK8xV.js",
+      "sha256": "ac76033dc1e4396ce2dd7096a3725d3d0ad5017415e1ab3f0747c8323c9885f2"
     },
     {
       "path": "assets/lang-th-PKk-XJpB.js",
@@ -9200,8 +9200,8 @@
       "sha256": "56a6f2a93f2a6677a715110c74adb6220e068ef34cd5c5e7d13072c9b9e84484"
     },
     {
-      "path": "assets/languageChoices-DBOon3wq.js",
-      "sha256": "22f9ea1c574ab9598acf9d24d607c931ebf66669488129e905ff87ababf14727"
+      "path": "assets/languageChoices-DB9HaWtC.js",
+      "sha256": "7df81075ea710d9d1ae333a1616af7fc3ea7691aa5e08cee0505bde2c7fa0af5"
     },
     {
       "path": "assets/moscow-CML-W2YG.webp",
@@ -9276,8 +9276,8 @@
       "sha256": "80fa8b92d9c1653a1a67c61db2bc76d90a4008a8368a2a9b7eae8aa043fc4cea"
     },
     {
-      "path": "assets/th-CsQR-e6w.js",
-      "sha256": "ce8c3b11f9063b6f6aba76311866f2aac9a3146a9ee1eb6b570ddc066a9b5ab0"
+      "path": "assets/th-B37anaNV.js",
+      "sha256": "a9696a56fc2f8c5e4f1a3b7670736689d745585d5f8549ab5aa49103506cb78a"
     },
     {
       "path": "assets/valle-de-angeles-BxOTzEvC.webp",
@@ -9317,7 +9317,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "7afe27c9963d260d6a5c0ef5d053143632e68d8b36e581af5a3946da21de1795"
+      "sha256": "57febf9413f535dea708a917f9fb9f861edc73f6282b7cba5b6569d2b75e4f16"
     },
     {
       "path": "lexicon/ar/standard/621.json.gz",
@@ -12961,7 +12961,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "b781d70aea50d5db49e5f59af432a45a91b41fcee12e5507930daf6b29f9166e"
+      "sha256": "fcc669c2759e1799e1702c714340b9071867538c3921ef4d0d225e9c017b255a"
     }
   ]
 }

@@ -21,7 +21,7 @@
  */
 'use strict';
 
-var BUILD_ID = '8d3fa5e179dc';
+var BUILD_ID = '4280929cbbf2';
 var PRECACHE = [
   "./",
   "./EB-Garamond-OFL.txt",
@@ -48,11 +48,11 @@ var PRECACHE = [
   "./assets/he-CDT9jrOs.js",
   "./assets/hebrew-script-CnsZhqS-.js",
   "./assets/hi-DahJF875.js",
-  "./assets/index-BkNryNBa.js",
+  "./assets/index-DKURD0c7.js",
   "./assets/jerusalem-YWyJNBCG.webp",
-  "./assets/ko-DyS19k3u.js",
+  "./assets/ko-YRqqDmiz.js",
   "./assets/la-CwaQG1iI.js",
-  "./assets/languageChoices-DBOon3wq.js",
+  "./assets/languageChoices-DB9HaWtC.js",
   "./assets/moscow-CML-W2YG.webp",
   "./assets/nb-DD4vZ02j.js",
   "./assets/nn-BFIvrq7f.js",
@@ -71,7 +71,7 @@ var PRECACHE = [
   "./assets/src-BhmRQ92X.js",
   "./assets/style-fPEHlXe0.css",
   "./assets/syntax-CGmPxLTF.js",
-  "./assets/th-CsQR-e6w.js",
+  "./assets/th-B37anaNV.js",
   "./assets/valle-de-angeles-BxOTzEvC.webp",
   "./assets/varanasi-D-p-TlCF.webp",
   "./config.json",
@@ -90,7 +90,7 @@ var LANG_CHUNKS = {
     "./assets/lang-albanian-BE5vTq3L.js"
   ],
   "ar": [
-    "./assets/lang-ar-B4bE8qO5.js"
+    "./assets/lang-ar-DGO4ctt_.js"
   ],
   "arabic": [
     "./assets/lang-arabic-DskV609w.js"
@@ -99,63 +99,63 @@ var LANG_CHUNKS = {
     "./assets/lang-aramaic-B5WkUau3.js"
   ],
   "de": [
-    "./assets/lang-de-B_m550xl.js"
+    "./assets/lang-de-CWUEYW6q.js"
   ],
   "el": [
-    "./assets/lang-el-C9zt5sjb.js"
+    "./assets/lang-el-BgOnGyQR.js"
   ],
   "es": [
-    "./assets/lang-es-l3Sc9_Mn.js"
+    "./assets/lang-es-B1ZsXEJt.js"
   ],
   "fr": [
-    "./assets/lang-fr-DgTH4Ijg.js"
+    "./assets/lang-fr-DC46LH-K.js"
   ],
   "french": [
     "./assets/lang-french-CIGjcOcX.js",
     "./assets/lang-french-LVX0gXcx.js"
   ],
   "he": [
-    "./assets/lang-he-DTWJUKv3.js"
+    "./assets/lang-he-B_-YWbjQ.js"
   ],
   "hebrew": [
     "./assets/lang-hebrew-Bsnip4qd.js",
     "./assets/lang-hebrew-apRjTzMX.js"
   ],
   "hi": [
-    "./assets/lang-hi-CvMBFRqT.js"
+    "./assets/lang-hi-D1KlEysg.js"
   ],
   "hindi": [
     "./assets/lang-hindi-DyM6_O99.js"
   ],
   "ko": [
-    "./assets/lang-ko-BYrKZpAw.js"
+    "./assets/lang-ko-6nn2QQD1.js"
   ],
   "korean": [
     "./assets/lang-korean-C85yTfln.js"
   ],
   "la": [
-    "./assets/lang-la-Bicthdoo.js"
+    "./assets/lang-la-84fMDvY4.js"
   ],
   "latin": [
     "./assets/lang-latin-BIDFCMcr.js",
+    "./assets/lang-latin-BJ7z0hPp.js",
     "./assets/lang-latin-BVNDi284.js",
-    "./assets/lang-latin-CdZiKPt5.js",
     "./assets/lang-latin-DuUtURpr.js"
   ],
   "nb": [
-    "./assets/lang-nb-D3NTHWsc.js"
+    "./assets/lang-nb-DlmjjK97.js"
   ],
   "nn": [
-    "./assets/lang-nn-DPmoq_gB.js"
+    "./assets/lang-nn-ogcD39_f.js"
   ],
   "norwegian": [
-    "./assets/lang-norwegian-CA0YTyHl.js"
+    "./assets/lang-norwegian-Csxa3lGx.js"
   ],
   "ru": [
-    "./assets/lang-ru-BWB2FJUJ.js"
+    "./assets/lang-ru-f-qhS2tG.js"
   ],
   "sq": [
-    "./assets/lang-sq-CG1K8VdI.js"
+    "./assets/lang-sq-DSieK8xV.js"
   ],
   "th": [
     "./assets/lang-th-PKk-XJpB.js"

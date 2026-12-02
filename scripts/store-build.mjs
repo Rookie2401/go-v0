@@ -160,6 +160,9 @@ const licences = [...new Set(Object.values(catalogue.languages).flatMap((l) => [
 const grammarCatalogue = path.join(out, 'grammar', 'catalogue.json');
 const grammarStatement = fs.existsSync(grammarCatalogue) ? JSON.parse(fs.readFileSync(grammarCatalogue, 'utf8')).licence : undefined;
 const grammarLicence = grammarStatement ? `\nThe folder \`grammar/\` is the exception: ${grammarStatement.ownWork} ${grammarStatement.others}\n` : '';
+// scripture/ (scripts/store-scripture.mts) holds data sets that each keep their own licence: its catalogue carries the card's two texts
+const scriptureCatalogue = path.join(out, 'scripture', 'catalogue.json');
+const scriptureCard = fs.existsSync(scriptureCatalogue) ? JSON.parse(fs.readFileSync(scriptureCatalogue, 'utf8')).card : undefined;
 const card = `---
 license: cc-by-sa-4.0
 language: [${languages.join(', ')}]
@@ -181,7 +184,7 @@ lexicon/<lang>/<set>/     the word chart(s) of the language: manifest.json and i
 bundles/<lang>/           the same files packed into a few large ones, with an index, for a whole-language download
 checksums/<lang>.sha256   the SHA-256 of every file of the language's dict/ and lexicon/
 rights/<lang>.md          the source, licence and attribution of each data set
-sources/<lang>/           the raw inputs the data was built from, and sources/README.md: how each data set is rebuilt${fs.existsSync(path.join(out, 'grammar', 'catalogue.json')) ? '\ngrammar/<lang>/           the grammar each analyser holds in code: its own files, and its tables as data where grammar/README.md says so; not read by the applications' : ''}
+sources/<lang>/           the raw inputs the data was built from, and sources/README.md: how each data set is rebuilt${scriptureCard ? `\n${scriptureCard.layoutLine}` : ''}${fs.existsSync(path.join(out, 'grammar', 'catalogue.json')) ? '\ngrammar/<lang>/           the grammar each analyser holds in code: its own files, and its tables as data where grammar/README.md says so; not read by the applications' : ''}
 \`\`\`
 
 ## Languages
@@ -200,7 +203,7 @@ ${licences.map((l) => `- ${l}`).join('\n')}
 
 Everything here is offered under CC BY-SA 4.0, with the attribution each language's file under rights/ gives. The data is machine-built and, unless
 a language's own notes say otherwise, has not been reviewed by a native speaker.
-${grammarLicence}
+${grammarLicence}${scriptureCard ? `\n${scriptureCard.licenceParagraph}\n` : ''}
 ## Reading it
 
 A file is read at \`https://huggingface.co/datasets/<owner>/<repository>/resolve/<revision>/<path>\`. Use an exact revision (a commit),

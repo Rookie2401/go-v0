@@ -58,6 +58,7 @@ revision. Both were uploaded by the release manager (`grammar/**` and the card o
 | --- | --- | --- |
 | 1 | `d4077faebb4b718e3104c92c9b9e342add77737c` | `grammar/<lang>/source/`: each analyser's own files, unchanged, for all 15 languages (the 14 of the Store and Biblical Aramaic): 520 files from master `ddace80d5c0b`, with `SOURCE.json`, `RIGHTS.md`, checksums, a catalogue. 568 files, 15.8 MB. |
 | 2 | `edec11b4e18adaf4e44b9a6a9f823639fa936c72` | the tables written out as data: `inventory.json`, `lexemes-NNN.jsonl.gz`, `closed.json`, `verify.json`, `mismatches.jsonl.gz` per language. 731 files, 44.9 MB. |
+| 3 | `393336be64b6aa20ae1ddb1931a794243d1bf1fc` | la, hi, el, nb, nn regenerated from master `29970036db68`, after the fixes of the 2026-12-02 language-data audit (Latin placeholder stems, the Hindi plural in ई, the Greek header tense, six Norwegian rows). The other ten languages are byte for byte as in step 2. Agreement: hi 95.14 → 95.81 %, la 95.40 → 95.43 %, nb 96.32 → 96.37 %, nn 96.97 → 97.01 %, el 95.04 % (unchanged). Read back with `store-remote-verify.mjs`: identical. |
 
 - `dict/` and `lexicon/` did not change in either step, so the address the applications read (`24b7b982…`) is still right and
   no application was touched. No application reads `grammar/`.

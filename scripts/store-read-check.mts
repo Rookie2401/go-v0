@@ -11,6 +11,7 @@
  * word chart is read through its shard loader. The two sides must give the same answers, and the Store side must ask only for paths
  * under dict/ and lexicon/.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -60,6 +61,9 @@ async function read(where: string): Promise<{ answers: Record<string, unknown>; 
       if (!manifest) { answers[`${lang}:${lemma}`] = 'no pack'; continue; }
       const runtime = createPackRuntime(manifest, { fetch: counting, baseUrl: base });
       answers[`${lang}:${lemma}`] = (await runtime.gloss(lemma, pos)) ?? null;
+      // the whole entry (card level 2): read from full/, whose shards may be stored packed (the manifest says) or plain
+      const entry = await runtime.entry(lemma, pos);
+      answers[`${lang}:${lemma} (whole entry)`] = entry ? { records: entry.records.length, sha: crypto.createHash('sha256').update(JSON.stringify(entry.records)).digest('hex').slice(0, 16), attribution: entry.attribution } : null;
     }
     // a word chart, through its own loader
     resetRussianIndexes();
@@ -83,12 +87,19 @@ for (const k of Object.keys(a.answers)) {
   const x = JSON.stringify(a.answers[k]), y = JSON.stringify(b.answers[k]);
   const found = a.answers[k] !== null && a.answers[k] !== 'no pack' && !(Array.isArray(a.answers[k]) && !(a.answers[k] as unknown[]).length);
   const same = x === y;
-  if (!same || !found) bad++;
+  // a language with no whole entries (the two Norwegians) answers null on both sides: that is the same answer, not a failure
+  if (!same || (!found && !k.endsWith('(whole entry)'))) bad++;
   console.log(`${same ? (found ? 'same ' : 'EMPTY') : 'DIFFER'} ${k}: ${x.slice(0, 110)}`);
 }
 const outside = b.asked.filter((p) => !/^(dict|lexicon)\//.test(p));
 console.log(`requests: original ${a.asked.length}, store ${b.asked.length}; store paths outside dict/ and lexicon/: ${outside.length}${outside.length ? ` (${outside.slice(0, 3).join(', ')})` : ''}`);
-console.log(`same request paths on both sides: ${JSON.stringify(a.asked) === JSON.stringify(b.asked)}`);
+// the Store holds the whole-entry shards packed (f-xx.json.gz) where the original folder has them plain: those paths differ by ".gz" only
+// (a reader adds "?v=<revision>" to a shard's address, so ".gz" is not always at the end)
+const plain = (ps: string[]): string[] => ps.map((p) => p.replace(/\.json\.gz(?=\?|$)/, '.json'));
+const pa = plain(a.asked), pb = plain(b.asked);
+const samePaths = JSON.stringify(pa) === JSON.stringify(pb);
+console.log(`same request paths on both sides (packed or plain apart): ${samePaths}${samePaths ? '' : `; first difference: ${pa.find((p, i) => p !== pb[i])} / ${pb.find((p, i) => p !== pa[i])}`}`);
+if (!samePaths) bad++;
 if (outside.length) bad++;
 console.log(bad ? `FAILED: ${bad}` : 'SAME ANSWERS from the Store as from the original folders');
 process.exit(bad ? 1 : 0);

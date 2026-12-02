@@ -21,17 +21,27 @@ Nothing live was changed. `public/dict`, `public/lexicon`, the extension build a
 
 ## What is in the folder
 
-3.08 GB, 19,725 files, no folder with more than 2,049 files.
+About 2.2 GB, 19,700 files, no folder with more than 2,049 files.
 
 | Folder | Files | MB | What |
 | --- | ---: | ---: | --- |
-| `dict/<lang>/` | 18,640 | 1,119 | the 13 dictionaries, exactly as `public/dict/<lang>/` |
+| `dict/<lang>/` | 18,640 | 656 | the 13 dictionaries in their HOSTED form (below) |
 | `lexicon/<lang>/` | 912 | 245 | the word charts of ar, el, he, ko, ru, exactly as `public/lexicon/<lang>/` |
-| `bundles/<lang>/` | 108 | 1,160 | the same files packed into parts of at most 48 MB, with an index per set |
+| `bundles/<lang>/` | about 90 | about 700 | the same files packed into parts of at most 48 MB, with an index per set |
 | `checksums/<lang>.sha256` | 14 | 2 | the SHA-256 of every copied file |
 | `rights/<lang>.md` | 14 | | source, licence and attribution of each data set, from its manifest |
 | `sources/<lang>/` | 35 | 633 | the raw extracts (gzip), the three small files the chart builders also read, `SOURCE.json` |
 | `catalogue.json`, `README.md` | 2 | | what the Store holds; the dataset card |
+
+### The dictionaries are in their hosted form
+
+The release manager pointed out (2026-12-01) that what the hosted applications read is not `public/dict` as it stands but the output
+of the project's publisher, `dict:publish --full-shards gzip`, which packs the whole-entry shards (`full/f-xx.json.gz`, the
+manifest says `gzip: true`) and changes nothing else: 687 MB where the source folder is 1,119 MB. The Store's `dict/` is that
+output, made with the project's own tool into a scratch folder. Checked against the live Pages site (`origin/gh-pages:dict/`),
+file by file: **18,196 files identical**. The rest: this PC's data is slightly ahead of what is live (a reverse index for de, es,
+hi, sq and th, 181 files, that was never published; six manifests that differ by one flag or by spacing), and Hebrew's whole
+entries are packed here and plain on Pages. Nothing that is live is missing from the Store.
 
 ### One change from the design: the layout mirrors `public/`
 
@@ -47,7 +57,7 @@ learner and not for a classroom behind one router.
 
 ## The checks that were run
 
-- `scripts/store-verify.mjs`: 14 languages, 19,552 files, 1,364 MB. Every source file is in the copy and nothing else is; every
+- `scripts/store-verify.mjs`: 14 languages, 19,552 files, 901 MB. Every source file is in the copy and nothing else is; every
   copied file and its source have the listed SHA-256; every bundle part has its index's size and SHA-256; every file cut out of
   a bundle is byte for byte the copied file (19,547 files; the five whole indexes of Greek and Hebrew are single large files and
   are not bundled).
@@ -55,8 +65,10 @@ learner and not for a classroom behind one router.
   The two Greek extracts have no recorded checksum to compare with.
 - `scripts/store-read-check.mts`: the applications' own readers, given the Store's folder as their hosted address (served from
   this machine), and then the original `public/` folder. One common word looked up in each of the 13 dictionaries through the pack
-  runtime (`createPackRuntime().gloss`), and two Russian forms through the chart's shard loader: the same answers from both, by
-  the same 35 request paths, every one under `dict/` or `lexicon/`. The same script takes an https address, so it is the check to
+  runtime, for its meanings (`gloss`) and its whole entry (`entry`, read from the packed shards in the Store and the plain ones in
+  `public/`), and two Russian forms through the chart's shard loader: the same answers from both, by the same 59 request paths
+  (packed or plain apart), every one under `dict/` or `lexicon/`. The readers add a `?v=<revision>` query to shard addresses; that
+  it is accepted by Hugging Face has to be checked on the published Store. The same script takes an https address, so it is the check to
   run against the published Store. Not checked this way: a real browser, the extension's own worker, the other four charts.
 
 ## Where the raw inputs were
@@ -73,10 +85,12 @@ learner and not for a classroom behind one router.
 ## To build it again
 
 ```
-node --max-old-space-size=8000 scripts/store-build.mjs --dict C:/Users/CJWal/dev/go-v0/public/dict --lexicon C:/Users/CJWal/dev/go-v0/public/lexicon --out C:/Users/CJWal/dev/language-store --date 2026-12-01
-node scripts/store-sources-copy.mjs --store C:/Users/CJWal/dev/language-store --dev C:/Users/CJWal/dev --dict C:/Users/CJWal/dev/go-v0/public/dict
+P=C:/Users/CJWal/dev/tmp-mem/store/dict-published   # the hosted form, a NEW folder
+npx vite-node --config scripts/vite.config.ts scripts/dict-publish.mts -- --src C:/Users/CJWal/dev/go-v0/public/dict --dest $P --full-shards gzip
+node --max-old-space-size=8000 scripts/store-build.mjs --dict $P --lexicon C:/Users/CJWal/dev/go-v0/public/lexicon --out C:/Users/CJWal/dev/language-store --date 2026-12-01
+node scripts/store-sources-copy.mjs --store C:/Users/CJWal/dev/language-store --dev C:/Users/CJWal/dev --dict $P
 node scripts/store-recipes.mjs --store C:/Users/CJWal/dev/language-store --commit <commit>
-node --max-old-space-size=8000 scripts/store-verify.mjs --store C:/Users/CJWal/dev/language-store --dict C:/Users/CJWal/dev/go-v0/public/dict --lexicon C:/Users/CJWal/dev/go-v0/public/lexicon
+node --max-old-space-size=8000 scripts/store-verify.mjs --store C:/Users/CJWal/dev/language-store --dict $P --lexicon C:/Users/CJWal/dev/go-v0/public/lexicon
 npx vite-node --config scripts/vite.config.ts scripts/store-read-check.mts -- --store C:/Users/CJWal/dev/language-store --original C:/Users/CJWal/dev/go-v0/public
 ```
 `store-build` replaces only its own outputs and leaves `sources/`. `scripts/store-sources.mjs` is the search that found the

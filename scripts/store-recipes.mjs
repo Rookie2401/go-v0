@@ -62,9 +62,16 @@ npx vite-node --config scripts/vite.config.ts scripts/ar-build-index.mts -- --in
 - Greek: \`npm run el:build-ancient\`, \`npm run el:build-modern\`, then \`npm run lexicon:shard\` (the whole indexes
   \`ancient-index.json\` and \`modern-index.json\` are cut into the sharded sets).
 - Hebrew: \`npm run he:build-modern\`; \`npm run he:build-biblical\` (from the Biblia application's data); then \`npm run lexicon:shard\`.
-- The thirteen dictionaries: \`npm run dict:build\` (meanings), \`npm run dict:build-full\` (whole entries), \`npm run dict:build-forms\`
-  (the forms index) and \`npm run dict:build-reverse\` (English to the language), each per language. The options each language was
-  built with are not written down in one place; each dictionary's \`manifest.json\` records its input's SHA-256, line count and date.
+- The thirteen dictionaries, per language \`xx\` (the pattern as the project's release manager records it, 2026-12-01):
+  \`npm run dict:build -- --in <extract>.jsonl --lang xx\`, then \`npm run dict:build-full -- xx\`, then
+  \`npm run dict:build-forms -- --langs xx\`, then \`npm run dict:build-reverse -- --langs xx\`. Albanian runs
+  \`npm run sq:dict-expand\` first (the extract here is already the expanded one). Korean's exact ordered list is in the message of
+  commit 4332fadd. Each dictionary's \`manifest.json\` records its input's SHA-256, line count and date.
+- The hosted form in this Store's \`dict/\` is that output passed through the project's publisher, which packs the whole-entry
+  shards (\`full/f-xx.json.gz\`, the manifest says \`gzip: true\`) and changes nothing else:
+  \`npx vite-node --config scripts/vite.config.ts scripts/dict-publish.mts -- --src public/dict --dest <new folder> --full-shards gzip\`.
+  This step WAS run for this copy (18,640 files, 687 MB from 1,119 MB), and 18,196 of its files are byte for byte the ones live on the
+  project's GitHub Pages site on 2026-12-01.
 `;
 fs.writeFileSync(path.join(dir, 'README.md'), text);
 console.log(`sources/README.md written (${rows.length} inputs, ${langs.length} languages)`);

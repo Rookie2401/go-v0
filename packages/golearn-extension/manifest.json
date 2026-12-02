@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GoLearn reader",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Look up a word on any web page: meaning, form, grammar, pronunciation. Your history stays on this device unless you sign in.",
   "minimum_chrome_version": "110",
   "icons": {

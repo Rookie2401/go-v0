@@ -17,7 +17,7 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | Published to Hugging Face | **done 2026-12-02**: https://huggingface.co/datasets/GoLearn/language-store (below) |
 | The applications reading from it | **done 2026-12-02**: GoLearn and the hosted GoReview (see "What is left", 3) |
 | The extension without its own copy of the dictionaries | **done 2026-12-02** (see "What is left", 4): on master, and in the shared build `d81c791d23ee` |
-| The grammar each analyser holds in code, copied beside the dictionaries | **done 2026-12-02**: `grammar/`, two revisions (see "The grammar copy") |
+| The grammar each analyser holds in code, copied beside the dictionaries | **done 2026-12-02**: `grammar/`, three revisions (see "The grammar copy") |
 | The Scripture parsings and Scripture dictionaries, in the form Biblia reads | **done 2026-12-02**: `scripture/`, revision `51d635c9…` (see "The Scripture copy") |
 | A dictionary for every language | Greek and Aramaic have none under `dict/`: see "The Scripture copy", last part |
 

@@ -29,24 +29,37 @@ export const NON_MORPH_TAGS: ReadonlySet<string> = new Set([
   'Lesbian', 'Elean', 'Locrian', 'Corinthian', 'Katharevousa', 'colloquial', 'dated', 'archaic', 'learned', 'formal', 'informal',
 ]);
 
-/** The table header's own words also name tense and voice ("Epic aorist", "contracted present", "future perfect"). */
+/**
+ * The table header's own words also name tense and voice ("Epic aorist", "contracted present", "future perfect"). A tense is read as a whole word:
+ * "imperfect" and "pluperfect" are not also "perfect", and the aspect words "imperfective" / "perfective" of the Modern tables name no tense
+ * (2026-12-02 audit: 54,445 Ancient rows carried two tenses, ἔλυον "imperfect or perfect"; 5,272 Modern rows).
+ */
+const HEADER_TENSES = ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect'] as const;
+const namesWord = (h: string, word: string): boolean => new RegExp(`(?<!\\p{L})${word}(?!\\p{L})`, 'u').test(h);
 function headerFeatures(header: string, out: Record<string, string[]>): void {
   const h = header.toLowerCase();
   const put = (k: string, v: string) => { if (!(out[k] ??= []).includes(v)) out[k].push(v); };
   if (/future perfect/.test(h)) put('Tense', 'FutPerf');
-  else for (const t of ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect']) if (h.includes(t)) put('Tense', LABELS[t][1]);
+  else for (const t of HEADER_TENSES) if (namesWord(h, t)) put('Tense', LABELS[t][1]);
   if (/declension/.test(h)) { const m = /declension-(\d)/.exec(h); if (m) put('Declension', m[1]); }
 }
 
 export function elMorphFromTags(tags: readonly string[]): Record<string, string> {
   const sets: Record<string, string[]> = {};
+  const header: Record<string, string[]> = {};
   for (const raw of tags) {
     const t = raw.normalize('NFC').trim();
-    if (t.startsWith('table:')) { headerFeatures(t.slice(6), sets); continue; }
+    if (t.startsWith('table:')) { headerFeatures(t.slice(6), header); continue; }
     const hit = LABELS[t.toLowerCase().replace(/\s+/g, '-')] ?? LABELS[t.toLowerCase()];
     if (!hit) continue;
     const [k, v] = hit;
     for (const piece of v.split(',')) if (!(sets[k] ??= []).includes(piece)) sets[k].push(piece);
+  }
+  // The header speaks for a row that does not name the thing itself. A row with its own tense keeps that one alone: the Modern tables file the
+  // imperfect, the present participle and the future under a header "perfect" / "present" (αγανακτούσα was "imperfect or perfect").
+  for (const [k, vs] of Object.entries(header)) {
+    if (k === 'Tense' && sets.Tense) continue;
+    for (const v of vs) if (!(sets[k] ??= []).includes(v)) sets[k].push(v);
   }
   // Modern Greek: the tables call the simple past (the aorist: αγόρασα, έγραψε) "past", beside "perfective"; the imperfect has its own label. A form so labelled,
   // with no other tense named, is the aorist. Without this it had no tense at all and its English was written as a present (αγοράσαμε "We buy").

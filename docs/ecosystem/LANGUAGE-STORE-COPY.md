@@ -16,7 +16,8 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | How each data set is rebuilt, written down | **done** (`sources/README.md`); three charts re-run, the rest as recorded |
 | Published to Hugging Face | **done 2026-12-02**: https://huggingface.co/datasets/GoLearn/language-store (below) |
 | The applications reading from it | **done 2026-12-02**: GoLearn and the hosted GoReview (see "What is left", 3) |
-| The extension without its own copy of the dictionaries | **done in the source 2026-12-02** (see "What is left", 4); in the shared build at its next rebuild |
+| The extension without its own copy of the dictionaries | **done 2026-12-02** (see "What is left", 4): on master, and in the shared build `d81c791d23ee` |
+| The grammar each analyser holds in code, copied beside the dictionaries | **done 2026-12-02**: `grammar/`, two revisions (see "The grammar copy") |
 
 `public/dict` and `public/lexicon` are as they were; the Pages site keeps its `dict/` copy for the iPhone app and older installs.
 
@@ -44,6 +45,44 @@ Read back and checked:
 
 Tool: `huggingface_hub` 2.5.0. Its commands are `hf repos create <id> --type dataset --public` and
 `hf upload <id> <folder> . --type dataset` (a large folder is split into commits, and the same command resumes it).
+
+## The grammar copy (2026-12-02)
+
+The owner to the release manager, 2026-12-02: "copy every dictionary and every grammar table over to huggingface. Set aside one
+chat to audit the information and find and address any grammatical mismatches or incompletions." Everything outside the Store
+was in code (`src/adapters/<language>/`, `packages/language-packs/src`), so the copy was made in two steps, each its own
+revision. Both were uploaded by the release manager (`grammar/**` and the card only) and read back with
+`scripts/store-remote-verify.mjs` ("THE PUBLISHED STORE IS THE LOCAL STORE").
+
+| Step | Revision | What |
+| --- | --- | --- |
+| 1 | `d4077faebb4b718e3104c92c9b9e342add77737c` | `grammar/<lang>/source/`: each analyser's own files, unchanged, for all 15 languages (the 14 of the Store and Biblical Aramaic): 520 files from master `ddace80d5c0b`, with `SOURCE.json`, `RIGHTS.md`, checksums, a catalogue. 568 files, 15.8 MB. |
+| 2 | `edec11b4e18adaf4e44b9a6a9f823639fa936c72` | the tables written out as data: `inventory.json`, `lexemes-NNN.jsonl.gz`, `closed.json`, `verify.json`, `mismatches.jsonl.gz` per language. 731 files, 44.9 MB. |
+
+- `dict/` and `lexicon/` did not change in either step, so the address the applications read (`24b7b982…`) is still right and
+  no application was touched. No application reads `grammar/`.
+- Scripts: `scripts/store-grammar-snapshot.mts` (step 1), `scripts/store-grammar.mts` with one provider per language in
+  `scripts/store-grammar/<lang>.mts` (step 2), `scripts/store-grammar-finish.mjs` (the check of the folder, `grammar/README.md`,
+  the card's lines). `grammar/README.md` in the Store describes the files and the row format.
+- What step 2 is: a provider only lists what the analyser holds; the forms come from the analyser's own `paradigm()`; every
+  generated form, every form a list states itself and every lemma is then given to the analyser alone and must come back as its
+  own lemma and part of speech. A form that does not is named in `mismatches.jsonl.gz`. Nothing was corrected and no analyser
+  was changed: the named mismatches are input for the language data audit.
+- Agreement per language: sq 99.29 %, he 98.95 %, es 98.33 %, ru 97.92 %, de 97.56 %, nn 96.97 %, nb 96.32 %, ko 95.43 %,
+  la 95.4 %, hi 95.14 %, el 95.04 %, fr 92.95 %, arc 79.98 %, th 63.62 %, ar 61.45 %. The last three are low for stated
+  reasons that are not table errors: Arabic is checked with its compiled core and no word chart; an Aramaic dictionary
+  headword the corpus never spells that way is unknown to an analyser of attested forms; a Thai headword of several words is
+  read as its parts. For ar, el, he, ko and ru the check says nothing about words outside the compiled core.
+- Left out, and named in `SOURCE.json`: `src/adapters/aramaic/seed.ts` (every Aramaic word of Scripture in verse order: running
+  text, the owner's decision) and `src/adapters/arabic/generated/deck-limits.ts` (results of test sweeps, not a table).
+- **Licence.** The repository has no licence file, so nobody has been granted a licence to the project's own hand-written
+  tables, and a Creative Commons grant cannot be taken back. `grammar/` therefore says, in every `RIGHTS.md`, in its README,
+  its catalogue, each `inventory.json` and `closed.json`, and in one paragraph of the card: the project's own work is copied
+  for reading and checking, is NOT offered under the dataset's CC BY-SA 4.0 or any other licence, and all rights stay with the
+  owner until the owner states a licence; data taken from others keeps its own licence. The wording is held once, in
+  `scripts/store-grammar/sources.mts`. Open for the owner: the licence of those tables, and the rows that pair a lemma from a
+  share-alike source (Wiktionary, Lewis & Short, MorphGNT) with forms made by the project's rules.
+- Not done: no native speaker has reviewed any of it.
 
 ## What is in the folder
 
@@ -131,11 +170,14 @@ inputs by checksum.
    extension build `ddace80d5c0b`, Pages `46f6d53e`). Checked in a browser by the release manager: the hosted GoReview's worker
    keeps Store dictionary files; French lookups from the Store pass. Not checked: an extension lookup with the network off, a
    German offline download, a signed-in review card. The iPhone app follows at its next build.
-4. Done in the source 2026-12-02 (owner: "It should stop"): the extension no longer carries `review/dict` (1.1 GB). The
+4. Done 2026-12-02 (owner: "It should stop"; landed by the release manager, shared build `d81c791d23ee`, `review/` 128 MB
+   without `dict`, French lookups checked on it): the extension no longer carries `review/dict` (1.1 GB). The
    `--mode extension` build of GoReview copies no dictionary by default and writes the pinned Store address as its
    `assetBaseUrl`, as the Chrome Web Store package already did; `GOREVIEW_DICT=sq,de` still bundles named languages. What stays
    in the extension: the word charts (`lexicon/`, `review/lexicon/`), which the readers need before any lookup, and the
    Albanian dictionary of the setup page (`app/dict/sq`). What changes for the learner: GoReview inside the extension needs a
    connection to show a word's meaning (the extension's GoReview page has no offline worker of its own to keep the files), as
    it already did for everyone who installed the Chrome Web Store package.
-5. Still separate decisions of the owner's: the applications reading bundles; the Pages copy of `dict/` removed.
+5. Still separate decisions of the owner's: the applications reading bundles; the Pages copy of `dict/` removed; the licence
+   of the project's own grammar tables; whether the Aramaic running text goes to the Store; the applications reading grammar
+   as data (Phase 2).

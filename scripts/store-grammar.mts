@@ -6,11 +6,13 @@
 //   inventory.json        the pack's manifest, the analyser's own support statement, and the parts of speech and feature
 //                         values that occur in the generated forms (counted)
 //   lexemes-NNN.jsonl.gz  one row per word-list entry: lemma, part of speech, the list it is from, its class data, its meaning,
-//                         and every form the analyser's own paradigm() generates, each with its features
+//                         the forms the list itself states (`listed`), and every form the analyser's own paradigm() generates,
+//                         each with its features
 //   closed.json           the closed classes (function words) as fixed forms with their features
-//   source/               the analyser's table files, verbatim, with SOURCE.json (path, bytes, sha256, the commit)
-//   verify.json           the check against the analyser: every generated form is analysed again and should give back its
-//                         lemma and part of speech; counts by result
+//   source/               the analyser's own files, unchanged, with SOURCE.json (path, bytes, sha256, the commit): the same
+//                         files scripts/store-grammar-snapshot.mts copies (sources.mts), and any the provider adds
+//   verify.json           the check against the analyser: every generated form and every listed form is analysed again and
+//                         should give back its lemma and part of speech; counts by result
 //   mismatches.jsonl.gz   every form that did not, by name. Reported, never corrected here.
 //   RIGHTS.md             where the data comes from, and its licence
 // and <out>/grammar/checksums/<lang>.sha256 (sha256 of every file of the language's folder).
@@ -18,7 +20,6 @@
 //
 // Nothing outside <out>/grammar is written. No analyser or pack file is changed. Deterministic: the same commit gives the same bytes.
 import { execFileSync } from 'node:child_process';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -26,9 +27,9 @@ import type { LanguageAdapter, PartOfSpeech } from '../src/core';
 import { featureKey } from '../src/core/paradigm';
 import { PACKS } from '../packages/language-packs/src';
 import { loadBuiltInAdapter } from '../packages/language-packs/src/builtins';
+import { LICENCE_FIELD, ROOT, sha256, writeCatalogue, writeChecksums, writeRights, writeSource } from './store-grammar/sources.mts';
 import type { ClosedRow, GrammarProvider, GrammarRow } from './store-grammar/types.mts';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
 const ROWS_PER_SHARD = 2000;
 
 function arg(name: string): string | undefined {
@@ -37,35 +38,8 @@ function arg(name: string): string | undefined {
 }
 const flag = (name: string): boolean => process.argv.includes(`--${name}`);
 
-const sha256 = (data: Buffer | string): string => crypto.createHash('sha256').update(data).digest('hex');
-const posix = (p: string): string => p.split(path.sep).join('/');
 const json = (value: unknown): string => JSON.stringify(value, null, 2) + '\n';
 const sortKeys = <T,>(o: Record<string, T>): Record<string, T> => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]!]));
-
-function listFiles(dir: string): string[] {
-  const out: string[] = [];
-  const walk = (d: string): void => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
-      const full = path.join(d, e.name);
-      if (e.isDirectory()) walk(full);
-      else if (e.isFile()) out.push(posix(path.relative(dir, full)));
-    }
-  };
-  walk(dir);
-  return out;
-}
-
-/** The files a provider names: a file as it is, a folder as every tracked-looking file in it (no build output, no tests). */
-function sourceFiles(provider: GrammarProvider): string[] {
-  const out = new Set<string>();
-  for (const s of provider.sources) {
-    const full = path.join(ROOT, s);
-    if (!fs.existsSync(full)) throw new Error(`${provider.lang}: the source ${s} does not exist`);
-    if (fs.statSync(full).isDirectory()) for (const f of listFiles(full)) out.add(posix(path.join(s, f)));
-    else out.add(posix(s));
-  }
-  return [...out].sort();
-}
 
 type Result = 'first' | 'listed' | 'lemma-other-pos' | 'other-lemma' | 'unknown' | 'phrase-ok' | 'phrase-miss';
 
@@ -117,7 +91,7 @@ async function buildLanguage(lang: string, out: string, commit: string): Promise
   const manifest = PACKS[lang];
   const dir = path.join(out, 'grammar', lang);
   fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(path.join(dir, 'source'), { recursive: true });
+  fs.mkdirSync(dir, { recursive: true });
 
   const rows: GrammarRow[] = await provider.lexemes();
   const closed: ClosedRow[] = provider.closed ? await provider.closed() : [];
@@ -182,6 +156,8 @@ async function buildLanguage(lang: string, out: string, commit: string): Promise
     const forms = new Map<string, string>(); // form -> features of its first cell
     forms.set(row.lemma, '(the lemma itself)');
     for (const c of paradigm?.cells ?? []) if (c.form && !forms.has(c.form)) forms.set(c.form, featureKey(c.features));
+    // the forms the list itself states (an irregular table, attested forms): checked like the generated ones
+    for (const l of row.listed ?? []) if (l.form && !forms.has(l.form)) forms.set(l.form, l.features ? `${featureKey(l.features)} (listed)` : '(listed)');
     for (const [form, feats] of forms) {
       let r: { result: Result; got: string[] };
       try { r = check(form, lemmasOf(row), row.pos); }
@@ -206,17 +182,10 @@ async function buildLanguage(lang: string, out: string, commit: string): Promise
     if (c.gloss !== undefined) o.gloss = c.gloss;
     return o;
   });
-  fs.writeFileSync(path.join(dir, 'closed.json'), json({ schema: 1, language: lang, forms: closedOut.length, rows: closedOut }));
+  fs.writeFileSync(path.join(dir, 'closed.json'), json({ schema: 1, language: lang, licence: LICENCE_FIELD, forms: closedOut.length, rows: closedOut }));
 
-  // the tables, verbatim
-  const sources = sourceFiles(provider).map((rel) => {
-    const data = fs.readFileSync(path.join(ROOT, rel));
-    const dest = path.join(dir, 'source', rel);
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, data);
-    return { path: rel, bytes: data.length, sha256: sha256(data) };
-  });
-  fs.writeFileSync(path.join(dir, 'source', 'SOURCE.json'), json({ repository: 'Rookie2401/go-v0', commit, files: sources }));
+  // the analyser's own files, unchanged: those every language has (sources.mts) and any the provider adds
+  const sources = writeSource(lang, dir, commit, provider.sources);
 
   const mismatchData = gzipSync(Buffer.from(mismatches.length ? mismatches.join('\n') + '\n' : '', 'utf8'), { level: 9 });
   fs.writeFileSync(path.join(dir, 'mismatches.jsonl.gz'), mismatchData);
@@ -228,7 +197,7 @@ async function buildLanguage(lang: string, out: string, commit: string): Promise
     language: lang,
     analyser: `${adapter.name} ${adapter.version}`,
     commit,
-    method: 'Each generated form (and each lemma) is given to the analyser alone, with no sentence, and its readings are compared with the row it was generated from. A form that another word also spells can rightly give that other word first: a mismatch is a question for a reader, not yet an error.',
+    method: 'Each generated form, each form the list itself states and each lemma is given to the analyser alone, with no sentence, and its readings are compared with the row it was generated from. A form that another word also spells can rightly give that other word first: a mismatch is a question for a reader, not yet an error.',
     rows: rows.length,
     rowsChecked: checkedRows,
     ...(sampleEvery > 1 ? { sampled: `every ${sampleEvery}th row` } : {}),
@@ -249,6 +218,8 @@ async function buildLanguage(lang: string, out: string, commit: string): Promise
     name: manifest?.identity.name ?? adapter.name,
     nativeName: manifest?.identity.nativeName,
     commit,
+    // covers this file and the lexemes shards it lists
+    licence: LICENCE_FIELD,
     analyser: { name: adapter.name, version: adapter.version, script: adapter.script, support: adapter.support, generatesParadigms: typeof adapter.paradigm === 'function' },
     pack: manifest ? { packId: manifest.packId, version: manifest.version, level: manifest.level ?? manifest.status, varieties: manifest.varieties, analyzer: manifest.analyzer, grammar: manifest.grammar, handLexicon: manifest.lexical.handLexicon, rights: manifest.rights } : null,
     wordLists: sortKeys(rows.reduce<Record<string, number>>((acc, r) => { acc[r.set] = (acc[r.set] ?? 0) + 1; return acc; }, {})),
@@ -262,38 +233,10 @@ async function buildLanguage(lang: string, out: string, commit: string): Promise
     notes: provider.notes ?? [],
   }));
 
-  fs.writeFileSync(path.join(dir, 'RIGHTS.md'), [`# Grammar tables: ${manifest?.identity.name ?? lang}`, '', ...provider.rights, '', `Written out from the analyser's own tables in Rookie2401/go-v0 at commit ${commit}. The files under source/ are those tables, unchanged.`, ''].join('\n'));
+  writeRights(lang, dir, commit, provider.rights);
 
-  const sums = listFiles(dir).map((f) => `${sha256(fs.readFileSync(path.join(dir, f)))}  grammar/${lang}/${f}`);
-  fs.mkdirSync(path.join(out, 'grammar', 'checksums'), { recursive: true });
-  fs.writeFileSync(path.join(out, 'grammar', 'checksums', `${lang}.sha256`), sums.join('\n') + '\n');
+  writeChecksums(lang, out);
   console.log(`${lang}: ${rows.length} rows, ${Object.values(byPos).reduce((a, b) => a + b.cells, 0)} generated forms, ${closed.length} closed-class forms, ${sources.length} source files; checked ${totalForms} forms, ${totalForms ? ((good / totalForms) * 100).toFixed(2) : '-'} % agree, ${mismatches.length} mismatches, ${errors.length} errors`);
-}
-
-/** grammar/catalogue.json: one entry per language folder that is there, read back from its own files. */
-function writeCatalogue(out: string): void {
-  const base = path.join(out, 'grammar');
-  const languages: Record<string, unknown> = {};
-  for (const lang of fs.readdirSync(base).sort()) {
-    const inv = path.join(base, lang, 'inventory.json');
-    if (!fs.existsSync(inv)) continue;
-    const i = JSON.parse(fs.readFileSync(inv, 'utf8')) as { name: string; commit: string; rows: number; analyser: { version: string }; shards: unknown[]; partsOfSpeech: Record<string, { cells: number }> };
-    const v = JSON.parse(fs.readFileSync(path.join(base, lang, 'verify.json'), 'utf8')) as { formsChecked: number; agreePercent: number | null; mismatches: number; closedClasses: { forms: number } };
-    const files = listFiles(path.join(base, lang));
-    languages[lang] = {
-      name: i.name, commit: i.commit, analyser: i.analyser.version, rows: i.rows,
-      generatedForms: Object.values(i.partsOfSpeech).reduce((a, b) => a + b.cells, 0), closedClassForms: v.closedClasses.forms,
-      formsChecked: v.formsChecked, agreePercent: v.agreePercent, mismatches: v.mismatches,
-      files: files.length, bytes: files.reduce((n, f) => n + fs.statSync(path.join(base, lang, f)).size, 0),
-    };
-  }
-  fs.writeFileSync(path.join(base, 'catalogue.json'), json({
-    schema: 1,
-    name: 'GoLearn Language Store: grammar tables',
-    note: 'What each analyser holds in code, written out as data: word lists with their classes and every generated form, closed classes, the table files verbatim, and a check of the forms against the analyser. The applications do not read this folder; dict/ and lexicon/ are what they read.',
-    languages,
-  }));
-  console.log(`catalogue: ${Object.keys(languages).join(' ')}`);
 }
 
 const out = arg('out');
@@ -301,4 +244,4 @@ if (!out) throw new Error('--out <the language-store folder> is required');
 if (!fs.existsSync(out)) throw new Error(`${out} does not exist`);
 const commit = arg('commit') ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT }).toString().trim();
 for (const lang of (arg('langs') ?? '').split(',').map((s) => s.trim()).filter(Boolean)) await buildLanguage(lang, out, commit);
-if (flag('catalogue')) writeCatalogue(out);
+if (flag('catalogue')) console.log(`catalogue: ${writeCatalogue(out).join(' ')}`);

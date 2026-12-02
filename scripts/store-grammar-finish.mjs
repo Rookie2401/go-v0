@@ -5,7 +5,8 @@
 //   1. checks every file of grammar/<lang>/ against grammar/checksums/<lang>.sha256 (nothing missing, nothing extra, same bytes),
 //      opens every lexemes shard and counts its rows against inventory.json, and reads every row as JSON;
 //   2. writes grammar/README.md (what the folder is, the format of each file, a table of the languages);
-//   3. adds one line for grammar/ to the layout block of the Store's README.md, once.
+//   3. adds one line for grammar/ to the layout block of the Store's README.md, and the licence of the project's own work to
+//      its "Sources and licences" section, each once.
 // Exits 1 and writes nothing when a check fails.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -68,6 +69,11 @@ for (const lang of Object.keys(catalogue.languages)) {
   for (const f of listFiles(dir)) if (f.startsWith('source/') && f !== 'source/SOURCE.json' && !described.has(f)) problems.push(`${lang}: ${f} is stored but SOURCE.json does not describe it`);
   if (source.commit !== catalogue.languages[lang].commit) problems.push(`${lang}: SOURCE.json and the catalogue name different commits`);
 }
+if (!catalogue.licence?.ownWork || !catalogue.licence?.others) problems.push('catalogue.json does not carry the licence statement (written by scripts/store-grammar/sources.mts)');
+for (const lang of Object.keys(catalogue.languages)) {
+  const rights = path.join(base, lang, 'RIGHTS.md');
+  if (fs.existsSync(rights) && catalogue.licence?.ownWork && !fs.readFileSync(rights, 'utf8').includes(catalogue.licence.ownWork)) problems.push(`${lang}: RIGHTS.md does not carry the licence statement`);
+}
 if (problems.length) {
   for (const p of problems.slice(0, 40)) console.error(`NOT READY: ${p}`);
   if (problems.length > 40) console.error(`… and ${problems.length - 40} more`);
@@ -83,6 +89,13 @@ table below has figures, the tables are also written out as data. The applicatio
 and \`lexicon/\`, and carry their analysers inside them); it is here so that the grammar can be read, compared and corrected
 without reading program code. The word charts of Arabic, Greek, Hebrew, Korean and Russian are under \`lexicon/\` and are not
 repeated here: for those languages this folder holds what the analyser keeps beside its chart.
+
+## Licence
+
+${catalogue.licence.ownWork}
+
+${catalogue.licence.others} Each language's \`RIGHTS.md\` says which of its files and lists are the project's own and which
+come from others. The licence on this dataset's card (CC BY-SA 4.0) is for \`dict/\`, \`lexicon/\`, \`bundles/\` and \`sources/\`.
 
 ## One folder per language
 
@@ -135,7 +148,7 @@ ${langs.map((l) => { const e = catalogue.languages[l]; const d = e.data; return 
 A file an analyser's folder holds that is not copied is named, with the reason, under \`leftOut\` in that language's \`source/SOURCE.json\`.
 
 The data is machine-written from hand-written and machine-built tables and, unless a language's own notes say otherwise, has not
-been reviewed by a native speaker. Licence: CC BY-SA 4.0, with what each language's RIGHTS.md states.
+been reviewed by a native speaker. For its licence see "Licence" above and each language's RIGHTS.md.
 `;
 fs.writeFileSync(path.join(base, 'README.md'), readme);
 
@@ -145,6 +158,12 @@ if (fs.existsSync(cardPath)) {
   const card = fs.readFileSync(cardPath, 'utf8');
   const anchor = /^sources\/<lang>\/ .*$/m;
   const line = 'grammar/<lang>/           the grammar each analyser holds in code: its own files, and its tables as data where grammar/README.md says so; not read by the applications';
-  if (!card.includes('grammar/<lang>/') && anchor.test(card)) fs.writeFileSync(cardPath, card.replace(anchor, (m) => `${m}\n${line}`));
+  let next = card;
+  if (!next.includes('grammar/<lang>/') && anchor.test(next)) next = next.replace(anchor, (m) => `${m}\n${line}`);
+  // the licence of the project's own work: one paragraph at the end of "Sources and licences", added once
+  const mark = 'The folder `grammar/` is the exception:';
+  const section = /(## Sources and licences\n[\s\S]*?)(\n## )/;
+  if (!next.includes(mark) && section.test(next)) next = next.replace(section, (m, body, following) => `${body.replace(/\n+$/, '')}\n\n${mark} ${catalogue.licence.ownWork} ${catalogue.licence.others}\n${following}`);
+  if (next !== card) fs.writeFileSync(cardPath, next);
 }
 console.log(`grammar: ${langs.length} languages verified (${langs.join(' ')}); README.md written`);

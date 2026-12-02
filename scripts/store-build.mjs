@@ -156,6 +156,10 @@ catalogue.totals = { languages: languages.length, files: totalFiles, bytes: tota
 fs.writeFileSync(path.join(out, 'catalogue.json'), `${JSON.stringify(catalogue, null, 1)}\n`);
 
 const licences = [...new Set(Object.values(catalogue.languages).flatMap((l) => [l.dict?.licence, ...Object.values(l.lexicon ?? {}).map((s) => s?.licence)]).filter((x) => typeof x === 'string'))].sort();
+// grammar/ holds the project's own work beside data from others: its licence statement (written by scripts/store-grammar/sources.mts) is repeated on the card
+const grammarCatalogue = path.join(out, 'grammar', 'catalogue.json');
+const grammarStatement = fs.existsSync(grammarCatalogue) ? JSON.parse(fs.readFileSync(grammarCatalogue, 'utf8')).licence : undefined;
+const grammarLicence = grammarStatement ? `\nThe folder \`grammar/\` is the exception: ${grammarStatement.ownWork} ${grammarStatement.others}\n` : '';
 const card = `---
 license: cc-by-sa-4.0
 language: [${languages.join(', ')}]
@@ -196,7 +200,7 @@ ${licences.map((l) => `- ${l}`).join('\n')}
 
 Everything here is offered under CC BY-SA 4.0, with the attribution each language's file under rights/ gives. The data is machine-built and, unless
 a language's own notes say otherwise, has not been reviewed by a native speaker.
-
+${grammarLicence}
 ## Reading it
 
 A file is read at \`https://huggingface.co/datasets/<owner>/<repository>/resolve/<revision>/<path>\`. Use an exact revision (a commit),

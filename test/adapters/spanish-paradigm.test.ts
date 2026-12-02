@@ -260,7 +260,13 @@ describe('merge with a dictionary table', () => {
   it('alignDictionaryCells puts the dictionary form that matches the rules first, so a second spelling does not make a conflict', () => {
     const features = fin('Ind', 'Pres', '2', 'Sing', { Variety: 'Voseo' });
     const dict = [{ features, form: 'hablas' }, { features, form: 'hablás' }];
-    expect(cell(mergeParadigm(base, g.cells, dict), features)?.status).toBe('conflicted');
-    expect(cell(mergeParadigm(base, g.cells, alignDictionaryCells(g.cells, dict)), features)?.status).toBe('verified');
+    // since 2026-12-02 the merge itself agrees when ANY form the dictionary lists is the rules' form; the cell
+    // still prints the dictionary's first form unless the cells were aligned
+    const plain = cell(mergeParadigm(base, g.cells, dict), features);
+    expect(plain?.status).toBe('verified');
+    expect(plain?.form).toBe('hablas');
+    const aligned = cell(mergeParadigm(base, g.cells, alignDictionaryCells(g.cells, dict)), features);
+    expect(aligned?.status).toBe('verified');
+    expect(aligned?.form).toBe('hablás');
   });
 });

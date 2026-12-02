@@ -134,14 +134,32 @@ export interface SegmentationAlternatives { text: string; chosen: SegmentationCu
 const RANK: Record<CellStatus, number> = { verified: 0, supported: 1, generated: 2, conflicted: 3 };
 
 /**
+ * Vowel-length marks a language's dictionary tables write and its rules' forms do not (Latin prōditor / proditor): a form that differs only by
+ * these is the same form. Only length marks are listed: an accent that tells two forms apart (Spanish hablo / habló) is never dropped.
+ */
+const LENGTH_MARKS: Readonly<Record<string, RegExp>> = { la: /[\u0304\u0306]/gu };
+
+/**
  * Merge the adapter's generated cells with the dictionary's table cells (already mapped to the same feature keys by the
  * language's tag map) into one paradigm with per-cell status. Cells present in only one source keep that source's form;
  * a cell in both with different forms is `conflicted` (the dictionary's form first, the generated one in `alternatives`).
+ *
+ * The two sources agree on a cell (`verified`) when ANY form the dictionary lists for it is a form the rules give, in whatever order the
+ * dictionary lists its variants (Programms / Programmes), and when the two write the same word differently: the dictionary's cell with the
+ * language's length marks (Latin), or with the word that stands before the form in its table (German "der träge", Albanian "të krijoj").
+ * The forms shown are the same either way; only the false "the sources disagree" goes (2026-12-02 audit: 16,947 of 33,060 cells of 231
+ * German adjectives, 18,213 of 49,408 cells of 495 Latin words).
  */
 export function mergeParadigm(base: Omit<Paradigm, 'cells' | 'status'>, generated: Array<{ features: Record<string, string>; form: string; note?: string }>, wiktionary: Array<{ features: Record<string, string>; form: string; note?: string }>): Paradigm {
+  const marks = LENGTH_MARKS[base.languageId];
+  const plain = (s: string): string => (marks ? s.normalize('NFD').replace(marks, '') : s).normalize('NFC');
+  /** The same inflected word, written with length marks or after the word that goes before it in the dictionary's table. */
+  const sameWord = (mine: string, theirs: string): boolean => { const g = plain(mine); const w = plain(theirs); return g === w || w.endsWith(` ${g}`); };
   const byKey = new Map<string, ParadigmCell>();
+  const rules = new Map<string, string[]>();
   for (const g of generated) {
     const key = featureKey(g.features);
+    (rules.get(key) ?? rules.set(key, []).get(key)!).push(g.form);
     const cell = byKey.get(key);
     if (!cell) byKey.set(key, { form: g.form, features: { ...g.features }, sources: ['generated'], status: 'generated', ...(g.note ? { note: g.note } : {}) });
     else if (cell.form !== g.form) cell.alternatives = [...new Set([...(cell.alternatives ?? []), g.form])];
@@ -150,15 +168,20 @@ export function mergeParadigm(base: Omit<Paradigm, 'cells' | 'status'>, generate
     const key = featureKey(w.features);
     const cell = byKey.get(key);
     if (!cell) { byKey.set(key, { form: w.form, features: { ...w.features }, sources: ['wiktionary'], status: 'supported', ...(w.note ? { note: w.note } : {}) }); continue; }
+    const mine = rules.get(key) ?? [];
     if (cell.sources.includes('wiktionary')) {
       // a second dictionary form for the same cell (variant spellings)
       if (cell.form !== w.form) cell.alternatives = [...new Set([...(cell.alternatives ?? []), w.form])];
+      // ... and when it is the rules' form, the dictionary does list that form: the sources agree
+      if (cell.status === 'conflicted' && mine.some((g) => sameWord(g, w.form))) cell.status = 'verified';
       continue;
     }
     cell.sources.push('wiktionary');
     const same = cell.form.normalize('NFC') === w.form.normalize('NFC') || (cell.alternatives ?? []).some((a) => a.normalize('NFC') === w.form.normalize('NFC'));
-    if (same) { cell.status = 'verified'; }
-    else { cell.status = 'conflicted'; cell.alternatives = [...new Set([cell.form, ...(cell.alternatives ?? [])])]; cell.form = w.form; }
+    if (same) { cell.status = 'verified'; continue; }
+    // the dictionary's form is shown first with the rules' form beside it, as on a conflict: what the learner reads does not depend on the status
+    cell.status = mine.some((g) => sameWord(g, w.form)) ? 'verified' : 'conflicted';
+    cell.alternatives = [...new Set([cell.form, ...(cell.alternatives ?? [])])]; cell.form = w.form;
   }
   const cells = [...byKey.values()];
   const status: Paradigm['status'] = cells.length ? cells.map((c) => c.status).sort((a, b) => RANK[b] - RANK[a])[0] : 'none';

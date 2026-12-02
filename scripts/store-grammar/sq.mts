@@ -22,7 +22,7 @@ const provider: GrammarProvider = {
   sources: ['src/adapters/albanian', 'src/adapters/sq.ts', 'packages/language-packs/src/packs/sq.ts'],
   rights: [
     'The Albanian word lists, paradigm rules and closed classes are the project\'s own hand-written work (the pack\'s hand lexicon),',
-    'offered under CC BY-SA 4.0 with the rest of the Language Store. They were written against standard reference grammars of Albanian',
+    "and the repository states no licence for them (see Licence above). They were written against standard reference grammars of Albanian",
     'and checked against Wiktionary\'s inflection tables (CC BY-SA 4.0, via kaikki.org); no table is copied from a source.',
   ],
   lexemes() {

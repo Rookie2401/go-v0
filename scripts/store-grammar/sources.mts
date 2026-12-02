@@ -100,9 +100,20 @@ export function writeSource(lang: string, dir: string, commit: string, more: rea
 }
 
 /** RIGHTS.md: what the pack's own manifest states (provenance, licences), then any lines a provider adds. Nothing is invented here. */
+/**
+ * The licence of the project's own work. The repository has no licence file, so nobody has been granted a licence to the
+ * hand-written tables, and publishing them in a dataset whose card names CC BY-SA 4.0 must not grant one: only the owner can.
+ * Every RIGHTS.md, grammar/README.md, catalogue.json and each data file carries this.
+ */
+export const OWN_WORK_LICENCE = "The parts of this folder that are the project's own work (the word lists, rules and tutorials that the rights lines call owner-authored, hand-written or the project's own, as files under source/ and as data written out from them) are copied from the public repository Rookie2401/go-v0 for reading and checking. They are NOT offered under this dataset's CC BY-SA 4.0 licence or under any other licence: all rights stay with the owner until the owner states a licence.";
+export const OTHERS_LICENCE = 'Data taken from others keeps the licence that RIGHTS.md and grammar/THIRD-PARTY-NOTICES.md name for it.';
+/** The short form, for a field of a data file. */
+export const LICENCE_FIELD = "See RIGHTS.md. The project's own work in this file is published for reading and checking only, under no licence (not this dataset's CC BY-SA 4.0): all rights stay with the owner until the owner states a licence. Data taken from others keeps the licence RIGHTS.md names for it.";
+
 export function writeRights(lang: string, dir: string, commit: string, providerLines: readonly string[] = []): void {
   const manifest = PACKS[lang];
-  const lines = [`# Grammar tables: ${manifest?.identity.name ?? lang}`, ''];
+  const lines = [`# Grammar tables: ${manifest?.identity.name ?? lang}`, '', '## Licence', '', OWN_WORK_LICENCE, '', OTHERS_LICENCE, ''];
+  if (providerLines.length) lines.push('## Where the data comes from', '');
   if (providerLines.length) lines.push(...providerLines, '');
   if (manifest) {
     lines.push('## What the language pack states', '');
@@ -158,6 +169,7 @@ export function writeCatalogue(out: string): string[] {
   fs.writeFileSync(path.join(base, 'catalogue.json'), JSON.stringify({
     schema: 1,
     name: 'GoLearn Language Store: grammar tables',
+    licence: { ownWork: OWN_WORK_LICENCE, others: OTHERS_LICENCE },
     note: 'What each analyser holds in code. source/ is the analyser\'s own files, unchanged. Where `data` is not null the tables are also written out as data: word lists with their classes and every generated form, closed classes, and a check of the forms against the analyser. The applications do not read this folder; dict/ and lexicon/ are what they read.',
     languages,
   }, null, 2) + '\n');

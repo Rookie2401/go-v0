@@ -484,7 +484,7 @@ describe('GoRead program (child process)', () => {
     let err = '';
     child.stderr!.setEncoding('utf8').on('data', (d: string) => { err += d; });
     await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`no "listening" line in time; stdout: ${out}; stderr: ${err}`)), 15_000);
+      const timer = setTimeout(() => reject(new Error(`no "listening" line in time; stdout: ${out}; stderr: ${err}`)), 60_000); // the child compiles the server first: over 15 s in a full run on a busy machine
       child!.stdout!.setEncoding('utf8').on('data', (d: string) => {
         out += d;
         if (out.includes(`goread listening on http://127.0.0.1:${port}`)) { clearTimeout(timer); resolve(); }
@@ -526,5 +526,5 @@ describe('GoRead program (child process)', () => {
     await exited;
     expect(existsSync(join(data, STORE_FILE))).toBe(true);
     expect(existsSync(join(data, 'team-codes.json'))).toBe(false);
-  }, 20_000);
+  }, 120_000);
 });

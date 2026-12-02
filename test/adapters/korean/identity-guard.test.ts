@@ -14,11 +14,13 @@ import { lemmaEntryLabel } from '../../../packages/repository-contract/src';
 const ROOT = join(__dirname, '..', '..', '..');
 // the password hash; and Arabic's text.ts, whose NFKC is applied ONLY to a character of the Arabic presentation-form blocks (U+FB50 to U+FEFF), which has no superscript number and no homonym mark
 const ALLOWED = new Set(['packages/repository-service/src/crypto-node.ts', 'src/adapters/arabic/text.ts']);
-const SKIP_DIRS = new Set(['node_modules', 'dist', 'dist-web', 'public', 'data', 'coverage', 'ios', 'android', 'build', 'out', 'tmp', 'generated']);
+const SKIP_DIRS = new Set(['node_modules', 'public', 'data', 'coverage', 'ios', 'android', 'build', 'out', 'tmp', 'generated']);
+/** Build output is not source: every dist folder (dist, dist-web, dist-store, dist-review, dist-standalone-…) and the iPhone app's copied web build. */
+const isBuildOutput = (dir: string, name: string): boolean => name.startsWith('dist') || (name === 'web' && dir.split(sep).join('/').endsWith('packages/goreview-ios'));
 
 function* sources(dir: string): Generator<string> {
   for (const name of readdirSync(dir)) {
-    if (SKIP_DIRS.has(name) || name.startsWith(".")) continue; // build output, data and generated tables are not where a lemma is normalised
+    if (SKIP_DIRS.has(name) || name.startsWith(".") || isBuildOutput(dir, name)) continue; // build output, data and generated tables are not where a lemma is normalised
     const path = join(dir, name);
     let st; try { st = statSync(path); } catch { continue; } // a junction whose target is absent
     if (st.isDirectory()) yield* sources(path);

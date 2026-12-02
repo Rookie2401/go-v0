@@ -67,7 +67,7 @@ describe('npm run corpus:convert: Western prose and EPUB', () => {
     expect(fs.readdirSync(out).sort()).toEqual(['el-libro-ch01.json', 'removed-boilerplate.txt']);
     expect((await run(input, '--lang', 'es', '--title', 'El libro', '--headings', 'x')).out).toMatch(/--headings is a comma-separated list/);
     expect((await run(input, '--lang', 'es', '--title', 'El libro', '--paragraphs', 'sideways')).out).toMatch(/--paragraphs must be/);
-  }, 120_000);
+  }, 240_000); // several child runs: over 120 s in a full run on a busy machine (2026-12-02)
 
   it('an EPUB is read where it is and converted; a protected one is refused (exit 1) and nothing is written', async () => {
     const epub = makeEpub({

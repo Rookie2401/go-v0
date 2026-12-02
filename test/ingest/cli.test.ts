@@ -74,7 +74,7 @@ describe('corpus CLI (npm run corpus:validate / corpus:check / corpus:migrate)',
       const again = await run('scripts/corpus-review.mts', p, '--by', 'Ana Ruiz (native speaker)', '--date', '2026-02-01', '--notes', 'Checked wording and glosses.', '--level', 'native');
       expect(again.status).toBe(0);
       expect(again.out).toMatch(/file already recorded this review/);
-    }, 120_000);
+    }, 240_000); // several child runs: over 120 s in a full run on a busy machine (2026-12-02)
 
     it('--status in-review keeps the tag and reports why it would not publish; bad status / date / file exit 1', async () => {
       const p = copy('es-story-2.json');

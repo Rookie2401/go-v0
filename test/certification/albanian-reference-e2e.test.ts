@@ -334,7 +334,7 @@ describe('§14 Acquisition (steps 1–11): GoLearn over the real Repository', ()
     const r = reader();
     const again = await lookup(r, 'librin');                                               // a second encounter, so the Repository has something to propose
     expect(again.recorded).toBe('recorded');
-    (r.ui.root()!.querySelector('.rateBtn[data-mark="new"]') as HTMLElement).click();      // the learner's own level on the card ("New", which grants no evidence): GoLearn's own ItemMarked
+    (r.ui.root()!.querySelector('.rateBtn[data-mark="seen"]') as HTMLElement).click();      // the learner's own level on the card ("Seen", a weak negative self-report, never a credit): GoLearn's own ItemMarked
     await flush(40);
     await fireWorkerTimers();
     await page({ type: MSG.syncNow });
@@ -373,17 +373,19 @@ describe('§14 Review (steps 12–19): the real GoReview shell on the real Repos
     await until(() => !!practiceRoot.querySelector(`#candidates li[data-unit="${LEMMA}"]`), 10_000);
     const row = pq(`#candidates li[data-unit="${LEMMA}"]`);                                // 13. the review candidate
     const why = row.querySelector('details.why')!.textContent ?? '';                       // 14. why it was selected
-    expect(row.getAttribute('data-decision'), why).toBe('low-priority');
-    expect(why).toMatch(/level New: automatic review excludes/i);
+    expect(row.getAttribute('data-decision'), why).toBe('test-now');
+    expect(why).toMatch(/level Seen: met but not shown to be understood, so a recognition question/i);
     expect(why).toMatch(/repeatedLookups|saved|looked up|met/i);
     expect(why.length).toBeGreaterThan(20);
-    // A New word is not admitted automatically (and a New candidate offers no "Test now"). The learner asks for written practice in My vocab: tap the word,
-    // "Select for optional practice" (explicit intent, 63b32ea2); the home then offers "Practice selected words".
+    // 46e7e33c (2026-11-14), the owner: "Seen to automatic, never new": a word marked New is not in My vocab at all, so the route to written practice starts
+    // from a word the learner picked and marked Seen on the card (a mark is not "met in passing"). It is now a candidate GoReview proposes itself, with the
+    // learner's mark among its reasons, and the learner asks for the written practice on it: "Test now" (explicit intent, 63b32ea2); the details page
+    // then offers "Practice selected words". My vocab lists the word at Seen, and (being already in the automatic deck) offers no second "Select" button.
+    expect(why).toMatch(/you marked it as seen/i);
+    pq(`#candidates li[data-unit="${LEMMA}"] [data-act="test-now"]`).click();
+    await until(() => !!practiceRoot.querySelector('#start-selected-practice'), 8000);
     await go('review/vocab', `li.vocab-item[data-unit-id="${LEMMA}"]`);
-    (pq(`li.vocab-item[data-unit-id="${LEMMA}"] button.vocab-row`)).click();
-    await until(() => !!practiceRoot.querySelector(`li.vocab-item[data-unit-id="${LEMMA}"] [data-action="add-to-deck"]`), 8000);
-    pq(`li.vocab-item[data-unit-id="${LEMMA}"] [data-action="add-to-deck"]`).click();
-    await until(() => !!practiceRoot.querySelector(`li.vocab-item[data-unit-id="${LEMMA}"] .vocab-selected`), 8000);
+    expect(pq(`li.vocab-item[data-unit-id="${LEMMA}"]`).getAttribute('data-level')).toBe('seen');
     await go('review/details', '#start-selected-practice');
   }, 30_000);
 

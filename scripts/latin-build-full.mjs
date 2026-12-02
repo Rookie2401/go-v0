@@ -52,6 +52,8 @@ for (const line of raw) {
 const out = { N: [], V: [], A: [], D: [], R: [], C: [], I: [], M: [], K: [] };
 const skipped = {};
 const skip = (why) => { skipped[why] = (skipped[why] ?? 0) + 1; };
+// Whitaker writes "zzz" where an entry has no such stem (no nominative: zzz Ad-, "Adae"; no present: zzz zzz nov not, "novi").
+// The placeholder is never letters of a word: a row is built only from the stems the entry has.
 const none = (x) => (!x || x === 'zzz' ? '' : x);
 const FR = 'ABCDEF';
 const rank = (f) => { const i = FR.indexOf(f); return i < 0 ? 6 : i; };
@@ -64,7 +66,17 @@ for (const e of entries) {
   if (e.pos === 'N') {
     const [d, v, gen] = e.g;
     const G = { M: 'm', F: 'f', N: 'n', C: 'c' }[gen] ?? 'x';
-    const st = s2 || s1;
+    if (!none(s1)) {
+      // no nominative stem. Where Whitaker names the nominative itself ("Adam; (Hebrew); (NOM S => Adam, not Ada, otherwise 1 DECL Ad...?)")
+      // that is the headword; where it does not (zzz mult-, "many women (pl.)") no headword can be formed
+      const nom = /NOM S => ([A-Za-z]+)/.exec(e.meaning)?.[1];
+      if (nom && d === '1' && none(s2)) out.N.push([f, `N	${nom}	${s2}ae	${G}	${f}	${gloss}`]);
+      else skip('N no nominative stem');
+      continue;
+    }
+    // no oblique stem (epos zzz, "only in NOM and ACC S"): the one form the entry has, written like an indeclinable noun
+    const fixed = s2 === 'zzz';
+    const st = fixed ? s1 : s2 || s1;
     let lemma, genitive, flags = '';
     if (d === '1' && v === '1') { lemma = s1 + 'a'; genitive = st + 'ae'; }
     else if (d === '1' && v === '6') { lemma = s1 + 'es'; genitive = st + 'ae'; }
@@ -78,6 +90,7 @@ for (const e of entries) {
     else if (d === '9') { lemma = s1; genitive = ''; }
     else { skip(`N ${d} ${v}`); continue; }
     if (!lemma) { skip('N empty'); continue; }
+    if (fixed) { genitive = ''; flags = ''; }
     out.N.push([f, `N\t${lemma}\t${genitive}\t${G}${flags}\t${f}\t${gloss}`]);
   } else if (e.pos === 'V') {
     const [c, v, kind] = e.g;
@@ -89,8 +102,11 @@ for (const e of entries) {
     if (c === '6' && v === '1' && s2 && s1.endsWith('e') && !perfdef) { out.K.push([f, `K\t${s1 + 'o'}\teo\t${s1.slice(0, -1)}\t\t\t${f}\t${gloss}`]); continue; }
     if (c === '6' && v === '2' && s1.endsWith('fer') && p3) { out.K.push([f, `K\t${s1 + 'o'}\tfero\t${s1.slice(0, -3)}\t${p3}\t${p4.replace(/um$/, '')}\t${f}\t${gloss}`]); continue; }
     if (!['1', '2', '3'].includes(c) && !(c === '8' && v === '3') && !(c === '7' && v === '3')) { skip(`V ${c} ${v}`); continue; }
+    // no present stem (zzz zzz nov not: novi; zzz zzz collibu collibit: collibuit): the entry has a perfect system only
+    const noPresent = !none(s1);
+    if (noPresent && !p3) { skip('V no stem'); continue; }
     let lemma, inf;
-    const sx = s2 || s1;
+    const sx = none(s2) || s1;
     if (c === '1' && v === '1') { lemma = s1 + (dep ? 'or' : 'o'); inf = sx + (dep ? 'ari' : 'are'); }
     else if (c === '2' && v === '1') { lemma = s1 + (dep ? 'eor' : 'eo'); inf = sx + (dep ? 'eri' : 'ere'); }
     else if (c === '3' && v === '1') { lemma = s1 + (dep ? 'or' : 'o'); inf = sx + (dep ? 'i' : 'ere'); }
@@ -112,7 +128,9 @@ for (const e of entries) {
     if (c === '3' && v === '4') conj = '4';
     else if ((c === '3' && /ior?$/.test(lemma) && !/iri?$/.test(inf)) || (c === '3' && v === '3') || (c === '8' && v === '3')) conj = '3io';
     let k = kind;
-    if (perfdef) { k = 'PERFDEF'; lemma = p3 ? p3 + 'i' : lemma; perf = lemma; sup = ''; }
+    if (noPresent && impers) { lemma = p3 + 'it'; inf = ''; }
+    else if (noPresent) { k = 'PERFDEF'; lemma = p3 + 'i'; inf = ''; perf = lemma; sup = ''; }
+    else if (perfdef) { k = 'PERFDEF'; lemma = p3 ? p3 + 'i' : lemma; perf = lemma; sup = ''; }
     out.V.push([f, `V\t${lemma}\t${inf}\t${perf}\t${sup}\t${conj}\t${k}\t${f}\t${gloss}`]);
   } else if (e.pos === 'ADJ') {
     const [d, v, deg] = e.g;
@@ -127,10 +145,12 @@ for (const e of entries) {
       if (none(s4)) out.A.push([f, `A\t${s4}mus\t12\t${s4}ma\t${s4}mum\t${f}\t${gloss}`]);
       continue;
     }
-    const st = s2 || s1;
+    // no oblique stem (expes zzz, "only NOM S"): the one form the entry has, as an indeclinable adjective
+    const st = none(s2) || s1;
     let row;
     if (d === '1' && v === '2') row = [s1, '12r', st + 'a', st + 'um'];
     else if (d === '1' || d === '2') row = [s1 + 'us', '12', s1 + 'a', s1 + 'um'];
+    else if (d === '3' && s2 === 'zzz') row = [s1, 'I', '', ''];
     else if (d === '3' && v === '2') row = [s1 + 'is', '3b', '', s1 + 'e'];
     else if (d === '3' && v === '3') row = [s1, '3a', st + 'is', st + 'e'];
     else if (d === '3') row = [s1, '3x', st + 'is', ''];
@@ -145,6 +165,12 @@ for (const e of entries) {
     if (e.g[0] === 'COMP' || e.g[0] === 'SUPER') { out.D.push([f, `D	${s1}	${f}	${gloss}			${e.g[0] === 'COMP' ? 'Cmp' : 'Sup'}`]); continue; }
     const cmp = e.g[0] === 'X' ? none(s2) : '';
     const sup = e.g[0] === 'X' ? none(s3) : '';
+    if (!none(s1)) {
+      // no positive (zzz deterius deterrime): the comparative and the superlative are headwords of their own, like the entries above
+      if (cmp) out.D.push([f, `D	${cmp}	${f}	${gloss}			Cmp`]);
+      if (sup) out.D.push([f, `D	${sup}	${f}	${gloss}			Sup`]);
+      continue;
+    }
     out.D.push([f, `D\t${s1}\t${f}\t${gloss}\t${cmp}\t${sup}`]);
   } else if (e.pos === 'PREP') {
     out.R.push([f, `R\t${s1}\t${e.g[0][0] + e.g[0].slice(1).toLowerCase()}\t${f}\t${gloss}`]);

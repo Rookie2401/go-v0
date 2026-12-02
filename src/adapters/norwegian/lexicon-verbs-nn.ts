@@ -101,7 +101,6 @@ rope/a = shout
 elske/a = love
 ønskje/a = wish
 vaske/a = wash
-hjelpe/a = help ^
 bade/a = bathe
 klare/a = manage
 skrelle/e = peel | skreller, skrelte, skrelt

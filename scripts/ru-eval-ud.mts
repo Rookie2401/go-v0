@@ -385,7 +385,9 @@ const TREEBANKS: Record<string, { file: string; label: string; licence: string; 
   'taiga-dev': { file: 'ru_taiga-ud-dev.conllu', label: 'UD Russian-Taiga, dev', licence: 'CC BY-SA 4.0', annotation: 'Taiga' },
   pud: { file: 'ru_pud-ud-test.conllu', label: 'UD Russian-PUD, test', licence: 'CC BY-SA 3.0', annotation: 'PUD' },
 };
-const UD_DIR = 'data/raw/ud-ru';
+// TRIAL (2026-12-01): the treebank folder, the chart folder and whether the compiled core is installed may be set from the environment,
+// so a rebuilt chart can be measured with the same analyser. Unset, nothing changes.
+const UD_DIR = process.env.RU_EVAL_UD_DIR ?? 'data/raw/ud-ru';
 
 interface Args { treebank: string; index: string; analyzer: string; limit: number; out: string; json?: string; misses: number; module?: string; maxShards: number }
 
@@ -443,12 +445,12 @@ async function main(): Promise<void> {
   let loader: RussianShardLoader | undefined;
   let coreNote = 'not installed';
   const coreFile = path.resolve('src/adapters/russian/generated/core.ts');
-  if (fs.existsSync(coreFile)) {
+  if (fs.existsSync(coreFile) && process.env.RU_EVAL_CORE !== 'none') {
     const core = (await importRussian('generated/core')).RU_CORE as RussianFormIndex | undefined;
     if (core) { installRussianIndex(core); coreNote = `ru-core (${num(Object.keys(core.forms).length)} form keys, ${num(Object.keys(core.lemmas).length)} lemmas)`; }
   }
   if (args.index === 'full') {
-    const base = 'public/lexicon/ru/standard';
+    const base = process.env.RU_EVAL_BASE ?? 'public/lexicon/ru/standard';
     if (!fs.existsSync(`${base}/manifest.json`)) throw new Error(`--index full needs ${base}/manifest.json (npm run ru:build-index)`);
     loader = await createRussianShardLoader(diskShardSource, { base, maxLoaded: args.maxShards });
   } else if (args.index !== 'core') throw new Error('--index is core or full');

@@ -28,6 +28,29 @@ export function isCrossReferenceOnly(meaning: string | undefined): boolean {
   return true;
 }
 
+/** Words that only name a grammatical form ("first-person singular present"): a tail made of these is a label, not a meaning. */
+const LABEL_WORD = /^(?:first|second|third|1st|2nd|3rd|person|singular|plural|dual|masculine|feminine|neuter|common|animate|inanimate|personal|virile|nonvirile|definite|indefinite|nominative|genitive|dative|accusative|ablative|vocative|locative|instrumental|prepositional|partitive|oblique|direct|construct|absolute|emphatic|state|strong|weak|mixed|present|past|preterite|imperfect|imperfective|perfect|perfective|pluperfect|aorist|future|conditional|subjunctive|indicative|imperative|optative|jussive|infinitive|active|passive|middle|mediopassive|positive|comparative|superlative|degree|negative|affirmative|formal|informal|polite|familiar|simple|short|long|attributive|predicative|verbal|supine|gerund|gerundive|participle|adverbial|noun|form|forms|tense|mood|case|gender|number|voice|all|genders|cases|and|or|of|the|in|with|only|also|sg|pl|m|f|n)$/iu;
+
+/**
+ * The meaning a cross-reference goes on to give after naming its headword: "agent noun of lehren: one who teaches, teacher" gives
+ * "one who teaches, teacher"; "plural of Haus" gives undefined. What stands in brackets after the headword (its transliteration, the headword's own
+ * gloss) is not that meaning, nor is a tail that only names a form ("inflection of gehen: first-person singular present") or sends the reader on
+ * ("see X").
+ */
+export function meaningAfterCrossReference(meaning: string | undefined): string | undefined {
+  const g = (meaning ?? '').trim();
+  if (!g) return undefined;
+  const plain = g.replace(/\s*\/\s*/g, ' ');
+  if (!(XREF.test(g) || XREF.test(plain) || SHORT_FOR.test(g))) return undefined;
+  let open = g;
+  for (let prev = ''; prev !== open; ) { prev = open; open = open.replace(/\([^()]*\)/gu, ' '); }
+  const tail = /(?::|;|—|–)\s*(.+)$/u.exec(open)?.[1]?.trim().replace(/[.\s]+$/u, '');
+  if (!tail || !/\p{L}{2}/u.test(tail) || XREF.test(tail) || /^(?:see|compare|cf\.?)(?:\s|$)/iu.test(tail)) return undefined;
+  const words = tail.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (words.every((w) => LABEL_WORD.test(w))) return undefined;
+  return tail;
+}
+
 /** The headword a cross-reference points at ("alternative spelling of aquél" gives "aquél"), or undefined when the meaning is not only a cross-reference. */
 export function crossReferenceTarget(meaning: string | undefined): string | undefined {
   const g = (meaning ?? '').trim();

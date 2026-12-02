@@ -15,6 +15,7 @@
 import type { LanguageCode, PartOfSpeech } from '../core';
 import { MAX_BUCKETS, PARTS_OF_SPEECH, bucketOf } from './format';
 import { NON_WORD_POS, etymologyNumberOf, partOfSpeechOf, soundsWithNotes } from './map';
+import { meaningAfterCrossReference } from '../core/review-meaning';
 
 export const FULL_SCHEMA = 'full-1';
 /** The compact schema (src/dict/full2.ts): tag-set tables, interned strings, gzip at rest. Same records once read back. */
@@ -128,9 +129,12 @@ const shortGloss = (parts: string[]): string => (parts[0].endsWith(':') && parts
 
 function sensesOf(line: Record<string, unknown>): FullSense[] {
   const out: FullSense[] = [];
-  for (const raw of list(line.senses)) {
-    if (!isObj(raw)) continue;
-    if (list(raw.form_of).length) continue; // an inflected-form sense is a relation, not a sense (the schema-3 shards carry it)
+  // An inflected-form sense is a relation, not a sense (the schema-3 shards carry it), unless the source goes on to say what THIS word means
+  // ("agent noun of lehren: one who teaches, teacher"): that one is kept, after the plain senses, as the shards keep it (map.ts).
+  const all = list(line.senses).filter(isObj);
+  const related = (raw: Record<string, unknown>): boolean => list(raw.form_of).length > 0;
+  const kept = all.filter((raw) => { if (!related(raw)) return false; const parts = glossParts(raw); return parts.length === 1 && meaningAfterCrossReference(parts[0]) !== undefined; });
+  for (const raw of [...all.filter((r) => !related(r)), ...kept]) {
     const parts = glossParts(raw);
     if (!parts.length) continue;
     const s: FullSense = { g: capText(shortGloss(parts), FULL_CAPS.glossChars) };

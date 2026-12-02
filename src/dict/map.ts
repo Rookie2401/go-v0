@@ -12,6 +12,7 @@
  */
 import type { DictionaryEntry, DictionaryPronunciation, DictionarySense, LanguageCode, PartOfSpeech, RegisterTag } from '../core';
 import { MAX_GLOSSES } from './format';
+import { meaningAfterCrossReference } from '../core/review-meaning';
 
 export type KaikkiSkip = 'not-an-object' | 'no-word' | 'wrong-language' | 'no-gloss' | 'non-word';
 export const KAIKKI_SKIPS: readonly KaikkiSkip[] = ['not-an-object', 'no-word', 'wrong-language', 'no-gloss', 'non-word'];
@@ -208,6 +209,7 @@ export function mapKaikkiLine(line: unknown, normalize: (surface: string) => str
   // variants without a lemma only feed the short view when nothing else is there.
   const formOf: Array<{ lemma: string; tags: string[] }> = [];
   const senses: Array<Record<string, unknown>> = [];
+  const related: Array<Record<string, unknown>> = [];
   for (const s of list(line.senses).filter(isObj)) {
     const lemmas = list(s.form_of).map((f) => (isObj(f) ? str(f.word) : undefined)).filter((w): w is string => w !== undefined);
     if (lemmas.length) {
@@ -223,8 +225,14 @@ export function mapKaikkiLine(line: unknown, normalize: (surface: string) => str
         try { lemma = normalize(w) || w; } catch { /* keep the source's spelling */ }
         if (!formOf.some((f) => f.lemma === lemma && sameList(f.tags, tags))) formOf.push({ lemma, tags });
       }
+      // "agent noun of lehren: one who teaches, teacher": the source goes on to say what THIS word means. That meaning is kept as a sense beside
+      // the relation; without it the reader could only show the meaning of the word pointed at ("to teach" for Lehrer).
+      const parts = glossParts(s);
+      if (parts.length === 1 && meaningAfterCrossReference(parts[0]) !== undefined) related.push(s);
     } else if (glossParts(s).length > 0) senses.push(s);
   }
+  // after the plain senses: a meaning the entry already leads with is not displaced (Essen stays "meal" before "gerund of essen; eating")
+  senses.push(...related);
   if (!senses.length && !formOf.length) return { skipped: 'no-gloss' };
   const isVariant = (s: Record<string, unknown>) => lower(labelsOf(s)).some((t) => t === 'form-of' || t === 'alt-of');
   const real = senses.filter((s) => !isVariant(s));

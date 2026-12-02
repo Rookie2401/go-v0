@@ -133,7 +133,7 @@ grammar/<lang>/RIGHTS.md          where the data comes from, and its licence
 
 ## The check
 
-Each generated form, and each lemma, is given to the analyser alone, with no sentence around it, and its readings are compared
+Each generated form, each form a list states itself and each lemma is given to the analyser alone, with no sentence around it, and its readings are compared
 with the row it came from: \`first\` (the first reading is that lemma and part of speech), \`listed\` (a later reading is),
 \`lemma-other-pos\`, \`other-lemma\`, \`unknown\`, and \`phrase-ok\` / \`phrase-miss\` for a form of several words. A form that another
 word also spells can rightly give that other word first, so a mismatch is a question for a reader, not yet an error. Nothing was

@@ -29,6 +29,15 @@ describe('the Language Store pin', () => {
     expect(STORE_ASSET_BASE).toBe(pin.base);
   });
 
+  it('is where the hosted GoReview reads its dictionaries, when the web build ships none of its own', () => {
+    const workflow = read('.github/workflows/publish-web.yml');
+    const step = workflow.split(/\n\s*- name: /u).find((s) => /vite build -c packages\/goreview\/app\/vite\.config\.ts --mode review/u.test(s));
+    expect(step).toBeDefined();
+    const env = new Map([...step!.matchAll(/^\s+(GOREVIEW_[A-Z_]+):\s*(.*)$/gmu)].map((m) => [m[1]!, m[2]!.replace(/^'(.*)'$/u, '$1').trim()]));
+    if (env.get('GOREVIEW_DICT') !== '') return; // a build that bundles its dictionaries reads them from ./
+    expect(env.get('GOREVIEW_ASSET_BASE')).toBe(pin.base);
+  });
+
   it('is an address the applications accept as a hosted dictionary location', async () => {
     const { cleanFallbackUrl } = await import('../../packages/golearn-extension/src/background/gloss');
     expect(cleanFallbackUrl(pin.base)).toBe(pin.base);

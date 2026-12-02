@@ -6,9 +6,10 @@
  *                beside it and WAITS: the page offers "Update ready - reload" and only then sends SKIP_WAITING.
  *   config.json  the kept copy at once, refreshed from the network for the next start (the network only when nothing is kept).
  *   dict/        the dictionary shards are NOT precached (hundreds of MB): cached on demand in DICT_CACHE ("goreview-dict-v2" since 2026-11-27, when the Russian and French full shards were republished gzipped; activation deletes an older one), capped. The hosted
- *                edition reads them from BESIDE the app (config.json assetBaseUrl "../", so one dictionary tree serves every app of the site):
- *                that folder is outside this worker's scope, and its dict/ files are kept all the same (the third token below names it;
- *                until 2026-11-11 they were passed by, so the hosted app had no dictionary without a connection).
+ *                edition reads them from OUTSIDE the app (config.json assetBaseUrl: "../" for a dictionary tree beside the app, or since
+ *                2026-12-02 the https address of the Language Store): that folder is outside this worker's scope, and its dict/ files are
+ *                kept all the same (the third token below names it; until 2026-11-11 they were passed by, so the hosted app had no
+ *                dictionary without a connection). Only <that folder>dict/ is kept from another origin; nothing else there is touched.
  *   assets/lang-*.js   one language's analyser (leanBuiltins.ts): NOT precached, fetched when the language is first used and then kept in a
  *                build-versioned cache, so a language that was used opens offline; one that was never used and has no connection fails to load
  *                (the app says so and offers to try again). The small shared chunk the language chunks import IS precached. A new build
@@ -48,22 +49,28 @@ function relativePath(url) {
   return url.pathname.indexOf(scopePath) === 0 ? url.pathname.slice(scopePath.length) : null;
 }
 
-// Where the dictionary is read from when that is not this app's own folder: the same origin, a folder outside the scope (assetBaseUrl "../").
-// Null when the dictionary is inside the scope (the bundled editions) or on another origin (never this worker's business).
-var outsideAssetPath = (function () {
+// Where the dictionary is read from when that is not this app's own folder (the build writes it here from config.json assetBaseUrl):
+//   - a folder of the same origin outside the scope ("../": the dictionary tree beside the app), or
+//   - a folder on ANOTHER origin, https only (the Language Store, since 2026-12-02: docs/ecosystem/LANGUAGE-STORE-COPY.md). Until then
+//     another origin was passed by; with the dictionaries hosted there, passing it by would leave the app with no meanings offline.
+// Null when the dictionary is inside the scope (the bundled editions).
+var outsideAsset = (function () {
   try {
     var u = new URL(ASSET_BASE || './', self.registration.scope);
-    if (u.origin !== self.location.origin) return null;
     var p = u.pathname.charAt(u.pathname.length - 1) === '/' ? u.pathname : u.pathname + '/';
-    return p.indexOf(scopePath) === 0 ? null : p;
+    if (u.origin === self.location.origin) return p.indexOf(scopePath) === 0 ? null : { origin: u.origin, path: p };
+    return u.protocol === 'https:' ? { origin: u.origin, path: p } : null;
   } catch (e) { return null; }
 }());
 
-/** A dictionary file under the outside asset folder: a plain GET with no credential, of `<asset folder>dict/...`. Nothing else outside the scope is touched. */
+/**
+ * A dictionary file under the outside asset folder: a plain GET with no credential, of `<asset folder>dict/...`, on that folder's
+ * own origin. Nothing else outside the scope is touched: not another path of that origin, not any other origin.
+ */
 function isOutsideDictionary(request, url) {
-  if (outsideAssetPath === null) return false;
+  if (outsideAsset === null) return false;
   if (request.headers && request.headers.get('Authorization')) return false;
-  return url.pathname.indexOf(outsideAssetPath + 'dict/') === 0;
+  return url.origin === outsideAsset.origin && url.pathname.indexOf(outsideAsset.path + 'dict/') === 0;
 }
 
 /** The languages an earlier build's cache holds chunks of (their names are assets/lang-<language>-<hash>.js). */
@@ -180,8 +187,8 @@ self.addEventListener('fetch', function (event) {
   var request = event.request;
   if (request.method !== 'GET') return;
   var url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;       // another origin (the service, a speech proxy): the network, untouched
-  if (isOutsideDictionary(request, url)) { event.respondWith(dictOnDemand(request)); return; } // the shared dictionary beside the app
+  if (isOutsideDictionary(request, url)) { event.respondWith(dictOnDemand(request)); return; } // the dictionary outside the app: beside it, or the Language Store
+  if (url.origin !== self.location.origin) return;       // any other request to another origin (the service, a speech proxy): the network, untouched
   if (isServiceRequest(request, url)) return;            // never cached, never answered from a cache
   var rel = relativePath(url);
   if (rel === null) return;                              // outside this app's scope

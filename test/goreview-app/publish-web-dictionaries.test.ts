@@ -22,7 +22,10 @@ describe('the hosted GoReview build in publish-web.yml', () => {
     const env = reviewBuildEnv();
     const shipsNone = env.has('GOREVIEW_DICT') && env.get('GOREVIEW_DICT') === '';
     if (!shipsNone) return; // a build that bundles its dictionaries reads them from ./
-    expect(env.get('GOREVIEW_ASSET_BASE')).toBe('../');
+    // the Language Store at its pinned revision since 2026-12-02 (it was '../', the dict/ tree beside review/ on the Pages site)
+    const pin = JSON.parse(fs.readFileSync(path.resolve('packages/language-packs/language-store.json'), 'utf8')) as { base: string };
+    expect(env.get('GOREVIEW_ASSET_BASE')).toBe(pin.base);
+    expect(pin.base).toMatch(/^https:\/\/huggingface\.co\/datasets\/[\w.-]+\/[\w.-]+\/resolve\/[0-9a-f]{40}\/$/u);
   });
 
   it('keeps the Repository service address the other builds use', () => {

@@ -445,13 +445,40 @@ describe('sw.js (run in a sandbox)', () => {
     expect(await s.handles('https://elsewhere.test/site/dict/sq/s-ab.json')).toBe(false);
   });
 
-  it('a bundled edition (the dictionary inside the scope) touches no dict/ folder outside it; an asset base on another origin is none of its business', async () => {
+  it('a bundled edition (the dictionary inside the scope) touches no dict/ folder outside it', async () => {
     const inside = sandbox({ scope: 'https://app.test/site/review/', assetBase: './' });
     expect(await inside.handles('https://app.test/site/dict/sq/s-ab.json')).toBe(false);
     expect(await inside.handles('https://app.test/site/review/dict/sq/s-ab.json')).toBe(true);
-    const elsewhere = sandbox({ scope: 'https://app.test/site/review/', assetBase: 'https://cdn.test/files/' });
-    expect(await elsewhere.handles('https://cdn.test/files/dict/sq/s-ab.json')).toBe(false);
-    expect(await elsewhere.handles('https://app.test/files/dict/sq/s-ab.json')).toBe(false);
+    expect(await inside.handles('https://cdn.test/files/dict/sq/s-ab.json')).toBe(false);
+  });
+
+  it('the Language Store: dictionary files read from the asset folder on another origin are kept and answer with no network; nothing else there, and no other origin, is touched', async () => {
+    let offline = false;
+    const base = 'https://store.test/datasets/GoLearn/language-store/resolve/0123456789abcdef0123456789abcdef01234567/';
+    const s = sandbox({ scope: 'https://app.test/site/review/', assetBase: base, fetchImpl: async (r) => { if (offline) throw new TypeError('offline'); return new Response('shard ' + r.url, { status: 200 }); } });
+    await s.fire('install', {});
+    // a shard as the readers ask for it, with their revision tag
+    const url = base + 'dict/de/full/f-0a1.json.gz?v=abc123';
+    expect(await ((await s.fire('fetch', { request: s.request(url) })) as Response).text()).toBe('shard ' + url);
+    await new Promise((r) => setTimeout(r, 5));
+    expect([...s.store.get('goreview-dict-v2')!.keys()]).toEqual([url]);
+    offline = true;
+    expect(await ((await s.fire('fetch', { request: s.request(url) })) as Response).text()).toBe('shard ' + url);
+    // not the dictionary: the Store's other folders, another revision, another repository of that origin, a look-alike name
+    for (const other of [base + 'lexicon/ru/standard/manifest.json', base + 'catalogue.json', base + 'sources/de/SOURCE.json', base + 'dictionary/x.json',
+      'https://store.test/datasets/GoLearn/language-store/resolve/main/dict/de/manifest.json', 'https://store.test/datasets/Other/repo/resolve/main/dict/de/manifest.json', 'https://store.test/dict/de/manifest.json']) expect(await s.handles(other), other).toBe(false);
+    // not another origin, not the app's own origin under the same path, nothing with a credential, nothing but a GET
+    expect(await s.handles('https://elsewhere.test/datasets/GoLearn/language-store/resolve/0123456789abcdef0123456789abcdef01234567/dict/de/manifest.json')).toBe(false);
+    expect(await s.handles('https://app.test/datasets/GoLearn/language-store/resolve/0123456789abcdef0123456789abcdef01234567/dict/de/manifest.json')).toBe(false);
+    expect(await s.handles(url, { headers: new Headers({ Authorization: 'Bearer x' }) })).toBe(false);
+    expect(await s.handles(url, { method: 'POST' })).toBe(false);
+    // the Repository service on its own origin is still never this worker's business
+    expect(await s.handles('https://service.test/sync/pull')).toBe(false);
+  });
+
+  it('an asset folder on another origin that is not https is passed by', async () => {
+    const plain = sandbox({ scope: 'https://app.test/site/review/', assetBase: 'http://cdn.test/files/' });
+    expect(await plain.handles('http://cdn.test/files/dict/sq/s-ab.json')).toBe(false);
   });
 
   it('a new build fetches, while it installs, its own analyser files of the languages the build before it had kept, and of no other', async () => {

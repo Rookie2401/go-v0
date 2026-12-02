@@ -53,7 +53,7 @@ deck gate (`packages/goreview/src/facts/deck-gate.ts`, `test/deck-audit`) is gre
 
 | # | branch | tip | what it changes | files | tests run | data to rebuild |
 |---|---|---|---|---|---|---|
-| 1 | `fix/gloss-pos-classes` | `16dbf2f67` | The card's dictionary line is led by the entry the dictionary files the reading under (auxiliary under verb, subordinating conjunction under conjunction, determiner under pronoun, a contraction with no word class), and a spelling that is only a form in the reading's class follows that relation | `packages/language-packs/src/runtime.ts`, new `test/language-packs/runtime-posclass.test.ts` (9 tests) | `test/language-packs test/deck-audit test/extension test/golearn-app test/dict`: 159 files passed, 3 skipped; 2,481 tests passed, 24 skipped, 1 todo | none (extension and GoReview bundles) |
+| 1 | `fix/gloss-pos-classes` | `52efa9a75` | The card's dictionary line is led by the entry the dictionary files the reading under (auxiliary under verb, subordinating conjunction under conjunction, determiner under pronoun, a contraction with no word class), and a spelling that is only a form in the reading's class follows that relation | `packages/language-packs/src/runtime.ts`, new `test/language-packs/runtime-posclass.test.ts` (10 tests) | `test/language-packs test/deck-audit test/extension test/golearn-app test/dict`: 159 files passed, 3 skipped; 2,483 tests passed, 24 skipped, 1 todo | none (extension and GoReview bundles) |
 | 2 | `fix/dict-formof-definitions` | `a80776211` | The dictionary builder keeps the meaning a "form of" sense goes on to give ("agent noun of lehren: one who teaches, teacher") | `src/core/review-meaning.ts`, `src/dict/map.ts`, `src/dict/full-format.ts`, new `test/dict/map-formof-meaning.test.ts` (7 tests) | `test/dict test/core test/deck-audit test/language-packs`: 52 files, 940 passed, 1 todo | **every `public/dict`**; then frequency ranks, full records and the Language Store copy |
 | 3 | `fix/norwegian-table-rows` | `2cba9a6ee` | Six word-list rows that repeated or contradicted an earlier row, or held a placeholder, deleted | `src/adapters/norwegian/lexicon-adjectives-nb.ts`, `lexicon-verbs-nb.ts`, `lexicon-verbs-nn.ts` | `test/adapters/norwegian* test/language-packs test/deck-audit`: 35 files, 739 passed | none |
 | 4 | `fix/greek-header-tense` | `25e704db6` | A Greek chart row has one tense: the header's tense is read as a whole word and the row's own tense wins | `src/adapters/greek/tags.ts`, new `test/adapters/greek-header-tense.test.ts` (6 tests) | the Greek adapter tests, `test/deck-audit`, `test/language-packs`: 32 files, 618 passed, 1 todo | none: the charts decode their labels when read |
@@ -138,7 +138,7 @@ and Arabic the pack's own sets only) was read with `parseSelection`, and every w
 | Greek (Koine) (`el-koi`) | 61 | 1,082 | 73 | 0 | 0 | no dictionary | – | – | – | – |
 | Albanian (`sq`) | 226 | 2,618 | 165 | 106 | 5 | 91 | 13 | 302 / 201 | 13 | – |
 | Hebrew (Modern) (`he`) | 208 | 1,850 | 80 | 0 | 395 | 10 | 10 | 115 / 37 | 7 | – |
-| Hebrew (Biblical) (`he-bib`) | 54 | 825 | 0 | 0 | 0 | 31 | 22 | 128 / 53 | 21 | – |
+| Hebrew (Biblical) (`he-bib`) | 54 | 825 | 0 | 0 | 0 | 31 | 22 | 128 / 53 | 18 | – |
 | Latin (`la`) | 274 | 2,346 | 0 | 1 | 0 | 2 | 11 | 250 / 31 | 26 | – |
 | Hindi (`hi`) | 236 | 2,682 | 116 | 21 | 17 | 15 | 73 | 502 / 85 | 4 | 60 |
 | Spanish (`es`) | 228 | 3,006 | 46 | 243 | 1 | 2 | 8 | 317 / 66 | 128 | 11 |
@@ -160,13 +160,20 @@ and Arabic the pack's own sets only) was read with `parseSelection`, and every w
 adposition or particle. Nothing else on the card moves: no analysis row changed in any language. The changes I would not call
 improvements, so the owner can veto them: French *autre* (determiner) "other" → pronoun "another"; Bokmål *mange* "many" → "many a"
 (through the headword *mang*); Thai *ว่า* verb "to say" → conjunction "as; like; as if"; Albanian *gjithë* adjective "whole, entire" →
-pronoun "all, everybody"; Nynorsk *mykje* adjective → pronoun, same words; Biblical Hebrew *מָה* (read as a particle) pronoun "what" →
-adverb "why, for what reason" (1 word of the sample); Biblical Hebrew *שׁוּב* (verb) adverb "again" → a pointer line "to-infinitive of
-שָׁב" (2 words) or the homograph "to capture" (1 word); Modern Hebrew *אַי* "an island" → "not" (the reading is "where?": wrong before and
-after). The Hebrew ones come from the dictionary being keyed without points (section 7.6), which this branch does not touch. All the
-others in appendix A put the right word first. Two wider rules for particles were measured and dropped: letting a pronoun entry lead put
-Hebrew *אֵת* "you" before the object marker (94 words); letting a pronoun or an adposition lead put Albanian *të* "you" before the
-particle (127 words) and Hebrew *אֶל* "to" before *אַל* "not".
+pronoun "all, everybody"; Nynorsk *mykje* adjective → pronoun, same words; Biblical Hebrew *לָמָּה* (card lemma *מָה*, read as a
+particle): the pronoun "what" → the adverb "why, for what reason", the dictionary's own entry for the spelling *למה* (1 word of the
+sample; the plain word *מָה* keeps "what"); Modern Hebrew *אַי* "an island" → "not" (the reading is "where?": wrong before and after).
+The Hebrew ones come from the dictionary being keyed without points (section 7.6), which this branch does not touch. All the others in
+appendix A put the right word first. Two wider rules for particles were measured and dropped: letting a pronoun entry lead put Hebrew
+*אֵת* "you" before the object marker (94 words); letting a pronoun or an adposition lead put Albanian *të* "you" before the particle
+(127 words) and Hebrew *אֶל* "to" before *אַל* "not".
+
+A guard was added in a second commit at the release manager's request. The first commit followed a "form of" line of the word as the
+page spells it even when the lemma had such a line of its own: Biblical Hebrew *לָשׁוּב* (lemma *שׁוּב*) showed the pointer "to-infinitive
+of שָׁב" and *שָׁבָה* "she returned" showed "to capture", the other verb written the same (3 words). Now the lemma's own line decides, and
+those three show "again" as before. That line is still not the verb's meaning: the dictionary lists *שוב* as a form of *שָׁב*, and that
+pointed spelling leads to "to return" only through one more step, which the reader does not take (follow-up, all 14 words of *שׁוּב* in
+the sample).
 
 **Branch 2 (dictionary builder), only after the dictionaries are rebuilt.** An entry whose only content was "form of X" and whose source
 line goes on to say what the word means now has that meaning: the card shows "agent noun of lehren: one who teaches, teacher" where it
@@ -588,7 +595,7 @@ Counts for "no key" split by pos (Biblical): PROPN 1,577, NOUN 1,489, VERB 614, 
 - Irregular verbs: not reported separately.
 
 #### The card (sample through the real reader path)
-Modern: 208 sentences, 1,850 words, 80 blank (4.3 %); in 395 words (21 %) the reading shown is not the analyser's first, the largest such count of any language. Biblical: 54 sentences, 825 words, 0 blank, 31 with no dictionary line, 22 through a hop. Branch 1 changes the first dictionary line on 7 Modern and 21 Biblical words, nearly all because the entry of the reading's own word class now leads (*דָבַר*, verb: "thing" becomes "to speak"; *כָּפַר* "village" becomes "to cover"; *אַל* "god" becomes "not, do not"; *שֶׁבַע* "a female given name" becomes "seven").
+Modern: 208 sentences, 1,850 words, 80 blank (4.3 %); in 395 words (21 %) the reading shown is not the analyser's first, the largest such count of any language. Biblical: 54 sentences, 825 words, 0 blank, 31 with no dictionary line, 22 through a hop. Branch 1 changes the first dictionary line on 7 Modern and 18 Biblical words, nearly all because the entry of the reading's own word class now leads (*דָבַר*, verb: "thing" becomes "to speak"; *כָּפַר* "village" becomes "to cover"; *אַל* "god" becomes "not, do not"; *שֶׁבַע* "a female given name" becomes "seven").
 
 #### Fixed
 Branch 1 only. Branch 2 gives 167 senses back after a rebuild (150 entries had no other meaning).
@@ -931,9 +938,9 @@ These are the questions the reference does not settle or that are a choice about
 
 **Shared**
 
-1. Branch 1 changes the first dictionary line of function words. Eight changes are not clear improvements (French *autre*, Bokmål *mange*,
-   Thai *ว่า*, Albanian *gjithë*, Nynorsk *mykje*, Biblical Hebrew *מָה* and *שׁוּב*, Modern Hebrew *אַי*; section 5). Accept them with the
-   rest, yes or no?
+1. Branch 1 changes the first dictionary line of function words. Seven changes are not clear improvements (French *autre*, Bokmål
+   *mange*, Thai *ว่า*, Albanian *gjithë*, Nynorsk *mykje*, Biblical Hebrew *לָמָּה* "what" → "why", Modern Hebrew *אַי*; section 5).
+   Accept them with the rest, yes or no?
 2. Branch 2 lets words into the review deck that were held because their only meaning was "form of X" (German *Lehrer*). Their card now
    reads "agent noun of lehren: one who teaches, teacher". Is that wording acceptable on a deck card, or should the pointer part be cut
    and only "one who teaches, teacher" shown?
@@ -1084,7 +1091,7 @@ All scripts and outputs are outside the repository, in `C:\Users\CJWal\dev\tmp-m
   (fault 2); `el-tense.mts` (Greek tenses); `formof-tail.mts` (branch 2's gain per language); `assemble.mjs` (this document).
 - `<code>\` per language: the extracted lemma list (`lemmas.jsonl`), `check1.json`, `check2.json`, the lists behind each count, and the
   working report (`AGENT-REPORT.md`; Hebrew `REPORT.md`).
-- `card\` the card sample before any fix; `card-posfix4\` with branch 1; `card-both2\` with branches 1 and 2 on rebuilt German, Spanish,
+- `card\` the card sample before any fix; `card-posfix7\` with branch 1 (`card-posfix4\`: its first commit, before the guard); `card-both3\` with branches 1 and 2 on rebuilt German, Spanish,
   French, Hindi and Thai dictionaries (`rebuild\public\dict\`, scratch builds, without frequency ranks); `card-nofix\` (branch 3),
   `card-greek\` (branch 4), `card-latin\` (branch 6), `card-hindi\` (branch 7). `lib\card-analysis-diff.mjs` compares every field of two
   runs.
@@ -1168,16 +1175,14 @@ Branch 1 (runtime), 4 distinct readings:
 
 ### Hebrew (Biblical) (`he-bib`)
 
-Branch 1 (runtime), 14 distinct readings:
+Branch 1 (runtime), 12 distinct readings:
 
 | words | lemma | reading | the analyser's meaning | first dictionary line before | after |
 |---|---|---|---|---|---|
 | 5 | אַל | PART | do not (with a wish or command) | NOUN: god (a deity or supreme being; a supernatural, typically immortal, being with superi | ADV: not, do not |
-| 2 | שׁוּב | VERB | to return | ADV: again | VERB: to-infinitive of שָׁב (sháv). |
 | 2 | דָבַר | VERB | Speak! | NOUN: thing | VERB: to speak (say words) |
 | 2 | דָבַר | VERB | He spoke | NOUN: thing | VERB: to speak (say words) |
 | 1 | מָה | PART | what? how? why? | PRON: what | ADV: why, for what reason |
-| 1 | שׁוּב | VERB | She returned | ADV: again | VERB: to capture (took captive). |
 | 1 | דָבַר | VERB | to speak | NOUN: thing | VERB: to speak (say words) |
 | 1 | שָׁרַת | VERB | ministering | NOUN: janitor | VERB: to serve |
 | 1 | חָלַל | VERB | They polluted | NOUN: space, void (empty volume) | VERB: to desecrate, violate |

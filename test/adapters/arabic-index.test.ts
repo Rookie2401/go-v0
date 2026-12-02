@@ -127,7 +127,8 @@ describe('the compiled core (AR_CORE)', () => {
 const MANIFEST = path.resolve('public/lexicon/ar/standard/manifest.json');
 
 describe.skipIf(!fs.existsSync(MANIFEST))('the sharded index on disk', () => {
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) as { schema: number; id: string; built: string; shards: Record<string, { file: string; bytes: number; keys: number }>; stats?: Record<string, number> };
+  // read only where the index is on disk: describe.skipIf still runs this body to collect the tests, and CI has no generated data
+  const manifest = JSON.parse(fs.existsSync(MANIFEST) ? fs.readFileSync(MANIFEST, 'utf8') : '{"shards":{}}') as { schema: number; id: string; built: string; shards: Record<string, { file: string; bytes: number; keys: number }>; stats?: Record<string, number> };
   const dir = path.dirname(MANIFEST);
   const readShard = (prefix: string): ArabicFormIndex => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, manifest.shards[prefix].file))).toString('utf8')) as ArabicFormIndex;
   /** The longest listed prefix of the letters, else '_': what the shared loader does. */
@@ -166,7 +167,7 @@ describe.skipIf(!fs.existsSync(MANIFEST))('the sharded index on disk', () => {
 });
 
 describe.skipIf(!fs.existsSync(MANIFEST))('the core against the full index (partial keys)', () => {
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) as { shards: Record<string, { file: string }> };
+  const manifest = JSON.parse(fs.existsSync(MANIFEST) ? fs.readFileSync(MANIFEST, 'utf8') : '{"shards":{}}') as { shards: Record<string, { file: string }> };
   const dir = path.dirname(MANIFEST);
   const shardFor = (key: string): string => {
     const letters = arShardLetters(key);

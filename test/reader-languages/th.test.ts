@@ -33,11 +33,13 @@ describe('Thai: a run of text with no spaces is cut into words', () => {
     expect(c.itemIds).toEqual(['lemma:th:ข้าว:NOUN']);
   });
 
+  // Since 8b3adfef3 (2026-11-20, "Show grammar details in GoLearn ... cards") a card whose pack has no prose for the form names the part of
+  // speech in its grammar line; for Thai that is the whole line. This test still expected no line at all and had failed since that day.
   it('Thai has no inflection: a reading has a lemma and a part of speech and no morphology, and the card says nothing it does not know', () => {
     const c = cardOf('«ฉัน»กินข้าวที่บ้านทุกวัน', 'th');
     expect(c).toMatchObject({ lemma: 'ฉัน', pos: 'PRON' });
     expect(c.features).toEqual([]);
-    expect(c.morphology).toBeUndefined();
+    expect(c.morphology).toBe('pronoun');
   });
 
   it('tone and syllables come from the spelling: the pronunciation notes name the consonant class and the tone mark', () => {

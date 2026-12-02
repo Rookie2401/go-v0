@@ -200,7 +200,8 @@ describe('the compiled core (RU_CORE)', () => {
 const MANIFEST = path.resolve('public/lexicon/ru/standard/manifest.json');
 
 describe.skipIf(!fs.existsSync(MANIFEST))('the sharded index on disk', () => {
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) as { schema: number; id: string; built: string; shards: Record<string, { file: string; bytes: number; keys: number }>; stats?: Record<string, number> };
+  // read only where the index is on disk: describe.skipIf still runs this body to collect the tests, and CI has no generated data
+  const manifest = JSON.parse(fs.existsSync(MANIFEST) ? fs.readFileSync(MANIFEST, 'utf8') : '{"shards":{}}') as { schema: number; id: string; built: string; shards: Record<string, { file: string; bytes: number; keys: number }>; stats?: Record<string, number> };
   const dir = path.dirname(MANIFEST);
   const readShard = (prefix: string): RussianFormIndex => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(dir, manifest.shards[prefix].file))).toString('utf8')) as RussianFormIndex;
   /** The longest listed prefix of the letters, else '_': what the shared loader does. */

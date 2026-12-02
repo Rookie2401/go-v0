@@ -27,7 +27,8 @@ async function card(surface: string, unitId = `form:la:${surface}`) {
   return { facts: facts!, accepted: key.accepted ?? [], explanation: key.explanation ?? '' };
 }
 
-describe('Latin GoReview cards lead with the Vulgate sense (2cd8872d, checked 2026-11-13)', () => {
+// the cards are built from the generated Latin dictionary (public/dict/la, untracked): skipped where it is not on disk, as in CI
+describe.skipIf(!fs.existsSync(path.join(PUBLIC, 'dict', 'la', 'manifest.json')))('Latin GoReview cards lead with the Vulgate sense (2cd8872d, checked 2026-11-13)', () => {
   it.each([
     ['gratia', /^grace\b/i, 'grace'],
     ['pax', /^peace\b/i, 'peace'],

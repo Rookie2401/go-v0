@@ -84,7 +84,8 @@ describe('ruWordCandidates over the real index', () => {
     expect(String(b[0].notes?.partners)).toContain(`написа${A}ть`);
   });
 
-  it('писал, писала: the past of писать (and of the second писать, which is another word with another stress); писал is also a form of the noun писало', () => {
+  // the noun писало is in the shards, not in the compiled core
+  shard('писал, писала: the past of писать (and of the second писать, which is another word with another stress); писал is also a form of the noun писало', () => {
     const m = cands('писал').filter((c) => c.pos === 'VERB');
     // the two писать read alike: one reading with both stresses and both glosses
     expect(m).toHaveLength(1);

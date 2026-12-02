@@ -3,6 +3,8 @@
  * The review gate (src/core/review-gate.ts, its Korean side src/adapters/korean/review-gate.ts): the detached-particle rule and T-A' (another listed word counts
  * as a rival only if it is not rare by the pack's own count test), and that rule (c), the two-words hold, never reads a count.
  */
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { applyReviewGate, type GateCandidate } from '../../../src/core/review-gate';
 import { koAdapter } from '../../../src/adapters/ko';
@@ -124,7 +126,8 @@ describe('the meaning hold: an entry whose first meaning is unchecked or doubtfu
     }
     expect(found, 'a multi-sense noun is held for the card with its lemma still credited').toBeTruthy();
   }, 90_000);
-  it('through the real GoReview facts path: a multi-sense lemma gets no card; a one-sense lemma and an own-gloss lemma do', async () => {
+  // the facts come from the generated Korean dictionary (public/dict/ko, untracked): skipped where it is not on disk, as in CI
+  it.skipIf(!existsSync(resolve(__dirname, '../../../public/dict/ko/manifest.json')))('through the real GoReview facts path: a multi-sense lemma gets no card; a one-sense lemma and an own-gloss lemma do', async () => {
     const { packFactsFor } = await import('../../../packages/goreview/app/packFacts');
     const fs = await import('node:fs'); const path = await import('node:path');
     const files = (async (input: RequestInfo | URL) => {

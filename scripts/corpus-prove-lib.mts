@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { createAdapterRegistry } from '../src/adapters';
 import type { AdapterRegistry, AppStore, DomainEvent, EventInput, Sentence, Text, Token, TokenAnalysis } from '../src/core';
 import { INDEXES, StoreEventBus, createMemoryStore, hash, ids, seedBasics } from '../src/core';
@@ -584,10 +584,14 @@ export const CASES: ProofCase[] = [
       const caseId = '13 operating-instructions';
       if (!c.cli) return;
       const viteNode = path.resolve('node_modules/vite-node/dist/cli.mjs');
-      const cli = (script: string, ...args: string[]) => {
-        const x = spawnSync(process.execPath, [viteNode, '--config', 'scripts/vite.config.ts', script, ...args], { encoding: 'utf8', cwd: path.resolve('.'), timeout: 180_000 });
-        return { status: x.status, out: `${x.stdout}${x.stderr}` };
-      };
+      // not spawnSync: the proof also runs inside the test runner, whose worker must stay reachable while a child works (scripts/breathe.mts)
+      const cli = (script: string, ...args: string[]) => new Promise<{ status: number | null; out: string }>((resolve) => {
+        execFile(process.execPath, [viteNode, '--config', 'scripts/vite.config.ts', script, ...args], { encoding: 'utf8', cwd: path.resolve('.'), timeout: 180_000, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+          // a child that exits non-zero gives its exit code; one that was killed or never started gives none, as spawnSync did
+          const status = error ? (typeof error.code === 'number' ? error.code : null) : 0;
+          resolve({ status, out: `${stdout}${stderr}` });
+        });
+      });
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'go-prove-'));
       try {
         const doc = structuredClone(c.load('10-hold-review.json'));
@@ -597,22 +601,22 @@ export const CASES: ProofCase[] = [
         const file = path.join(tmp, 'walkthrough.json');
         fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
 
-        const v1 = cli('scripts/corpus-validate.mts', file);
+        const v1 = await cli('scripts/corpus-validate.mts', file);
         r.that(caseId, 'step 2 validate (before review)', 'exit 0; "would publish: no" and the missing review named',
           `exit ${v1.status}; ${/would publish: no/.test(v1.out) ? 'would publish: no' : '?'}; ${/missing: review status is "unreviewed"/.test(v1.out) ? 'missing review named' : '?'}`,
           v1.status === 0 && /would publish: no/.test(v1.out) && /missing: review status is "unreviewed"/.test(v1.out) && /corpus:validate - 1 document\(s\), 0 error\(s\)/.test(v1.out));
         const bytes = fs.readFileSync(file, 'utf8');
-        const refused = cli('scripts/corpus-review.mts', file);
+        const refused = await cli('scripts/corpus-review.mts', file);
         r.that(caseId, 'step 4 review without --by', 'exit 1, [missing-reviewer], file untouched', `exit ${refused.status}; ${/\[missing-reviewer\]/.test(refused.out) ? '[missing-reviewer]' : '?'}; file ${fs.readFileSync(file, 'utf8') === bytes ? 'untouched' : 'CHANGED'}`,
           refused.status === 1 && /\[missing-reviewer\]/.test(refused.out) && fs.readFileSync(file, 'utf8') === bytes);
-        const reviewed = cli('scripts/corpus-review.mts', file, '--by', 'SYNTHETIC fixture reviewer (not a person)', '--date', '2026-09-30', '--notes', 'SYNTHETIC DEVELOPMENT MATERIAL: proof fixture, not a real review.', '--level', 'native');
+        const reviewed = await cli('scripts/corpus-review.mts', file, '--by', 'SYNTHETIC fixture reviewer (not a person)', '--date', '2026-09-30', '--notes', 'SYNTHETIC DEVELOPMENT MATERIAL: proof fixture, not a real review.', '--level', 'native');
         r.that(caseId, 'step 4 review with --by', 'exit 0; removed needs-native-review; text untouched; "review covers wording <sig8>"; "would publish: yes"',
           `exit ${reviewed.status}; ${/removed editorial tag: needs-native-review/.test(reviewed.out) ? 'tag removed' : '?'}; ${/text untouched/.test(reviewed.out) ? 'text untouched' : '?'}; ${/review covers wording [0-9a-f]{8}/.test(reviewed.out) ? 'covers wording' : '?'}; ${/would publish: yes/.test(reviewed.out) ? 'would publish: yes' : '?'}`,
           reviewed.status === 0 && /removed editorial tag: needs-native-review/.test(reviewed.out) && /text untouched/.test(reviewed.out) && /review covers wording [0-9a-f]{8}/.test(reviewed.out) && /would publish: yes/.test(reviewed.out));
         const after = JSON.parse(fs.readFileSync(file, 'utf8')) as CorpusDocument;
         const changedKeys = (Object.keys(after) as Array<keyof CorpusDocument>).filter((k) => JSON.stringify(after[k]) !== JSON.stringify(doc[k]));
         r.eq(caseId, 'step 4 the review edits only review and editorialTags', ['editorialTags', 'review'], changedKeys.sort());
-        const v2 = cli('scripts/corpus-validate.mts', file);
+        const v2 = await cli('scripts/corpus-validate.mts', file);
         r.that(caseId, 'step 4 validate again', 'exit 0; "would publish: yes"; no "missing:" line', `exit ${v2.status}; ${/would publish: yes/.test(v2.out) ? 'would publish: yes' : 'would publish: no'}; ${/missing:/.test(v2.out) ? 'missing line present' : 'no missing line'}`,
           v2.status === 0 && /would publish: yes/.test(v2.out) && !/missing:/.test(v2.out));
 
@@ -623,17 +627,17 @@ export const CASES: ProofCase[] = [
         const first = (revised.sections[0].paragraphs[0] as { sentences: Array<{ text: string }> }).sentences[0];
         first.text = 'La casa es muy blanca.';
         fs.writeFileSync(file, `${JSON.stringify(revised, null, 2)}\n`, 'utf8');
-        const v3 = cli('scripts/corpus-validate.mts', file);
+        const v3 = await cli('scripts/corpus-validate.mts', file);
         r.that(caseId, 'step 7 validate the edited file', 'exit 0', `exit ${v3.status}`, v3.status === 0);
         const updated = (await importDocuments(c.store, c.registry, [JSON.parse(fs.readFileSync(file, 'utf8'))], { clock: c.clock })).documents[0];
         r.eq(caseId, 'step 7 import of the edited file', { action: 'updated', contentVersion: 2, added: 1, retired: 1 }, { action: updated.action, contentVersion: updated.contentVersion, added: updated.sentencesAdded, retired: updated.sentencesRetired });
         const reason = 'the text changed after it was reviewed — record a new review (npm run corpus:review)';
         r.eq(caseId, 'step 7 the old review does not cover the new wording: unpublished with the reason', { published: false, reasons: [reason] }, { published: updated.published, reasons: updated.unpublishedReasons });
-        const v3b = cli('scripts/corpus-validate.mts', file);
+        const v3b = await cli('scripts/corpus-validate.mts', file);
         r.that(caseId, 'step 7 validate says so before importing', 'exit 0, "would publish: no", missing line "the text changed after it was reviewed", warning review-signature-mismatch',
           `exit ${v3b.status}; ${/would publish: no/.test(v3b.out) ? 'would publish: no' : '?'}; ${v3b.out.includes(`missing: ${reason}`) ? 'reason shown' : '?'}; ${v3b.out.includes('[review-signature-mismatch]') ? 'warning shown' : '?'}`,
           v3b.status === 0 && /would publish: no/.test(v3b.out) && v3b.out.includes(`missing: ${reason}`) && v3b.out.includes('[review-signature-mismatch]'));
-        const rereview = cli('scripts/corpus-review.mts', file, '--by', 'SYNTHETIC fixture reviewer (not a person)', '--date', '2026-09-30', '--level', 'native');
+        const rereview = await cli('scripts/corpus-review.mts', file, '--by', 'SYNTHETIC fixture reviewer (not a person)', '--date', '2026-09-30', '--level', 'native');
         r.that(caseId, 'step 7 new review with --by', 'exit 0, covers a new wording signature, "would publish: yes"',
           `exit ${rereview.status}; ${/review covers wording [0-9a-f]{8}/.test(rereview.out) ? 'covers ' + /review covers wording ([0-9a-f]{8})/.exec(rereview.out)![1] : '?'}; ${/would publish: yes/.test(rereview.out) ? 'would publish: yes' : '?'}`,
           rereview.status === 0 && /review covers wording [0-9a-f]{8}/.test(rereview.out) && /would publish: yes/.test(rereview.out) && /review covers wording ([0-9a-f]{8})/.exec(rereview.out)![1] !== /review covers wording ([0-9a-f]{8})/.exec(reviewed.out)![1]);

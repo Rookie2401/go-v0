@@ -48,6 +48,16 @@ const lines = [
   // a contraction has no part of speech in the source
   line({ pos: 'contraction', word: 'im', lang_code: 'de', senses: [{ glosses: ['in the'] }] }),
   line({ pos: 'name', word: 'IM', lang_code: 'de', senses: [{ glosses: ['initialism of Innenministerium'] }] }),
+  // the lemma is a word of its own only as an adverb, and as a verb a form of a headword the dictionary cannot reach; the word on the page is
+  // spelled like a form of another verb (the Hebrew dictionary's shape for שוב "again" / a form of שָׁב, read on the page as שָׁבָה)
+  line({ pos: 'adv', word: 'wieder', lang_code: 'de', senses: [{ glosses: ['again'] }] }),
+  line({ pos: 'verb', word: 'wieder', lang_code: 'de', senses: [{ glosses: ['inflection of wiedern'], form_of: [{ word: 'wiedern' }], tags: ['form-of'] }] }),
+  line({ pos: 'verb', word: 'wiederte', lang_code: 'de', senses: [{ glosses: ['inflection of wiedertun'], form_of: [{ word: 'wiedertun' }], tags: ['form-of'] }] }),
+  line({ pos: 'verb', word: 'wiedertun', lang_code: 'de', senses: [{ glosses: ['to capture'] }] }),
+  // the lemma has no verb line at all: the word on the page is the only relation there is
+  line({ pos: 'noun', word: 'tast', lang_code: 'de', senses: [{ glosses: ['a key'] }] }),
+  line({ pos: 'verb', word: 'tastete', lang_code: 'de', senses: [{ glosses: ['inflection of tasten'], form_of: [{ word: 'tasten' }], tags: ['form-of'] }] }),
+  line({ pos: 'verb', word: 'tasten', lang_code: 'de', senses: [{ glosses: ['to feel'] }] }),
 ];
 
 function installed(): string {
@@ -55,9 +65,9 @@ function installed(): string {
   writeBuild(path.join(root, 'dict'), buildDictionary(lines, { lang: 'de', normalize: deNormalize, date: '2026-12-02' }), 'de');
   return root;
 }
-const first = async (lemma: string, pos: string) => {
+const first = async (lemma: string, pos: string, forms?: string[]) => {
   const rt = createPackRuntime(germanManifest(), { fetch: diskFetch(installed()), baseUrl: BASE });
-  const g = await rt.gloss(lemma, pos);
+  const g = await rt.gloss(lemma, pos, forms);
   return { gloss: g?.senses[0]?.gloss, pos: g?.senses[0]?.pos, via: g?.via?.lemma };
 };
 
@@ -100,5 +110,12 @@ describe('PackRuntime.gloss leads with the entry the dictionary files the readin
   });
   it('a contraction (no part of speech in the source) leads an adposition card', async () => {
     expect((await first('im', 'ADP')).gloss).toBe('in the');
+  });
+
+  it('what the dictionary says of the lemma is not replaced by another word the page form happens to spell', async () => {
+    // the lemma's own line (a form of a headword that cannot be reached) decides: the page form's headword "to capture" is not shown
+    expect(await first('wieder', 'VERB', ['wieder', 'wiederte'])).toEqual({ gloss: 'again', pos: 'ADV', via: undefined });
+    // with no such line under the lemma, the page form's relation is followed as before
+    expect(await first('tast', 'VERB', ['tast', 'tastete'])).toEqual({ gloss: 'to feel', pos: 'VERB', via: 'tasten' });
   });
 });

@@ -256,7 +256,11 @@ export function createPackRuntime(manifest: PackManifest, deps: PackRuntimeDeps)
           if (!pos || senses.length) return;
           if (forms.some((k) => (found.get(k) ?? []).some((e) => hasOwnSenses(e) && orderClass(pos, e) <= within))) return;
           const related = new Map(forms.map((k) => [k, (found.get(k) ?? []).filter((e) => !hasOwnSenses(e) && posClass(pos, e.pos) <= within)] as const));
-          const candidates = formOfCandidates(forms, related, pos);
+          // The forms come lemma first, then the word as the page spells it. The first of them that the dictionary lists as a form decides, as the
+          // first with senses does in sensesFrom: what the dictionary says of the lemma (Hebrew שוב, verb: a form of שָׁב "to return") is not
+          // replaced by what the inflected word on the page happens to spell (שָׁבָה "she returned" is also the headword of "to capture").
+          const first = forms.find((k) => (related.get(k) ?? []).some((e) => (e.formOf ?? []).some((r) => r.lemma && r.lemma !== k)));
+          const candidates = first ? formOfCandidates([first], related, pos) : [];
           // a relation that names this very spelling (Rauchen, noun: the gerund of rauchen) points at the word of the other class that stands
           // under the same key: that word's meaning is the one shown below, and no other headword (Rauch "smoke") takes its place
           if (!candidates.length || forms.some((k) => (related.get(k) ?? []).some((e) => (e.formOf ?? []).some((r) => r.lemma === k)))) return;

@@ -14,10 +14,35 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | Bundles for whole-language downloads, checked to give back the same bytes | **done** |
 | The raw inputs gathered from the four projects they were in, with checksums | **done** (`sources/`) |
 | How each data set is rebuilt, written down | **done** (`sources/README.md`); three charts re-run, the rest as recorded |
-| Published to Hugging Face | **not done**: needs the owner's account and sign-in |
-| The applications reading from it | **not done**: needs the published address |
+| Published to Hugging Face | **done 2026-12-02**: https://huggingface.co/datasets/GoLearn/language-store (below) |
+| The applications reading from it | **not done**: a REBUILD REQUEST to the release manager |
 
 Nothing live was changed. `public/dict`, `public/lexicon`, the extension build and the Pages site are as they were.
+
+## Published
+
+The owner made the account (`Rookie56R`) and the organisation (`GoLearn`), signed the upload tool in themselves, chose the
+organisation as the Store's owner, and, the release manager's session not being open, chose "You run it now" for the upload.
+
+- Repository: public dataset `GoLearn/language-store`, licence tag cc-by-sa-4.0.
+- **The data's revision: `24b7b982479578277329eb103245a65c08ff2794`** (25 commits of upload, 19,718 files). `catalogue.json` on
+  `main` pins all 14 languages to it. `main` itself is two commits later (`c908165b`: the catalogue and the dataset card), which
+  change no data.
+- The address the applications are to be given:
+  `https://huggingface.co/datasets/GoLearn/language-store/resolve/24b7b982479578277329eb103245a65c08ff2794/`
+
+Read back and checked:
+
+- `scripts/store-remote-verify.mjs`: every one of the 19,718 published files has the size and the content id of the local file
+  (11,979 by SHA-256, 7,739 by git blob id), at the data's revision and again at `main`.
+- `scripts/store-read-check.mts` against the published address: the same answers as from `public/` in all 13 dictionaries
+  (meanings and whole entries) and the Russian chart, by the same request paths.
+- The readers' `?v=<revision>` tag on a shard address is accepted (200, with `Access-Control-Allow-Origin` for an extension's
+  origin), and so is a Cyrillic file name. Checked with the readers and with plain requests; **not** yet from a real browser
+  or the extension's own worker.
+
+Tool: `huggingface_hub` 2.5.0. Its commands are `hf repos create <id> --type dataset --public` and
+`hf upload <id> <folder> . --type dataset` (a large folder is split into commits, and the same command resumes it).
 
 ## What is in the folder
 
@@ -98,10 +123,8 @@ inputs by checksum.
 
 ## What is left, in order
 
-1. **The owner**: a Hugging Face account, and the upload tool signed in on this PC by the owner (no session reads or types the
-   token). The account or organisation name decides the address.
-2. **Publish** the folder to a public dataset repository (a publish: the release manager, on the owner's yes). Then read it back
-   and compare every checksum; then set each language's `revision` in `catalogue.json` to the published commit.
+1. Done: the owner's account and sign-in.
+2. Done: published, read back, every language pinned in the catalogue.
 3. **Point the applications at it**: `dictionaryFallbackUrl` in `packages/golearn-extension/app/config.json`, and GoReview's asset
    base, to the pinned address. One extension build and one web publish. Test in a real browser: a first lookup, an offline
    download, a lookup with the network off.

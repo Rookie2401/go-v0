@@ -1,6 +1,6 @@
 /**
- * The GoReview builds that bundle their own dictionaries (the extension's review/ and the native release) ship every language whose pack
- * declares a dictionary. On 2026-11-13 Hebrew, Bokmål and Nynorsk began to declare theirs while the default list still named six
+ * The GoReview builds that bundle their own dictionaries (the web build and the native release; the extension's review/ too until
+ * 2026-12-02, when it began to read the Language Store instead) ship every language whose pack declares a dictionary. On 2026-11-13 Hebrew, Bokmål and Nynorsk began to declare theirs while the default list still named six
  * languages, so the extension's GoReview fetched dict/he from its own folder and got a 404: this keeps the lists and the packs together.
  */
 import fs from 'node:fs';

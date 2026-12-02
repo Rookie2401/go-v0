@@ -8,7 +8,10 @@
  *          glosses from there, lazily, shard by shard.
  *   vite build -c packages/goreview/app/vite.config.ts --mode extension
  *       -> packages/golearn-extension/dist/review/   the same app as a page of the GoLearn extension (chrome-extension://<id>/review/index.html).
- *          Relative asset paths, the same config.json, dictionaries and fonts as the web build. Served from the extension, GoReview works on the
+ *          Relative asset paths, the same config.json and fonts as the web build. NO dictionaries since 2026-12-02: config.json's assetBaseUrl
+ *          is the Language Store at its pinned revision (packages/language-packs/language-store.json), as in the Chrome Web Store package;
+ *          the word charts (lexicon/) stay in the build. GOREVIEW_DICT=sq,de bundles those languages instead and keeps './'.
+ *          Served from the extension, GoReview works on the
  *          device with no account (src/localBinding.ts reaches the extension's on-device Repository); the extension's popup and setup page link to it.
  *          Run it AFTER `npm run ext:build`: that build empties dist/ (keeping only dist/app/), so dist/review/ has to be rebuilt after it.
  *   vite build -c packages/goreview/app/vite.config.ts --mode review
@@ -32,7 +35,16 @@ import { renameDataManifests } from '../../golearn-extension/manifestNames.ts';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../../..');
 
-const dictLanguages = (): string[] => (process.env.GOREVIEW_DICT ?? 'sq,es,de,hi,th,la,he,nb,nn,ru,fr,ko,ar').split(',').map((s) => s.trim()).filter(Boolean);
+const bundledByDefault = (): string[] => (process.env.GOREVIEW_DICT ?? 'sq,es,de,hi,th,la,he,nb,nn,ru,fr,ko,ar').split(',').map((s) => s.trim()).filter(Boolean);
+
+/**
+ * The dictionaries copied into the build. The extension's GoReview copies NONE unless GOREVIEW_DICT names some (owner, 2026-12-02: the
+ * extension stops carrying its own 1.1 GB copy now that the Language Store is read); the web and review builds keep the default list.
+ */
+const dictLanguages = (extension = false): string[] => (extension && process.env.GOREVIEW_DICT === undefined ? [] : bundledByDefault());
+
+/** The Language Store at its pinned revision (packages/language-packs/language-store.json): where a build with no dictionaries of its own reads them. */
+const languageStoreBase = (): string => (JSON.parse(fs.readFileSync(path.join(repoRoot, 'packages', 'language-packs', 'language-store.json'), 'utf8')) as { base: string }).base;
 
 const fontsSource = path.join(repoRoot, 'packages', 'shared-fonts');
 
@@ -276,16 +288,18 @@ function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
         if (!(u.protocol === 'https:' || (u.protocol === 'http:' && local)) || u.search || u.hash || u.username) throw new Error(`GOREVIEW_SERVICE_URL must be an https URL (http only on localhost): ${override}`);
         config.serviceUrl = u.origin + u.pathname.replace(/\/$/, '');
       }
-      // Hosted editions can share the complete dictionary tree beside /review/;
-      // native/extension builds keep './' and bundle their selected dictionaries.
-      const assetBase = process.env.GOREVIEW_ASSET_BASE;
+      // Where the dictionaries are read from. GOREVIEW_ASSET_BASE names it (hosted editions: a dictionary tree beside /review/, or the
+      // Language Store). Left out, a build that bundles its dictionaries keeps './'; the extension's build, which bundles none, reads the
+      // Language Store at its pinned revision: with './' and no dict/ folder every meaning would be a 404.
+      const languages = dictLanguages(extension);
+      const assetBase = process.env.GOREVIEW_ASSET_BASE || (extension && languages.length === 0 ? languageStoreBase() : undefined);
       if (assetBase) {
         const u = new URL(assetBase, 'https://asset-base.invalid/review/');
         if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash || assetBase.startsWith('//')) throw new Error('GOREVIEW_ASSET_BASE must be a relative path or an https URL without credentials, query or fragment.');
         config.assetBaseUrl = assetBase;
       }
       fs.writeFileSync(path.join(outDir, 'config.json'), JSON.stringify(config, null, 2) + '\n');
-      for (const lang of dictLanguages()) {
+      for (const lang of languages) {
         const from = path.join(repoRoot, 'public', 'dict', lang);
         // the frequency sidecar was counted from the retired library and is quarantined (RIGHTS-AND-PRIVACY-BOUNDARIES §2): never shipped
         if (!fs.existsSync(path.join(from, 'manifest.json'))) throw new Error(`The selected ${lang} dictionary is missing its manifest; refusing an incomplete build.`);

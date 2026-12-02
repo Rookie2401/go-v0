@@ -2,7 +2,8 @@
 /**
  * `vite build -c packages/goreview/app/vite.config.ts --mode extension` writes GoReview as a page of the GoLearn extension, to
  * packages/golearn-extension/dist/review/: relative asset paths (the page is served from chrome-extension://<id>/review/index.html),
- * the dictionary and fonts as for the web build, the extension binding in the script, nothing else of the extension's dist touched.
+ * the fonts as for the web build, no dictionaries (read from the Language Store), the extension binding in the script, nothing else of
+ * the extension's dist touched.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -39,10 +40,18 @@ describe('the extension build of GoReview', () => {
     expect(JSON.parse(read('config.json'))).toMatchObject({ serviceUrl: expect.stringMatching(/^https?:\/\//) });
   });
 
-  it('carries the dictionary the exercises read glosses from, and the fonts beside the stylesheet', () => {
-    expect(fs.existsSync(path.join(out, 'dict', 'sq', 'index-manifest.json'))).toBe(true);
-    expect(fs.existsSync(path.join(out, 'dict', 'sq', 'frequency.json'))).toBe(false); // quarantined sidecar, never shipped
+  it('carries no dictionary of its own: the exercises read glosses from the Language Store at its pinned revision; the fonts are beside the stylesheet', () => {
+    // owner, 2026-12-02: the extension stops carrying its own copy of the dictionaries (1.1 GB) now that the Store is read
+    expect(fs.existsSync(path.join(out, 'dict'))).toBe(false);
+    const pin = JSON.parse(fs.readFileSync(path.join(root, 'packages', 'language-packs', 'language-store.json'), 'utf8')) as { base: string };
+    // never './' here: with no dict/ folder in the build, every meaning would be a 404
+    expect(JSON.parse(read('config.json'))).toMatchObject({ assetBaseUrl: pin.base });
     expect(fs.readdirSync(path.join(out, 'assets', 'fonts')).some((f) => f.endsWith('.woff2'))).toBe(true);
+    // the whole page is small again: one dictionary slipping back in adds tens to hundreds of MiB
+    let bytes = 0;
+    const walk = (d: string): void => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else bytes += fs.statSync(f).size; } };
+    walk(out);
+    expect(bytes).toBeLessThan(150 * 1024 * 1024);
   });
 
   it('is the app with its extension binding: it reaches the on-device Repository through the worker and needs no eval', () => {

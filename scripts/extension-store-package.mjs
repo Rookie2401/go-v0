@@ -10,6 +10,8 @@
 //   1. GoReview inside the extension ships NO dictionaries (about 1 GB). It reads them from the hosted tree
 //      (STORE_ASSET_BASE, served with Access-Control-Allow-Origin: *), as the hosted GoReview and the iPhone build do.
 //      The Hebrew, Greek and Russian form indexes stay in the package (review/lexicon), read from './'.
+//      Since 2026-12-02 the development build does the same by default (packages/goreview/app/vite.config.ts); this script still
+//      names both settings itself and verifies the result, so the package does not depend on that default.
 //   2. translation.local.json (device-only translation credentials, copied only when GOLEARN_LOCAL_TRANSLATION=1) can
 //      never be in it: this script unsets that switch, refuses to run over a folder that holds the file, and the
 //      verification below fails on it.

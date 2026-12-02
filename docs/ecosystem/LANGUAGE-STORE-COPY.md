@@ -15,9 +15,10 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | The raw inputs gathered from the four projects they were in, with checksums | **done** (`sources/`) |
 | How each data set is rebuilt, written down | **done** (`sources/README.md`); three charts re-run, the rest as recorded |
 | Published to Hugging Face | **done 2026-12-02**: https://huggingface.co/datasets/GoLearn/language-store (below) |
-| The applications reading from it | **not done**: a REBUILD REQUEST to the release manager |
+| The applications reading from it | **done 2026-12-02**: GoLearn and the hosted GoReview (see "What is left", 3) |
+| The extension without its own copy of the dictionaries | **done in the source 2026-12-02** (see "What is left", 4); in the shared build at its next rebuild |
 
-Nothing live was changed. `public/dict`, `public/lexicon`, the extension build and the Pages site are as they were.
+`public/dict` and `public/lexicon` are as they were; the Pages site keeps its `dict/` copy for the iPhone app and older installs.
 
 ## Published
 
@@ -125,8 +126,16 @@ inputs by checksum.
 
 1. Done: the owner's account and sign-in.
 2. Done: published, read back, every language pinned in the catalogue.
-3. **Point the applications at it**: `dictionaryFallbackUrl` in `packages/golearn-extension/app/config.json`, and GoReview's asset
-   base, to the pinned address. One extension build and one web publish. Test in a real browser: a first lookup, an offline
-   download, a lookup with the network off.
-4. Then, as separate decisions of the owner's: the extension no longer carrying `review/dict` (1.1 GB); the applications reading
-   bundles; the Pages copy of `dict/` removed.
+3. Done 2026-12-02 (owner: "Switch both now"): the applications read it. `dictionaryFallbackUrl` in
+   `packages/golearn-extension/app/config.json` and the hosted GoReview's asset base are the pinned address (master `ddace80d`,
+   extension build `ddace80d5c0b`, Pages `46f6d53e`). Checked in a browser by the release manager: the hosted GoReview's worker
+   keeps Store dictionary files; French lookups from the Store pass. Not checked: an extension lookup with the network off, a
+   German offline download, a signed-in review card. The iPhone app follows at its next build.
+4. Done in the source 2026-12-02 (owner: "It should stop"): the extension no longer carries `review/dict` (1.1 GB). The
+   `--mode extension` build of GoReview copies no dictionary by default and writes the pinned Store address as its
+   `assetBaseUrl`, as the Chrome Web Store package already did; `GOREVIEW_DICT=sq,de` still bundles named languages. What stays
+   in the extension: the word charts (`lexicon/`, `review/lexicon/`), which the readers need before any lookup, and the
+   Albanian dictionary of the setup page (`app/dict/sq`). What changes for the learner: GoReview inside the extension needs a
+   connection to show a word's meaning (the extension's GoReview page has no offline worker of its own to keep the files), as
+   it already did for everyone who installed the Chrome Web Store package.
+5. Still separate decisions of the owner's: the applications reading bundles; the Pages copy of `dict/` removed.

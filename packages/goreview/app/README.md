@@ -15,7 +15,9 @@ npx vite build -c packages/goreview/app/vite.config.ts --mode extension
                                                          → packages/golearn-extension/dist/review/   (a page of the extension: chrome-extension://<id>/review/index.html,
                                                            opened by the popup's "Practise" button; works with no account. Run it AFTER `npm run ext:build`, which empties dist/)
 npx vite -c packages/goreview/app/vite.config.ts           → dev server on :5198
-GOREVIEW_DICT=sq,de npx vite build …                   → which dictionaries to copy into dist/dict/ (default sq,es,de,hi,th; empty = none)
+GOREVIEW_DICT=sq,de npx vite build …                   → which dictionaries to copy into dist/dict/ (web build: every pack's by default; empty = none)
+                                                         The extension build copies NONE by default since 2026-12-02 and reads them from the Language
+                                                         Store at its pinned revision (packages/language-packs/language-store.json); name languages to bundle them.
 ```
 
 `config.json` next to the page: `{ "serviceUrl", "assetBaseUrl", "speechProxyBase"?, "extensionUrl"? }`. The service address must be https (http only on

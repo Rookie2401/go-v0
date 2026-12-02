@@ -177,7 +177,7 @@ lexicon/<lang>/<set>/     the word chart(s) of the language: manifest.json and i
 bundles/<lang>/           the same files packed into a few large ones, with an index, for a whole-language download
 checksums/<lang>.sha256   the SHA-256 of every file of the language's dict/ and lexicon/
 rights/<lang>.md          the source, licence and attribution of each data set
-sources/<lang>/           the raw inputs the data was built from, and sources/README.md: how each data set is rebuilt
+sources/<lang>/           the raw inputs the data was built from, and sources/README.md: how each data set is rebuilt${fs.existsSync(path.join(out, 'grammar', 'catalogue.json')) ? '\ngrammar/<lang>/           the grammar each analyser holds in code: its own files, and its tables as data where grammar/README.md says so; not read by the applications' : ''}
 \`\`\`
 
 ## Languages

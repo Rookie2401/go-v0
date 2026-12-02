@@ -13,6 +13,7 @@ import type { AnalyzedToken, DictionaryEntry, LanguageAdapter, RawToken, Span } 
 import { createFetchLexiconSource, createFullRecordSource } from '../../../src/dict';
 import type { FullRecord, ShardCacheOptions } from '../../../src/dict';
 import { leadWithGloss } from '../../../src/core/word-analysis';
+import { isCrossReferenceOnly } from '../../../src/core/review-meaning';
 import { runCase, type CaseResult } from './analysis';
 import { builtInAdapter } from './builtins';
 import { validateManifest, type PackManifest } from './manifest';
@@ -168,7 +169,30 @@ export function createPackRuntime(manifest: PackManifest, deps: PackRuntimeDeps)
 
   /** An entry with senses of its own (an inflected form that is also a word keeps them); a form-only entry has none. */
   const hasOwnSenses = (e: DictionaryEntry): boolean => !!(e.senses?.length || e.glosses.length);
-  const byPos = <T extends { pos?: string }>(list: T[], pos: string | undefined): T[] => (pos ? [...list.filter((e) => e.pos === pos), ...list.filter((e) => e.pos !== pos)] : list);
+  /**
+   * The dictionary (Wiktionary) has no auxiliary and no subordinating-conjunction heading, files most determiners as pronouns, and gives a contraction
+   * (al, du, im) no part of speech at all. A reading of one of those classes belongs to the dictionary's entry of the class it files such words under:
+   * that entry leads, before an unrelated word that is written the same (German wollen "to want" before wollen "woolen"; Spanish si "if" before
+   * SI "Sinaloa"). 0 = the reading's own part of speech, 1 = the class the dictionary files it under, 2 = another word class.
+   */
+  const NEAR_POS: Readonly<Record<string, readonly (string | undefined)[]>> = {
+    // an auxiliary is filed as a verb, or (Thai คง "probably", เคย "ever") as an adverb
+    AUX: ['VERB', 'ADV'], SCONJ: ['CONJ'], CONJ: ['SCONJ'], DET: ['PRON', 'NUM', undefined], PRON: ['DET'], ADP: [undefined],
+    // a particle is filed as an adverb (Hebrew אַל "not", German denn). Not as a pronoun or an adposition too: measured, that puts Albanian të
+    // "you" before the particle's own line and Hebrew אֶל "to" before אַל "not"
+    PART: ['ADV'],
+  };
+  const posClass = (pos: string | undefined, entryPos: string | undefined): 0 | 1 | 2 => (entryPos === pos ? 0 : pos && NEAR_POS[pos]?.includes(entryPos) ? 1 : 2);
+  /** An entry all of whose senses only point at another entry ("alternative form of mang ein"), or describe a root, says nothing of this word itself. */
+  const pointsOnly = (e: { senses?: readonly { gloss: string }[]; glosses?: readonly string[] }): boolean => {
+    const lines = e.senses?.length ? e.senses.map((s) => s.gloss) : e.glosses ?? [];
+    // a root's entry (Hebrew קדם "Forming words relating to ...") has no part of speech either, and describes no word
+    return lines.length > 0 && lines.every((g) => isCrossReferenceOnly(g) || /^forming words /i.test(g.trim()));
+  };
+  /** The order class of an entry for a reading: a filed-under entry (1) that only points elsewhere does not lead a word with a meaning of its own. */
+  type Ordered = { pos?: string; senses?: readonly { gloss: string }[]; glosses?: readonly string[] };
+  const orderClass = (pos: string | undefined, e: Ordered): 0 | 1 | 2 => { const c = posClass(pos, e.pos); return c === 1 && pointsOnly(e) ? 2 : c; };
+  const byPos = <T extends Ordered>(list: T[], pos: string | undefined): T[] => (pos ? [0, 1, 2].flatMap((n) => list.filter((e) => orderClass(pos, e) === n)) : list);
 
   /** The senses (and best frequency rank) of the first of `keys` whose entries have any. */
   const sensesFrom = (keys: readonly string[], found: Map<string, DictionaryEntry[]>, pos: string | undefined, lemma?: string): { senses: GlossSense[]; rank?: number } => {
@@ -219,8 +243,33 @@ export function createPackRuntime(manifest: PackManifest, deps: PackRuntimeDeps)
         // `given`: the dictionary forms a caller that holds the analyser already worked out (the extension worker has no German, Hindi, Thai or Spanish analyser of its own)
         const forms = formsFor(lemma, given);
         const found = await src.lookup(forms);
-        let { senses, rank } = sensesFrom(forms, found, pos, lemma);
+        let senses: GlossSense[] = [];
+        let rank: number | undefined;
         let via: FormOfVia | undefined;
+        // The spelling is a word of its own only in ANOTHER word class, and in the reading's class the dictionary lists it as a form of a headword
+        // (German alle, determiner: a form of all, beside the adjective alle "finished"; lieber, adverb: a form of gern, beside the noun Lieber):
+        // the reading is that headword's, so its meaning is shown, not the other word's.
+        // The same holds one step closer: the dictionary has the spelling as a form in the reading's OWN part of speech and as a word only in the class
+        // it files such readings under (Spanish los, determiner: a form of el "the", beside the pronoun los): the determiner is the form of el.
+        // `within` = how far from the reading's part of speech an entry may stand (0 = the same, 1 = the class it is filed under).
+        const followRelation = async (within: 0 | 1): Promise<void> => {
+          if (!pos || senses.length) return;
+          if (forms.some((k) => (found.get(k) ?? []).some((e) => hasOwnSenses(e) && orderClass(pos, e) <= within))) return;
+          const related = new Map(forms.map((k) => [k, (found.get(k) ?? []).filter((e) => !hasOwnSenses(e) && posClass(pos, e.pos) <= within)] as const));
+          const candidates = formOfCandidates(forms, related, pos);
+          // a relation that names this very spelling (Rauchen, noun: the gerund of rauchen) points at the word of the other class that stands
+          // under the same key: that word's meaning is the one shown below, and no other headword (Rauch "smoke") takes its place
+          if (!candidates.length || forms.some((k) => (related.get(k) ?? []).some((e) => (e.formOf ?? []).some((r) => r.lemma === k)))) return;
+          const headwords = await src.lookup(candidates.map((c) => c.lemma));
+          for (const c of candidates) {
+            const hit = sensesFrom([c.lemma], headwords, pos, c.lemma);
+            // the headword may be of another word class (a gerund names its verb): the relation, not the class, makes it this word's
+            if (hit.senses.length) { senses = hit.senses; rank = hit.rank; via = c; return; }
+          }
+        };
+        await followRelation(0);
+        await followRelation(1);
+        if (!senses.length) ({ senses, rank } = sensesFrom(forms, found, pos, lemma));
         if (!senses.length) {
           // the forms hit only inflected-form entries (or nothing): follow the form-of relation one hop to the headword
           const candidates = formOfCandidates(forms, found, pos);

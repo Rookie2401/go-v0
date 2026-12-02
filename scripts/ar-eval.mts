@@ -267,13 +267,14 @@ export async function installIndex(kind: 'core' | 'full' | 'mini'): Promise<stri
     installArabicIndex(mini);
     return `mini fixture index test/adapters/arabic-mini-index.json (${Object.keys(mini.forms).length.toLocaleString('en')} form keys, ${Object.keys(mini.lemmas).length} lemmas): a test fixture, not the product index`;
   }
-  if (exists('src/adapters/arabic/generated/core.ts')) {
+  // TRIAL (2026-12-01): AR_EVAL_CORE=none leaves the compiled core out; AR_EVAL_BASE names the chart folder. Unset, nothing changes.
+  if (exists('src/adapters/arabic/generated/core.ts') && process.env.AR_EVAL_CORE !== 'none') {
     const core = (await importArabic('generated/core')).AR_CORE as ArabicFormIndex | undefined;
     if (core) { installArabicIndex(core); note = `ar-core (${Object.keys(core.forms).length.toLocaleString('en')} form keys, ${Object.keys(core.lemmas).length.toLocaleString('en')} lemmas)`; }
   }
   if (!note) note = 'no core installed';
   if (kind === 'full') {
-    const base = 'public/lexicon/ar/standard';
+    const base = process.env.AR_EVAL_BASE ?? 'public/lexicon/ar/standard';
     const man = path.resolve(base, 'manifest.json');
     if (!fs.existsSync(man)) throw new Error(`--index full needs ${base}/manifest.json (npm run ar:build-index)`);
     const manifest = JSON.parse(fs.readFileSync(man, 'utf8')) as { built: string; shards: Record<string, { file: string }> };

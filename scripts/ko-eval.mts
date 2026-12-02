@@ -24,7 +24,7 @@ import { performance } from 'node:perf_hooks';
 import type { AnalysisCandidate, LanguageAdapter } from '../src/core';
 import { KO_CORE } from '../src/adapters/korean/generated/core';
 import {
-  installKoreanLexicon, installedKoreanLexicons, koBareLemma, koSharedPos, lookupKoreanStem,
+  installKoreanLexicon, installedKoreanLexicons, koBareLemma, uninstallKoreanLexicon, koSharedPos, lookupKoreanStem,
 } from '../src/adapters/korean/index-store';
 import { createKoreanShardLoader, koLexiconKeysOf } from '../src/adapters/korean/shards';
 import { koAnalyzeToken } from '../src/adapters/korean/analyze';
@@ -344,16 +344,21 @@ async function main(): Promise<void> {
   sentences.forEach((s, si) => { for (const r of s.rows) { golds.push(deriveGold(r, s.text, trainForms)); sentOf.push(si); } });
 
   // lexicon
-  installKoreanLexicon(KO_CORE);
+  // TRIAL (2026-12-01): KO_EVAL_CORE=none leaves the compiled core uninstalled (also after the adapter's import installs it), and
+  // KO_EVAL_LEXICON=<folder holding manifest.json> reads the shards from that folder, so a rebuilt lexicon can be measured with the same
+  // analyser. Unset, nothing changes.
+  const NO_CORE = process.env.KO_EVAL_CORE === 'none';
+  const LEX_DIR = process.env.KO_EVAL_LEXICON;
+  if (!NO_CORE) installKoreanLexicon(KO_CORE);
   let loadedShards = 0;
   let manifestShards = 0;
   const tLoad0 = performance.now();
   if (!opts.coreOnly) {
     const src = {
-      async fetchJson(p: string) { return JSON.parse(fs.readFileSync(`public/${p}`, 'utf8')); },
-      async fetchBytes(p: string) { return new Uint8Array(fs.readFileSync(`public/${decodeURIComponent(p)}`)); },
+      async fetchJson(p: string) { return JSON.parse(fs.readFileSync(LEX_DIR ? p : `public/${p}`, 'utf8')); },
+      async fetchBytes(p: string) { return new Uint8Array(fs.readFileSync(LEX_DIR ? decodeURIComponent(p) : `public/${decodeURIComponent(p)}`)); },
     };
-    const loader = await createKoreanShardLoader(src, { base: 'lexicon/ko/standard', maxLoaded: 200 });
+    const loader = await createKoreanShardLoader(src, { base: LEX_DIR ?? 'lexicon/ko/standard', maxLoaded: 200 });
     const keys = new Set<string>();
     for (const g of golds) {
       for (const k of koLexiconKeysOf(g.form)) keys.add(k);
@@ -402,6 +407,7 @@ async function main(): Promise<void> {
     adapterPlaceholder = /PLACEHOLDER/u.test(fs.readFileSync(adapterPath, 'utf8').split('\n')[0]);
     const mod = await import('../src/adapters/ko');
     const adapter: LanguageAdapter = mod.koAdapter;
+    if (NO_CORE) uninstallKoreanLexicon('ko-core');
     adapterNote = `adapter ${adapter.lang}@${adapter.version}${adapterPlaceholder ? ' (PLACEHOLDER)' : ''}`;
     let gi = 0;
     for (let si = 0; si < sentences.length; si++) {

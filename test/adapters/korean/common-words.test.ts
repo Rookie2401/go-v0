@@ -28,6 +28,7 @@ import { installKoreanLexicon, koBareLemma, lookupKoreanStem, type KoLexicon } f
 import { koAnalyzeToken, koClearAnalysisCache } from '../../../src/adapters/korean/analyze';
 import { PARTICLES, koAllomorphAgrees } from '../../../src/adapters/korean/particles';
 import { decompose, FINALS, isHangulSyllable } from '../../../src/adapters/korean/hangul';
+import { breathe } from '../../../scripts/breathe.mts';
 
 type One = { lemma: string; pos: string; means: string | string[]; undecided?: boolean };
 type Want = One | { anyOf: One[] };
@@ -166,10 +167,11 @@ const predicateBareOk = (form: string, c: AnalysisCandidate | undefined): boolea
 
 export interface CheckResult { id: string; kind: 'entry' | 'block' | 'frame' | 'frameSkip' | 'T'; w: string; where: string; want: string; got: string; second: string; context?: string; ok: boolean; und?: boolean }
 
-function runAll(state: 'core' | 'shards'): CheckResult[] {
+async function runAll(state: 'core' | 'shards'): Promise<CheckResult[]> {
   const out: CheckResult[] = [];
   const push = (r: Omit<CheckResult, 'id'> & { idBase: string }) => { const { idBase, ...rest } = r; out.push({ id: `${idBase}@${state}`, ...rest }); };
   for (const e of TABLE.twoSided ?? []) {
+    await breathe();
     const cs = koAnalyzeToken(e.w);
     const sides = new Set(cs.filter(creditable).map((c) => sideOf(c, e) ?? `other:${c.lemma}/${c.pos}`));
     // undecided only when two sides each have a counted word (e.bare, derived from the lexicon counts when the table is built);
@@ -189,6 +191,7 @@ function runAll(state: 'core' | 'shards'): CheckResult[] {
   if (process.env.KO_SWEEP_ONLY === 'T') return out;
   for (const e of TABLE.entries) {
     if (state === 'core' && e.shardsOnly) continue;
+    await breathe();
     const cs = koAnalyzeToken(e.w);
     push({ idBase: `${e.w}|bare`, kind: 'entry', w: e.w, where: 'bare', want: showWant(e.bare), got: showGot(cs[0]), second: showGot(cs[1]), ok: matches(cs[0], e.bare), und: undecidedFor(cs[0], cs, e.bare) });
     e.s.forEach((s, k) => {
@@ -203,6 +206,7 @@ function runAll(state: 'core' | 'shards'): CheckResult[] {
     push({ idBase: `${b.blk}|${b.t}|${c.at}`, kind: 'block', w: c.at, where: `${b.blk}: ${b.t} @${c.at}`, want: showWant(c.want), got: showGot(r.top), second: showGot(r.second), context: r.top?.notes?.context ? String(r.top.notes.context) : undefined, ok: matches(r.top, c.want), und: undecidedFor(r.top, r.all, c.want) });
   });
   for (const [noun, cls, n] of TABLE.frameNouns) {
+    await breathe();
     const classes = cls.split('+');
     // a noun the compiled core does not hold is unconfirmed with the core alone: it is checked with the shards only
     if (state === 'core' && !isHeadword(noun)) { push({ idBase: `F|${noun}|core-skip`, kind: 'frameSkip', w: noun, where: `${noun} is not in the compiled core`, want: '', got: '', second: '', ok: true }); continue; }
@@ -250,14 +254,14 @@ describe('the common-word sweep', () => {
     }
   });
 
-  it('with the compiled core alone', () => {
+  it('with the compiled core alone', async () => {
     koClearAnalysisCache();
-    verdict('core', runAll('core'));
+    verdict('core', await runAll('core'));
   }, 900_000);
 
-  it.skipIf(!HAVE_SHARDS)('with the core and every shard', () => {
+  it.skipIf(!HAVE_SHARDS)('with the core and every shard', async () => {
     for (const f of fs.readdirSync(SHARDS)) if (f.endsWith('.json.gz')) installKoreanLexicon(JSON.parse(gunzipSync(fs.readFileSync(path.join(SHARDS, f))).toString('utf8')) as KoLexicon);
     koClearAnalysisCache();
-    verdict('shards', runAll('shards'));
+    verdict('shards', await runAll('shards'));
   }, 900_000);
 });

@@ -24,6 +24,7 @@ import {
   type CorpusDocument, type DocumentReport, type ImportReport, type ValidationCode, type ValidationIssue,
 } from '../src/ingest';
 import { loadFiles, validateAndPrint } from './corpus-cli.mts';
+import { breathe } from './breathe.mts';
 
 // ───────────────────────────── recorder ─────────────────────────────
 
@@ -701,6 +702,7 @@ export async function runProof(opts: { dir?: string; only?: string[]; cli?: bool
   const cases: ProofResult['cases'] = [];
   for (const k of CASES) {
     if (opts.only && !opts.only.includes(k.id)) continue;
+    await breathe();
     const before = rec.rows.length;
     try { await k.run(ctx, rec); }
     catch (e) { rec.that(k.id, 'the case ran to the end', 'no exception', `exception: ${e instanceof Error ? e.stack ?? e.message : String(e)}`, false); }

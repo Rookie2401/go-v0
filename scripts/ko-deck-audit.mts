@@ -32,6 +32,7 @@ import { wordsOfText } from '../packages/golearn-extension/src/active/scan';
 import { createFactsProvider } from '../packages/goreview/src';
 import { createPackRuntime, koreanManifest } from '../packages/language-packs/src';
 import { deriveGold, parseConllu, type GoldSentence } from './ko-eval.mts';
+import { breathe } from './breathe.mts';
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -235,6 +236,7 @@ export async function runAudit(sentences: AuditSentence[], opts: { trainForms?: 
   const bump = (m: Map<string, number>, k: string): void => { m.set(k, (m.get(k) ?? 0) + 1); };
 
   for (const s of sentences) {
+    await breathe();
     const text = s.text.normalize('NFC');
     const toks = koAdapter.tokenize(text);
     const words = toks.filter((t) => t.isWord && /\p{L}/u.test(t.surface));

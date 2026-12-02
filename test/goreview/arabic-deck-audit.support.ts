@@ -30,6 +30,7 @@ import { evidenceFor, ratingFor, registry } from '../../packages/goreview/src';
 import { acceptedMeanings } from '../../packages/goreview/src/exercises/shared';
 import { createPackRuntime } from '../../packages/language-packs/src/runtime';
 import { packFor } from '../../packages/language-packs/src';
+import { breathe } from '../../scripts/breathe.mts';
 
 export const NOW = '2026-11-25T12:00:00.000Z';
 const ENROLMENT = 'ar-audit-enrolment';
@@ -135,6 +136,7 @@ export async function runDeckAudit(texts: AuditText[], opts: RunOptions = {}): P
   let rawReadings = 0;
   let keptReadings = 0;
   for (const t of texts) {
+    await breathe();
     const found = wordsOfText(t.text, arAdapter, 'ar');
     if (t.gold && found.length !== t.gold.length) throw new Error(`${t.id}: ${found.length} words, ${t.gold.length} gold tokens`);
     found.forEach((w, i) => {
@@ -148,7 +150,7 @@ export async function runDeckAudit(texts: AuditText[], opts: RunOptions = {}): P
     for (const a of arAdapter.analyze(toks)) if (a.token.isWord) ctxTop.set(arKey(a.token.surface), a.candidates[0]);
   }
   const ids = [...new Set(words.flatMap((w) => w.ids))];
-  for (const id of ids) if (id.startsWith('lemma:ar:')) { const h = parseLemmaId(id).head; headTop.set(id, arAdapter.analyze(arAdapter.tokenize(h)).find((a) => a.token.isWord)?.candidates[0]); }
+  for (const id of ids) if (id.startsWith('lemma:ar:')) { await breathe(); const h = parseLemmaId(id).head; headTop.set(id, arAdapter.analyze(arAdapter.tokenize(h)).find((a) => a.token.isWord)?.candidates[0]); }
   const behind = (id: string): Behind[] => words.filter((w) => w.ids.includes(id)).map((w) => ({ sentence: w.sentence, surface: w.surface, ...(w.gold ? { gold: w.gold } : {}) }));
 
   // 2. the Repository's side
@@ -190,6 +192,7 @@ export async function runDeckAudit(texts: AuditText[], opts: RunOptions = {}): P
   const cards: Card[] = [];
   const acceptedOf = new Map<string, string[]>();
   for (const o of admitted) {
+    await breathe();
     const kind = o.unitId.startsWith('lemma:ar:') ? 'lemma' : 'form';
     const { head, pos } = kind === 'lemma' ? parseLemmaId(o.unitId) : { head: o.unitId.slice('form:ar:'.length), pos: undefined };
     const facts = await provider.factsFor(o.unitId, 'ar');

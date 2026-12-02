@@ -44,6 +44,7 @@ import type { ShardSource } from '../../src/adapters/shared/shards';
 import type { LanguageAdapter } from '../../src/core';
 import { isCrossReferenceOnly } from '../../src/core/review-meaning';
 import { applyReviewGate } from '../../src/core/review-gate';
+import { breathe } from '../../scripts/breathe.mts';
 
 export const ROOT = path.resolve(__dirname, '../..');
 export const PUBLIC = path.join(ROOT, 'public');
@@ -171,6 +172,7 @@ export async function runDeckAudit(lang: string, sentences: string[], opts: Audi
   const seen = new Map<string, { surfaces: Set<string>; sentence: string; n: number }>();
   let words = 0; let unknownWords = 0; let strictHeld = 0;
   for (const text of texts) {
+    await breathe();
     const heldStarts = new Set<number>();
     if (opts.strictReadings) {
       const tokens = adapter.tokenize(text);
@@ -227,6 +229,7 @@ export async function runDeckAudit(lang: string, sentences: string[], opts: Audi
   const recoveredIds = new Set(recovered.candidates.map((c) => c.unitId));
   const provider = facts(lang, api)!;
   for (const id of unitIds) {
+    await breathe();
     if (recoveredIds.has(id)) continue;
     const f = await provider.factsFor(id, lang, varietyId).catch(() => undefined);
     if (!f) hold(id, 'no-facts', 'the pack has no facts for this unit');
@@ -239,6 +242,7 @@ export async function runDeckAudit(lang: string, sentences: string[], opts: Audi
   const builder = resolveBuilder(registry, 'written-recognition')!;
   const cards: AuditCard[] = [];
   for (const o of outcomes) {
+    await breathe();
     const id = o.unitId;
     if (!o.proposed || !['test-now', 'test-later', 'low-priority'].includes(o.decision)) { hold(id, 'intake', `${o.decision}: ${o.reasons[0] ?? ''}`); continue; }
     const u = unitOf(id, lang);

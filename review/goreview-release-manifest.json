@@ -5,11 +5,11 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "ddace80d5c0bcfbb711e29d4015ca799af8dc33b",
-    "tree": "3f2302c4c9993b561a855b54995755c841b1a49b",
+    "commit": "d81c791d23ee2c3e07473eac70f376cd47556734",
+    "tree": "a830bd444b8ace3527d9d5ed30e244b9f9663cd4",
     "dirty": false
   },
-  "sourceManifestSha256": "14846611d393eafeb2fe1a90fb1a5f3d788bf3dca377f6c60c3a04589a3fab92",
+  "sourceManifestSha256": "1657890a0513110a1e82a10875b6c79dbb232ea7452252e5fe3508a2eb722374",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -377,7 +377,7 @@
     },
     {
       "path": "packages/goreview/app/README.md",
-      "sha256": "948c9a84d4f0d584220811489634bc7bec1bbbdabd09126262a84bc67d803518"
+      "sha256": "44aeaaf61ed442d808a453558ad4d99819f62e234d40d322ba49636c95cdb50e"
     },
     {
       "path": "packages/goreview/app/accountClient.ts",
@@ -809,7 +809,7 @@
     },
     {
       "path": "packages/goreview/app/vite.config.ts",
-      "sha256": "c4ea2a08a069c443259ed25a339a46c37ab413b2dacfb6fdcd050e199b13a861"
+      "sha256": "429853c586fb4d9fd695168458eb05f7c7607a328b7387a1203f79957f6bbc53"
     },
     {
       "path": "packages/goreview/app/workspace.ts",

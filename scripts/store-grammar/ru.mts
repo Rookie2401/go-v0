@@ -105,7 +105,7 @@ const provider: GrammarProvider = {
     return out;
   },
   notes: [
-    'The Russian analyser has no paradigm(): the dictionary\'s inflection table is the paradigm. The rows therefore carry the compiled core\'s forms as `listed` forms (with the features tags.ts reads from the source\'s labels, and the raw labels as sourceLabels); no cell is generated, so the runner\'s form-by-form check only tests each lemma\'s own headword. Every row shows paradigm: null.',
+    'The Russian analyser has no paradigm(): the dictionary\'s inflection table is the paradigm. The rows therefore carry the compiled core\'s forms as `listed` forms (with the features tags.ts reads from the source\'s labels, and the raw labels as sourceLabels); no cell is generated, so the runner\'s form-by-form check tests each lemma\'s headword and its listed forms. Every row shows paradigm: null.',
     'Only the compiled core (1536 lemmas: the closed classes and the commonest words) is exported here. The full Wiktionary form index (public/lexicon/ru/standard, 467 shards) is already in the Language Store and is not exported again.',
     'The analyser reads that index through a loader the script does not prepare; without it a word outside the core gets a guessed ending reading or none, so a check against the analyser in a plain node run is reliable for core words only.',
     'Row lemma is the headword with its stress mark removed (ruKey); the headword with its stress is in cls.head. cls.lemmaId is the index\'s id (за́мок and замо́к differ only by a suffix: замок|NOUN, замок|NOUN|2).',

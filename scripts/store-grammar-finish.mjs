@@ -145,6 +145,12 @@ corrected to make a figure better.
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 ${langs.map((l) => { const e = catalogue.languages[l]; const d = e.data; return `| \`${l}\` | ${e.name} | ${n(e.source.files)} | ${n(Math.round(e.source.bytes / 1024))} | ${d ? `${n(d.rows)} | ${n(d.generatedForms)} | ${n(d.closedClassForms)} | ${n(d.formsChecked)} | ${d.agreePercent === null ? 'none' : `${d.agreePercent} %`} | ${n(d.mismatches)}` : 'not yet | | | | |'} |`; }).join('\n')}
 
+Three figures are low for reasons that are not errors in a table. Arabic is checked with the analyser's compiled core alone, without
+the word chart under \`lexicon/ar\`: most of its \`unknown\` results are headwords of lists whose words live in that chart. An Aramaic
+headword that the corpus never spells in its dictionary form is \`unknown\` to an analyser that holds attested forms only. A Thai
+headword of several words is read as its parts (\`phrase-miss\`). The same limit holds for Greek, Hebrew, Korean and Russian words
+outside their compiled core. Each language's \`inventory.json\` says under \`notes\` what its rows do and do not capture.
+
 A file an analyser's folder holds that is not copied is named, with the reason, under \`leftOut\` in that language's \`source/SOURCE.json\`.
 
 The data is machine-written from hand-written and machine-built tables and, unless a language's own notes say otherwise, has not

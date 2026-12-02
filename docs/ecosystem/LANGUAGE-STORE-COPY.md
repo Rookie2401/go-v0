@@ -18,6 +18,8 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | The applications reading from it | **done 2026-12-02**: GoLearn and the hosted GoReview (see "What is left", 3) |
 | The extension without its own copy of the dictionaries | **done 2026-12-02** (see "What is left", 4): on master, and in the shared build `d81c791d23ee` |
 | The grammar each analyser holds in code, copied beside the dictionaries | **done 2026-12-02**: `grammar/`, two revisions (see "The grammar copy") |
+| The Scripture parsings and Scripture dictionaries, in the form Biblia reads | **done 2026-12-02**: `scripture/`, revision `51d635c9…` (see "The Scripture copy") |
+| A dictionary for every language | Greek and Aramaic have none under `dict/`: see "The Scripture copy", last part |
 
 `public/dict` and `public/lexicon` are as they were; the Pages site keeps its `dict/` copy for the iPhone app and older installs.
 
@@ -84,6 +86,49 @@ revision. Both were uploaded by the release manager (`grammar/**` and the card o
   `scripts/store-grammar/sources.mts`. Open for the owner: the licence of those tables, and the rows that pair a lemma from a
   share-alike source (Wiktionary, Lewis & Short, MorphGNT) with forms made by the project's rules.
 - Not done: no native speaker has reviewed any of it.
+
+## The Scripture copy (2026-12-02)
+
+The owner, 2026-12-02: "Don't worry about the grammar tables right now. Complete the dictionaries. Keep the scripture parsings in
+the hugging face. Keep it accessible for future work with biblia and keep it connected to aramaic, (with greek and hebrew given
+the same treatment)". Uploaded by the release manager (`scripture/**` and the card only) as revision
+`51d635c90349e8bcc4996c2c292bdce326b7ea9e`; four files of it were read back from that address and compared with the local copy.
+
+`scripture/` (409 files, 59.1 MB), written by `scripts/store-scripture.mts`:
+
+| Part | What |
+| --- | --- |
+| `he/`, `el/`, `canon.json` | The Hebrew Bible with its Aramaic chapters (39 books, 23,206 verses, 305,452 words, 4,821 of them Aramaic) and the Greek New Testament (27 books, 7,953 verses, 137,554 words), word by word, each word with its lemma and parsing. Copied unchanged from the Biblia build (`Rookie2401/biblia`, commit `5964b08c`) and laid out as the reader addresses its data (`data/he/<Book>.json`, `data/el/<Book>.json`), so a reader can be pointed at the folder in place of its own `data/`. |
+| `lex/` | The Scripture dictionaries: 9,195 Hebrew and Aramaic entries (Brown-Driver-Briggs, Strong, the Open Scriptures index), 5,461 Greek entries (Abbott-Smith, Dodson, Strong). |
+| `conc/`, `ctx/` | Where each lemma occurs; the Berean Standard Bible's rendering of each word in its place (public domain). |
+| `arc/words.json` | The 4,828 Aramaic words the Go V0 analyser holds (`src/adapters/aramaic/seed.ts`), each with its place in `he/<Book>.json` and its dictionary key. This is the file the grammar copy left out; the owner's words above settled it. |
+| `links.json` | The joins, measured. |
+
+- How the parts are joined. A Hebrew or Aramaic word carries an Open Scriptures lemma chain; its last part (a Strong number, with
+  a letter where one number is two words) is the key of the entry in `lex/he-*`. A Greek word carries its MorphGNT lemma, the
+  key in `lex/gr-*`. The Go V0 word charts `lexicon/he/biblical-index.json` and `lexicon/el/koine-index.json` use the same keys.
+- Measured: of the Hebrew Bible's words, 299,344 have a dictionary entry, 5,965 are a prefix with a pronoun (no entry by
+  design), 143 have no reading in the Biblia build, none carries a key the dictionary lacks. Every Greek word has its entry.
+  All 4,828 words of the Aramaic list are placed; 7 of them stand where `he/` has no reading, so the list supplies it. One
+  Aramaic key has no dictionary entry (`4077`, "Mede"); it is named, not patched.
+- Nothing was corrected and no source file was changed. The script refuses to run when Biblia's scripts or data, or go-v0's
+  Aramaic adapter, differ from their commits, and it ends by reading the folder back.
+- Rights. Each data set keeps its own licence, read at its source on the day and quoted in `scripture/RIGHTS.md`: MAM text
+  (CC BY-SA, via Sefaria), Open Scriptures readings (CC BY 4.0), SBLGNT (CC BY 4.0), MorphGNT (CC BY-SA 3.0), the dictionaries
+  (public domain texts; Open Scriptures' transcription CC BY 4.0), the Berean renderings (public domain since 30 April 2023).
+  The project's own 181 Hebrew and 94 Greek short glosses are published for reading and checking, under no licence, as in
+  `grammar/`. The hold on the SBLGNT in the Ecclesia texts repository is a separate matter and stands.
+- `dict/` and `lexicon/` did not change: the address the applications read (`24b7b982…`) is still right. No application reads
+  `scripture/` yet; pointing Biblia at it is a later change of its own.
+- **A dictionary for every language.** With `scripture/lex`, Biblical Hebrew, Aramaic and Koine Greek have full dictionary
+  entries in the Store. Under `dict/` (the Wiktionary dictionaries of the applications) 13 of the Store's 14 languages have
+  one; Greek has short meanings in its word charts only (33,174 Modern, 27,227 Ancient, 5,461 Koine lemmas). A Modern Greek
+  `dict/el` was built with the standard pipeline into a scratch folder to see that it can be done: 84,824 entries, 32,658 full
+  records, 916 files, 35.6 MB, and the Store builder gives the Greek word charts back byte for byte beside it. It is not in the
+  Store: adding it changes `dict/`, the catalogue and the card, and is the owner's decision. Ancient Greek cannot be built that
+  way today (the dictionary builder does not accept `grc`).
+- Fix that waits for the next rebuild of the Store's Greek files (branch `feat/store-dict-el`): `rights/el.md` says the Koine
+  index has the same source as the Wiktionary charts; it is MorphGNT over the SBLGNT.
 
 ## What is in the folder
 
@@ -180,5 +225,5 @@ inputs by checksum.
    connection to show a word's meaning (the extension's GoReview page has no offline worker of its own to keep the files), as
    it already did for everyone who installed the Chrome Web Store package.
 5. Still separate decisions of the owner's: the applications reading bundles; the Pages copy of `dict/` removed; the licence
-   of the project's own grammar tables; whether the Aramaic running text goes to the Store; the applications reading grammar
-   as data (Phase 2).
+   of the project's own grammar tables; the applications reading grammar as data (Phase 2); a Modern Greek dictionary under
+   `dict/` (built in scratch, see "The Scripture copy"); Biblia reading `scripture/` from the Store.

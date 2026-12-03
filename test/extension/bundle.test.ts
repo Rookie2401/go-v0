@@ -56,7 +56,10 @@ describe.skipIf(!have)('the built extension', () => {
     // writes the review gate's notes, src/core/review-gate.ts). Measured 604,503 bytes = 590.3 KB.
     // 2026-11-27, Korean on master 7a8ced80: measured 605,765 bytes = 591.6 KB (599,025 on that master, built the same day).
     // 2026-11-27, Arabic on top of Korean (merge of 63205859): 592 -> 609 KB. Measured 623,025 bytes = 608.4 KB on the ko + ar tree, +17,260 over Korean's own 605,765: the Arabic text views (arabic/text.ts), language/arabic.ts and the Arabic branches of language/resolve.ts and active/pageLanguages.ts.
-    expect(sizes.get('content.js')!, 'content.js').toBeLessThanOrEqual(609 * KB);
+    // 2026-12-02, the word charts by message: 609 -> 610 KB. The content script now asks the worker for each chart file and turns the base64 answer back into
+    // bytes (lexicon/prepare.ts remoteShardSource, lexicon/wire.ts, the bridge's lexiconFile); it keeps the URL reader for harness pages. Measured 624,289 bytes
+    // = 609.7 KB (623,733 on master 29970036d, which was already 117 bytes over the old ceiling: the gate had read an older build).
+    expect(sizes.get('content.js')!, 'content.js').toBeLessThanOrEqual(610 * KB);
     // Hindi reading must resolve in the offline Repository too. Its real analyser adds
     // about 460 KB to the former Albanian-only worker; classic workers cannot import
     // the page's analyser chunk. Keep an explicit ceiling rather than dropping analysis.
@@ -88,7 +91,10 @@ describe.skipIf(!have)('the built extension', () => {
     // 2026-11-27, Korean on master 7a8ced80: measured 1,349,016 bytes = 1,317.4 KB (1,299,239 on that master): the Korean manifest, grammar explanations and orientation.
     // 2026-11-27, Arabic on top of Korean (merge of 63205859): 1318 -> 1348 KB. Measured 1,380,329 bytes = 1,347.9 KB on the ko + ar tree, +31,313 over Korean's own 1,349,016: the Arabic pack's manifest, grammar explanations, validation cases, orientation and voice registry; no Arabic analyser or lexicon is in it.
     // 2026-11-28, one manifest.json in the store package (ff0bef60): 1348 -> 1349 KB. Measured 1,380,616 bytes, +287 for the data-index name helper the shard fetch uses.
-    expect(sizes.get('background.js')!, 'background.js').toBeLessThanOrEqual(1349 * KB);
+    // 2026-12-02, the word charts read by the worker: 1349 -> 1357 KB. background/lexicon.ts (locating a set in the Language Store, keeping its files, serving them
+    // offline) and the store's entry/removeFiles add 4,458 bytes: measured 1,388,771 bytes = 1,356.2 KB. Master 29970036d already measured 1,384,313, 2,937 over the
+    // old ceiling (unnoticed: this test reads a local build, and the gate had read an older one).
+    expect(sizes.get('background.js')!, 'background.js').toBeLessThanOrEqual(1357 * KB);
     // 2026-10-21: 650 -> 760 KB; the GoTell redesign (aec73a36) and the GoListen playback refactor (9aae9cb0) brought app.js to 723 KB
     // (measured with the Biblia card of the reader screen, 0.8 KB, reverted). A ceiling again, not a target.
     // 2026-11-08: 760 -> 800 KB; master's build already measured 779 KB.
@@ -111,7 +117,9 @@ describe.skipIf(!have)('the built extension', () => {
     // After merging master 4a381610 (app.js 932,398 bytes there): Korean's 52.6 KB on top gives about 985,000 bytes; ceiling 965 KB until the final build is measured.
     // 2026-11-27, Korean on master 7a8ced80: measured 988,236 bytes = 965.1 KB (933,350 on that master).
     // 2026-11-27, Arabic on top of Korean (merge of 63205859): 966 -> 1005 KB. Measured 1,028,278 bytes = 1,004.2 KB on the ko + ar tree, +40,042 over Korean's own 988,236: the setup page takes the Arabic pack's manifest, explanations, validation cases and orientation. analysers/ar.js 801,675 bytes, analysers/ko.js 632,059.
-    if (sizes.has('app/app.js')) expect(sizes.get('app/app.js')!, 'app/app.js').toBeLessThanOrEqual(1005 * KB);
+    // 2026-12-02: 1005 -> 1009 KB. Measured 1,032,710 bytes = 1,008.5 KB with the setup page reading every dictionary from the Language Store (+317 bytes);
+    // master 29970036d already measured 1,032,393, 3,273 over the old ceiling (unnoticed for the same reason as the worker's above).
+    if (sizes.has('app/app.js')) expect(sizes.get('app/app.js')!, 'app/app.js').toBeLessThanOrEqual(1009 * KB);
     for (const id of ['sq', 'es', 'de', 'hi', 'th', 'nb', 'nn', 'ru', 'fr', 'ko', 'ar']) expect(sizes.has(`analysers/${id}.js`), `analysers/${id}.js`).toBe(true);
   });
 

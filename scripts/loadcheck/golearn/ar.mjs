@@ -290,6 +290,18 @@ async function main() {
   const id = new URL(sw.url).host;
   report.extensionId = id;
   let swS = await B.attach(sw.targetId, 'worker');
+  // The word charts are asked by the WORKER since 2026-12-02 (the page asks it by message and makes no chart request of its own), so the
+  // worker's requests are recorded with the pages': steps B1, E3 and the per-lookup shard counts read them from `net`.
+  let swTarget = sw.targetId;
+  await c.send('Network.enable', {}, swS);
+  /** a worker the browser stopped and started again is another target: attach to it, so that its chart requests are still seen */
+  const watchWorker = async () => {
+    const now = await B.findSw();
+    if (!now || now.targetId === swTarget) return;
+    swTarget = now.targetId;
+    swS = await B.attach(now.targetId, 'worker');
+    await c.send('Network.enable', {}, swS);
+  };
 
   let ctl = await B.open(`chrome-extension://${id}/app/index.html#/languages`, 'setup');
   await sleep(3500);
@@ -412,6 +424,7 @@ async function main() {
 
   // ═════════ B/C. prose.html: shards, lookups and cards ═════════
   phase = 'C';
+  await watchWorker();
   const prose = await B.open(page('prose'), 'prose');
   await c.send('Page.enable', {}, prose.s);
   await c.send('Network.enable', {}, prose.s);
@@ -626,6 +639,7 @@ async function main() {
   // ═════════ E. Active on prose.html ═════════
   const SNAP = `(() => ({ text: document.body.innerText, html: document.body.innerHTML, docFonts: document.fonts.size, styles: document.querySelectorAll('style, link[rel=stylesheet]').length, sheets: document.styleSheets.length, adopted: document.adoptedStyleSheets.length, ff: [...document.querySelectorAll('p')].map((p) => getComputedStyle(p).fontFamily).filter((v, i, a) => a.indexOf(v) === i), bodyFf: getComputedStyle(document.body).fontFamily, count: document.querySelectorAll('*').length }))()`;
   if (want('E')) {
+    await watchWorker(); // F3 stopped the worker: the one that answers now is a new target
     const base = await B.open(page('prose'), 'prose-base');
     await sleep(1500);
     const before = await B.evalIn(base.s, SNAP);

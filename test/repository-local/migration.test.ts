@@ -343,7 +343,7 @@ describe('migration: failure leaves the present path, both databases deleted, th
     expect(await done.exportEvents()).toEqual(await (await present(big.rows)).exportEvents());
     expect(JSON.stringify(await dumpAll(idb, NAME))).not.toContain('junk');
     await done.close();
-  }, 240000);
+  }, 480000); // 2026-12-03: 240 -> 480 s (150-165 s alone, 200-227 s inside a full run on the release PC; the GitHub runner passed 240 s on bbdd4c896)
 
   it('a change of the old rows during the migration (another context writing) fails it rather than losing the write', async () => {
     const area = spyArea(areaOf(old.rows));
@@ -505,5 +505,5 @@ describe('migration: size', () => {
     expect(await repo.exportEvents()).toEqual(reference);
     expect(area.writes).toEqual([STATE]);
     await repo.close();
-  }, 240000);
+  }, 480000); // 2026-12-03: 240 -> 480 s (150-165 s alone, 200-227 s inside a full run on the release PC; the GitHub runner passed 240 s on bbdd4c896)
 });

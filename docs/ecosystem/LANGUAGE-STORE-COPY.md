@@ -145,6 +145,7 @@ dictionary".
 | --- | --- |
 | Hugging Face against the local Store (`scripts/store-remote-verify.mjs`, revision `51d635c9…`) | 20,858 local files, 2.28 GB: every one published with the same size and content id (12,097 by SHA-256, 8,761 by git blob id) |
 | The Pages copy against the Store (`scripts/store-pages-check.mjs`, `gh-pages` at `7b67961c5eac`) | 18,459 files, 648 MB under `dict/`: 18,196 are the same bytes in the Store; 256 (`dict/he/full/f-xx.json`) are the same bytes once the Store's `.json.gz` is inflated; the remaining 7 are manifests (`dict/{de,es,hi,la,sq,th}/manifest.json`, `dict/he/full/manifest.json`), where the Store has the hosted form's own or a later build's. Nothing on Pages is absent from the Store; the Store has 18,640 dictionary files |
+| The setup page's old own copy on Pages (the same script with `--folder app/dict --in-store dict`) | 548 files, 20 MB under `app/dict/sq`, left there by publishes before 2026-11: 290 are the same bytes in the Store's `dict/sq`, 256 the same once inflated, 2 are manifests. Nothing is absent from the Store |
 | This PC's working data (`public/dict`, `public/lexicon` of the main checkout) against the Store | every dictionary file is in the Store with the same bytes, or the same bytes once inflated (the whole-record files); the one file per language that differs is `<lang>/full/manifest.json` (the hosted form's own); `frequency.json` is left out by rule (de, es, hi, nb, sq, th). All 912 word-chart files are the same bytes (ar 180, el 188, he 49, ko 27, ru 468) |
 
 The address the applications are pinned to (`24b7b982…`) was asked for the manifest of every chart set the reader uses
@@ -207,10 +208,12 @@ to every page as web-accessible resources. Now:
 
 ### What is still on GitHub, and why
 
-- `dict/` on the Pages site (18,459 files, 648 MB): its removal is a publish, so it is with the release manager. The
-  publishing workflow's "retaining hosted dictionaries" step must stop restoring it, and an installed iPhone build or an
-  older extension that still reads `https://rookie2401.github.io/go-v0/dict/` loses its dictionary on that day. The files
-  stay in the branch's history unless the history is rewritten.
+- `dict/` on the Pages site (18,459 files, 648 MB) and the setup page's old `app/dict/` there (548 files, 20 MB): their
+  removal is a publish, so it is with the release manager. The publishing workflow only adds `review/` and `app/` to the
+  branch and removes nothing, so folders taken out by hand stay out (and `app/dict/` stays until it is taken out by hand).
+  An installed iPhone build or an extension built before 2026-12-02 that still reads
+  `https://rookie2401.github.io/go-v0/dict/` loses its dictionary on that day. The files stay in the branch's history unless
+  the history is rewritten, so the repository does not get smaller by the removal alone.
 - GoReview's own copy of the word charts (`review/lexicon`, about 40 MB, inside the extension and on Pages). GoReview reads
   its charts from its own folder, and two of its files are made at build time and are not in the Store
   (`lexicon/el/koine-index.json.gz`, `lexicon/he/biblical/form-frequency.json.gz`). Moving it needs those two files published

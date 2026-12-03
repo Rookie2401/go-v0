@@ -1,6 +1,7 @@
 // Is every dictionary file the Pages site serves also in the Language Store? Reads only; changes nothing.
 //
-//   node scripts/store-pages-check.mjs --store <folder of the local Language Store> [--ref origin/gh-pages] [--folder dict]
+//   node scripts/store-pages-check.mjs --store <folder of the local Language Store> [--ref origin/gh-pages] [--folder dict] [--in-store dict]
+//   (--folder app/dict --in-store dict compares the setup page's old own copy on Pages with the Store's dict/)
 //
 // Run it (after `git fetch origin gh-pages`) before the Pages copy of dict/ is removed: the owner's condition for removing it is that the
 // transfer is confirmed (2026-12-02). The local Store is the one `scripts/store-remote-verify.mjs` checks against Hugging Face file for
@@ -21,7 +22,9 @@ const opt = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); r
 const STORE = opt('store');
 const REF = opt('ref', 'origin/gh-pages');
 const FOLDER = opt('folder', 'dict').replace(/^\/+|\/+$/g, '');
-if (!STORE || !fs.existsSync(path.join(STORE, FOLDER))) { console.error(`Give --store <folder>: a Language Store with ${FOLDER}/ inside.`); process.exit(2); }
+/** the Store folder the Pages folder is compared with (the same name unless told otherwise) */
+const IN_STORE = opt('in-store', FOLDER).replace(/^\/+|\/+$/g, '');
+if (!STORE || !fs.existsSync(path.join(STORE, IN_STORE))) { console.error(`Give --store <folder>: a Language Store with ${IN_STORE}/ inside.`); process.exit(2); }
 
 const git = (args) => execFileSync('git', ['-c', 'core.quotepath=off', ...args], { maxBuffer: 1024 * 1024 * 1024 });
 const commit = git(['rev-parse', REF]).toString('utf8').trim();
@@ -40,9 +43,10 @@ const rows = new Map();
 const row = (lang) => { let r = rows.get(lang); if (!r) { r = { pages: 0, bytes: 0, same: 0, inflated: 0, manifests: [], missing: [], different: [] }; rows.set(lang, r); } return r; };
 
 for (const [p, meta] of pages) {
-  const r = row(p.split('/')[1] ?? '');
+  const rel = p.slice(FOLDER.length + 1);
+  const r = row(rel.split('/')[0] ?? '');
   r.pages += 1; r.bytes += meta.size;
-  const local = path.join(STORE, p);
+  const local = path.join(STORE, IN_STORE, rel);
   if (fs.existsSync(local)) {
     if (blobId(fs.readFileSync(local)) === meta.blob) r.same += 1;
     else if (path.basename(p) === 'manifest.json') r.manifests.push(p);
@@ -59,7 +63,7 @@ for (const [p, meta] of pages) {
 }
 
 const walk = (dir, rel = '') => fs.readdirSync(path.join(dir, rel), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(dir, rel ? `${rel}/${e.name}` : e.name) : [rel ? `${rel}/${e.name}` : e.name]));
-const storeFiles = walk(path.join(STORE, FOLDER));
+const storeFiles = walk(path.join(STORE, IN_STORE));
 
 const total = { pages: 0, bytes: 0, same: 0, inflated: 0, manifests: 0, missing: 0, different: 0 };
 for (const [lang, r] of [...rows].sort(([a], [b]) => a.localeCompare(b))) {
@@ -70,7 +74,7 @@ for (const [lang, r] of [...rows].sort(([a], [b]) => a.localeCompare(b))) {
   for (const m of r.different.slice(0, 20)) console.log(`   DIFFERENT: ${m}`);
   for (const m of r.missing.slice(0, 20)) console.log(`   ABSENT FROM THE STORE: ${m}`);
 }
-console.log(`${REF} at ${commit.slice(0, 12)}, ${FOLDER}/: ${total.pages} files, ${(total.bytes / 1048576).toFixed(0)} MB. The Store's ${FOLDER}/ has ${storeFiles.length} files.`);
+console.log(`${REF} at ${commit.slice(0, 12)}, ${FOLDER}/: ${total.pages} files, ${(total.bytes / 1048576).toFixed(0)} MB. The Store's ${IN_STORE}/ has ${storeFiles.length} files.`);
 console.log(`Same bytes ${total.same}; the same once inflated ${total.inflated}; manifests that differ ${total.manifests}; different ${total.different}; absent ${total.missing}.`);
 if (total.different || total.missing) { console.log('NOT CONFIRMED: the files named above are on Pages and not in the Store.'); process.exit(1); }
 console.log('CONFIRMED: every file on Pages is in the Store (the manifests listed above are the only files that are not the same bytes).');

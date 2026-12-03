@@ -180,6 +180,10 @@ to every page as web-accessible resources. Now:
   set replaces the set's files, and an address that cannot be reached leaves what is kept in use. Once per worker life the
   kept manifest is compared with the published one in the background.
 - A page's own origin, referrer and content-security policy play no part: the request is the worker's.
+- As for a dictionary, a signed-in learner's service address is asked before the Store (it may serve its own copy). It has no
+  chart today, so the first read of a set costs one extra request that answers "not found"; when that service is asleep the
+  first read waits up to 4 seconds for it. This happens once per set per device: afterwards the kept manifest says where the
+  set is.
 
 ### What changes for the learner
 
@@ -202,9 +206,12 @@ to every page as web-accessible resources. Now:
 - A real browser (the Russian acceptance rig, `scripts/loadcheck/golearn/ru.mjs`, Brave, the rig's own server standing in for
   the Store): install from the hosted copy (30 checks), the reading language, twelve lookups with the expected lemma on each, marks kept across a page reload and a stopped worker, Active on a prose page and on a mixed page, and signed-in marks reaching a local service: every step run passed (1 to 4b, 7 to 10, 13). The rig's server handed the worker 42 dictionary files and 31 chart files (the Russian manifest and 30 shards); the page itself asked for none. First lookup 545 ms, second 179 ms.
 - The same rig with the build's own address left in place (`HOSTED_DICT=0`: the Language Store on Hugging Face, over the network): install, the twelve lookups and Active pass; first lookup 1,492 ms, second 121 ms.
-- Not checked here: Korean, Arabic, Greek and Hebrew in a real browser (the Korean and Arabic rigs were adapted to count the
-  worker's chart requests but not re-run); a chart read with the network off after a restart, in a real browser (covered by
-  unit tests only); the GoReview page inside the extension.
+- The Korean rig (`ko.mjs`, the rig's server as the Store): install, the chart asked by the worker once and not at all on
+  English pages, twelve cards, Active on three pages, a mark, sync, a second browser on the same profile, Reading Analysis,
+  a lookup with the service stopped, and a second profile with no account all pass. Its GoReview steps (2, 8, 12d to 12f) fail here only because this local build
+  has no GoReview page in it; they need the release manager's full build.
+- Not checked here: Arabic, Greek and Hebrew in a real browser (the Arabic rig was adapted but not re-run); a chart read with
+  the network off after a restart, in a real browser (covered by unit tests only); the GoReview page inside the extension.
 
 ### What is still on GitHub, and why
 

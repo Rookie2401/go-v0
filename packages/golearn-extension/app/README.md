@@ -102,8 +102,10 @@ npx vite build -c packages/golearn-extension/app/vite.config.ts --mode web      
 npx vite -c packages/golearn-extension/app/vite.config.ts                         # dev server on :5197 with the repository's public/
 ```
 
-Both builds copy `config.json` (edit it for a deployment: `serviceUrl`, `assetBaseUrl`) and `public/dict/<lang>/` for the
-languages in `GOLEARN_APP_DICT` (default `sq`, about 6.4 MB; set it empty to leave dictionaries out and serve them elsewhere).
+Both builds copy `config.json` (edit it for a deployment: `serviceUrl`, `assetBaseUrl`, `dictionaryFallbackUrl`). Neither copies a
+dictionary by default (2026-12-02): dictionaries are read from the Language Store, named by `dictionaryFallbackUrl`. The web build
+copies `public/dict/<lang>/` for the languages in `GOLEARN_APP_DICT` when that is set (a site that serves its own copy); the
+extension's options build never copies one.
 
 ## Tests
 
@@ -117,6 +119,6 @@ application against the real background worker, the real Repository service (SQL
 - A web page cannot detect or install the extension; "I have installed it" is the learner's own statement.
 - Consents and preferences are stored in `golearn:settings`; they are not yet emitted as `ConsentGiven` / `PreferenceChanged` events because the
   worker's recorder admits only the content script's event kinds.
-- In the extension the dictionary the installer checks can sit inside the extension (`dist/app/dict/`), but the worker fetches glosses only from
-  an https (or localhost) dictionary address; until one is set under Diagnostics and updates the card has no dictionary meanings.
+- In the extension the installer and the worker read the dictionary from the address set under Diagnostics and updates, or else from the
+  hosted copy named by `dictionaryFallbackUrl`; no dictionary sits inside the extension, so an install needs a connection.
 - Nothing here updates itself.

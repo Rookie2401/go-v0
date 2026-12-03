@@ -35,6 +35,8 @@ src/background/recorder.ts  golearn:record: replaces the placeholder identity, v
 src/background/sync.ts      createLocalQueue + createSyncClient with a Transport over the API client; debounce, alarm, 401 handling
 src/background/profile.ts   GET /knowledge + /preferences, cached; refreshed after each sync
 src/background/gloss.ts     language-pack runtime in the worker: dictionary glosses, shard cache, feature / construction explanations
+src/background/lexicon.ts   the word charts (Greek, Hebrew, Russian, Korean, Arabic form indexes): read from the dictionary host, kept in IndexedDB,
+                            handed to the content script by message (golearn:lexicon-file); the extension carries no chart and no dictionary
 src/background/settings.ts  golearn:settings (privacy switches)
 src/content/controller.ts   the lookup pipeline (below) and the card's interactions
 src/content/services.ts     the message bridge (status, profile, gloss, explain, correct, record, metrics) with timeouts

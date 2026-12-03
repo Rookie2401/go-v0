@@ -29,7 +29,9 @@ const OUT = path.resolve(process.argv[3] || path.join(TMP, 'out'));
 const BRAVE = need('LOADCHECK_BRAVE', 'path of brave.exe (the Brave Browser application binary)');
 const NO_SHARDS = process.env.AR_NO_SHARDS === '1';
 const PORT = 9481, PORT2 = 9482, WEB = 8913, SVC = 8919;
-const HOSTED = true; // the install's dictionary comes from this rig's server (public/dict at /hosted/dict/), as the gh-pages fallback would serve it
+// the dictionary and the word charts come from this rig's server (public/dict at /hosted/dict/, public/lexicon at /hosted/lexicon/), the stand-in
+// for the Language Store: the extension carries neither (owner, 2026-12-02)
+const HOSTED = true;
 const PAGES = path.join(HERE, 'ar-pages');
 const SHOTS = path.join(OUT, 'shots');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -82,7 +84,6 @@ for (const e of fs.readdirSync(DIST, { withFileTypes: true })) {
   if (e.name === 'translation.local.json') continue;
   if (e.isDirectory() && e.name === 'app') copyPageDir('app', ['dict', 'fonts']);
   else if (e.isDirectory() && e.name === 'review') copyPageDir('review', ['dict', 'lexicon', 'assets']);
-  else if (e.isDirectory() && e.name === 'lexicon' && NO_SHARDS) { fs.mkdirSync(path.join(EXT, 'lexicon')); for (const s of fs.readdirSync(path.join(DIST, 'lexicon'))) if (s !== 'ar') junction(path.join(DIST, 'lexicon', s), path.join(EXT, 'lexicon', s)); }
   else if (e.isDirectory()) junction(path.join(DIST, e.name), path.join(EXT, e.name));
   else fs.copyFileSync(path.join(DIST, e.name), path.join(EXT, e.name));
 }
@@ -95,9 +96,12 @@ const server = createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const file = path.join(PAGES, path.basename(u.pathname));
   if (u.pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
-  if (u.pathname.startsWith('/hosted/dict/')) {
-    const root = path.join(ROOT, 'public', 'dict');
-    const f = path.join(root, decodeURIComponent(u.pathname.slice('/hosted/dict/'.length)));
+  const hosted = /^\/hosted\/(dict|lexicon)\//.exec(u.pathname);
+  if (hosted) {
+    const root = path.join(ROOT, 'public', hosted[1]);
+    const f = path.join(root, decodeURIComponent(u.pathname.slice(hosted[0].length)));
+    // AR_NO_SHARDS=1: the hosted copy has no Arabic word chart (the worker answers the page "missing" and the compiled core carries the lookup)
+    if (NO_SHARDS && hosted[1] === 'lexicon' && /^\/hosted\/lexicon\/ar\//.test(u.pathname)) { res.setHeader('access-control-allow-origin', '*'); res.writeHead(404); res.end('not found'); return; }
     res.setHeader('access-control-allow-origin', '*');
     if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); res.end('not found'); return; }
     res.setHeader('content-type', f.endsWith('.json') ? 'application/json' : 'application/octet-stream');

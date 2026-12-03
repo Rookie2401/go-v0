@@ -55,9 +55,10 @@ describe('golearn:gloss', () => {
     expect(await ask(fresh)).toMatchObject({ ok: true, found: false, reason: 'offline', message: 'The dictionary could not be reached.' }); // the real runtime reports an unreadable dictionary as no entry; either way the card gets a calm answer
   });
 
-  it('signed out with no service configured, the meanings still come: from the extension\'s own files', async () => {
+  it('signed out with no service configured, the meanings still come: from the hosted copy named in the extension\'s config (it carries no dictionary of its own)', async () => {
     const rig = createRig();
-    expect(await ask(rig)).toMatchObject({ ok: true, found: true, senses: ['house', 'home'], source: 'extension' });
+    expect(await ask(rig)).toMatchObject({ ok: true, found: true, senses: ['house', 'home'], source: 'hosted' });
+    expect(rig.log.filter((l) => l.path.includes('/dict/')).map((l) => l.path)).toEqual(['/pinned/dict/sq/manifest.json', '/pinned/dict/sq/s-00.json']);
   });
 
   it('takes the shards from the configured asset base when there is one (the Pages site), not from the service', async () => {
@@ -174,7 +175,7 @@ describe('settings answer with the stored value and the reason a switch is off',
   });
 });
 
-describe('where the meanings are read from (per language: configured address, then the extension\'s own files, then the hosted copy)', () => {
+describe('where the meanings are read from (per language: configured address, then the hosted copy; never the extension\'s own files)', () => {
   const OWN = 'chrome-extension://test-ext-id/app/';
   const HOSTED = 'https://pages.example/go-v0/';
   const CONFIG = JSON.stringify({ serviceUrl: 'http://127.0.0.1:8790', assetBaseUrl: './', dictionaryFallbackUrl: HOSTED });
@@ -203,20 +204,27 @@ describe('where the meanings are read from (per language: configured address, th
     expect(urls.filter((u) => !u.endsWith('config.json'))).toEqual(['https://mine.example/files/dict/sq/manifest.json', 'https://mine.example/files/dict/sq/s-00.json']); // (config.json is read for the source links)
   });
 
-  it('(b) the extension\'s own app/ folder when the configured address does not have the language', async () => {
+  it('(b) the extension\'s own app/ folder is never a location, even when a dictionary sits there (owner, 2026-12-02)', async () => {
     const { svc, urls } = make({ [`${OWN}dict/sq/manifest.json`]: 200, [`${OWN}dict/sq/s-00.json`]: 200 }, { service: { baseUrl: 'https://repo.example', assetBase: 'https://mine.example/files' } });
-    expect(await g(svc)).toMatchObject({ ok: true, found: true, source: 'extension' });
+    expect(await g(svc)).toMatchObject({ ok: true, found: false, reason: 'no-asset-base' });
     expect(urls[0]).toBe('https://mine.example/files/dict/sq/manifest.json');
-    expect(urls).toContain(`${OWN}dict/sq/s-00.json`);
-    expect(urls.some((u) => u.startsWith(HOSTED))).toBe(false); // the hosted copy is not used when an earlier place answers (config.json is read for the source links, not for this)
+    expect(urls.some((u) => u.startsWith(`${OWN}dict/`))).toBe(false);
   });
 
-  it('works with no account and no service at all: the extension\'s own files', async () => {
-    const { svc } = make({ [`${OWN}dict/sq/manifest.json`]: 200, [`${OWN}dict/sq/s-00.json`]: 200 });
-    expect(await g(svc)).toMatchObject({ ok: true, found: true, source: 'extension' });
+  it('works with no account and no service at all: the hosted copy', async () => {
+    const { svc, urls } = make({ [`${OWN}config.json`]: CONFIG, [`${OWN}dict/sq/manifest.json`]: 200, [`${HOSTED}dict/sq/manifest.json`]: 200, [`${HOSTED}dict/sq/s-00.json`]: 200 });
+    expect(await g(svc)).toMatchObject({ ok: true, found: true, source: 'hosted' });
+    expect(urls.some((u) => u.startsWith(`${OWN}dict/`))).toBe(false);
   });
 
-  it('(c) the hosted copy named in the extension\'s own app/config.json, read once, when neither earlier place has the language', async () => {
+  it('the list of locations other readers use (the word charts): the learner\'s address, then the hosted copy', async () => {
+    const both = make({ [`${OWN}config.json`]: CONFIG }, { service: { baseUrl: 'https://repo.example', assetBase: 'https://mine.example/files' } });
+    expect(await both.svc.locations()).toEqual([{ source: 'configured', base: 'https://mine.example/files' }, { source: 'hosted', base: HOSTED }]);
+    expect(await make({ [`${OWN}config.json`]: CONFIG }).svc.locations()).toEqual([{ source: 'hosted', base: HOSTED }]);
+    expect(await make({}, { getURL: false }).svc.locations()).toEqual([]);
+  });
+
+  it('(c) the hosted copy named in the extension\'s own app/config.json, read once, when the configured address does not have the language', async () => {
     const { svc, urls } = make({ [`${OWN}config.json`]: CONFIG, [`${HOSTED}dict/sq/manifest.json`]: 200, [`${HOSTED}dict/sq/s-00.json`]: 200 });
     expect(await g(svc)).toMatchObject({ ok: true, found: true, source: 'hosted' });
     expect(urls.filter((u) => u === `${OWN}config.json`)).toHaveLength(1);
@@ -241,8 +249,8 @@ describe('where the meanings are read from (per language: configured address, th
   it('every place tried and none answering: "no-asset-base" when they say 404, "offline" when they cannot be reached', async () => {
     const missing = make({ [`${OWN}config.json`]: CONFIG });
     expect(await g(missing.svc)).toMatchObject({ ok: true, found: false, reason: 'no-asset-base' });
-    expect(missing.urls).toEqual([`${OWN}dict/sq/manifest.json`, `${OWN}config.json`, `${HOSTED}dict/sq/manifest.json`]);
-    const down = make({ [`${OWN}config.json`]: CONFIG, [`${OWN}dict/sq/manifest.json`]: 'throw', [`${HOSTED}dict/sq/manifest.json`]: 'throw' });
+    expect(missing.urls).toEqual([`${OWN}config.json`, `${HOSTED}dict/sq/manifest.json`]);
+    const down = make({ [`${OWN}config.json`]: CONFIG, [`${HOSTED}dict/sq/manifest.json`]: 'throw' });
     expect(await g(down.svc)).toMatchObject({ ok: true, found: false, reason: 'offline', message: 'The dictionary could not be reached.' });
     // and a later lookup looks again (a failed search is not remembered)
     down.urls.length = 0;
@@ -253,7 +261,7 @@ describe('where the meanings are read from (per language: configured address, th
   it('after a restart with no connection, a dictionary read before is still used from the device, and still says where it came from', async () => {
     const first = make({ [`${OWN}config.json`]: CONFIG, [`${HOSTED}dict/sq/manifest.json`]: 200, [`${HOSTED}dict/sq/s-00.json`]: 200 });
     expect(await g(first.svc)).toMatchObject({ found: true, source: 'hosted' });
-    const second = make({ [`${OWN}config.json`]: CONFIG, [`${OWN}dict/sq/manifest.json`]: 'throw', [`${HOSTED}dict/sq/manifest.json`]: 'throw' }, { area: first.fake.local });
+    const second = make({ [`${OWN}config.json`]: CONFIG, [`${HOSTED}dict/sq/manifest.json`]: 'throw' }, { area: first.fake.local });
     expect(await g(second.svc)).toMatchObject({ ok: true, found: true, senses: ['house', 'home'], source: 'hosted' });
     expect(second.urls.some((u) => u.endsWith('s-00.json'))).toBe(false); // the shard came from storage
   });
@@ -264,11 +272,11 @@ describe('where the meanings are read from (per language: configured address, th
     const urls: string[] = [];
     const svc = createGlossService({
       area: fake.local, session: { getService: async () => undefined } as unknown as SessionManager,
-      fetch: (async (u: string) => { urls.push(String(u)); return new Response('{}'); }) as unknown as typeof fetch,
+      fetch: (async (u: string) => { urls.push(String(u)); return new Response(String(u).endsWith('config.json') ? CONFIG : '{}'); }) as unknown as typeof fetch,
       packs: { manifest: () => m, runtime: () => ({ manifest: m, gloss: async () => undefined }) }, getURL: (p) => fake.runtime.getURL!(p),
     });
-    expect(await g(svc)).toMatchObject({ ok: true, found: false, reason: 'not-found', source: 'extension' });
-    expect(urls).toEqual([]);
+    expect(await g(svc)).toMatchObject({ ok: true, found: false, reason: 'not-found', source: 'hosted' });
+    expect(urls.filter((u) => !u.endsWith('config.json'))).toEqual([]);
   });
 });
 
@@ -284,7 +292,8 @@ describe('the sources of an entry ("view sources" on the card)', () => {
       if (u === `${OWN}config.json`) return config === undefined ? new Response('', { status: 404 }) : new Response(config, { status: 200 });
       return new Response('{}', { status: 200 });
     }) as typeof fetch;
-    const session = { getService: async () => undefined } as unknown as SessionManager;
+    // the dictionary is at the learner's own address: these configs name no hosted copy, and the extension carries no dictionary
+    const session = { getService: async () => ({ baseUrl: 'https://repo.example', assetBase: 'https://mine.example/files' }) } as unknown as SessionManager;
     return { svc: createGlossService({ area: fake.local, session, fetch: doFetch, packs: fakePacks(), getURL: (p: string) => fake.runtime.getURL!(p) }), urls };
   }
 

@@ -20,8 +20,11 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | The grammar each analyser holds in code, copied beside the dictionaries | **done 2026-12-02**: `grammar/`, three revisions (see "The grammar copy") |
 | The Scripture parsings and Scripture dictionaries, in the form Biblia reads | **done 2026-12-02**: `scripture/`, revision `51d635c9…` (see "The Scripture copy") |
 | A dictionary for every language | Greek and Aramaic have none under `dict/`: see "The Scripture copy", last part |
+| The reader (content script, worker, setup page) without any dictionary or word chart of its own | **built 2026-12-02**, branch `feat/extension-reads-store`: see "The reader carries nothing of its own". Landing and the shared build are the release manager's |
+| The Pages copy of `dict/` removed | **transfer confirmed 2026-12-02**; the removal is a publish and is with the release manager |
 
-`public/dict` and `public/lexicon` are as they were; the Pages site keeps its `dict/` copy for the iPhone app and older installs.
+`public/dict` and `public/lexicon` are as they were. The Pages site still has its `dict/` copy (the iPhone app and older installs
+read it) until the release manager removes it on the owner's word of 2026-12-02.
 
 ## Published
 
@@ -130,6 +133,91 @@ the same treatment)". Uploaded by the release manager (`scripture/**` and the ca
 - Fix that waits for the next rebuild of the Store's Greek files (branch `feat/store-dict-el`): `rights/el.md` says the Koine
   index has the same source as the Wiktionary charts; it is MorphGNT over the SBLGNT.
 
+## The reader carries nothing of its own (2026-12-02)
+
+The owner, 2026-12-02: "I want every dictionary copied over to hugging face and once the transfer is confirmed, removed from
+GitHub and the extension. Then rework the extension so that it pulls information from hugging face rather than its own
+dictionary".
+
+### The transfer, confirmed three ways (all read-only)
+
+| Check | Result |
+| --- | --- |
+| Hugging Face against the local Store (`scripts/store-remote-verify.mjs`, revision `51d635c9…`) | 20,858 local files, 2.28 GB: every one published with the same size and content id (12,097 by SHA-256, 8,761 by git blob id) |
+| The Pages copy against the Store (`scripts/store-pages-check.mjs`, `gh-pages` at `7b67961c5eac`) | 18,459 files, 648 MB under `dict/`: 18,196 are the same bytes in the Store; 256 (`dict/he/full/f-xx.json`) are the same bytes once the Store's `.json.gz` is inflated; the remaining 7 are manifests (`dict/{de,es,hi,la,sq,th}/manifest.json`, `dict/he/full/manifest.json`), where the Store has the hosted form's own or a later build's. Nothing on Pages is absent from the Store; the Store has 18,640 dictionary files |
+| This PC's working data (`public/dict`, `public/lexicon` of the main checkout) against the Store | every dictionary file is in the Store with the same bytes, or the same bytes once inflated (the whole-record files); the one file per language that differs is `<lang>/full/manifest.json` (the hosted form's own); `frequency.json` is left out by rule (de, es, hi, nb, sq, th). All 912 word-chart files are the same bytes (ar 180, el 188, he 49, ko 27, ru 468) |
+
+The address the applications are pinned to (`24b7b982…`) was asked for the manifest of every chart set the reader uses
+(`el/ancient`, `el/modern`, `he/biblical`, `he/modern`, `ru/standard`, `ko/standard`, `ar/standard`): each answers with the local
+file's bytes, a shard with a Cyrillic name comes back the same bytes, and both the redirect and the file carry
+`Access-Control-Allow-Origin` for an extension's origin.
+
+### What the reader no longer carries
+
+The reader is the content script, the background worker and the setup page. Until now it carried the Albanian dictionary
+(`app/dict/sq`, about 550 files, 20 MB) and seven word-chart sets (`lexicon/`, 907 files, 40 MB), and exposed the charts
+to every page as web-accessible resources. Now:
+
+- `packages/golearn-extension/dist` after `npm run ext:build` and the options build: **53 files, 13.6 MB**, no `app/dict/`,
+  no `lexicon/`; `web_accessible_resources` names the analyser chunks only.
+- The Chrome Web Store package check (`scripts/extension-store-package.mjs`) refuses a package with any file under
+  `app/dict/` or a top-level `lexicon/`, a manifest that exposes `lexicon`, or an `app/config.json` whose
+  `dictionaryFallbackUrl` is not an absolute https address.
+- The hosted setup page's build copies no dictionary by default either (`GOLEARN_APP_DICT` now defaults to none; the
+  publishing workflow already set it empty).
+
+### How it reads the Store
+
+- **Dictionaries.** The worker looks for a language at the learner's own dictionary address when one is set, then at the
+  address in `app/config.json` (`dictionaryFallbackUrl`: the Store at its pinned revision). The extension's own `app/` folder
+  is no longer a location. The setup page installs from the same two places and says which it used.
+- **Word charts.** The content script makes no network call, so it asks the worker for one chart file by path
+  (`golearn:lexicon-file`, for example `ru/standard/manifest.json`). The worker (`src/background/lexicon.ts`) accepts only a
+  file directly inside one of the seven known sets, finds the set at the same locations in the same order, fetches the file,
+  keeps it in the worker's IndexedDB (`golearn-dictionary`) and answers with its bytes. A file read once is served with no
+  connection afterwards. Kept files are tied to the address and the manifest they came from: another address or a rebuilt
+  set replaces the set's files, and an address that cannot be reached leaves what is kept in use. Once per worker life the
+  kept manifest is compared with the published one in the background.
+- A page's own origin, referrer and content-security policy play no part: the request is the worker's.
+
+### What changes for the learner
+
+- A first install, and the first reading of a language, need a connection for every language, Albanian included.
+- The first page in Greek, Hebrew, Russian, Korean or Arabic fetches that page's chart shards from the Store before its
+  first card; later pages with the same first letters read them from the device.
+- "Download for offline use" keeps a language's dictionary; it does **not** yet fetch the word charts. A chart shard that
+  was never read is not available offline: the reader then falls back to the words compiled into the analyser, as it does
+  when a chart is missing.
+- "Delete this device's data" removes the kept chart files with the kept dictionaries.
+- What the Store's host can see: as with a dictionary shard, a chart request shows Hugging Face the device's network
+  address and which shard was asked (a set and the first letters of a word, never the word, the page or the account). The
+  request is the worker's and carries no cookie and no page address. Until now the charts were read from the extension's
+  own files and no one saw these requests.
+
+### Checked
+
+- `npx tsc -b`; `test/extension`, `test/golearn-app`, `test/language-store`, `test/loading` (1,799 tests) and `test/audit`
+  (1,210 tests) against the fresh build.
+- A real browser (the Russian acceptance rig, `scripts/loadcheck/golearn/ru.mjs`, Brave, the rig's own server standing in for
+  the Store): install from the hosted copy (30 checks), the reading language, twelve lookups with the expected lemma on each, marks kept across a page reload and a stopped worker, Active on a prose page and on a mixed page, and signed-in marks reaching a local service: every step run passed (1 to 4b, 7 to 10, 13). The rig's server handed the worker 42 dictionary files and 31 chart files (the Russian manifest and 30 shards); the page itself asked for none. First lookup 545 ms, second 179 ms.
+- The same rig with the build's own address left in place (`HOSTED_DICT=0`: the Language Store on Hugging Face, over the network): install, the twelve lookups and Active pass; first lookup 1,492 ms, second 121 ms.
+- Not checked here: Korean, Arabic, Greek and Hebrew in a real browser (the Korean and Arabic rigs were adapted to count the
+  worker's chart requests but not re-run); a chart read with the network off after a restart, in a real browser (covered by
+  unit tests only); the GoReview page inside the extension.
+
+### What is still on GitHub, and why
+
+- `dict/` on the Pages site (18,459 files, 648 MB): its removal is a publish, so it is with the release manager. The
+  publishing workflow's "retaining hosted dictionaries" step must stop restoring it, and an installed iPhone build or an
+  older extension that still reads `https://rookie2401.github.io/go-v0/dict/` loses its dictionary on that day. The files
+  stay in the branch's history unless the history is rewritten.
+- GoReview's own copy of the word charts (`review/lexicon`, about 40 MB, inside the extension and on Pages). GoReview reads
+  its charts from its own folder, and two of its files are made at build time and are not in the Store
+  (`lexicon/el/koine-index.json.gz`, `lexicon/he/biblical/form-frequency.json.gz`). Moving it needs those two files published
+  and a change in GoReview: not done here.
+- `public/dict` and `public/lexicon` on this PC are untouched: they are the working data the builders write and the Store
+  is copied from, and they were never in the repository.
+
 ## What is in the folder
 
 About 2.2 GB, 19,700 files, no folder with more than 2,049 files.
@@ -224,6 +312,10 @@ inputs by checksum.
    Albanian dictionary of the setup page (`app/dict/sq`). What changes for the learner: GoReview inside the extension needs a
    connection to show a word's meaning (the extension's GoReview page has no offline worker of its own to keep the files), as
    it already did for everyone who installed the Chrome Web Store package.
-5. Still separate decisions of the owner's: the applications reading bundles; the Pages copy of `dict/` removed; the licence
+5. Built 2026-12-02 (owner: "removed from GitHub and the extension"), branch `feat/extension-reads-store`: the reader carries
+   no dictionary and no word chart and reads both from the Store (see "The reader carries nothing of its own"). The Pages
+   copy of `dict/` is confirmed to be in the Store; removing it is the release manager's publish. Left: GoReview's own
+   `review/lexicon`, and word charts in "Download for offline use".
+6. Still separate decisions of the owner's: the applications reading bundles; the licence
    of the project's own grammar tables; the applications reading grammar as data (Phase 2); a Modern Greek dictionary under
    `dict/` (built in scratch, see "The Scripture copy"); Biblia reading `scripture/` from the Store.

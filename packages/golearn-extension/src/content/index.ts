@@ -79,7 +79,8 @@ export async function install(chromeApi: ContentChromeApi | undefined = getConte
   const fallbackEvents = bridge ? undefined : createMemoryEncounterStore();
   const adapters = createAdapters(doc);
   const loadAnalyser = createAnalyserLoader(chromeApi);
-  const lexicon = createLexiconPreparer(chromeApi);
+  // the word charts come from the worker, which reads them from the Language Store; with no extension context (a harness page) from /dist/lexicon on the page's origin
+  const lexicon = createLexiconPreparer(chromeApi, undefined, undefined, undefined, bridge?.lexiconFile ? (path) => bridge.lexiconFile!(path) : undefined);
   const controller = new LookupController({
     doc,
     adapters,

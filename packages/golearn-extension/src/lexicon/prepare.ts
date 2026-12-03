@@ -1,12 +1,14 @@
 /**
- * The full form indexes of Hebrew and Greek inside the extension: the sharded sets under `lexicon/<lang>/<set>/` (web-accessible
- * resources, built by npm run lexicon:shard and copied by ext:build) are loaded on demand BEFORE a lookup is parsed, so the card
+ * The full form indexes (word charts) of Greek, Hebrew, Russian, Korean and Arabic: the sharded sets under `lexicon/<lang>/<set>/`
+ * (built by npm run lexicon:shard, published in the Language Store) are loaded on demand BEFORE a lookup is parsed, so the card
  * reads the selection with the same sources Biblia has (Attic and Homeric readings, Modern Hebrew and Greek, the whole Tanakh),
  * not the compiled core alone. `prepare(languageId, text)` fetches the shards the text's words live in; a failure is remembered
  * for that set (`unavailable()`), and the lookup goes on with what is installed (the card's Variants rows say "not loaded"); nothing is logged.
  *
- * Where the files are read from: the extension's own files (`chrome.runtime.getURL`), or, on a harness page with no
- * `chrome.runtime`, `/dist/lexicon/…` on the page's origin (the same rule as the analyser chunks, analysers/urlLoader.ts).
+ * Where the files are read from. In the extension: the background worker (`remote`, the bridge's `lexiconFile`), which reads them from
+ * the Language Store and keeps what it read (background/lexicon.ts). The extension carries no chart of its own (owner, 2026-12-02), and the
+ * content script still makes no network call. With no `remote` (a harness page with no `chrome.runtime`; tests): a URL, `/dist/lexicon/…` on
+ * the page's origin, or what `runtime.getURL` gives.
  */
 import type { ShardLoader, ShardSource } from '../../../../src/adapters/shared/shards';
 import { createGreekShardLoader } from '../../../../src/adapters/greek/shards';
@@ -15,9 +17,14 @@ import { createRussianShardLoader } from '../../../../src/adapters/russian/shard
 import type { UrlLoaderApi } from '../analysers/urlLoader';
 import { analyserExtras, getAnalyser, setLexiconNotLoaded } from '../parser/registry';
 import { dataManifestUrl } from '../../../../src/dict/manifest-name';
+import type { LexiconFileReply } from '../protocol';
+import { LEXICON_SETS } from './sets';
+import { base64ToBytes } from './wire';
 
-/** The sets per language, in the order they are loaded. */
-export const LEXICON_SETS: Readonly<Record<string, readonly string[]>> = { el: ['el/ancient', 'el/modern'], he: ['he/biblical', 'he/modern'], ru: ['ru/standard'], ko: ['ko/standard'], ar: ['ar/standard'] };
+export { LEXICON_SETS };
+
+/** The worker's answer for one chart file (the content bridge's `lexiconFile`). */
+export type LexiconRemote = (path: string) => Promise<LexiconFileReply | undefined>;
 /** Korean's whole stem lexicon is about 1.3 MB gzip in some forty-five shards and a page loads most of it: it may keep more of them than the other sets. */
 const MAX_LOADED: Readonly<Record<string, number>> = { ko: 64 };
 
@@ -42,10 +49,23 @@ export interface LexiconPreparer {
   unavailable(): string[];
 }
 
-export function createLexiconPreparer(chromeApi: UrlLoaderApi | undefined, fetcher: typeof fetch = globalThis.fetch, base: string | undefined = typeof location === 'undefined' ? undefined : location.href, maxLoaded = 48): LexiconPreparer {
+/** A shard source that asks the worker: the file's bytes come back as base64; any failure throws with the worker's reason. */
+export function remoteShardSource(remote: LexiconRemote): ShardSource {
+  const bytesOf = async (path: string): Promise<Uint8Array> => {
+    const r = await remote(path);
+    if (!r || !r.ok || typeof r.data !== 'string') throw new Error(`${path}: ${r?.reason ?? 'no answer'}`);
+    return base64ToBytes(r.data);
+  };
+  return {
+    async fetchJson(path) { return JSON.parse(new TextDecoder().decode(await bytesOf(path))) as unknown; },
+    fetchBytes: bytesOf,
+  };
+}
+
+export function createLexiconPreparer(chromeApi: UrlLoaderApi | undefined, fetcher: typeof fetch = globalThis.fetch, base: string | undefined = typeof location === 'undefined' ? undefined : location.href, maxLoaded = 48, remote?: LexiconRemote): LexiconPreparer {
   const loaders = new Map<string, Promise<ShardLoader | undefined>>();
   const unavailable = new Set<string>();
-  const source: ShardSource = {
+  const source: ShardSource = remote ? remoteShardSource(remote) : {
     async fetchJson(path) { const r = await fetcher(dataManifestUrl(lexiconUrl(chromeApi, base, path), undefined, !chromeApi?.runtime.getURL)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); },
     async fetchBytes(path) { const r = await fetcher(dataManifestUrl(lexiconUrl(chromeApi, base, path), undefined, !chromeApi?.runtime.getURL)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return new Uint8Array(await r.arrayBuffer()); },
   };

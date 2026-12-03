@@ -10,8 +10,9 @@
  *
    The setup page imports the analysers it needs (German, Hindi, Thai, Spanish) from the extension's own `analysers/<id>.js`; the web build splits them into chunks.
  *
- * Language-pack files (the dictionary shards the installer fetches) are copied from public/dict/<lang>/ for the
- * languages in GOLEARN_APP_DICT (default "sq", the only installable pack; set it empty to leave them out).
+ * No dictionary is copied by default (owner, 2026-12-02): every dictionary is read from the Language Store, named in config.json's
+ * `dictionaryFallbackUrl`. The extension's options page never carries one. The web build copies public/dict/<lang>/ for the languages
+ * in GOLEARN_APP_DICT when that is set (a site that serves its own copy); the default is none.
  * `vite -c packages/golearn-extension/app/vite.config.ts` serves the app for development with the repository’s public/.
  */
 import fs from 'node:fs';
@@ -19,13 +20,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type BuildEnvironmentOptions, type Plugin } from 'vite';
 import { leanBuiltins } from '../vite.config.ts';
-import { renameDataManifests } from '../manifestNames.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const extensionRoot = path.resolve(here, '..');
 const repoRoot = path.resolve(here, '../../..');
 
-const dictLanguages = (): string[] => (process.env.GOLEARN_APP_DICT ?? 'sq').split(',').map((s) => s.trim()).filter(Boolean);
+const dictLanguages = (): string[] => (process.env.GOLEARN_APP_DICT ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
 const fontsSource = path.join(repoRoot, 'packages', 'shared-fonts');
 
@@ -88,7 +88,8 @@ function staticFiles(outDir: string, classic: boolean): Plugin {
         // Installable web app icons are shipped only with the hosted build, never the extension options page.
         fs.cpSync(path.join(here, 'icons'), path.join(outDir, 'icons'), { recursive: true });
       }
-      for (const lang of dictLanguages()) {
+      // the extension's options page carries no dictionary; a web build carries the ones GOLEARN_APP_DICT names (default: none)
+      for (const lang of classic ? [] : dictLanguages()) {
         const from = path.join(repoRoot, 'public', 'dict', lang);
         // the frequency sidecar was counted from the retired library and is quarantined (RIGHTS-AND-PRIVACY-BOUNDARIES §2): never shipped
         if (fs.existsSync(from)) fs.cpSync(from, path.join(outDir, 'dict', lang), { recursive: true, filter: (src) => path.basename(src) !== 'frequency.json' });
@@ -96,8 +97,6 @@ function staticFiles(outDir: string, classic: boolean): Plugin {
         // the shipped manifest must not promise the sidecar that was left out
         if (fs.existsSync(shipped)) fs.writeFileSync(shipped, JSON.stringify({ ...JSON.parse(fs.readFileSync(shipped, 'utf8')), hasFrequency: false }, null, 2));
       }
-      // the extension's options page: the Chrome Web Store refuses a package with more than one manifest.json, so the data indexes ship under another name (src/dict/manifest-name.ts)
-      if (classic) renameDataManifests(path.join(outDir, 'dict'));
       const notices = path.join(repoRoot, 'THIRD-PARTY-NOTICES.md');
       if (fs.existsSync(notices)) fs.copyFileSync(notices, path.join(outDir, 'THIRD-PARTY-NOTICES.md'));
       // options build: styles.css is copied as it is, so ./fonts/ sits beside it; web build: the stylesheet is bundled into assets/

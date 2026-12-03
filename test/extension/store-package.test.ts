@@ -27,7 +27,9 @@ function goodPackage(): string {
     action: { default_popup: 'action/popup.html' }, icons: { 16: 'icons/icon-16.png' },
   }));
   write(root, 'build.json', '{"id":"abc"}');
-  for (const f of ['background.js', 'content.js', 'app/index.html', 'action/popup.html', 'icons/icon-16.png', 'review/index.html', 'app/dict/sq/index-manifest.json']) write(root, f);
+  for (const f of ['background.js', 'content.js', 'app/index.html', 'action/popup.html', 'icons/icon-16.png', 'review/index.html']) write(root, f);
+  // the reader has no dictionary of its own: its config names the hosted copy
+  write(root, 'app/config.json', JSON.stringify({ serviceUrl: 'https://go-v0.onrender.com', dictionaryFallbackUrl: STORE_ASSET_BASE }));
   write(root, 'review/config.json', JSON.stringify({ serviceUrl: 'https://go-v0.onrender.com', assetBaseUrl: STORE_ASSET_BASE }));
   write(root, 'review/lexicon/ru/standard/й.json.gz', zlib.gzipSync('{}'));
   return root;
@@ -50,14 +52,14 @@ describe('the store package verification', () => {
 
   it('refuses a second manifest.json anywhere: the store counts every file with that name', () => {
     const root = goodPackage();
-    write(root, 'app/dict/sq/manifest.json', '{}');
-    write(root, 'lexicon/ru/standard/manifest.json', '{}');
-    expect(verify(root).join(' | ')).toMatch(/more than one manifest\.json in the package.*app\/dict\/sq\/manifest\.json, lexicon\/ru\/standard\/manifest\.json/);
+    write(root, 'review/lexicon/he/modern/manifest.json', '{}');
+    write(root, 'review/lexicon/ru/standard/manifest.json', '{}');
+    expect(verify(root).join(' | ')).toMatch(/more than one manifest\.json in the package.*review\/lexicon\/he\/modern\/manifest\.json, review\/lexicon\/ru\/standard\/manifest\.json/);
   });
 
   it('accepts exactly one manifest.json, at the root, beside data indexes under their packaged name', () => {
     const root = goodPackage();
-    write(root, 'lexicon/ru/standard/index-manifest.json', '{}');
+    write(root, 'review/lexicon/ru/standard/index-manifest.json', '{}');
     expect(verify(root)).toEqual([]);
   });
 
@@ -105,14 +107,29 @@ describe('the store package verification', () => {
     expect(problems).toMatch(/assetBaseUrl must be an absolute https address/);
   });
 
-  it('refuses a second bundled reader dictionary, a source map, a key file and a file the manifest names but the package lacks', () => {
+  it('refuses any dictionary or word chart of the reader\'s own, an exposed lexicon folder, and a config with no hosted dictionary address (2026-12-02)', () => {
     const root = goodPackage();
-    write(root, 'app/dict/de/manifest.json', '{}');
+    write(root, 'app/dict/sq/index-manifest.json', '{}');
+    write(root, 'app/dict/sq/s-00.json', '{}');
+    write(root, 'lexicon/el/ancient/index-manifest.json', '{}');
+    const m = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+    write(root, 'manifest.json', JSON.stringify({ ...m, web_accessible_resources: [{ resources: ['analysers/*.js', 'lexicon/*'], matches: ['<all_urls>'] }] }));
+    write(root, 'app/config.json', JSON.stringify({ serviceUrl: 'https://go-v0.onrender.com', dictionaryFallbackUrl: './' }));
+    const problems = verify(root).join('\n');
+    expect(problems).toMatch(/app\/dict\/ holds 2 dictionary files/);
+    expect(problems).toMatch(/lexicon\/ holds 1 word-chart files/);
+    expect(problems).toMatch(/exposes lexicon\/ as a web-accessible resource/);
+    expect(problems).toMatch(/app\/config\.json dictionaryFallbackUrl must be an absolute https address/);
+    fs.rmSync(path.join(root, 'app', 'config.json'));
+    expect(verify(root).join('\n')).toMatch(/app\/config\.json is missing/);
+  });
+
+  it('refuses a source map, a key file and a file the manifest names but the package lacks', () => {
+    const root = goodPackage();
     write(root, 'content.js.map', '{}');
     write(root, 'signing.pem', 'x');
     fs.rmSync(path.join(root, 'background.js'));
     const problems = verify(root).join('\n');
-    expect(problems).toMatch(/app\/dict\/de\/ is bundled/);
     expect(problems).toMatch(/source map in the package: content\.js\.map/);
     expect(problems).toMatch(/credential-like file in the package: signing\.pem/);
     expect(problems).toMatch(/names a file that is not in the package: background\.js/);

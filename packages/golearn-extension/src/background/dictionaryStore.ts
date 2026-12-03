@@ -20,12 +20,16 @@ export interface StoredFile { id: string; lang: string; revision: string; size: 
 export interface DictionaryStore {
   /** The stored bytes of a file, or undefined (nothing stored, no IndexedDB, any failure). Never throws. */
   read(id: string): Promise<Uint8Array | undefined>;
+  /** The stored bytes of a file with the revision they were stored for, or undefined. Never throws. */
+  entry(id: string): Promise<{ bytes: Uint8Array; revision: string } | undefined>;
   /** Store one file (bytes as fetched). Rejects when the browser refuses (quota): the caller says so. */
   write(file: StoredFile & { bytes: Uint8Array }): Promise<void>;
   /** What is stored for a language (revision and size per file). Never throws. */
   list(lang: string): Promise<StoredFile[]>;
   /** Delete the language's files, except those of `keepRevision` when given. Returns how many were removed. */
   removeLanguage(lang: string, keepRevision?: string): Promise<number>;
+  /** Delete these files (by id). Returns how many were asked to go. Never throws. */
+  removeFiles(ids: readonly string[]): Promise<number>;
   /** Delete the whole database (every language). */
   destroy(): Promise<void>;
   /** False when there is no IndexedDB at all. */
@@ -76,6 +80,14 @@ export function createDictionaryStore(indexedDB: IDBFactory | undefined): Dictio
         return row && row.bytes instanceof Uint8Array ? row.bytes : undefined;
       } catch { return undefined; }
     },
+    async entry(id) {
+      if (!indexedDB) return undefined;
+      try {
+        const db = await open();
+        const row = await wrap(db.transaction(FILES, 'readonly').objectStore(FILES).get(id)) as { bytes?: unknown; revision?: unknown } | undefined;
+        return row && row.bytes instanceof Uint8Array && typeof row.revision === 'string' ? { bytes: row.bytes, revision: row.revision } : undefined;
+      } catch { return undefined; }
+    },
     async write(file) {
       const db = await open();
       const tx = db.transaction([FILES, INDEX], 'readwrite');
@@ -104,6 +116,17 @@ export function createDictionaryStore(indexedDB: IDBFactory | undefined): Dictio
         for (const f of drop) { tx.objectStore(FILES).delete(f.id); tx.objectStore(INDEX).delete(f.id); }
         await finished;
         return drop.length;
+      } catch { return 0; }
+    },
+    async removeFiles(ids) {
+      if (!indexedDB || !ids.length) return 0;
+      try {
+        const db = await open();
+        const tx = db.transaction([FILES, INDEX], 'readwrite');
+        const finished = done(tx);
+        for (const id of ids) { tx.objectStore(FILES).delete(id); tx.objectStore(INDEX).delete(id); }
+        await finished;
+        return ids.length;
       } catch { return 0; }
     },
     async destroy() {

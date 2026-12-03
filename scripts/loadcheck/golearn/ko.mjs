@@ -27,8 +27,12 @@ const TMP = process.env.LOADCHECK_TMP || path.join(os.tmpdir(), 'loadcheck-golea
 const OUT = path.resolve(process.argv[3] || path.join(TMP, 'out'));
 const BRAVE = need('LOADCHECK_BRAVE', 'path of brave.exe (the Brave Browser application binary)');
 const PORT = 9381, PORT2 = 9382, WEB = 8795, SVC = 8811;
-/** HOSTED_DICT=1: the dictionaries come from this rig's web server as the hosted fallback (public/dict served at /hosted/dict/), as on gh-pages. */
-const HOSTED = process.env.HOSTED_DICT === '1';
+/**
+ * The extension carries no dictionary and no word chart of its own (owner, 2026-12-02): it reads both from the address in app/config.json.
+ * Here that address is this rig's web server (public/dict at /hosted/dict/, public/lexicon at /hosted/lexicon/), so no outside host is asked.
+ * HOSTED_DICT=0 leaves the build's own address in place: the real Language Store at its pinned revision, over the network.
+ */
+const HOSTED = process.env.HOSTED_DICT !== '0';
 const PAGES = path.join(HERE, 'ko-pages');
 const SHOTS = path.join(OUT, 'shots');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -68,7 +72,7 @@ const copyPageDir = (name, bigDirs) => {
   if (fs.existsSync(cfgPath)) {
     const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
     cfg.serviceUrl = `http://127.0.0.1:${SVC}`; // the LOCAL throw-away service, never the hosted one
-    if (HOSTED) cfg.dictionaryFallbackUrl = `http://127.0.0.1:${WEB}/hosted/`; // the stand-in for https://rookie2401.github.io/go-v0/
+    if (HOSTED) cfg.dictionaryFallbackUrl = `http://127.0.0.1:${WEB}/hosted/`; // the stand-in for the Language Store
     fs.writeFileSync(cfgPath, JSON.stringify(cfg));
   }
   return true;
@@ -90,9 +94,10 @@ const server = createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const file = path.join(PAGES, path.basename(u.pathname));
   if (u.pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
-  if (HOSTED && u.pathname.startsWith('/hosted/dict/')) {
-    const root = path.join(ROOT, 'public', 'dict');
-    const f = path.join(root, decodeURIComponent(u.pathname.slice('/hosted/dict/'.length)));
+  const hosted = HOSTED && /^\/hosted\/(dict|lexicon)\//.exec(u.pathname);
+  if (hosted) {
+    const root = path.join(ROOT, 'public', hosted[1]);
+    const f = path.join(root, decodeURIComponent(u.pathname.slice(hosted[0].length)));
     res.setHeader('access-control-allow-origin', '*');
     if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); res.end('not found'); return; }
     res.setHeader('content-type', f.endsWith('.json') ? 'application/json' : 'application/octet-stream');
@@ -332,9 +337,17 @@ async function main() {
   // ───────────────────────── Korean-specific helpers ─────────────────────────
   const extUrl = (p) => `chrome-extension://${id}/${p}`;
   const kb = (n) => (n === undefined ? undefined : Math.round(n / 1024 * 10) / 10 + ' KB');
-  const sizeOf = (url) => { const m = String(url).match(/^chrome-extension:\/\/[a-p]{32}\/(.+?)(?:\?.*)?$/); if (!m) return undefined; try { return fs.statSync(path.join(DIST, decodeURIComponent(m[1]))).size; } catch { return undefined; } };
-  /** requests the page's own session made since `since` (the protocol's own Network events; the content script's fetches and imports are among them) */
-  const netOf = (name, since = 0) => net.filter((n) => n.who === `b1:${name}` && n.at >= since).map((n) => n.url);
+  const sizeOf = (url) => {
+    const own = String(url).match(/^chrome-extension:\/\/[a-p]{32}\/(.+?)(?:\?.*)?$/);
+    const hosted = String(url).match(/\/hosted\/((?:dict|lexicon)\/.+?)(?:\?.*)?$/); // a file of the rig's stand-in for the Language Store
+    try { return own ? fs.statSync(path.join(DIST, decodeURIComponent(own[1]))).size : hosted ? fs.statSync(path.join(ROOT, 'public', decodeURIComponent(hosted[1]))).size : undefined; } catch { return undefined; }
+  };
+  /**
+   * requests the page's own session made since `since` (the protocol's own Network events; the content script's imports are among them), and the
+   * word-chart files the WORKER asked for in that time: since 2026-12-02 the page asks the worker for a chart file by message and the worker
+   * reads it from the hosted copy, so the page's own session shows no lexicon request at all
+   */
+  const netOf = (name, since = 0) => net.filter((n) => n.at >= since && (n.who === `b1:${name}` || (n.who === 'b1:worker' && /\/lexicon\//.test(n.url)))).map((n) => n.url);
   const koRequests = (urls) => {
     const out = { analyser: {}, lexicon: {}, dict: {}, others: [] };
     for (const u of urls) {
@@ -953,7 +966,7 @@ async function main() {
     const ls = (d) => { try { return fs.readdirSync(d).map((f) => ({ f, size: fs.statSync(path.join(d, f)).size })); } catch { return []; } };
     const koJs = fs.readFileSync(path.join(DIST, 'analysers', 'ko.js'), 'utf8');
     const lazy = [...koJs.matchAll(/import\(`?\.\/(shared-[\w-]+\.js)/g)].map((m) => m[1]);
-    const lexFiles = ls(path.join(DIST, 'lexicon', 'ko', 'standard'));
+    const lexFiles = ls(path.join(ROOT, 'public', 'lexicon', 'ko', 'standard')); // the set as the hosted copy has it: the extension carries none
     const fetchedLex = Object.entries(netNarr.reqs.lexicon).map(([u, n]) => ({ file: u.replace(/^.*\/lexicon\//, 'lexicon/'), times: n, bytes: sizeOf(u) }));
     report.timings.sizes = {
       'ko.js': fs.statSync(path.join(DIST, 'analysers', 'ko.js')).size,

@@ -7,9 +7,9 @@ export const DEFAULT_SERVICE_URL = 'http://127.0.0.1:8790';
 export interface AppConfig {
   /** The service address (from config.json next to the app; the extension's own copy). Nothing on the pages changes it (2026-10-28: the field that did is gone). */
   serviceUrl?: string;
-  /** Where language-pack files (dictionary shards …) are served from; relative to the app page, or absolute. Default: the app’s own folder. */
+  /** Where the web application’s own language-pack files (dictionary shards …) are served from, when it carries any; relative to the app page, or absolute. Default: the app’s own folder. Not a dictionary location in the extension. */
   assetBaseUrl?: string;
-  /** A hosted copy of `dict/<language>/` (the project’s GitHub Pages site), tried last when neither the learner’s address nor the app’s own folder has the language. */
+  /** The hosted copy of `dict/<language>/`: the Language Store on Hugging Face at its pinned revision (packages/language-packs/language-store.json). The extension reads every dictionary from it unless the learner set an address of their own. */
   dictionaryFallbackUrl?: string;
   /** The hosted Biblia edition (2026-10-23: rookie2401.github.io/biblia), its own installable app on the same GoLearn account; https only. The reader screen links there. */
   bibliaUrl?: string;

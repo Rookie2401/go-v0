@@ -14,19 +14,26 @@ export function assetBase(ctx: AppContext): string {
   try { return new URL(base, ctx.deps.doc.baseURI || ctx.deps.win.location.href).href; } catch { return base; }
 }
 
-/** Where the installer fetches the dictionary from: the learner’s dictionary address when set, else this application’s own files. */
+/**
+ * Where the installer fetches the dictionary from when no location answered: the learner’s dictionary address when set; else, in the extension
+ * (which carries no dictionary of its own), the hosted copy named in config.json; else this application’s own files.
+ */
 export async function installBase(ctx: AppContext): Promise<string> {
-  return (await ctx.state.getService())?.assetBase ?? assetBase(ctx);
+  return (await ctx.state.getService())?.assetBase ?? (ctx.deps.chrome ? ctx.deps.config.dictionaryFallbackUrl : undefined) ?? assetBase(ctx);
 }
 
-/** Where a language’s dictionary is read from: the learner’s dictionary address, this extension’s (or application’s) own files, or the hosted copy named in config.json. */
+/**
+ * Where a language’s dictionary is read from: the learner’s dictionary address, the web application’s own files (`extension` is that source’s old
+ * name; the extension itself carries no dictionary since 2026-12-02 and never offers it), or the hosted copy named in config.json (the Language Store).
+ */
 export type DictionarySource = 'configured' | 'extension' | 'hosted';
 export interface DictionaryLocation { source: DictionarySource; base: string; ok: boolean }
 export interface DictionaryResolution { chosen?: DictionaryLocation; checked: DictionaryLocation[] }
 export type InstallResult = VerifyView & { dictionarySource?: DictionarySource };
 
 export function sourceLabel(ctx: AppContext, source: DictionarySource): string {
-  return source === 'configured' ? 'your dictionary address' : source === 'extension' ? (ctx.deps.chrome ? 'this extension’s own files' : 'this application’s own files') : 'the hosted copy';
+  void ctx;
+  return source === 'configured' ? 'your dictionary address' : source === 'extension' ? 'this application’s own files' : 'the hosted copy';
 }
 
 /** The directory of the pack’s dictionary relative to a location ('dict/sq'), or undefined when the pack declares no dictionary. */
@@ -44,7 +51,7 @@ async function answers(ctx: AppContext, base: string, dir: string): Promise<bool
   } catch { return false; }
 }
 
-/** The candidates in order: the learner’s dictionary address, this application’s own folder, the hosted copy (config.json `dictionaryFallbackUrl`). */
+/** The candidates in order: the learner’s dictionary address, this application’s own folder (the web application only: the extension has no dictionary of its own), the hosted copy (config.json `dictionaryFallbackUrl`). */
 async function candidatesFor(ctx: AppContext): Promise<Array<{ source: DictionarySource; base: string }>> {
   const out: Array<{ source: DictionarySource; base: string }> = [];
   const add = (source: DictionarySource, base: string | undefined): void => {
@@ -53,7 +60,7 @@ async function candidatesFor(ctx: AppContext): Promise<Array<{ source: Dictionar
     if (!out.some((c) => c.base.replace(/\/+$/, '') === norm)) out.push({ source, base });
   };
   add('configured', (await ctx.state.getService())?.assetBase);
-  add('extension', assetBase(ctx));
+  if (!ctx.deps.chrome) add('extension', assetBase(ctx));
   add('hosted', ctx.deps.config.dictionaryFallbackUrl);
   return out;
 }
@@ -121,10 +128,13 @@ export function dictionaryCard(ctx: AppContext, current: string | undefined, loc
   const input = h('input', { type: 'url', id: 'asset-base', name: 'asset-base', autocomplete: 'off', spellcheck: 'false', value: current ?? '' }) as HTMLInputElement;
   const status = statusLine();
   const own = assetBase(ctx);
-  const useOwn = validateServiceUrl(own).ok;
+  const inExtension = !!ctx.deps.chrome;
+  const useOwn = !inExtension && validateServiceUrl(own).ok;
   return h('section', { class: 'card', 'aria-labelledby': 'dict-h' },
     h('h2', { id: 'dict-h' }, 'Dictionary address'),
-    p('Meanings for each language are read from the first of three places that has it: this address (a folder that holds dict/<language>/…, https or http on localhost) if you set one; then this ' + (ctx.deps.chrome ? 'extension’s own files (Albanian only)' : 'application’s own files') + '; then the hosted copy named in config.json. Leave the address empty to use the other two.'),
+    p(inExtension
+      ? 'Meanings for each language are read from this address (a folder that holds dict/<language>/…, https or http on localhost) if you set one; otherwise from the hosted copy named in config.json. This extension carries no dictionary of its own. Leave the address empty to use the hosted copy.'
+      : 'Meanings for each language are read from the first of three places that has it: this address (a folder that holds dict/<language>/…, https or http on localhost) if you set one; then this application’s own files; then the hosted copy named in config.json. Leave the address empty to use the other two.'),
     locations ?? null,
     field('Dictionary files', input),
     h('div', { class: 'row' },

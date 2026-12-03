@@ -12,6 +12,8 @@
 //      The Hebrew, Greek and Russian form indexes stay in the package (review/lexicon), read from './'.
 //      Since 2026-12-02 the development build does the same by default (packages/goreview/app/vite.config.ts); this script still
 //      names both settings itself and verifies the result, so the package does not depend on that default.
+//      The reader itself (content script, worker, setup page) carries NO dictionary and NO word chart since 2026-12-02 (owner): no app/dict/,
+//      no top-level lexicon/. Its worker reads both from the address in app/config.json (dictionaryFallbackUrl), which must therefore be https.
 //   2. translation.local.json (device-only translation credentials, copied only when GOLEARN_LOCAL_TRANSLATION=1) can
 //      never be in it: this script unsets that switch, refuses to run over a folder that holds the file, and the
 //      verification below fails on it.
@@ -107,9 +109,22 @@ export function verifyStorePackage(dir) {
     if (!service || service.protocol !== 'https:') problems.push(`review/config.json serviceUrl must be https (it is ${JSON.stringify(config.serviceUrl)})`);
   }
 
-  // the reader's own bundled dictionary stays the one installable pack
-  const appDict = new Set(files.filter((f) => f.startsWith('app/dict/')).map((f) => f.split('/')[2]));
-  for (const lang of appDict) if (lang !== 'sq') problems.push(`app/dict/${lang}/ is bundled: only the Albanian dictionary ships in the package`);
+  // the reader carries no dictionary and no word chart of its own: both are read from the Language Store (owner, 2026-12-02)
+  const appDict = files.filter((f) => f.startsWith('app/dict/'));
+  if (appDict.length) problems.push(`app/dict/ holds ${appDict.length} dictionary files: the package carries no dictionary, the worker reads the Language Store`);
+  const charts = files.filter((f) => f.startsWith('lexicon/'));
+  if (charts.length) problems.push(`lexicon/ holds ${charts.length} word-chart files (a harness build was made in this folder?): the package carries no word chart, the worker reads the Language Store`);
+  const exposed = (manifest?.web_accessible_resources ?? []).flatMap((r) => r?.resources ?? []);
+  if (exposed.some((r) => /^lexicon\b/.test(String(r)))) problems.push('manifest.json exposes lexicon/ as a web-accessible resource: there is no such folder in the package');
+  const appConfig = has('app/config.json') ? readJson('app/config.json') : undefined;
+  if (!appConfig) problems.push('app/config.json is missing or is not JSON');
+  else {
+    let hosted;
+    try { hosted = new URL(appConfig.dictionaryFallbackUrl); } catch { hosted = undefined; }
+    if (!hosted || hosted.protocol !== 'https:' || hosted.username || hosted.search || hosted.hash) {
+      problems.push(`app/config.json dictionaryFallbackUrl must be an absolute https address (it is ${JSON.stringify(appConfig.dictionaryFallbackUrl)}): the reader has no dictionary of its own`);
+    }
+  }
 
   const bytes = files.reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
   if (bytes > STORE_MAX_BYTES) problems.push(`the package is ${(bytes / 1024 / 1024).toFixed(1)} MiB, over its ${(STORE_MAX_BYTES / 1024 / 1024).toFixed(0)} MiB ceiling`);

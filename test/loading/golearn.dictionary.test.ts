@@ -3,6 +3,8 @@
  * Workstream rule 1 for the dictionary: nothing a learner asks for waits on the network when the device already holds a copy.
  * After a worker restart the dictionary's location comes from the stored manifest row at once; the network search runs once per
  * language in the background and only ever replaces the remembered location with a better one. Every probe has a deadline.
+ * The locations are the learner's own address and the hosted copy named in the extension's config.json; the extension's own app/
+ * folder holds no dictionary and is never asked for one (owner, 2026-12-02).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGlossService, LOCATE_PROBE_MS, SHARD_PREFIX, type PackProvider } from '../../packages/golearn-extension/src/background/gloss';
@@ -65,15 +67,16 @@ describe('GoLearn dictionary location: local first, checked in the background', 
     expect(await g(w.svc)).toMatchObject({ found: true, source: 'hosted' });
   });
 
-  it('(b) with nothing stored and a network that never answers, the search says offline after at most 3 probe deadlines', async () => {
+  it('(b) with nothing stored and a network that never answers, the search says offline after at most 2 probe deadlines', async () => {
     const w = worker({ [MANIFEST(MINE)]: 'never', [MANIFEST(OWN)]: 'never', [MANIFEST(HOSTED)]: 'never' });
     let reply: Awaited<ReturnType<typeof g>> | undefined;
     void g(w.svc).then((r) => { reply = r; });
-    await tick(3 * LOCATE_PROBE_MS - 1);
+    await tick(2 * LOCATE_PROBE_MS - 1);
     expect(reply).toBeUndefined();
     await tick(1);
     expect(reply).toMatchObject({ ok: true, found: false, reason: 'offline' });
-    expect(w.manifestProbes().map((c) => c.url)).toEqual([MANIFEST(MINE), MANIFEST(OWN), MANIFEST(HOSTED)]);
+    expect(w.manifestProbes().map((c) => c.url)).toEqual([MANIFEST(MINE), MANIFEST(HOSTED)]);
+    expect(w.calls.some((c) => c.url.startsWith(`${OWN}dict/`))).toBe(false); // the extension's own folder is not a location
     expect(w.manifestProbes().every((c) => c.init?.timeoutMs === LOCATE_PROBE_MS)).toBe(true);
   });
 
@@ -103,17 +106,17 @@ describe('GoLearn dictionary location: local first, checked in the background', 
     const w = worker({ [MANIFEST(MINE)]: 404, [MANIFEST(OWN)]: 404, [MANIFEST(HOSTED)]: 200 }, { stored: { base: HOSTED } });
     await w.store();
     for (let i = 0; i < 20; i++) { expect(await g(w.svc)).toMatchObject({ found: true }); await tick(5); }
-    expect(w.manifestProbes().map((c) => c.url)).toEqual([MANIFEST(MINE), MANIFEST(OWN), MANIFEST(HOSTED)]);
+    expect(w.manifestProbes().map((c) => c.url)).toEqual([MANIFEST(MINE), MANIFEST(HOSTED)]);
     for (let i = 0; i < 20; i++) await g(w.svc);
     await tick(10);
-    expect(w.manifestProbes().length).toBe(3);
+    expect(w.manifestProbes().length).toBe(2);
   });
 
   it('a stored row whose address is no longer a candidate is not trusted: the search is made as for a new language', async () => {
     const w = worker({ [MANIFEST(HOSTED)]: 200 }, { configured: false, stored: { base: 'https://old.example/go/' } });
     await w.store();
     expect(await g(w.svc)).toMatchObject({ found: true, source: 'hosted' });
-    expect(w.manifestProbes().map((c) => c.url)).toEqual([MANIFEST(OWN), MANIFEST(HOSTED)]);
+    expect(w.manifestProbes().map((c) => c.url)).toEqual([MANIFEST(HOSTED)]);
   });
 
   it('a new dictionary revision found by the check is read on the next gloss of this worker life; an unchanged manifest keeps the runtime', async () => {

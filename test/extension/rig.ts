@@ -73,6 +73,9 @@ export interface Rig {
 /** The shard the fake dictionary serves (one file, no content that matters). */
 const shard = (): Response => new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
 
+/** The hosted dictionary copy the rig's extension is configured with (its `dict/` paths answer like every other in the rig). */
+export const RIG_HOSTED = 'https://store.example/pinned/';
+
 export function createRig(opts: { defaultServiceUrl?: string; localRepo?: BackgroundOptions['localRepo']; harness?: Harness } = {}): Rig {
   const h = opts.harness ?? createHarness(); // a restarted worker is given the first one's service
   if (!opts.harness) h.clock.set(new Date().toISOString()); // the service and the worker agree on the time, whatever day the tests run
@@ -87,8 +90,9 @@ export function createRig(opts: { defaultServiceUrl?: string; localRepo?: Backgr
   // the dictionary lives under the same base in the tests: dict/ paths get a trivial shard, everything else is the service
   const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const u = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-    // the extension's own app/config.json (read for the source links) is a file of the extension, not a request to the service
-    if (u.endsWith('/app/config.json')) return new Response('', { status: 404 });
+    // the extension's own app/config.json is a file of the extension, not a request to the service. It names the hosted dictionary copy (the
+    // extension carries no dictionary of its own since 2026-12-02) and nothing else: no service address, no source links.
+    if (u.endsWith('/app/config.json')) return new Response(JSON.stringify({ dictionaryFallbackUrl: RIG_HOSTED }), { status: 200 });
     if (u.includes('/dict/')) { if (offline.value) throw new TypeError('Failed to fetch'); log.push({ method: 'GET', path: new URL(u).pathname, status: 200 }); return shard(); }
     if (hanging.value) return new Promise<Response>(() => undefined);
     return svcFetch(input, init);

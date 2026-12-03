@@ -12,7 +12,7 @@ more than one device.
 | Go Repository service (only for the optional account) | run by the owner (`npx vite-node packages/repository-service/src/main.ts --port 8790 --data data/repository`, Node 24, no other dependency) or hosted later; the learner only enters its address | accounts (scrypt hashes), sessions (sha256 of tokens), enrolments, events, projections, private documents |
 | GoLearn extension | Chrome: `chrome://extensions` → Developer mode → Load unpacked → `packages/golearn-extension/dist` (after `npm run ext:build` and the options build below). No website can install it; the hosted setup page only explains these steps | the on-device Repository (every lookup, your language enrolments, the learner model; `chrome.storage.local`, owned by the background worker), the session token and service address if you sign in (background only), the event queue, dictionary shards |
 | GoLearn setup page | the extension's options page (`dist/app/`), or the hosted web build (`dist-web/`) for reading the installation guide without the extension | settings, pack-install record; in web mode only the page's own origin |
-| Albanian language pack | the analyser is bundled in the extension; the dictionary (CC BY-SA, 6.4 MB) is packaged with the setup page and fetched into extension storage on install; the installer verifies the dictionary and runs 14 validation selections through the analyser | `golearn:pack:installed:pack:sq` and `pack:shard:*` |
+| Albanian language pack | the analyser is bundled in the extension; the dictionary (CC BY-SA, 6.4 MB) is read from the hosted copy named in `app/config.json` (the Language Store; the extension carries no dictionary of its own since 2026-12-02) and fetched into extension storage on install; the installer verifies the dictionary and runs 14 validation selections through the analyser | `golearn:pack:installed:pack:sq` and `pack:shard:*` |
 
 Builds:
 ```
@@ -41,9 +41,9 @@ No account, no team and no service are needed for any of these.
    download more languages: they all stay enabled; **Reading now** marks the one GoLearn records against, **Use for
    reading** switches, **Remove** takes a language off this device. What works and what does not, the licences and the
    checks are under **Details**. Meanings are found per language, in this order: the dictionary address (Settings → Diagnostics and updates; https,
-   localhost or the extension's own files) if you set one; then the extension's own `app/` folder (Albanian only); then the
-   hosted copy named by `dictionaryFallbackUrl` in `app/config.json` (the project's GitHub Pages site, which serves every
-   language). The first place whose `dict/<language>/manifest.json` answers is used, so with no account and no address the
+   localhost or the extension's own files) if you set one; then the
+   hosted copy named by `dictionaryFallbackUrl` in `app/config.json` (the Language Store on Hugging Face at a pinned revision, which
+   serves every language; the extension's own `app/` folder holds no dictionary since 2026-12-02 and is not asked). The first place whose `dict/<language>/manifest.json` answers is used, so with no account and no address the
    card still has meanings. The install says which one it used ("16 checks passed, dictionary from the hosted copy"), and
    Diagnostics lists, for each downloaded language, where meanings are read from and whether that place answers now. The
    dictionary address is the override.

@@ -143,8 +143,13 @@ host's origin with a trailing slash**, not the `/dict/` folder:
 
 | consumer | key | now | with a host you control |
 |---|---|---|---|
-| the extension's reader app, `packages/golearn-extension/app/config.json` | `dictionaryFallbackUrl` (https, no query or fragment; also read by the worker) | `https://rookie2401.github.io/go-v0/` | `https://repo.golearn-global-languages.com/` (snippet inside the repository site) or `https://dict.golearn-global-languages.com/` (dedicated host) |
+| the extension's reader app, `packages/golearn-extension/app/config.json` | `dictionaryFallbackUrl` (https, no query or fragment; also read by the worker) | the Language Store at a pinned revision, `https://huggingface.co/datasets/GoLearn/language-store/resolve/<revision>/` (since 2026-12-02; before that `https://rookie2401.github.io/go-v0/`) | `https://repo.golearn-global-languages.com/` (snippet inside the repository site) or `https://dict.golearn-global-languages.com/` (dedicated host) |
 | GoPractice / GoReview, `config.json` | `assetBaseUrl` (the apps' own folder by default, `./`) | `./` | the same two values to read the dictionaries from the host instead of the app's folder |
+
+Since 2026-12-02 the extension carries no dictionary and no word chart: its worker appends `lexicon/<lang>/<set>/...` to the same base for
+the word charts of Greek, Hebrew, Russian, Korean and Arabic (`packages/golearn-extension/src/background/lexicon.ts`). A host that is to
+replace the Language Store must therefore serve `lexicon/` beside `dict/`, with the same open CORS; a host that has only `dict/` still
+works as a learner's own dictionary address, because each chart set is looked for at every location in turn.
 
 Both hosts answer `https://<host>/dict/<lang>/manifest.json`, `.../full/manifest.json` and the shards. The values are **documented, not
 set**: the configs belong to the extension and app lanes. CORS is open, so neither the worker nor the page needs a host permission

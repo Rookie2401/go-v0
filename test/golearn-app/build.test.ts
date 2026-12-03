@@ -57,11 +57,10 @@ describe.skipIf(!has('dist/app/app.js'))('the options-page build (dist/app)', ()
     expect(code.length).toBeLessThan(1005 * 1024);
   });
 
-  it('carries the dictionary the installer fetches, and nothing of a planned language', () => {
-    // inside the extension the data index is index-manifest.json (the Chrome Web Store refuses a second manifest.json, 2026-11-28)
-    expect(has('dist/app/dict/sq/index-manifest.json')).toBe(true);
-    expect(has('dist/app/dict/sq/manifest.json')).toBe(false);
-    expect(has('dist/app/dict/es')).toBe(false);
+  it('carries no dictionary: the installer and the worker read the Language Store named in config.json (owner, 2026-12-02)', () => {
+    expect(has('dist/app/dict')).toBe(false);
+    const config = JSON.parse(read('dist/app/config.json')) as { dictionaryFallbackUrl?: string };
+    expect(config.dictionaryFallbackUrl).toMatch(/^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[0-9a-f]{40}\/$/);
   });
 });
 

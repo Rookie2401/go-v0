@@ -12,7 +12,9 @@
  * `npm run ext:build` runs the four in order. `content-harness` is the same content script compiled with `__GOLEARN_HARNESS__` true, which
  * switches on the fixture hook of src/adapters/page.ts (`<html data-fixture-url>` on a loopback host); every other mode defines it false, so
  * the production `content.js` has no such branch (test/extension/bundle.test.ts). The harness pages under harness/ load `/dist/content.harness.js`.
- * The harness build never cleans `dist/` and is not copied into a packaged extension.
+ * The harness build never cleans `dist/` and is not copied into a packaged extension. It also copies the word charts to `dist/lexicon/` for the harness
+ * pages, which have no worker to ask; the extension itself carries no chart and no dictionary (owner, 2026-12-02): the worker reads both from the
+ * Language Store (src/background/lexicon.ts, gloss.ts).
  *
  * Albanian (the reference language) is bundled into content.js and background.js; the other analysers are separate chunks that the content script imports on demand (the manifest lists
  * `analysers/*.js` under `web_accessible_resources`). The worker cannot `import()` at all, so it never carries them: see
@@ -80,6 +82,33 @@ function writeBuildJson(): Plugin {
 const ANALYSER_IDS = ['sq', 'es', 'de', 'hi', 'th', 'nb', 'nn', 'la', 'he', 'el', 'arc', 'ru', 'fr', 'ko',
   'ar'] as const;
 
+/** The word-chart sets (src/lexicon/sets.ts). */
+const LEXICON_SET_FOLDERS = ['el/ancient', 'el/modern', 'he/biblical', 'he/modern', 'ru/standard', 'ko/standard', 'ar/standard'] as const;
+
+/**
+ * The harness build only: the word charts beside `content.harness.js`, where a harness page (no `chrome.runtime`, so no worker) reads them from
+ * `/dist/lexicon/` on its own origin. Never part of `ext:build`, and the manifest does not expose the folder.
+ */
+function copyHarnessLexicon(): Plugin {
+  return {
+    name: 'golearn-harness-lexicon',
+    apply: 'build',
+    closeBundle() {
+      const dist = path.join(here, 'dist');
+      for (const set of LEXICON_SET_FOLDERS) {
+        const from = path.join(here, '..', '..', 'public', 'lexicon', set);
+        if (fs.existsSync(path.join(from, 'manifest.json'))) {
+          fs.rmSync(path.join(dist, 'lexicon', set), { recursive: true, force: true });
+          fs.cpSync(from, path.join(dist, 'lexicon', set), { recursive: true });
+          // the harness content script asks for a data index by its packaged name (src/dict/manifest-name.ts)
+          renameDataManifests(path.join(dist, 'lexicon', set));
+        }
+        else console.warn(`[golearn] public/lexicon/${set} is not built (npm run lexicon:shard): the harness pages will read ${set.split('/')[0]} with its compiled core only`);
+      }
+    },
+  };
+}
+
 /** Copy the static files once, in the first (content) build. */
 function copyStatic(): Plugin {
   return {
@@ -98,17 +127,7 @@ function copyStatic(): Plugin {
       const notices = path.join(here, '..', '..', 'THIRD-PARTY-NOTICES.md');
       if (fs.existsSync(notices)) fs.copyFileSync(notices, path.join(dist, 'THIRD-PARTY-NOTICES.md'));
       fs.cpSync(path.join(here, 'icons'), path.join(dist, 'icons'), { recursive: true });
-      // the sharded form indexes (npm run lexicon:shard): gzip shards + manifest per set, loaded by the content script before a lookup
-      for (const set of ['el/ancient', 'el/modern', 'he/biblical', 'he/modern', 'ru/standard', 'ko/standard',
-        'ar/standard']) {
-        const from = path.join(here, '..', '..', 'public', 'lexicon', set);
-        if (fs.existsSync(path.join(from, 'manifest.json'))) {
-          fs.cpSync(from, path.join(dist, 'lexicon', set), { recursive: true });
-          // the Chrome Web Store refuses a package with more than one manifest.json: the data index ships under another name (src/dict/manifest-name.ts)
-          renameDataManifests(path.join(dist, 'lexicon', set));
-        }
-        else console.warn(`[golearn] public/lexicon/${set} is not built (npm run lexicon:shard): the extension will read ${set.split('/')[0]} with its compiled core only`);
-      }
+      // no word chart and no dictionary is copied: the worker reads them from the Language Store (owner, 2026-12-02)
     },
   };
 }
@@ -245,7 +264,7 @@ export default defineConfig(({ mode }) => {
     logLevel: 'warn',
     // only the harness build has the fixture hook (src/adapters/page.ts); everywhere else the flag is the literal false and the branch is removed
     define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_HARNESS__: mode === 'content-harness' ? 'true' : 'false', __GOLEARN_EXTENSION_BUILD__: 'true', ...stampDefine },
-    plugins: [stubServiceHandler(mode), leanBuiltins(), ...(mode === 'background' ? [leanSpanish(), leanAramaic(), leanAlbanian(), writeBuildJson()] : []), ...(mode === 'content' ? [cleanDistKeepingApp(), copyStatic()] : [])],
+    plugins: [stubServiceHandler(mode), leanBuiltins(), ...(mode === 'background' ? [leanSpanish(), leanAramaic(), leanAlbanian(), writeBuildJson()] : []), ...(mode === 'content' ? [cleanDistKeepingApp(), copyStatic()] : []), ...(mode === 'content-harness' ? [copyHarnessLexicon()] : [])],
     build: {
       outDir: path.join(here, 'dist'),
       emptyOutDir: false,

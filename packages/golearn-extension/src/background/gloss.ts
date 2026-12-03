@@ -3,8 +3,9 @@
  *
  * The content script never fetches a shard: it asks (`golearn:gloss`, `golearn:explain`) and renders what comes back as
  * text. Where a language's shards are read from is worked out per language (see `locate`): the learner's dictionary
- * address, then the extension's own `app/` folder, then the hosted copy named in the extension's own `app/config.json`
- * (`dictionaryFallbackUrl`: data, never code). Every shard is kept in `chrome.storage.local` under `pack:shard:<id>` together
+ * address when one is set, then the hosted copy named in the extension's own `app/config.json` (`dictionaryFallbackUrl`:
+ * data, never code; the Language Store at its pinned revision). The extension carries NO dictionary of its own (owner,
+ * 2026-12-02): its `app/` folder is not a location. Every shard is kept in `chrome.storage.local` under `pack:shard:<id>` together
  * with the dictionary's required attribution, so a word looked up once works offline and the licence line is never lost.
  */
 import { createPackRuntime, type PackRuntime } from '../../../language-packs/src/runtime';
@@ -87,8 +88,8 @@ export function createShardFetch(area: StorageArea, base: string, doFetch: typeo
   return shardFetch;
 }
 
-/** Where a language's meanings are read from: the learner's dictionary address, this extension's own files, or the hosted copy. */
-export type DictionarySource = 'configured' | 'extension' | 'hosted';
+/** Where a language's meanings are read from: the learner's dictionary address, or the hosted copy (the Language Store). */
+export type DictionarySource = 'configured' | 'hosted';
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 /** The hosted copy's address from config.json: https, or http on localhost; anything else is ignored. Returned with a trailing slash. */
@@ -138,7 +139,7 @@ export interface GlossServiceOptions {
   fetch: typeof fetch;
   packs?: PackProvider;
   now?: () => number;
-  /** `chrome.runtime.getURL`: the extension's own files (its `app/` folder and `app/config.json`). Absent outside an extension. */
+  /** `chrome.runtime.getURL`: the extension's own `app/config.json` (addresses only; no dictionary is read from the extension). Absent outside an extension. */
   getURL?: (path: string) => string | undefined;
   /** The files kept for offline use (see dictionaryStore.ts); read only after a chrome.storage miss. Absent: as before. */
   offline?: Pick<DictionaryStore, 'read'>;
@@ -199,15 +200,20 @@ export function createGlossService(opts: GlossServiceOptions) {
     return out;
   }
 
-  /** The candidate locations in order; the hosted one is read lazily, only when the first two did not answer. */
+  /** The candidate locations in order; the hosted one is read lazily, only when the first did not answer. */
   async function* candidates(): AsyncGenerator<{ source: DictionarySource; base: string }> {
     const svc = await opts.session.getService();
     const configured = svc?.assetBase ?? svc?.baseUrl;
     if (configured) yield { source: 'configured', base: configured };
-    const own = opts.getURL?.('app/');
-    if (own) yield { source: 'extension', base: own };
     const hosted = await readFallback();
     if (hosted) yield { source: 'hosted', base: hosted };
+  }
+
+  /** Today's locations in order, for readers of other Store folders (the word charts, `background/lexicon.ts`). Nothing is fetched but config.json. */
+  async function locations(): Promise<Array<{ source: DictionarySource; base: string }>> {
+    const out: Array<{ source: DictionarySource; base: string }> = [];
+    for await (const c of candidates()) out.push(c);
+    return out;
   }
 
   /** One location's `dict/<lang>/manifest.json`, from the network (refreshing the stored row), within LOCATE_PROBE_MS. */
@@ -301,7 +307,7 @@ export function createGlossService(opts: GlossServiceOptions) {
 
   /**
    * Where a language's dictionary files are, for readers that fetch their own files from it (the forms index, `background/forms.ts`):
-   * the same location order as a gloss (`locate`), the same caching shard fetch, and the dictionary folder relative to the location
+   * the same location order as a gloss (`locate`: the learner's address, then the hosted copy), the same caching shard fetch, and the dictionary folder relative to the location
    * (`dict/de/`, from the pack manifest). An installable pack (experimental ones are installable) that declares a dictionary qualifies.
    */
   async function dictionaryAt(languageId: string): Promise<{ ok: true; base: string; rel: string; source: DictionarySource; fetch: ShardFetch } | { ok: false; reason: 'no-pack' | 'no-asset-base' | 'offline'; message?: string }> {
@@ -439,7 +445,7 @@ export function createGlossService(opts: GlossServiceOptions) {
   /** Forget everything this worker holds in memory about locations and parsed dictionaries (after the learner deleted the device's data). */
   function reset(): void { runtimes.clear(); shardFetches.clear(); located.clear(); revalidated.clear(); }
 
-  return { glossFor, entryFor, explainFor, packAvailable, dictionaryAt, reset };
+  return { glossFor, entryFor, explainFor, packAvailable, dictionaryAt, locations, reset };
 }
 
 export type GlossService = ReturnType<typeof createGlossService>;

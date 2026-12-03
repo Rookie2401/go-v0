@@ -134,8 +134,8 @@ export interface GlossReply {
   attribution?: string;
   reason?: 'no-pack' | 'no-asset-base' | 'offline' | 'not-found' | 'error';
   message?: string;
-  /** Where the meanings were read from: the learner's dictionary address, the extension's own files, or the hosted copy. */
-  source?: 'configured' | 'extension' | 'hosted';
+  /** Where the meanings were read from: the learner's dictionary address, or the hosted copy (the Language Store). */
+  source?: 'configured' | 'hosted';
   /** The pages and files the information came from (Wiktionary, kaikki.org, the course word list). The worker builds the links; the content bundle holds no address. */
   sources?: SourceLink[];
 }
@@ -150,7 +150,7 @@ export interface EntryReply {
   attribution?: string;
   reason?: 'no-pack' | 'no-asset-base' | 'offline' | 'not-found' | 'error' | 'no-full-records';
   message?: string;
-  source?: 'configured' | 'extension' | 'hosted';
+  source?: 'configured' | 'hosted';
   sources?: SourceLink[];
 }
 
@@ -247,12 +247,25 @@ export const MAX_CONFIRM_FORMS = 500;
  * forms (the analyser's `normalize`, the part after `form:<lang>:`), single words, never page text beyond that.
  */
 export interface ConfirmFormsRequest { languageId: string; forms: string[] }
+
+/**
+ * Content -> background (2026-12-02): one file of a word chart (`lexicon/<lang>/<set>/`), read by the worker from the Language Store.
+ * `path` is `<lang>/<set>/<file>` (`el/ancient/manifest.json`, `ru/standard/<shard>.json.gz`); the reply carries the file's bytes as base64.
+ */
+export interface LexiconFileRequest { path: string }
+export interface LexiconFileReply {
+  ok: boolean;
+  /** The file's bytes, base64 (present when `ok`). */
+  data?: string;
+  /** Why there is no file: not a chart path, no location configured, the location unreachable, or no such file there. */
+  reason?: 'bad-request' | 'no-location' | 'offline' | 'missing';
+}
 export interface ConfirmFormsReply {
   ok: boolean;
   /** One key per form asked: `[lemma, part of speech | null]` (the index's first row), or `null` for a form the index lacks. Empty when `reason` is set. */
   forms: Record<string, [lemma: string, pos: string | null] | null>;
   /** Where the index was read from. */
-  source?: 'configured' | 'extension' | 'hosted';
+  source?: 'configured' | 'hosted';
   /** Why nothing could be confirmed: no pack/dictionary for the language, no location, the location unreachable, or no forms index there. */
   reason?: 'no-pack' | 'no-asset-base' | 'offline' | 'no-index';
 }

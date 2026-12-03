@@ -20,7 +20,10 @@ import type { SessionManager } from '../../packages/golearn-extension/src/backgr
 import { MSG } from '../../packages/golearn-extension/src/platform';
 import { createChromeFake, type ChromeFake } from '../extension/chromeFake';
 
-const OWN = 'chrome-extension://test-ext-id/app/';
+/** The extension's own app/ folder: its config.json names the hosted copy; no dictionary is read from it (owner, 2026-12-02). */
+const APP = 'chrome-extension://test-ext-id/app/';
+/** Where the dictionary is: the hosted copy. */
+const OWN = 'https://store.example/pinned/';
 const sqNormalize = (s: string): string => createAdapterRegistry().get('sq').normalize(s);
 const line = (o: unknown): string => JSON.stringify(o);
 const PAGE = { id: 'test-ext-id', url: 'chrome-extension://test-ext-id/app/index.html' };
@@ -59,9 +62,10 @@ function makeWorld(files: Map<string, string>): World {
   const w: World = { files, log: [], down: { value: false }, inflight: { now: 0, max: 0 }, fetch: undefined as never };
   w.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const u = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    // a file of the extension, not a request to the network: it answers with no connection too, and is not counted as a request
+    if (u === `${APP}config.json`) return new Response(JSON.stringify({ dictionaryFallbackUrl: OWN }), { status: 200 });
     if (w.down.value) throw new TypeError('Failed to fetch');
     w.log.push(u);
-    if (u === `${OWN}config.json`) return new Response('', { status: 404 });
     const rel = u.startsWith(OWN) ? u.slice(OWN.length) : '';
     const isFile = !rel.endsWith('manifest.json') && rel.startsWith('dict/');
     if (isFile) {

@@ -25,8 +25,12 @@ const TMP = process.env.LOADCHECK_TMP || path.join(os.tmpdir(), 'loadcheck-golea
 const OUT = path.resolve(process.argv[3] || path.join(TMP, 'out'));
 const BRAVE = need('LOADCHECK_BRAVE', 'path of brave.exe (the Brave Browser application binary)');
 const PORT = 9371, PORT2 = 9372, WEB = 8793, SVC = 8809;
-/** HOSTED_DICT=1: the dictionaries come from this rig's web server as the hosted fallback (public/dict served at /hosted/dict/), as on gh-pages. */
-const HOSTED = process.env.HOSTED_DICT === '1';
+/**
+ * The extension carries no dictionary and no word chart of its own (owner, 2026-12-02): it reads both from the address in app/config.json.
+ * Here that address is this rig's web server (public/dict at /hosted/dict/, public/lexicon at /hosted/lexicon/), so no outside host is asked.
+ * HOSTED_DICT=0 leaves the build's own address in place: the real Language Store at its pinned revision, over the network.
+ */
+const HOSTED = process.env.HOSTED_DICT !== '0';
 const PAGES = path.join(HERE, 'ru-pages');
 const SHOTS = path.join(OUT, 'shots');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -66,7 +70,7 @@ const copyPageDir = (name, bigDirs) => {
   if (fs.existsSync(cfgPath)) {
     const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
     cfg.serviceUrl = `http://127.0.0.1:${SVC}`; // the LOCAL throw-away service, never the hosted one
-    if (HOSTED) cfg.dictionaryFallbackUrl = `http://127.0.0.1:${WEB}/hosted/`; // the stand-in for https://rookie2401.github.io/go-v0/
+    if (HOSTED) cfg.dictionaryFallbackUrl = `http://127.0.0.1:${WEB}/hosted/`; // the stand-in for the Language Store
     fs.writeFileSync(cfgPath, JSON.stringify(cfg));
   }
   return true;
@@ -84,16 +88,21 @@ manifest.host_permissions = ['https://*/*', 'http://*/*'];
 fs.writeFileSync(path.join(EXT, 'manifest.json'), JSON.stringify(manifest));
 
 // ── the fixture pages (each URL may carry ?n= to make a fresh tab) ──
+/** the files this rig's server handed out as the hosted copy: the extension has no other place to read a dictionary or a word chart from */
+const hostedServed = { dict: 0, lexicon: 0, lexiconFiles: [] };
 const server = createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const file = path.join(PAGES, path.basename(u.pathname));
   if (u.pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
-  if (HOSTED && u.pathname.startsWith('/hosted/dict/')) {
-    const root = path.join(ROOT, 'public', 'dict');
-    const f = path.join(root, decodeURIComponent(u.pathname.slice('/hosted/dict/'.length)));
+  const hosted = HOSTED && /^\/hosted\/(dict|lexicon)\//.exec(u.pathname);
+  if (hosted) {
+    const root = path.join(ROOT, 'public', hosted[1]);
+    const f = path.join(root, decodeURIComponent(u.pathname.slice(hosted[0].length)));
     res.setHeader('access-control-allow-origin', '*');
     if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); res.end('not found'); return; }
     res.setHeader('content-type', f.endsWith('.json') ? 'application/json' : 'application/octet-stream');
+    hostedServed[hosted[1]] += 1;
+    if (hosted[1] === 'lexicon' && hostedServed.lexiconFiles.length < 40) hostedServed.lexiconFiles.push(decodeURIComponent(u.pathname.slice(hosted[0].length)));
     res.end(fs.readFileSync(f));
     return;
   }
@@ -595,6 +604,7 @@ async function main() {
     const ruJs = fs.readFileSync(path.join(DIST, 'analysers', 'ru.js'), 'utf8');
     const lazy = [...ruJs.matchAll(/import\(`?\.\/(shared-[\w-]+\.js)/g)].map((m) => m[1]);
     report.timings.sizes = { 'ru.js': size('ru.js'), lazy: Object.fromEntries(lazy.map((f) => [f, size(f)])), 'content.js': fs.statSync(path.join(DIST, 'content.js')).size, 'background.js': fs.statSync(path.join(DIST, 'background.js')).size };
+    report.timings.hostedFilesServed = HOSTED ? { ...hostedServed } : 'not this rig: the build read the Language Store itself (HOSTED_DICT=0)';
     step(16, 'timings and sizes', report.timings.firstRussianLookup ? 'INFO' : 'not run', report.timings);
   }
   report.timings.note = 'replyMs = until the content script answered the lookup message; cardMs = until the card showed a lemma (both from the moment the rig sent the lookup).';

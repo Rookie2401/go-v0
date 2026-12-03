@@ -22,6 +22,7 @@ import { createGlossService, defaultPacks, SHARD_PREFIX, type PackProvider } fro
 import { createDictionaryStore } from './dictionaryStore';
 import { DOWNLOAD_KEY_PREFIX, createDictionaryDownload } from './dictionaryDownload';
 import { createFormsService } from './forms';
+import { createLexiconService } from './lexicon';
 import { createPageScriptStore } from './pageScript';
 import { levelOf } from '../../../language-packs/src/manifest';
 import { PACKS } from '../../../language-packs/src/registry';
@@ -87,6 +88,7 @@ const CONTENT_OK: ReadonlySet<string> = new Set<string>([
   MSG.activeProfile, // the scan's learner-model question: device rows only, and only while Active is on (below)
   MSG.readingKnowledge, // Reading Analysis: device rows only, read-only, and only for a tab an extension page granted (background/reading.ts)
   MSG.confirmForms, // the scan's dictionary question: public dictionary data only, forms in, lemmas out
+  MSG.lexiconFile, // one file of a word chart from the Language Store: public data only, a checked path in, bytes out
   MSG.translateSentence,
   MSG.speech,
 ]);
@@ -181,6 +183,8 @@ export function createBackground(chrome: ChromeApi, bg: BackgroundOptions = {}) 
   const dictionaryStore = createDictionaryStore(bg.dictionary?.idb ?? (globalThis as { indexedDB?: IDBFactory }).indexedDB);
   const gloss = createGlossService({ area: local, session, fetch: doFetch, packs, now, getURL: (path) => chrome.runtime.getURL?.(path), ...(dictionaryStore.available ? { offline: dictionaryStore } : {}) });
   const forms = createFormsService({ gloss });
+  // the word charts are read from the Language Store and kept in the same IndexedDB as the offline dictionary files (lexicon.ts)
+  const lexicon = createLexiconService({ gloss, fetch: doFetch, ...(dictionaryStore.available ? { store: dictionaryStore } : {}) });
   const pageScript = createPageScriptStore(local, now);
   const translation = createLocalTranslationService({
     fetch: doFetch,
@@ -489,6 +493,7 @@ export function createBackground(chrome: ChromeApi, bg: BackgroundOptions = {}) 
     // the pack records and the download rows. Only the key names are listed (where the browser can), so a large storage is never read into memory.
     await dictionary.destroy().catch(() => undefined);
     gloss.reset();
+    lexicon.reset();
     const keys = await listKeys(local);
     const events = keys.filter((k) => k.startsWith(EVENT_KEY_PREFIX));
     const metrics = keys.filter((k) => k.startsWith(METRIC_KEY_PREFIX));
@@ -543,6 +548,7 @@ export function createBackground(chrome: ChromeApi, bg: BackgroundOptions = {}) 
       case MSG.gloss: return gloss.glossFor(m) satisfies Promise<GlossReply>;
       case MSG.entry: return gloss.entryFor(m);
       case MSG.confirmForms: return forms.confirm(m);
+      case MSG.lexiconFile: return lexicon.file(m);
       case MSG.pageScript: return pageScript.get(m.languageId); // extension pages only (PAGE_ONLY)
       case MSG.explain: return gloss.explainFor(m);
       case MSG.pronounceInfo: return pronounceInfo(m);

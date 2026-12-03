@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
  * `golearn:confirm-forms`: the background reads a language's slim forms index through the gloss service's location order
- * (configured address, then the extension's own app/ folder, then the hosted copy from app/config.json), through the same caching shard
+ * (configured address, then the hosted copy from app/config.json; never the extension's own app/ folder), through the same caching shard
  * fetch, answers in one round trip, and never throws to the content script.
  */
 import { describe, expect, it } from 'vitest';
@@ -13,8 +13,11 @@ import { germanManifest } from '../../packages/language-packs/src/packs/de';
 import { formsShardFile } from '../../src/dict/forms';
 import { createChromeFake, type ChromeFake } from './chromeFake';
 
-const OWN = 'chrome-extension://test-ext-id/app/';
+/** The extension's own app/ folder: its config.json names the hosted copy; no dictionary is read from it (owner, 2026-12-02). */
+const APP = 'chrome-extension://test-ext-id/app/';
 const HOSTED = 'https://pages.example/go-v0/';
+/** Where the tests' dictionary is: the hosted copy. */
+const OWN = HOSTED;
 const CONFIG = JSON.stringify({ dictionaryFallbackUrl: HOSTED });
 const SHARD = formsShardFile(0, 1);
 const FORMS_MANIFEST = JSON.stringify({ version: 1, lang: 'de', buckets: 1, forms: 3, lemmas: 3, shardFiles: [SHARD], builtFrom: 'test' });
@@ -36,7 +39,8 @@ function make(answers: Record<string, number | 'throw' | string>, opts: { fake?:
   const doFetch = (async (input: RequestInfo | URL) => {
     const u = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     urls.push(u);
-    const a = answers[u];
+    // the extension's config names the hosted copy unless a test says otherwise
+    const a = answers[u] ?? (u === `${APP}config.json` ? CONFIG : undefined);
     if (a === 'throw') throw new TypeError('Failed to fetch');
     if (typeof a === 'string') return new Response(a, { status: 200 });
     return new Response('', { status: a ?? 404 });
@@ -57,15 +61,15 @@ describe('golearn:confirm-forms', () => {
   it('answers a hit with the first row, null for a form the index lacks, null part of speech as null; one round trip, each file once', async () => {
     const { ask, urls, formsUrls } = make(dictAt(OWN));
     const r = await ask(['bisherigen', 'Kampf', 'Klassenkämpfen', 'xyzzy']);
-    expect(r).toEqual({ ok: true, source: 'extension', forms: { bisherigen: ['bisherig', 'ADJ'], Kampf: ['Kampf', 'NOUN'], Klassenkämpfen: ['Klassenkampf', null], xyzzy: null } });
+    expect(r).toEqual({ ok: true, source: 'hosted', forms: { bisherigen: ['bisherig', 'ADJ'], Kampf: ['Kampf', 'NOUN'], Klassenkämpfen: ['Klassenkampf', null], xyzzy: null } });
     expect(formsUrls()).toEqual([`${OWN}dict/de/forms/manifest.json`, `${OWN}dict/de/forms/${SHARD}`]);
-    expect(urls[0]).toBe(`${OWN}dict/de/manifest.json`); // the location is the dictionary's own manifest, checked first, as for a gloss
+    expect(urls.filter((u) => u !== `${APP}config.json`)[0]).toBe(`${OWN}dict/de/manifest.json`); // the location is the dictionary's own manifest, checked first, as for a gloss
     const before = urls.length;
     expect(await ask(['Kampf'])).toMatchObject({ ok: true, forms: { Kampf: ['Kampf', 'NOUN'] } });
     expect(urls.length).toBe(before); // location remembered, manifest and shard cached
   });
 
-  it('location order: the configured address first, then the extension\'s own app/, then the hosted copy from app/config.json', async () => {
+  it('location order: the configured address first, then the hosted copy from app/config.json; the extension\'s own app/ is never asked', async () => {
     const mine = 'https://mine.example/files/';
     // (a) the learner's dictionary address (the asset base set on the setup page), when it has the language
     const a = make({ ...dictAt(mine), ...dictAt(OWN) });
@@ -73,20 +77,21 @@ describe('golearn:confirm-forms', () => {
     expect(set.ok).not.toBe(false);
     expect(await a.ask(['Kampf'])).toMatchObject({ ok: true, source: 'configured', forms: { Kampf: ['Kampf', 'NOUN'] } });
     expect(a.formsUrls().every((u) => u.startsWith(mine))).toBe(true);
-    // (b) the extension's own folder when it has the index
-    const b = make(dictAt(OWN));
-    expect(await b.ask(['Kampf'])).toMatchObject({ source: 'extension', forms: { Kampf: ['Kampf', 'NOUN'] } });
-    // (c) the hosted copy when the extension does not have the language; config.json is read once
-    const c = make({ [`${OWN}config.json`]: CONFIG, ...dictAt(HOSTED) });
+    // (b) the extension's own folder is not a location, even when a dictionary sits there: with no hosted copy named, nothing answers
+    const b = make({ [`${APP}config.json`]: '{}', ...dictAt(APP) });
+    expect(await b.ask(['Kampf'])).toMatchObject({ ok: true, forms: {}, reason: 'no-asset-base' });
+    expect(b.urls.some((u) => u.startsWith(`${APP}dict/`))).toBe(false);
+    // (c) the hosted copy; config.json is read once
+    const c = make({ [`${APP}config.json`]: CONFIG, ...dictAt(APP), ...dictAt(HOSTED) });
     expect(await c.ask(['Kampf'])).toMatchObject({ source: 'hosted', forms: { Kampf: ['Kampf', 'NOUN'] } });
-    expect(c.urls.indexOf(`${OWN}dict/de/manifest.json`)).toBeLessThan(c.urls.indexOf(`${HOSTED}dict/de/manifest.json`));
-    expect(c.urls.filter((u) => u === `${OWN}config.json`)).toHaveLength(1);
+    expect(c.urls.some((u) => u.startsWith(`${APP}dict/`))).toBe(false);
+    expect(c.urls.filter((u) => u === `${APP}config.json`)).toHaveLength(1);
     expect(c.urls.some((u) => u.startsWith('http') && !u.startsWith(HOSTED))).toBe(false);
   });
 
   it('a forms index missing at the located dictionary (404): reason "no-index", an empty map, remembered (nothing is asked again)', async () => {
     const { ask, urls, formsUrls } = make(dictAt(OWN, { [`${OWN}dict/de/forms/manifest.json`]: 404 }));
-    expect(await ask(['Kampf'])).toEqual({ ok: true, source: 'extension', forms: {}, reason: 'no-index' });
+    expect(await ask(['Kampf'])).toEqual({ ok: true, source: 'hosted', forms: {}, reason: 'no-index' });
     expect(formsUrls()).toEqual([`${OWN}dict/de/forms/manifest.json`]);
     const before = urls.length;
     expect(await ask(['Kampf', 'Haus'])).toMatchObject({ ok: true, forms: {}, reason: 'no-index' });
@@ -94,9 +99,9 @@ describe('golearn:confirm-forms', () => {
   });
 
   it('no location answers: "no-asset-base" for 404s, "offline" when it cannot be reached; a later question looks again', async () => {
-    const nothing = make({ [`${OWN}config.json`]: CONFIG });
+    const nothing = make({ [`${APP}config.json`]: CONFIG });
     expect(await nothing.ask(['Kampf'])).toMatchObject({ ok: true, forms: {}, reason: 'no-asset-base' });
-    const down = make({ [`${OWN}config.json`]: CONFIG, [`${OWN}dict/de/manifest.json`]: 'throw', [`${HOSTED}dict/de/manifest.json`]: 'throw' });
+    const down = make({ [`${APP}config.json`]: CONFIG, [`${HOSTED}dict/de/manifest.json`]: 'throw' });
     expect(await down.ask(['Kampf'])).toMatchObject({ ok: true, forms: {}, reason: 'offline' });
     down.urls.length = 0;
     await down.ask(['Kampf']);
@@ -150,7 +155,7 @@ describe('golearn:confirm-forms', () => {
     const keys = Object.keys(await first.fake.local.get(null)).filter((k) => k.startsWith(SHARD_PREFIX)).sort();
     expect(keys).toEqual([`${SHARD_PREFIX}dict/de/forms/${SHARD.replace('.json', '')}`, `${SHARD_PREFIX}dict/de/forms/manifest`, `${SHARD_PREFIX}dict/de/manifest`].sort());
     const second = make({ [`${OWN}dict/de/manifest.json`]: 'throw', [`${OWN}dict/de/forms/manifest.json`]: 'throw', [`${OWN}dict/de/forms/${SHARD}`]: 'throw' }, { fake: first.fake });
-    expect(await second.ask(['Kampf'])).toMatchObject({ ok: true, source: 'extension', forms: { Kampf: ['Kampf', 'NOUN'] } });
+    expect(await second.ask(['Kampf'])).toMatchObject({ ok: true, source: 'hosted', forms: { Kampf: ['Kampf', 'NOUN'] } });
     expect(second.formsUrls()).toEqual([]);
   });
 });

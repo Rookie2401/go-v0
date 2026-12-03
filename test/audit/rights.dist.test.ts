@@ -25,19 +25,24 @@ import { ROOT } from './conformance.support';
 
 const abs = (r: string): string => path.join(ROOT, r);
 
-interface Dist { id: string; dir: string; builds: string; notices: string[]; dictDir: string }
+/**
+ * `dictionary`: 'never' = the build carries no dictionary and no word chart of the reader's own (the extension since 2026-12-02, the owner's
+ * decision: every dictionary is read from the Language Store named in app/config.json); 'optional' = none unless the build was asked for one
+ * (the hosted setup page: GOLEARN_APP_DICT); absent = the build carries the Albanian dictionary.
+ */
+interface Dist { id: string; dir: string; builds: string; notices: string[]; dictDir: string; dictionary?: 'never' | 'optional' }
 /** The extension's own builds name a data index index-manifest.json: the Chrome Web Store refuses a package with more than one manifest.json (2026-11-28, src/dict/manifest-name.ts). */
 const indexManifestOf = (dist: Dist): string => (dist.dir.startsWith('packages/golearn-extension/dist') ? 'index-manifest.json' : 'manifest.json');
 const DISTS: Dist[] = [
   {
     id: 'extension (dist)', dir: 'packages/golearn-extension/dist',
     builds: 'npm run ext:build && npx vite build -c packages/golearn-extension/app/vite.config.ts --mode options',
-    notices: ['THIRD-PARTY-NOTICES.md', 'app/THIRD-PARTY-NOTICES.md'], dictDir: 'app/dict',
+    notices: ['THIRD-PARTY-NOTICES.md', 'app/THIRD-PARTY-NOTICES.md'], dictDir: 'app/dict', dictionary: 'never',
   },
   {
     id: 'hosted setup page (dist-web)', dir: 'packages/golearn-extension/dist-web',
     builds: 'npx vite build -c packages/golearn-extension/app/vite.config.ts --mode web',
-    notices: ['THIRD-PARTY-NOTICES.md'], dictDir: 'dict',
+    notices: ['THIRD-PARTY-NOTICES.md'], dictDir: 'dict', dictionary: 'optional',
   },
   {
     id: 'GoReview (dist)', dir: 'packages/goreview/app/dist',
@@ -48,7 +53,7 @@ const DISTS: Dist[] = [
     // the folder that is zipped for the Chrome Web Store (2026-11-26): the extension with GoReview reading its dictionaries from the hosted tree
     id: 'store package (dist-store)', dir: 'packages/golearn-extension/dist-store',
     builds: 'node scripts/extension-store-package.mjs',
-    notices: ['THIRD-PARTY-NOTICES.md', 'app/THIRD-PARTY-NOTICES.md'], dictDir: 'app/dict',
+    notices: ['THIRD-PARTY-NOTICES.md', 'app/THIRD-PARTY-NOTICES.md'], dictDir: 'app/dict', dictionary: 'never',
   },
 ];
 
@@ -413,9 +418,18 @@ describe.each(DISTS)('$id', (dist) => {
     expect(licence).toMatch(/Copyright 2017 The EB Garamond Project Authors \(https:\/\/github\.com\/octaviopardo\/EBGaramond12\)/);
   });
 
-  it('ships the Albanian dictionary only (no other language, no non-installable pack data)', (ctx) => {
+  it('ships no dictionary but the Albanian one, and the extension none at all: it reads the Language Store named in its config.json', (ctx) => {
     guard(ctx);
     const langs = new Set(files.filter((f) => f.startsWith(dist.dictDir + '/')).map((f) => f.slice(dist.dictDir.length + 1).split('/')[0]));
+    if (dist.dictionary === 'never') {
+      expect([...langs]).toEqual([]);
+      // nor a word chart of the reader's own (GoReview's copy under review/lexicon is its own, and is not this folder)
+      expect(files.filter((f) => f.startsWith('lexicon/'))).toEqual([]);
+      const config = JSON.parse(fs.readFileSync(path.join(abs(dist.dir), 'app/config.json'), 'utf8')) as { dictionaryFallbackUrl?: string };
+      expect(config.dictionaryFallbackUrl).toMatch(/^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[0-9a-f]{40}\/$/);
+      return;
+    }
+    if (dist.dictionary === 'optional' && langs.size === 0) return;
     expect([...langs]).toEqual(['sq']);
   });
 
@@ -455,8 +469,9 @@ describe.each(DISTS)('$id', (dist) => {
     if (!same) console.warn(`[dist] ${dist.dir}/${found[0]} differs from the repository's THIRD-PARTY-NOTICES.md: rebuild with  ${dist.builds}`);
   });
 
-  it('ships the dictionary with its manifest, whose attribution and licence are the kaikki strings', (ctx) => {
+  it('ships the dictionary (where the build carries one) with its manifest, whose attribution and licence are the kaikki strings', (ctx) => {
     guard(ctx);
+    if (dist.dictionary && !files.some((f) => f.startsWith(dist.dictDir + '/'))) return; // no dictionary in this build: the Store's own manifests carry the strings
     const manifestPath = `${dist.dictDir}/sq/${indexManifestOf(dist)}`;
     expect(files, manifestPath).toContain(manifestPath);
     const m = JSON.parse(fs.readFileSync(path.join(abs(dist.dir), manifestPath), 'utf8'));

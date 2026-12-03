@@ -68,7 +68,7 @@ describe('the card headline of a numbered Korean lemma', () => {
 });
 
 describe('the dictionary and the page address of a numbered Korean lemma', () => {
-  const CONFIG = JSON.stringify({ sourceLinks: { wiktionary: 'https://en.wiktionary.org/wiki/{lemma}#{language}', kaikki: 'https://kaikki.org/dictionary/{language}/' } });
+  const CONFIG = JSON.stringify({ dictionaryFallbackUrl: 'https://store.example/pinned/', sourceLinks: { wiktionary: 'https://en.wiktionary.org/wiki/{lemma}#{language}', kaikki: 'https://kaikki.org/dictionary/{language}/' } });
   const OWN = 'chrome-extension://test-ext-id/app/';
 
   function make(asked: Array<{ lemma: string; forms?: readonly string[] }>) {

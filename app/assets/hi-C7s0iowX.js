@@ -1,0 +1,1 @@
+import{t as e}from"./hi-DrtICoAw.js";export{e as adapter};

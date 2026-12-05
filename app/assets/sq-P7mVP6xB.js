@@ -1,0 +1,1 @@
+import{R as e}from"./index-B6vAxLxz.js";export{e as adapter};

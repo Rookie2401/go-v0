@@ -1,0 +1,1 @@
+import{t as e}from"./arc-Ctgso3al.js";export{e as adapter};

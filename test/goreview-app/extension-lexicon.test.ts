@@ -135,7 +135,10 @@ describe('the chart reader of GoReview\'s page in the extension', () => {
   });
 });
 
-describe('GoReview in the extension builds its cards from the Language Store\'s charts', () => {
+/** The charts are generated and untracked (public/lexicon): a checkout without them (GitHub's CI) has no Store to stand in for, so these are left out there. */
+const HAS_CHARTS = ['lexicon/he/biblical-index.json', 'lexicon/he/biblical/manifest.json', 'lexicon/el/koine-index.json'].every((p) => fs.existsSync(path.join(PUBLIC, p)));
+
+describe.skipIf(!HAS_CHARTS)('GoReview in the extension builds its cards from the Language Store\'s charts', () => {
   it('Hebrew: the sets come through the worker, and the form table counted from the Store\'s whole index is the one the other builds ship', async () => {
     const world = extension();
     const { recovered, candidate, facts } = await recoverDarkness(world.ext);

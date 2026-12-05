@@ -88,7 +88,7 @@ const CONTENT_OK: ReadonlySet<string> = new Set<string>([
   MSG.activeProfile, // the scan's learner-model question: device rows only, and only while Active is on (below)
   MSG.readingKnowledge, // Reading Analysis: device rows only, read-only, and only for a tab an extension page granted (background/reading.ts)
   MSG.confirmForms, // the scan's dictionary question: public dictionary data only, forms in, lemmas out
-  MSG.lexiconFile, // one file of a word chart from the Language Store: public data only, a checked path in, bytes out
+  MSG.lexiconFile, // one file of a word chart from the Language Store: public data only, a checked path in, bytes out (GoReview's page asks too)
   MSG.translateSentence,
   MSG.speech,
 ]);

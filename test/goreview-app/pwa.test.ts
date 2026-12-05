@@ -29,10 +29,14 @@ beforeAll(() => { build('review'); build('web'); build('extension'); }, 300_000)
 afterAll(() => { fs.rmSync(scratch, { recursive: true, force: true }); });
 
 describe('the bundled Hebrew and Greek lexicons', () => {
-  it('ships both manifests and every manifest-named gzip shard in each app build', () => {
-    for (const out of Object.values(outs)) for (const period of ['biblical', 'modern']) {
+  /** The builds that carry their word charts. The extension build carries none: its page asks the worker, which reads the Language Store. */
+  const bundling = [outs.review, outs.web];
+
+  it('ships both manifests and every manifest-named gzip shard in the hosted and the iPhone build, and no chart in the extension build', () => {
+    expect(fs.existsSync(path.join(outs.extension, 'lexicon'))).toBe(false);
+    for (const out of bundling) for (const period of ['biblical', 'modern']) {
       const source = path.join(root, 'public', 'lexicon', 'he', period);
-      const name0 = out === outs.extension ? 'index-manifest.json' : 'manifest.json'; // the extension package ships its data indexes under another name (the Chrome Web Store allows one manifest.json)
+      const name0 = 'manifest.json';
       const target = path.join(out, 'lexicon', 'he', period);
       const manifest = JSON.parse(read(target, name0)) as { shards: Record<string, { file: string }> };
       const names = Object.values(manifest.shards).map((shard) => shard.file).sort();
@@ -47,7 +51,7 @@ describe('the bundled Hebrew and Greek lexicons', () => {
       }
     }
     const sourceIndex = JSON.parse(read(root, 'public', 'lexicon', 'he', 'biblical-index.json')) as { source: Record<string, unknown> };
-    for (const out of Object.values(outs)) {
+    for (const out of bundling) {
       const frequency = path.join(out, 'lexicon', 'he', 'biblical', 'form-frequency.json.gz');
       const parsed = JSON.parse(gunzipSync(fs.readFileSync(frequency)).toString('utf8')) as { id: string; indexId: string; source: { label: string }; forms: Record<string, { rank: number; count: number }> };
       expect(parsed).toMatchObject({ schema: 1, id: 'oshb-tanakh-form-frequency', indexId: 'oshb-tanakh' });
@@ -59,13 +63,13 @@ describe('the bundled Hebrew and Greek lexicons', () => {
     expect(manifest.staticSourceInputs).toContain('public/lexicon/he/biblical-index.json');
     expect(manifest.staticSourceInputs).not.toContain('public/lexicon/he/biblical/form-frequency.json.gz');
     const greekSource = JSON.parse(read(root, 'public', 'lexicon', 'el', 'koine-index.json')) as { id: string; period: string; source: { label: string; licence: string; url: string } };
-    for (const out of Object.values(outs)) {
+    for (const out of bundling) {
       const compressed = fs.readFileSync(path.join(out, 'lexicon', 'el', 'koine-index.json.gz'));
       const koine = JSON.parse(gunzipSync(compressed).toString('utf8')) as typeof greekSource;
       expect(koine).toMatchObject({ id: 'morphgnt-sblgnt', period: 'el-koi', source: greekSource.source });
       for (const period of ['ancient', 'modern']) {
         const source = path.join(root, 'public', 'lexicon', 'el', period);
-        const name0 = out === outs.extension ? 'index-manifest.json' : 'manifest.json';
+        const name0 = 'manifest.json';
         const target = path.join(out, 'lexicon', 'el', period);
         const manifest = JSON.parse(read(target, name0)) as { shards: Record<string, { file: string }> };
         const names = Object.values(manifest.shards).map(shard => shard.file).sort();

@@ -10,6 +10,7 @@ import { createApp } from './app';
 import { loadBuiltInAdapter } from '../../language-packs/src/builtins';
 import { createAudioDeps } from './audio';
 import { getExtension, localRepoFor } from './localBinding';
+import { extensionLexiconSource } from './extensionLexicon';
 import { resolveConfig } from './config';
 import { createReviewEngine } from './engine';
 import { packFactsFor, withDataManifestNames } from './packFacts';
@@ -78,7 +79,9 @@ export async function createRealDeps(fetcher?: typeof fetch): Promise<Deps> {
   // the extension works on the device with no service address at all (an account is optional there)
   if (resolved.source === 'none' && isProductionBuild() && !ext) throw new ConfigUnavailableError();
   const config = resolved.config;
-  const packFacts = packFactsFor({ fetch: doFetch, baseUrl: config.assetBaseUrl ?? './', lexiconBaseUrl: './' });
+  // The word charts. As a page of the extension GoReview carries none (owner, 2026-12-05): the extension's worker reads them from the Language
+  // Store and keeps what it read. Everywhere else (the hosted copy, the iPhone edition) they are the build's own lexicon/ folder.
+  const packFacts = packFactsFor({ fetch: doFetch, baseUrl: config.assetBaseUrl ?? './', ...(ext ? { storeLexicon: extensionLexiconSource(ext) } : { lexiconBaseUrl: './' }) });
   const engine = createReviewEngine({
     builders: registry, evidenceFor, ratingFor,
     warmLanguage: (languageId) => { loadBuiltInAdapter(languageId).catch(() => { /* met again, and reported, when the language is first used */ }); },

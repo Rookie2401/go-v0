@@ -26,6 +26,7 @@ import { installGreekIndex, installedGreekIndexes, type GreekFormIndex } from '.
 import { installedHebrewIndexes } from '../../../src/adapters/hebrew/index-store';
 import type { GreekShardLoader } from '../../../src/adapters/greek/shards';
 import type { ShardSource } from '../../../src/adapters/shared/shards';
+export type { ShardSource };
 import { builtInAdapter } from '../../language-packs/src/runtime';
 import { loadBuiltInAdapter } from '../../language-packs/src/builtins';
 import { readShardBytes } from '../../../src/adapters/shared/shards';
@@ -38,6 +39,7 @@ import { buildParadigm, formRomanOf, headTest, pickRecord, selectedCellKeys, typ
 import { applyDeckGate, held } from '../src/facts/deck-gate';
 import { deckKnownLimit, deckNoFormCards } from '../src/facts/deck-known-limits';
 import { deckLeadSenses } from '../src/facts/deck-lead-senses';
+import { buildHebrewFormFrequency } from './hebrewFrequency';
 
 export { featureKey };
 export type { Paradigm, ParadigmCell };
@@ -92,7 +94,16 @@ interface HebrewFormFrequencyIndex {
 /** How long a failed dictionary read waits before it is asked once more. */
 export const SOURCE_RETRY_DELAY_MS = 400;
 
-export function packFactsFor(opts: { fetch: typeof fetch; baseUrl: string; lexiconBaseUrl?: string; /** false: the facts as the pack gives them, without the deck gate (src/facts/deck-gate.ts); for the deck audit's before-and-after only */ deckGate?: boolean }): PackFacts {
+/**
+ * Where the word charts (`lexicon/<lang>/…`) are read.
+ *   `lexiconBaseUrl`  an address this build serves them from (the web and review builds: './', their own lexicon/ folder, which also
+ *                     holds two files the build derives: the Koine index gzipped and the Hebrew form-frequency table).
+ *   `storeLexicon`    a reader of the charts as the Language Store lays them out (the extension's GoReview, which carries none: the
+ *                     extension's worker reads the Store and keeps what it read, extensionLexicon.ts). The Store holds the sets and the whole
+ *                     indexes, not the build's derived files, so the Koine index is read whole and the Hebrew table is counted here from
+ *                     the whole Biblical index. Paths are the same ('lexicon/he/biblical/manifest.json'). It takes the place of the address.
+ */
+export function packFactsFor(opts: { fetch: typeof fetch; baseUrl: string; lexiconBaseUrl?: string; storeLexicon?: ShardSource; /** false: the facts as the pack gives them, without the deck gate (src/facts/deck-gate.ts); for the deck audit's before-and-after only */ deckGate?: boolean }): PackFacts {
   const runtimes = new Map<string, ReturnType<typeof createPackRuntime>>();
   const formsIndexes = new Map<string, ReturnType<typeof createFormsSource>>();
   const gateFormsIndexes = new Map<string, ReturnType<typeof createFormsSource>>();
@@ -105,7 +116,7 @@ export function packFactsFor(opts: { fetch: typeof fetch; baseUrl: string; lexic
   let koineIndex: Promise<void> | undefined;
   let hebrewFrequency: Promise<HebrewFormFrequencyIndex> | undefined;
   const lexiconBase = opts.lexiconBaseUrl ?? opts.baseUrl;
-  const source: ShardSource = {
+  const source: ShardSource = opts.storeLexicon ?? {
     async fetchJson(path) { const r = await opts.fetch(`${lexiconBase}${path}`); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); },
     async fetchBytes(path) { const r = await opts.fetch(`${lexiconBase}${path}`); if (!r.ok) throw new Error(`${path}: ${r.status}`); return new Uint8Array(await r.arrayBuffer()); },
   };
@@ -131,7 +142,7 @@ export function packFactsFor(opts: { fetch: typeof fetch; baseUrl: string; lexic
       return Promise.resolve(false);
     }
     if (!koineIndex) {
-      koineIndex = source.fetchBytes!('lexicon/el/koine-index.json.gz').then(readShardBytes).then((value) => {
+      koineIndex = source.fetchBytes!(opts.storeLexicon ? 'lexicon/el/koine-index.json' : 'lexicon/el/koine-index.json.gz').then(readShardBytes).then((value) => {
         const index = value as Partial<GreekFormIndex>;
         if (index.schema !== 1 || index.id !== 'morphgnt-sblgnt' || index.codes !== 'morphgnt' || index.period !== 'el-koi'
           || typeof index.built !== 'string' || !index.built || !index.source?.label || !index.source.licence || !index.source.url
@@ -163,8 +174,11 @@ export function packFactsFor(opts: { fetch: typeof fetch; baseUrl: string; lexic
   };
   const ensureHebrewFrequency = (): Promise<HebrewFormFrequencyIndex> => {
     if (!hebrewFrequency) {
-      hebrewFrequency = source.fetchBytes!('lexicon/he/biblical/form-frequency.json.gz')
-        .then(readShardBytes)
+      // the build's own table, or (from the Store, which holds no derived file) the same table counted from the whole Biblical index
+      const table = opts.storeLexicon
+        ? source.fetchBytes!('lexicon/he/biblical-index.json').then(readShardBytes).then((index): unknown => buildHebrewFormFrequency(index as Parameters<typeof buildHebrewFormFrequency>[0]))
+        : source.fetchBytes!('lexicon/he/biblical/form-frequency.json.gz').then(readShardBytes);
+      hebrewFrequency = table
         .then((value) => {
           if (!value || typeof value !== 'object') throw new Error('Invalid OSHB form-frequency index');
           const index = value as Partial<HebrewFormFrequencyIndex>;

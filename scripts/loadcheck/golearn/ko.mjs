@@ -539,6 +539,7 @@ async function main() {
     out.candidates = cand?.candidates ? cand.candidates.map((x) => x.unitId ?? x.itemId ?? J(x).slice(0, 120)) : cand;
 
     // (d) GoReview: Korean offered; every card of the session is read and answered Easy, until it ends
+    const reviewOpenedAt = Date.now();
     const rv = await B.open(extUrl('review/index.html'), 'goreview-gate');
     await sleep(7000);
     const langs = await reviewLanguages(rv);
@@ -572,6 +573,16 @@ async function main() {
     const fromMarked = addedText.match(/lemma:ko:(친구|책)[¹²³⁴⁵⁶⁷⁸⁹]*:[A-Z]+/g) ?? [];
     step('12e', 'GoReview builds at least one card from a marked word', fromMarked.length ? 'PASS' : 'FAIL', { start: out.review.start, fromMarked: [...new Set(fromMarked)], cards: out.review.cards, marked: out.itemMarked });
     step('12f', 'GoReview builds no card from the held words (눈이, 피는)', out.review.cards.length && !heldAdded.length && !heldShown.length ? 'PASS' : 'FAIL', { cards: out.review.cards.map((x) => x.front), stopped, heldAdded, heldShown, cardsAdded: out.review.cardsAdded.length, candidates: out.candidates, end: out.review.end.slice(0, 300) });
+    // (g) GoReview carries no word chart (owner, 2026-12-05): the build has no review/lexicon, the page itself requests no chart file, and the
+    // cards above were built from what the page asked the WORKER for (golearn:lexicon-file), which the worker read from the stand-in Store or
+    // had kept from the reader's lookups (a kept file is served with no request)
+    const ownCharts = fs.existsSync(path.join(DIST, 'review', 'lexicon'));
+    const pageChartRequests = net.filter((n) => n.who === 'b2:goreview-gate' && /\/lexicon\//.test(n.url)).map((n) => n.url);
+    const workerCharts = net.filter((n) => n.who === 'b2:worker' && /\/hosted\/lexicon\/ko\//.test(n.url));
+    const chartMessages = await B.evalIn(rv.s, `(async () => { const one = async (path) => { const r = await chrome.runtime.sendMessage({ type: 'golearn:lexicon-file', path }); return { path, ok: r?.ok === true, reason: r?.reason, chars: typeof r?.data === 'string' ? r.data.length : 0 }; }; return [await one('ko/standard/manifest.json'), await one('he/biblical-index.json'), await one('el/koine-index.json'), await one('el/ancient-index.json')]; })()`, 90000);
+    out.reviewCharts = { ownCharts, pageChartRequests, workerChartRequests: workerCharts.length, workerChartRequestsSinceGoReview: workerCharts.filter((n) => n.at >= reviewOpenedAt).length, chartMessages };
+    step('12g', 'GoReview has no word chart of its own: none in the build, none requested by its page; the worker answers its chart messages from the Store', !ownCharts && !pageChartRequests.length && workerCharts.length > 0 && out.review.cards.length > 0
+      && chartMessages?.[0]?.ok && chartMessages?.[1]?.ok && chartMessages?.[2]?.ok && chartMessages?.[3]?.ok === false && chartMessages?.[3]?.reason === 'bad-request' ? 'PASS' : 'FAIL', out.reviewCharts);
     out.nonLocalRequests = [...new Set(net.map((n) => n.url).filter((u) => /^(https?|wss?):/.test(u) && !/^(https?|wss?):\/\/127\.0\.0\.1[:/]/.test(u)))].slice(0, 20);
     await B.close(rv.t);
   }

@@ -251,6 +251,8 @@ export interface ConfirmFormsRequest { languageId: string; forms: string[] }
 /**
  * Content -> background (2026-12-02): one file of a word chart (`lexicon/<lang>/<set>/`), read by the worker from the Language Store.
  * `path` is `<lang>/<set>/<file>` (`el/ancient/manifest.json`, `ru/standard/<shard>.json.gz`); the reply carries the file's bytes as base64.
+ * GoReview's page in the extension sends the same message (2026-12-05), also for the two whole indexes beside the sets
+ * (`el/koine-index.json`, `he/biblical-index.json`: lexicon/sets.ts `LEXICON_WHOLE_INDEXES`).
  */
 export interface LexiconFileRequest { path: string }
 export interface LexiconFileReply {

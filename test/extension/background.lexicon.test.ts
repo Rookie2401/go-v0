@@ -52,6 +52,15 @@ describe('the path a content script may ask for', () => {
     }
   });
 
+  it('or one of the two whole indexes GoReview reads beside the sets, each named with the set whose location serves it', () => {
+    expect(parseLexiconPath('el/koine-index.json')).toEqual({ set: 'el/ancient', name: 'koine-index.json', whole: 'el/koine-index.json' });
+    expect(parseLexiconPath('he/biblical-index.json')).toEqual({ set: 'he/biblical', name: 'biblical-index.json', whole: 'he/biblical-index.json' });
+    // no other loose file: not the other whole indexes (130 MB of Ancient Greek), not a build-derived name, not another language's
+    for (const bad of ['el/ancient-index.json', 'el/modern-index.json', 'he/modern-index.json', 'el/koine-index.json.gz', 'ru/koine-index.json', 'el/../he/biblical-index.json', 'toString', 'constructor']) {
+      expect(parseLexiconPath(bad), bad).toBeUndefined();
+    }
+  });
+
   it('a bad path is refused before anything is fetched', async () => {
     const w = world({});
     for (const path of ['el/koine/manifest.json', 'el/ancient/../../dict/sq/manifest.json', undefined]) expect(await w.svc.file({ path })).toEqual({ ok: false, reason: 'bad-request' });
@@ -165,6 +174,57 @@ describe('what is kept on the device', () => {
   });
 });
 
+describe('the whole indexes beside the sets (GoReview\'s page, 2026-12-05)', () => {
+  const KOINE = 'el/koine-index.json';
+  const koine = (built: string): string => JSON.stringify({ schema: 1, id: 'morphgnt-sblgnt', built, forms: {} });
+  const whole = (base: string): string => `${base}lexicon/${KOINE}`;
+
+  it('is read where its set is read, once, and kept under the set\'s revision', async () => {
+    const w = world({ [at(STORE, 'manifest.json')]: manifest('m1'), [whole(STORE)]: koine('first') });
+    const a = await w.svc.file({ path: KOINE });
+    expect(JSON.parse(text(a)).built).toBe('first');
+    expect(JSON.parse(text(await w.svc.file({ path: KOINE }))).built).toBe('first');
+    expect(w.urls).toEqual([at(STORE, 'manifest.json'), whole(STORE)]);
+    expect((await w.store!.list('lexicon:el')).map((f) => [f.id, f.revision]).sort()).toEqual([
+      [`lexicon/${SET}/manifest.json`, `${STORE}#m1`], [`lexicon/${KOINE}`, `${STORE}#m1`],
+    ]);
+  });
+
+  it('a worker started again with no connection serves the kept index; one never read is "offline"', async () => {
+    const first = world({ [at(STORE, 'manifest.json')]: manifest('m1'), [whole(STORE)]: koine('first') });
+    await first.svc.file({ path: KOINE });
+    const again = world({ [at(STORE, 'manifest.json')]: 'throw', [whole(STORE)]: 'throw' }, { idb: first.idb! });
+    expect(JSON.parse(text(await again.svc.file({ path: KOINE }))).built).toBe('first');
+    const never = world({ [at(STORE, 'manifest.json')]: 'throw', [whole(STORE)]: 'throw' });
+    expect(await never.svc.file({ path: KOINE })).toEqual({ ok: false, reason: 'offline' });
+    // the set is kept but this index was never read: still "offline", never an empty answer
+    const half = world({ [at(STORE, 'manifest.json')]: manifest('m1') });
+    await half.svc.file({ path: `${SET}/manifest.json` });
+    const halfAgain = world({ [at(STORE, 'manifest.json')]: 'throw', [whole(STORE)]: 'throw' }, { idb: half.idb! });
+    expect(await halfAgain.svc.file({ path: KOINE })).toEqual({ ok: false, reason: 'offline' });
+  });
+
+  it('a new address (a new pinned revision) reads it again, and the old copy goes with the old set', async () => {
+    const first = world({ [at(STORE, 'manifest.json')]: manifest('m1'), [whole(STORE)]: koine('first') });
+    await first.svc.file({ path: KOINE });
+    const NEXT = 'https://store.example/resolve/def456/';
+    const next = world({ [`${NEXT}lexicon/${SET}/manifest.json`]: manifest('m2') }, { idb: first.idb!, locations: [{ source: 'hosted', base: NEXT }] });
+    // the new revision's manifest is adopted: the index kept for the old revision is deleted with the old shards, not left behind
+    await next.svc.file({ path: `${SET}/manifest.json` });
+    expect((await next.store!.list('lexicon:el')).map((f) => f.id)).toEqual([`lexicon/${SET}/manifest.json`]);
+    next.answers[whole(NEXT)] = koine('second');
+    expect(JSON.parse(text(await next.svc.file({ path: KOINE }))).built).toBe('second');
+    expect((await next.store!.list('lexicon:el')).every((f) => f.revision === `${NEXT}#m2`)).toBe(true);
+  });
+
+  it('a location that has the set but not the index answers "missing"; a server error is "offline"', async () => {
+    const w = world({ [at(STORE, 'manifest.json')]: manifest('m1') });
+    expect(await w.svc.file({ path: KOINE })).toEqual({ ok: false, reason: 'missing' });
+    const down = world({ [at(STORE, 'manifest.json')]: manifest('m1'), [whole(STORE)]: 503 });
+    expect(await down.svc.file({ path: KOINE })).toEqual({ ok: false, reason: 'offline' });
+  });
+});
+
 describe('the bytes inside a message', () => {
   it('base64 gives every byte back, for a file larger than one chunk', () => {
     const bytes = new Uint8Array(100_000).map((_, i) => (i * 31 + 7) % 256);
@@ -188,5 +248,14 @@ describe('golearn:lexicon-file in the worker', () => {
     expect(await rig.content({ type: MSG.lexiconFile, path: 'el/koine/x.json' })).toEqual({ ok: false, reason: 'bad-request' });
     // the rig's hosted copy has no chart: the answer is a reason, never an exception
     expect(await rig.content({ type: MSG.lexiconFile, path: 'el/ancient/manifest.json' })).toMatchObject({ ok: false });
+  });
+
+  it('an extension page (GoReview) may ask the same way, also for a whole index', async () => {
+    const rig = createRig();
+    expect(await rig.page({ type: MSG.lexiconFile, path: 'el/koine/x.json' })).toEqual({ ok: false, reason: 'bad-request' });
+    const reply = await rig.page({ type: MSG.lexiconFile, path: 'he/biblical-index.json' });
+    expect(reply).toMatchObject({ ok: false });
+    expect(reply.reason).not.toBe('bad-request');
+    expect(reply.error).toBeUndefined(); // answered by the chart service, not refused by the router
   });
 });

@@ -9,8 +9,10 @@
  *   vite build -c packages/goreview/app/vite.config.ts --mode extension
  *       -> packages/golearn-extension/dist/review/   the same app as a page of the GoLearn extension (chrome-extension://<id>/review/index.html).
  *          Relative asset paths, the same config.json and fonts as the web build. NO dictionaries since 2026-12-02: config.json's assetBaseUrl
- *          is the Language Store at its pinned revision (packages/language-packs/language-store.json), as in the Chrome Web Store package;
- *          the word charts (lexicon/) stay in the build. GOREVIEW_DICT=sq,de bundles those languages instead and keeps './'.
+ *          is the Language Store at its pinned revision (packages/language-packs/language-store.json), as in the Chrome Web Store package.
+ *          NO word charts (lexicon/) since 2026-12-05 (owner: "Move the GoReview charts to the hugging face database"): the page asks the
+ *          extension's worker, which reads the Store and keeps what it read (extensionLexicon.ts). GOREVIEW_DICT=sq,de bundles those
+ *          dictionaries instead and keeps './'; the charts are never bundled here.
  *          Served from the extension, GoReview works on the
  *          device with no account (src/localBinding.ts reaches the extension's on-device Repository); the extension's popup and setup page link to it.
  *          Run it AFTER `npm run ext:build`: that build empties dist/ (keeping only dist/app/), so dist/review/ has to be rebuilt after it.
@@ -308,13 +310,17 @@ function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
         // the shipped manifest must not promise the sidecar that was left out
         if (fs.existsSync(shipped)) fs.writeFileSync(shipped, JSON.stringify({ ...JSON.parse(fs.readFileSync(shipped, 'utf8')), hasFrequency: false }, null, 2));
       }
-      copyHebrewLexicons(outDir);
-      copyGreekLexicons(outDir);
-      copyRussianLexicon(outDir);
-      copyKoreanLexicon(outDir);
-      copyArabicLexicon(outDir);
+      // The word charts: the web and review builds carry their own. The extension's GoReview carries none (owner, 2026-12-05): its page asks
+      // the extension's worker, which reads them from the Language Store (extensionLexicon.ts, main.ts).
+      if (!extension) {
+        copyHebrewLexicons(outDir);
+        copyGreekLexicons(outDir);
+        copyRussianLexicon(outDir);
+        copyKoreanLexicon(outDir);
+        copyArabicLexicon(outDir);
+      }
       // the extension package: the Chrome Web Store refuses more than one manifest.json, so the data indexes ship under another name (src/dict/manifest-name.ts)
-      if (extension) { renameDataManifests(path.join(outDir, 'dict')); renameDataManifests(path.join(outDir, 'lexicon')); }
+      if (extension) renameDataManifests(path.join(outDir, 'dict'));
       const notices = path.join(repoRoot, 'THIRD-PARTY-NOTICES.md');
       if (fs.existsSync(notices)) fs.copyFileSync(notices, path.join(outDir, 'THIRD-PARTY-NOTICES.md'));
       // the stylesheet is bundled into assets/, so its ./fonts/ URLs resolve to assets/fonts/

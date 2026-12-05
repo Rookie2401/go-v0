@@ -31,7 +31,8 @@ function goodPackage(): string {
   // the reader has no dictionary of its own: its config names the hosted copy
   write(root, 'app/config.json', JSON.stringify({ serviceUrl: 'https://go-v0.onrender.com', dictionaryFallbackUrl: STORE_ASSET_BASE }));
   write(root, 'review/config.json', JSON.stringify({ serviceUrl: 'https://go-v0.onrender.com', assetBaseUrl: STORE_ASSET_BASE }));
-  write(root, 'review/lexicon/ru/standard/й.json.gz', zlib.gzipSync('{}'));
+  // a name outside ASCII, for the zip's UTF-8 names
+  write(root, 'review/assets/й.json.gz', zlib.gzipSync('{}'));
   return root;
 }
 
@@ -52,14 +53,14 @@ describe('the store package verification', () => {
 
   it('refuses a second manifest.json anywhere: the store counts every file with that name', () => {
     const root = goodPackage();
-    write(root, 'review/lexicon/he/modern/manifest.json', '{}');
-    write(root, 'review/lexicon/ru/standard/manifest.json', '{}');
-    expect(verify(root).join(' | ')).toMatch(/more than one manifest\.json in the package.*review\/lexicon\/he\/modern\/manifest\.json, review\/lexicon\/ru\/standard\/manifest\.json/);
+    write(root, 'review/data/he/manifest.json', '{}');
+    write(root, 'review/data/ru/manifest.json', '{}');
+    expect(verify(root).join(' | ')).toMatch(/more than one manifest\.json in the package.*review\/data\/he\/manifest\.json, review\/data\/ru\/manifest\.json/);
   });
 
   it('accepts exactly one manifest.json, at the root, beside data indexes under their packaged name', () => {
     const root = goodPackage();
-    write(root, 'review/lexicon/ru/standard/index-manifest.json', '{}');
+    write(root, 'review/data/ru/index-manifest.json', '{}');
     expect(verify(root)).toEqual([]);
   });
 
@@ -105,6 +106,14 @@ describe('the store package verification', () => {
     const problems = verify(root).join('\n');
     expect(problems).toMatch(/review\/dict\/ holds 1 dictionary files/);
     expect(problems).toMatch(/assetBaseUrl must be an absolute https address/);
+  });
+
+  it('refuses word charts inside GoReview: its page asks the worker, which reads the Language Store (2026-12-05)', () => {
+    const root = goodPackage();
+    write(root, 'review/lexicon/ru/standard/index-manifest.json', '{}');
+    write(root, 'review/lexicon/ru/standard/й.json.gz', zlib.gzipSync('{}'));
+    write(root, 'review/lexicon/el/koine-index.json.gz', zlib.gzipSync('{}'));
+    expect(verify(root).join('\n')).toMatch(/review\/lexicon\/ holds 3 word-chart files/);
   });
 
   it('refuses any dictionary or word chart of the reader\'s own, an exposed lexicon folder, and a config with no hosted dictionary address (2026-12-02)', () => {
@@ -172,7 +181,7 @@ describe('the store zip', () => {
     const entries = readZip(zipPath);
     expect(result.files).toBe(entries.size);
     expect([...entries.keys()]).toContain('manifest.json');
-    expect([...entries.keys()]).toContain('review/lexicon/ru/standard/й.json.gz');
+    expect([...entries.keys()]).toContain('review/assets/й.json.gz');
     expect([...entries.keys()].some((n) => n.includes('\\') || n.startsWith('./') || n.startsWith('/'))).toBe(false);
     for (const [name, data] of entries) expect(data.equals(fs.readFileSync(path.join(root, name))), name).toBe(true);
     expect(result.bytes).toBeLessThan(50_000); // the repeated script deflates

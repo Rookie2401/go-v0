@@ -423,8 +423,8 @@ describe.each(DISTS)('$id', (dist) => {
     const langs = new Set(files.filter((f) => f.startsWith(dist.dictDir + '/')).map((f) => f.slice(dist.dictDir.length + 1).split('/')[0]));
     if (dist.dictionary === 'never') {
       expect([...langs]).toEqual([]);
-      // nor a word chart of the reader's own (GoReview's copy under review/lexicon is its own, and is not this folder)
-      expect(files.filter((f) => f.startsWith('lexicon/'))).toEqual([]);
+      // nor a word chart: not the reader's own (2026-12-02), and not GoReview's under review/lexicon (2026-12-05); the worker reads both from the Store
+      expect(files.filter((f) => f.startsWith('lexicon/') || f.startsWith('review/lexicon/'))).toEqual([]);
       const config = JSON.parse(fs.readFileSync(path.join(abs(dist.dir), 'app/config.json'), 'utf8')) as { dictionaryFallbackUrl?: string };
       expect(config.dictionaryFallbackUrl).toMatch(/^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[0-9a-f]{40}\/$/);
       return;

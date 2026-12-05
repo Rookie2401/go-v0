@@ -2,8 +2,8 @@
 /**
  * `vite build -c packages/goreview/app/vite.config.ts --mode extension` writes GoReview as a page of the GoLearn extension, to
  * packages/golearn-extension/dist/review/: relative asset paths (the page is served from chrome-extension://<id>/review/index.html),
- * the fonts as for the web build, no dictionaries (read from the Language Store), the extension binding in the script, nothing else of
- * the extension's dist touched.
+ * the fonts as for the web build, no dictionaries and no word charts (read from the Language Store), the extension binding in the script,
+ * nothing else of the extension's dist touched.
  *
  * The build runs in a scratch folder shaped like the extension's dist (GOREVIEW_OUT=<scratch>/dist/review) since 2026-12-02: built in
  * the real dist, it emptied dist/review while test/audit/rights.dist, perf.engine and security.bundle were reading it, and those failed in
@@ -79,7 +79,23 @@ describe('the extension build of GoReview', () => {
     const walk = (d: string): void => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'manifest.json') found.push(path.relative(out, f)); } };
     walk(out);
     expect(found).toEqual([]);
-    expect(fs.existsSync(path.join(out, 'lexicon', 'ru', 'standard', 'index-manifest.json'))).toBe(true);
+  });
+
+  it('carries no word chart of its own: the page asks the extension\'s worker, which reads the Language Store and keeps what it read', () => {
+    // owner, 2026-12-05: "Move the GoReview charts to the hugging face database" (909 files, 40.5 MB, were here as lexicon/)
+    expect(fs.existsSync(path.join(out, 'lexicon'))).toBe(false);
+    const all: string[] = [];
+    const walk = (d: string): void => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else all.push(path.relative(out, f).split(path.sep).join('/')); } };
+    walk(out);
+    expect(all.filter((f) => /\.json\.gz$/.test(f) || /(^|\/)(index-manifest|koine-index)\.json$/.test(f))).toEqual([]);
+    const code = bundle();
+    // the message the worker answers with a chart file, and the two whole indexes the Store holds in place of the build's derived files
+    expect(code).toContain('golearn:lexicon-file');
+    expect(code).toContain('lexicon/el/koine-index.json');
+    expect(code).toContain('lexicon/he/biblical-index.json');
+    // with no dictionary and no chart the page is a few megabytes
+    const bytes = all.reduce((n, f) => n + fs.statSync(path.join(out, f)).size, 0);
+    expect(bytes).toBeLessThan(15 * 1024 * 1024);
   });
 
   it('leaves the rest of the extension’s dist alone (only dist/review is emptied)', () => {

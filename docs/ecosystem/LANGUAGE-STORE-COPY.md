@@ -22,6 +22,7 @@ Design: `docs/ecosystem/LANGUAGE-STORE.md` (branch `docs/language-data-repositor
 | A dictionary for every language | Greek and Aramaic have none under `dict/`: see "The Scripture copy", last part |
 | The reader (content script, worker, setup page) without any dictionary or word chart of its own | **built 2026-12-02**, branch `feat/extension-reads-store`: see "The reader carries nothing of its own". Landing and the shared build are the release manager's |
 | The Pages copy of `dict/` removed | **transfer confirmed 2026-12-02**; the removal is a publish and is with the release manager |
+| GoReview inside the extension without its own word charts (`review/lexicon`) | **built 2026-12-05**, branch `feat/goreview-charts-from-store`: see "GoReview in the extension carries no chart". Landing and the shared build are the release manager's |
 
 `public/dict` and `public/lexicon` are as they were. The Pages site still has its `dict/` copy (the iPhone app and older installs
 read it) until the release manager removes it on the owner's word of 2026-12-02.
@@ -221,12 +222,87 @@ to every page as web-accessible resources. Now:
   An installed iPhone build or an extension built before 2026-12-02 that still reads
   `https://rookie2401.github.io/go-v0/dict/` loses its dictionary on that day. The files stay in the branch's history unless
   the history is rewritten, so the repository does not get smaller by the removal alone.
-- GoReview's own copy of the word charts (`review/lexicon`, about 40 MB, inside the extension and on Pages). GoReview reads
-  its charts from its own folder, and two of its files are made at build time and are not in the Store
-  (`lexicon/el/koine-index.json.gz`, `lexicon/he/biblical/form-frequency.json.gz`). Moving it needs those two files published
-  and a change in GoReview: not done here.
+- GoReview's own copy of the word charts (`review/lexicon`, about 40 MB) on Pages and in the iPhone edition. Inside the
+  extension it is gone since 2026-12-05 (next section). The hosted copy and the iPhone edition still read their own folder,
+  which holds two files made at build time that are not in the Store (`lexicon/el/koine-index.json.gz`,
+  `lexicon/he/biblical/form-frequency.json.gz`).
 - `public/dict` and `public/lexicon` on this PC are untouched: they are the working data the builders write and the Store
   is copied from, and they were never in the repository.
+
+## GoReview in the extension carries no chart (2026-12-05)
+
+The owner, 2026-12-05, to the release manager: "Move the GoReview charts to the hugging face database". It answers the
+report that the store package held no dictionary but still bundled `review/lexicon` (909 files, 40.5 MB unzipped: ar, el,
+he, ko, ru). Branch `feat/goreview-charts-from-store`.
+
+### What was in `review/lexicon`, and where each part is now
+
+| In the build | Files | In the Store |
+| --- | ---: | --- |
+| the shards of the seven sets (`ar/standard`, `el/ancient`, `el/modern`, `he/biblical`, `he/modern`, `ko/standard`, `ru/standard`) | 900 | the same bytes, under `lexicon/` (measured by the release manager on build `bbdd4c8967b6`) |
+| each set's `index-manifest.json` | 7 | `manifest.json` of the set (the packaged name exists only because the Chrome Web Store allows one `manifest.json`) |
+| `el/koine-index.json.gz` | 1 | `lexicon/el/koine-index.json`, the same index not gzipped (2.3 MB) |
+| `he/biblical/form-frequency.json.gz` | 1 | not there as a file: it is counted from `lexicon/he/biblical-index.json` (5.1 MB), which is |
+
+So nothing had to be uploaded and the pinned revision did not move: GoReview reads what the Store already holds.
+
+### How it reads them
+
+- The extension build of GoReview (`vite build -c packages/goreview/app/vite.config.ts --mode extension`) copies no
+  `lexicon/` folder. `scripts/extension-store-package.mjs` refuses a package that has `review/lexicon/`, as it does for
+  `review/dict/`.
+- GoReview's page asks the extension's worker for each chart file, with the message the reader's content script already
+  uses (`golearn:lexicon-file`; `packages/goreview/app/extensionLexicon.ts`). The worker reads the file from the learner's
+  own dictionary address when that has the charts, else from the Store at its pinned revision, keeps it in its IndexedDB and
+  answers with the bytes (`packages/golearn-extension/src/background/lexicon.ts`). The reader and GoReview therefore read
+  the same charts, and a shard one of them read is already there for the other.
+- Two whole indexes were added to what the worker may be asked for (`LEXICON_WHOLE_INDEXES` in
+  `packages/golearn-extension/src/lexicon/sets.ts`): `el/koine-index.json` and `he/biblical-index.json`. Each is read
+  where its language's set is read (`el/ancient`, `he/biblical`) and kept under that set's revision. No other loose file
+  may be asked for; the 130 MB Ancient Greek index cannot.
+- The Hebrew form table (how often each pointed form occurs, for a card's frequency) is counted in the page from the whole
+  Biblical index by the function the builds use (`packages/goreview/app/hebrewFrequency.ts`). A test compares the two
+  tables whole.
+- The hosted GoReview and the iPhone edition are unchanged: they still carry `lexicon/` and read it from their own folder.
+  Nothing switches them by a setting. Their service worker keeps chart files of its own origin only, so reading the Store
+  there would need work in the worker first.
+
+### What changes for the learner
+
+- The package is smaller by 909 files and 40.5 MB (unzipped).
+- The first Hebrew card with a form's frequency reads a 5.1 MB index once, and the first Koine Greek card a 2.3 MB index
+  once (the build's own gzipped files were 0.4 and 0.5 MB). Both are kept on the device afterwards.
+- A chart read once is served with no connection. With no connection and nothing kept, the worker answers "offline", the
+  facts build nothing for the word, and GoReview reports a problem it can try again: no card is made from a chart it could
+  not read.
+- Not changed by this: a word's meaning in the extension's GoReview is read from the Store by the page itself and is not
+  kept by the worker (see "What is left", 4). A card whose meaning comes from the dictionary still needs a connection or
+  the browser's own cache.
+
+### Checked
+
+- `npx tsc -b`; the worker's chart tests (`test/extension/background.lexicon.test.ts`, 21), the package check
+  (`test/extension/store-package.test.ts`, 14), the extension build of GoReview (`test/goreview-app/extension-build.test.ts`).
+- `test/goreview-app/extension-lexicon.test.ts`: the whole chain except the network. GoReview's facts, its chart reader, the
+  worker's real chart service with an IndexedDB, and a "Store" serving this repository's `public/lexicon` (the Store is a
+  byte-for-byte copy of it). A Hebrew word seen in Biblia gets its card with the same frequency rank as the build's own
+  table gives; a new worker with no connection builds the same card from what was kept; with nothing kept no card is built;
+  the Koine index installs from the Store's whole file.
+- A real browser: the Korean rig's review gate (`node scripts/loadcheck/golearn/ko.mjs <dist> <out> gate`, Brave, the rig's
+  server as the Store) on a build with no `review/lexicon`. GoReview offered Korean and built its two cards from the marked
+  words, none from the held ones; the page requested no chart file; the worker answered the page's messages for the Korean
+  manifest, the whole Hebrew index (5.1 MB) and the Koine index (2.3 MB), and refused `el/ancient-index.json` (step 12g).
+- The four acceptance rigs in full on the same build, each with the rig's server as the Store: Russian 11 steps passed of
+  11 (step 15: GoReview builds a Russian card and takes a grade); Korean 19 of 19 (its GoReview steps 2, 8 and 12d to 12g
+  among them); Arabic 33 passed and one failed (I4: an Arabic review card is shown); French 17 of 18. The two failures are
+  not of this change. Arabic H1 looks up `ٱلْعَٰلَمِينَ` on `ar-pages/quran-style.html`, which has held
+  `لِلْعَٰلَمِينَ` since `741176fac`, so the rig finds no such word to select (the other five words of the step read). French
+  8b is the extension's own reload in headless Brave, recorded as failing in `docs/french/BROWSER-RUN.md`.
+- The pinned revision (`24b7b982…`) answers for every file GoReview asks: the set manifests, `lexicon/el/koine-index.json`
+  and `lexicon/he/biblical-index.json` (5,137,798 bytes, the local size); the two build-derived names are 404 there, as
+  expected.
+- Not checked: a Hebrew or Greek card in a real browser (unit tests and the message check above only); GoReview's page
+  against the real Store over the network (the reader's run of 2026-12-02 read it through the same worker).
 
 ## What is in the folder
 
@@ -324,8 +400,11 @@ inputs by checksum.
    it already did for everyone who installed the Chrome Web Store package.
 5. Built 2026-12-02 (owner: "removed from GitHub and the extension"), branch `feat/extension-reads-store`: the reader carries
    no dictionary and no word chart and reads both from the Store (see "The reader carries nothing of its own"). The Pages
-   copy of `dict/` is confirmed to be in the Store; removing it is the release manager's publish. Left: GoReview's own
-   `review/lexicon`, and word charts in "Download for offline use".
+   copy of `dict/` is confirmed to be in the Store; removing it is the release manager's publish. Left: word charts in
+   "Download for offline use".
+5a. Built 2026-12-05 (owner: "Move the GoReview charts to the hugging face database"), branch
+   `feat/goreview-charts-from-store`: GoReview inside the extension carries no `review/lexicon` and asks the worker (see
+   "GoReview in the extension carries no chart"). Left: the hosted GoReview and the iPhone edition still carry theirs.
 6. Still separate decisions of the owner's: the applications reading bundles; the licence
    of the project's own grammar tables; the applications reading grammar as data (Phase 2); a Modern Greek dictionary under
    `dict/` (built in scratch, see "The Scripture copy"); Biblia reading `scripture/` from the Store.

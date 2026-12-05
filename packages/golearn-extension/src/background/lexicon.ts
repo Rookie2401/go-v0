@@ -11,15 +11,21 @@
  * revision `<location>#<manifest id>`. A kept file is served only while it belongs to the manifest in use, so a chart read once works with
  * no connection, and a new address (a new pinned revision of the Store) or a rebuilt set never mixes old shards with a new manifest:
  * the set's old files are deleted when its manifest is replaced. A set whose location cannot be reached is served from what is kept.
+ *
+ * GoReview, as a page of the extension, asks the same way (2026-12-05: its own review/lexicon left the package). Besides the sets it reads two
+ * whole indexes that lie beside them (`LEXICON_WHOLE_INDEXES`: the Koine Greek index and the Biblical Hebrew index). Each is read from the
+ * location of the set it is named with and kept under that set's revision, as `lexicon/<lang>/<file>`.
  */
 import type { LexiconFileReply } from '../protocol';
-import { parseLexiconPath } from '../lexicon/sets';
+import { LEXICON_WHOLE_INDEXES, parseLexiconPath, type LexiconPath } from '../lexicon/sets';
 import { bytesToBase64 } from '../lexicon/wire';
 import type { DictionaryStore } from './dictionaryStore';
 import type { GlossService } from './gloss';
 
 /** How long one location's set manifest may take before that location counts as unreachable. */
 export const LEXICON_PROBE_MS = 4000;
+/** How long a whole index (megabytes, not a shard) may take to begin answering. */
+export const LEXICON_WHOLE_MS = 60_000;
 /** Chart files asked of the network at one time (a Korean or Arabic page asks for dozens at once). */
 export const LEXICON_CONCURRENCY = 8;
 
@@ -39,6 +45,8 @@ const failed = (l: Located): l is Failure => 'reason' in l;
 const slash = (base: string): string => base.replace(/\/+$/, '') + '/';
 const fileId = (set: string, name: string): string => `lexicon/${set}/${name}`;
 const langKey = (set: string): string => `lexicon:${set.split('/')[0]}`;
+/** The kept ids of the whole indexes read with a set. */
+const wholeIdsOf = (set: string): string[] => Object.entries(LEXICON_WHOLE_INDEXES).filter(([, s]) => s === set).map(([p]) => `lexicon/${p}`);
 
 /** A set manifest's id and the files it lists; undefined when the bytes are not a shard manifest. */
 function readManifest(bytes: Uint8Array): { id: string; files: Set<string> } | undefined {
@@ -95,7 +103,8 @@ export function createLexiconService(opts: LexiconServiceOptions) {
     if (opts.store) {
       try {
         const prefix = `lexicon/${set}/`;
-        const stale = (await opts.store.list(langKey(set))).filter((f) => f.id.startsWith(prefix) && f.revision !== revision).map((f) => f.id);
+        const whole = wholeIdsOf(set);
+        const stale = (await opts.store.list(langKey(set))).filter((f) => (f.id.startsWith(prefix) || whole.includes(f.id)) && f.revision !== revision).map((f) => f.id);
         if (stale.length) await opts.store.removeFiles(stale);
         await opts.store.write({ id: fileId(set, 'manifest.json'), lang: langKey(set), revision, size: m.bytes.length, bytes: m.bytes });
       } catch { /* nothing kept: the set is read from the network */ }
@@ -145,16 +154,21 @@ export function createLexiconService(opts: LexiconServiceOptions) {
     return loc;
   }
 
-  async function read(set: string, name: string): Promise<LexiconFileReply> {
+  async function read(at: LexiconPath): Promise<LexiconFileReply> {
+    const { set, name, whole } = at;
     const loc = await locatedFor(set);
     if (failed(loc)) return { ok: false, reason: loc.reason };
-    if (name === 'manifest.json') return { ok: true, data: bytesToBase64(loc.manifest) };
-    if (!loc.files.has(name)) return { ok: false, reason: 'missing' };
-    const id = fileId(set, name);
+    if (!whole) {
+      if (name === 'manifest.json') return { ok: true, data: bytesToBase64(loc.manifest) };
+      if (!loc.files.has(name)) return { ok: false, reason: 'missing' };
+    }
+    // a whole index lies beside the sets (lexicon/<lang>/<file>); it is read where its set is read and kept under the set's revision
+    const under = whole ?? `${set}/${name}`;
+    const id = `lexicon/${under}`;
     const row = await opts.store?.entry(id);
     if (row && row.revision === loc.revision) return { ok: true, data: bytesToBase64(row.bytes) };
     let res: Response;
-    try { res = await limited(() => opts.fetch(`${loc.base}lexicon/${set}/${name}`)); } catch { return { ok: false, reason: 'offline' }; }
+    try { res = await limited(() => opts.fetch(`${loc.base}lexicon/${under}`, whole ? ({ timeoutMs: LEXICON_WHOLE_MS } as RequestInit) : undefined)); } catch { return { ok: false, reason: 'offline' }; }
     if (!res.ok) return { ok: false, reason: res.status >= 500 ? 'offline' : 'missing' };
     let bytes: Uint8Array;
     try { bytes = new Uint8Array(await res.arrayBuffer()); } catch { return { ok: false, reason: 'offline' }; }
@@ -162,14 +176,14 @@ export function createLexiconService(opts: LexiconServiceOptions) {
     return { ok: true, data: bytesToBase64(bytes) };
   }
 
-  /** One chart file for the content script. Never throws: every failure is a `reason`. */
+  /** One chart file for the content script or for GoReview's page. Never throws: every failure is a `reason`. */
   async function file(raw: unknown): Promise<LexiconFileReply> {
     const at = parseLexiconPath((raw as { path?: unknown } | null | undefined)?.path);
     if (!at) return { ok: false, reason: 'bad-request' };
-    const key = `${at.set}/${at.name}`;
+    const key = at.whole ?? `${at.set}/${at.name}`;
     let job = inFlight.get(key);
     if (!job) {
-      job = read(at.set, at.name).catch((): LexiconFileReply => ({ ok: false, reason: 'offline' })).finally(() => inFlight.delete(key));
+      job = read(at).catch((): LexiconFileReply => ({ ok: false, reason: 'offline' })).finally(() => inFlight.delete(key));
       inFlight.set(key, job);
     }
     return job;

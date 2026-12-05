@@ -9,7 +9,8 @@
 // What differs from the unpacked development build (packages/golearn-extension/dist):
 //   1. GoReview inside the extension ships NO dictionaries (about 1 GB). It reads them from the hosted tree
 //      (STORE_ASSET_BASE, served with Access-Control-Allow-Origin: *), as the hosted GoReview and the iPhone build do.
-//      The Hebrew, Greek and Russian form indexes stay in the package (review/lexicon), read from './'.
+//      Since 2026-12-05 (owner: "Move the GoReview charts to the hugging face database") it ships NO word charts either: no review/lexicon.
+//      Its page asks the extension's worker, which reads them from the Language Store and keeps what it read.
 //      Since 2026-12-02 the development build does the same by default (packages/goreview/app/vite.config.ts); this script still
 //      names both settings itself and verifies the result, so the package does not depend on that default.
 //      The reader itself (content script, worker, setup page) carries NO dictionary and NO word chart since 2026-12-02 (owner): no app/dict/,
@@ -30,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // keeps the two the same). It was the project's GitHub Pages site until 2026-12-02.
 export const STORE_ASSET_BASE = 'https://huggingface.co/datasets/GoLearn/language-store/resolve/24b7b982479578277329eb103245a65c08ff2794/';
 export const STORE_SERVICE_URL = 'https://go-v0.onrender.com';
-/** Measured 2026-11-26: 104 MiB unpacked (75 MiB zipped). One dictionary slipping back in adds tens to hundreds of MiB, so this catches it. */
+/** Measured 2026-11-26: 104 MiB unpacked (75 MiB zipped). One dictionary slipping back in adds tens to hundreds of MiB, so this catches it. (Far less since the charts left: 2026-12-02 the reader's, 2026-12-05 GoReview's.) */
 export const STORE_MAX_BYTES = 150 * 1024 * 1024;
 const PRIVATE_FILE = 'translation.local.json';
 
@@ -96,6 +97,8 @@ export function verifyStorePackage(dir) {
   if (!has('review/index.html')) problems.push('review/index.html is missing: GoReview was not built into the package');
   const reviewDict = files.filter((f) => f.startsWith('review/dict/'));
   if (reviewDict.length) problems.push(`review/dict/ holds ${reviewDict.length} dictionary files: the store package reads dictionaries from the hosted tree`);
+  const reviewCharts = files.filter((f) => f.startsWith('review/lexicon/'));
+  if (reviewCharts.length) problems.push(`review/lexicon/ holds ${reviewCharts.length} word-chart files: GoReview in the package carries no word chart, it asks the worker, which reads the Language Store`);
   const config = has('review/config.json') ? readJson('review/config.json') : undefined;
   if (!config) problems.push('review/config.json is missing or is not JSON');
   else {

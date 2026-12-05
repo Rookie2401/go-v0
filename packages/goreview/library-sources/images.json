@@ -1,0 +1,2372 @@
+{
+ "about": "The pictures of the Great Library. Written by scripts/great-library/import-art.mjs; each licence is the one Wikimedia Commons recorded for the file on the day named.",
+ "images": {
+  "gl-aa-hodge": {
+   "file": "gl-aa-hodge.webp",
+   "entry": "aa-hodge",
+   "alt": "Portrait of Archibald Alexander Hodge reproduced in the 1884 Encyclopedia of the Presbyterian Church",
+   "credit": "Unknown artist, Archibald Alexander Hodge portrait in Encyclopedia of the Presbyterian Church in the United States of America (1884), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Archibald_Alexander_Hodge,_D.D.,_LL.D._(Ency._of_the_PCUSA,_1884).png",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 1225,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Archibald_Alexander_Hodge,_D.D.,_LL.D._(Ency._of_the_PCUSA,_1884).png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Not named.",
+    "commonsDate": "No later than 1884"
+   }
+  },
+  "gl-ambrose": {
+   "file": "gl-ambrose.webp",
+   "entry": "ambrose",
+   "alt": "Seventeenth-century engraved portrait of Ambrose of Milan",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Ambrose of Milan, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:H._Ambrosius_van_Milaan%2C_kerkvader%2C_RP-P-1896-A-19368-1296.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.11
+   },
+   "width": 780,
+   "height": 770,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:H._Ambrosius_van_Milaan,_kerkvader,_RP-P-1896-A-19368-1296.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-ames": {
+   "file": "gl-ames.webp",
+   "entry": "ames",
+   "alt": "Seventeenth-century oil portrait of William Ames by an unknown painter, held by Museum Martena",
+   "credit": "Unknown painter, William Ames (17th century), Museum Martena, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:WilliamAmes.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 960,
+   "height": 1130,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:WilliamAmes.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "unknown painter",
+    "commonsDate": "17 th century date QS:P,+1650-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-anselm": {
+   "file": "gl-anselm.webp",
+   "entry": "anselm",
+   "alt": "Colorized late-sixteenth-century engraving depicting Anselm of Canterbury, long after his lifetime",
+   "credit": "After an unknown artist, late-16th-century line engraving, National Portrait Gallery, London (D23949); public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Anselm_of_Canterbury.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.63,
+    "y": 0.27
+   },
+   "width": 391,
+   "height": 432,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Anselm_of_Canterbury.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "Late 16th century"
+   }
+  },
+  "gl-aquinas": {
+   "file": "gl-aquinas.webp",
+   "entry": "aquinas",
+   "alt": "Carlo Crivelli’s fifteenth-century depiction of Thomas Aquinas holding a model church and an open book",
+   "credit": "Carlo Crivelli, Saint Thomas Aquinas (1476), National Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.46,
+    "y": 0.33
+   },
+   "width": 960,
+   "height": 1439,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Carlo Crivelli",
+    "commonsDate": "1476"
+   }
+  },
+  "gl-athanasius": {
+   "file": "gl-athanasius.webp",
+   "entry": "athanasius",
+   "alt": "17th-century icon of Athanasius of Alexandria; later devotional depiction, not a contemporary likeness",
+   "credit": "Unknown icon painter, 17th-century icon of Athanasius; Varna Archaeological Museum; public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Athanasius_I.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.51,
+    "y": 0.39
+   },
+   "width": 600,
+   "height": 852,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Athanasius_I.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "17 th century date QS:P,+1650-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-augustine": {
+   "file": "gl-augustine.webp",
+   "entry": "augustine",
+   "alt": "Botticelli’s Renaissance depiction of Augustine in his study, painted about a millennium after Augustine’s life",
+   "credit": "Sandro Botticelli, Saint Augustine in His Study (c. 1494), Uffizi; public-domain artwork reproduction",
+   "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_St_Augustin_dans_son_cabinet_de_travail.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.54,
+    "y": 0.43
+   },
+   "width": 960,
+   "height": 1490,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_St_Augustin_dans_son_cabinet_de_travail.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Sandro Botticelli",
+    "commonsDate": "between 1490 and 1494 date QS:P571,+1490-00-00T00:00:00Z/8,P1319,+1490-00-00T00:00:00Z/9,P1326,+1494-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-basil": {
+   "file": "gl-basil.webp",
+   "entry": "basil",
+   "alt": "Seventeenth-century engraved portrait of Basil of Caesarea",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Basil of Caesarea, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:H._Basilius_van_Caesarea%2C_kerkvader%2C_RP-P-1896-A-19368-1290.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.12
+   },
+   "width": 779,
+   "height": 770,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:H._Basilius_van_Caesarea,_kerkvader,_RP-P-1896-A-19368-1290.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-bavinck": {
+   "file": "gl-bavinck.webp",
+   "entry": "bavinck",
+   "alt": "Portrait photograph of Herman Bavinck by Atelier Prinses, dated to 1913",
+   "credit": "Atelier Prinses, portrait of Herman Bavinck in Onze afgevaardigden (1913), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Onze_afgevaardigden_(1913)_-_Herman_Bavinck.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 608,
+   "height": 850,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Onze_afgevaardigden_(1913)_-_Herman_Bavinck.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Atelier Prinses",
+    "commonsDate": "circa 1913 date QS:P571,+1913-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-baxter": {
+   "file": "gl-baxter.webp",
+   "entry": "baxter",
+   "alt": "Portrait of Richard Baxter by Robert White, dated 1670",
+   "credit": "Robert White, Richard Baxter (1670), National Portrait Gallery, London, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Richard_Baxter_by_Robert_White.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 1138,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Richard_Baxter_by_Robert_White.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Robert White",
+    "commonsDate": "1670 date QS:P571,+1670-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-bernard": {
+   "file": "gl-bernard.webp",
+   "entry": "bernard",
+   "alt": "Medieval manuscript miniature of Bernard of Clairvaux holding a crozier and book",
+   "credit": "Jean le Tavernier, Bernard of Clairvaux in a medieval manuscript, 1462 or earlier, Koninklijke Bibliotheek, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Bernard_van_Clairvaux.PNG",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 960,
+   "height": 1162,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Bernard_van_Clairvaux.PNG",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Jean le Tavernier (illuminator)",
+    "commonsDate": "1462"
+   }
+  },
+  "gl-beza": {
+   "file": "gl-beza.webp",
+   "entry": "beza",
+   "alt": "Seventeenth-century English School portrait of Theodore Beza",
+   "credit": "English School, Theodore Beza (17th century), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Theodore_Beza_(1519%E2%80%931605),_by_English_School,_17th_century.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 960,
+   "height": 1252,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Theodore_Beza_(1519%E2%80%931605),_by_English_School,_17th_century.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "English School, 17th century",
+    "commonsDate": "17 th century date QS:P571,+1650-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-bonar": {
+   "file": "gl-bonar.webp",
+   "entry": "bonar",
+   "alt": "Portrait of Horatius Bonar reproduced in an 1889 memorial",
+   "credit": "Unknown artist, portrait of Horatius Bonar in a memorial published 31 December 1889, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Horatius_Bonar_from_memorial.png",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 960,
+   "height": 1394,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Horatius_Bonar_from_memorial.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "1889-12-31"
+   }
+  },
+  "gl-bonaventure": {
+   "file": "gl-bonaventure.webp",
+   "entry": "bonaventure",
+   "alt": "Renaissance panel painting of Saint Bonaventure by Vittorio Crivelli",
+   "credit": "Vittore Crivelli, Saint Bonaventure, 1481–1502, Rijksmuseum, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Vittorio_Crivelli_-_De_heilige_Bonaventura.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 444,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Vittorio_Crivelli_-_De_heilige_Bonaventura.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Vittore Crivelli",
+    "commonsDate": "1481 - 1502"
+   }
+  },
+  "gl-boston": {
+   "file": "gl-boston.webp",
+   "entry": "boston",
+   "alt": "Portrait of Scottish theologian Thomas Boston from a reproduction of a historic work",
+   "credit": "J. Scott, portrait of Thomas Boston, recorded in 1886, public domain, National Galleries of Scotland",
+   "source": "https://commons.wikimedia.org/wiki/File:Rev-thomas-boston-1677-1732-minister-of-ettrick.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.32
+   },
+   "width": 888,
+   "height": 1200,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Rev-thomas-boston-1677-1732-minister-of-ettrick.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "J. Scott",
+    "commonsDate": "1886-12-31"
+   }
+  },
+  "gl-boyce": {
+   "file": "gl-boyce.webp",
+   "entry": "boyce",
+   "alt": "Contemporary photograph of theologian James Petigru Boyce",
+   "credit": "Unknown photographer, contemporary photograph of James Petigru Boyce, undated, public domain in the United States",
+   "source": "https://commons.wikimedia.org/wiki/File:JamesPetriguBoyce.jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.28
+   },
+   "width": 960,
+   "height": 1200,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:JamesPetriguBoyce.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Contemporary photograph",
+    "commonsDate": null
+   }
+  },
+  "gl-brainerd": {
+   "file": "gl-brainerd.webp",
+   "entry": "brainerd",
+   "alt": "Nineteenth-century illustration of missionary David Brainerd on horseback",
+   "credit": "Unknown artist, David Brainerd on horseback in Jesse Page's 1891 biography, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:David_Brainerd_on_horseback.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.35
+   },
+   "width": 897,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:David_Brainerd_on_horseback.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "1891"
+   }
+  },
+  "gl-brakel": {
+   "file": "gl-brakel.webp",
+   "entry": "brakel",
+   "alt": "Mezzotint portrait of Wilhelmus à Brakel by Jan Verkolje, dated 1686",
+   "credit": "Jan Verkolje, Wilhelmus à Brakel (1686), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Wilhelmus_%C3%A0_Brakel.png",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 677,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Wilhelmus_%C3%A0_Brakel.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Jan Verkolje",
+    "commonsDate": "1686 date QS:P571,+1686-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-brooks": {
+   "file": "gl-brooks.webp",
+   "entry": "brooks",
+   "alt": "Seventeenth-century portrait of Thomas Brooks by an unknown artist, catalogued by the National Portrait Gallery",
+   "credit": "Unknown artist, Thomas Brooks (early to mid 17th century), National Portrait Gallery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Brooks.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.32
+   },
+   "width": 760,
+   "height": 800,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Thomas_Brooks.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "early to mid 17th century"
+   }
+  },
+  "gl-bucer": {
+   "file": "gl-bucer.webp",
+   "entry": "bucer",
+   "alt": "Engraved portrait of Martin Bucer from a 1560 print",
+   "credit": "Jean-Jacques Boissard, Martin Bucer (1560), Württembergische Landesbibliothek Stuttgart, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_von_Martin_Bucer.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.42
+   },
+   "width": 1080,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_von_Martin_Bucer.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Jean Jacques Boissard (1528-1602)",
+    "commonsDate": "1560"
+   }
+  },
+  "gl-bullinger": {
+   "file": "gl-bullinger.webp",
+   "entry": "bullinger",
+   "alt": "Engraved portrait of Heinrich Bullinger by Heinrich Pfenninger, made between 1759 and 1815",
+   "credit": "Heinrich Pfenninger, Heinrich Bullinger (1759–1815), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Johann_Heinrich_Bullinger,_RP-P-1908-3101.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 857,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Johann_Heinrich_Bullinger,_RP-P-1908-3101.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1759 and 1815 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1759-00-00T00:00:00Z/9,P1326,+1815-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-bunyan": {
+   "file": "gl-bunyan.webp",
+   "entry": "bunyan",
+   "alt": "Portrait of John Bunyan by Thomas Sadler, painted near the end of Bunyan's life",
+   "credit": "Thomas Sadler, Portrait of John Bunyan (1684); public-domain work, Rijksmuseum collection",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Bunyan_by_Thomas_Sadler_1684.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.51,
+    "y": 0.21
+   },
+   "width": 668,
+   "height": 800,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:John_Bunyan_by_Thomas_Sadler_1684.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Thomas Sadler",
+    "commonsDate": "1684"
+   }
+  },
+  "gl-burroughs": {
+   "file": "gl-burroughs.webp",
+   "entry": "burroughs",
+   "alt": "Nineteenth-century portrait of Jeremiah Burroughs by Gustavus Ellinthorpe Sintzenich",
+   "credit": "Gustavus Ellinthorpe Sintzenich, Jeremiah Burroughs (19th century), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeremiah_Burroughs_by_Sintzenich.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 554,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Jeremiah_Burroughs_by_Sintzenich.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Gustavus Ellinthorpe Sintzenich",
+    "commonsDate": null
+   }
+  },
+  "gl-calvin": {
+   "file": "gl-calvin.webp",
+   "entry": "calvin",
+   "alt": "Anonymous 16th-century portrait of John Calvin from the Bibliothèque de Genève",
+   "credit": "Anonymous 16th-century portrait, Bibliothèque de Genève; public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_john_calvin.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.56,
+    "y": 0.41
+   },
+   "width": 450,
+   "height": 684,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_john_calvin.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Anonymous Unknown author",
+    "commonsDate": "16 th century date QS:P,+1550-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-carey": {
+   "file": "gl-carey.webp",
+   "entry": "carey",
+   "alt": "Portrait of missionary William Carey reproduced in George Smith's 1885 biography",
+   "credit": "Unknown artist, portrait of William Carey reproduced in George Smith’s The Life of William Carey (1885), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:WilliamCarey.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 947,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:WilliamCarey.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "George Smith",
+    "commonsDate": "1885"
+   }
+  },
+  "gl-cassian": {
+   "file": "gl-cassian.webp",
+   "entry": "cassian",
+   "alt": "Ninth-century manuscript miniature depicting John Cassian",
+   "credit": "Unknown illuminator, John Cassian in the Sacra Parallela, BnF Grec 923 folio 74v, 9th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Jean_Cassien_-_Grec_923.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 960,
+   "height": 1025,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Saint_Jean_Cassien_-_Grec_923.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "9 th century date QS:P,+850-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-charles-hodge": {
+   "file": "gl-charles-hodge.webp",
+   "entry": "charles-hodge",
+   "alt": "Photograph of theologian Charles Hodge by the Mathew Brady studio, circa 1865 to 1878",
+   "credit": "Mathew Brady studio, Charles Hodge photograph (circa 1865–1878), public domain, Library of Congress cwpbh.02865",
+   "source": "https://commons.wikimedia.org/wiki/File:CharlesHodge01.JPG",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.31
+   },
+   "width": 960,
+   "height": 1380,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:CharlesHodge01.JPG",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Mathew Benjamin Brady",
+    "commonsDate": null
+   }
+  },
+  "gl-charles-wesley": {
+   "file": "gl-charles-wesley.webp",
+   "entry": "charles-wesley",
+   "alt": "Eighteenth-century engraved portrait of hymn writer Charles Wesley",
+   "credit": "Unknown artist, portrait of Charles Wesley (18th century), public domain, National Library of Wales Portrait Archive",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_Wesley_(4674290).jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 460,
+   "height": 548,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_Wesley_(4674290).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "18 th century date QS:P571,+1750-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-charnock": {
+   "file": "gl-charnock.webp",
+   "entry": "charnock",
+   "alt": "Engraved portrait of Stephen Charnock by Thomas Trotter, dated 1781",
+   "credit": "Thomas Trotter, Stephen Charnock (1781), National Library of Wales, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charnock_(4672430).jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.23
+   },
+   "width": 360,
+   "height": 440,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charnock_(4672430).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Thomas Trotter",
+    "commonsDate": "1781 date QS:P571,+1781-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-chemnitz": {
+   "file": "gl-chemnitz.webp",
+   "entry": "chemnitz",
+   "alt": "Engraved portrait of Martin Chemnitz from a 1627 book scan",
+   "credit": "Johann Theodor de Bry, Martin Chemnitz (1627), Municipal Library of Trento, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Martin_Chemnitz.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.44
+   },
+   "width": 1176,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Martin_Chemnitz.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Johann Theodor de Bry",
+    "commonsDate": "1627 date QS:P571,+1627-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-chrysostom": {
+   "file": "gl-chrysostom.webp",
+   "entry": "chrysostom",
+   "alt": "Icon of John Chrysostom by Dionisius, painted around 1502",
+   "credit": "Dionisius, icon of John Chrysostom, 1502, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Chrysostom_(Dionisius).jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.22
+   },
+   "width": 525,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:John_Chrysostom_(Dionisius).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Dionisius",
+    "commonsDate": "1502"
+   }
+  },
+  "gl-clement": {
+   "file": "gl-clement.webp",
+   "entry": "clement",
+   "alt": "Mosaic portrait of Clement of Rome from Saint Sophia Cathedral in Kyiv, made centuries after his lifetime",
+   "credit": "Unknown mosaicist, Clement of Rome, 11th-century mosaic, Saint Sophia Cathedral, Kyiv; public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Clemens_Romanus.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.32
+   },
+   "width": 494,
+   "height": 618,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Clemens_Romanus.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown",
+    "commonsDate": "1000 date QS:P571,+1000-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-clement-alexandria": {
+   "file": "gl-clement-alexandria.webp",
+   "entry": "clement-alexandria",
+   "alt": "Sixteenth-century engraved portrait of Clement of Alexandria by André Thévet",
+   "credit": "André Thévet, portrait of Clement of Alexandria in Les vrais pourtraits, 1584, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Clement_alexandrin.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 1146,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Clement_alexandrin.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "André Thévet",
+    "commonsDate": "1584"
+   }
+  },
+  "gl-cowper": {
+   "file": "gl-cowper.webp",
+   "entry": "cowper",
+   "alt": "Stipple engraving of poet William Cowper by William Blake after Thomas Lawrence",
+   "credit": "William Blake after Thomas Lawrence, William Cowper (1793 portrait, engraving published 1802), public domain, National Portrait Gallery London",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Cowper_by_William_Blake,_after_Sir_Thomas_Lawrence.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 890,
+   "height": 1195,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:William_Cowper_by_William_Blake,_after_Sir_Thomas_Lawrence.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "William Blake",
+    "commonsDate": "2013-04-27 10:16:55"
+   }
+  },
+  "gl-cranmer": {
+   "file": "gl-cranmer.webp",
+   "entry": "cranmer",
+   "alt": "Oil portrait of Thomas Cranmer by Gerlach Flicke, painted in 1545",
+   "credit": "Gerlach Flicke, Thomas Cranmer (1545), National Portrait Gallery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Cranmer_by_Gerlach_Flicke.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 960,
+   "height": 1252,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Thomas_Cranmer_by_Gerlach_Flicke.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Gerlach Flicke",
+    "commonsDate": "1545 date QS:P571,+1545-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-cyprian": {
+   "file": "gl-cyprian.webp",
+   "entry": "cyprian",
+   "alt": "Seventeenth-century engraved portrait of Cyprian of Carthage",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Cyprian of Carthage, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:H._Cyprianus_van_Carthago%2C_RP-P-1896-A-19368-1278.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.27
+   },
+   "width": 799,
+   "height": 770,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:H._Cyprianus_van_Carthago,_RP-P-1896-A-19368-1278.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-cyril-alexandria": {
+   "file": "gl-cyril-alexandria.webp",
+   "entry": "cyril-alexandria",
+   "alt": "Icon of Cyril of Alexandria painted by Emmanouil Tzanes in 1654",
+   "credit": "Emmanouil Tzanes, Cyril of Alexandria, 1654, Byzantine Museum of Antivouniotissa. Photograph by ChristianeB, 2012, resized for display, CC BY-SA 3.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Cyrille_d'Alexandrie_Emmanouil_Tzanes.JPG",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.28
+   },
+   "width": 907,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Saint_Cyrille_d'Alexandrie_Emmanouil_Tzanes.JPG",
+    "commonsLicence": "CC BY-SA 3.0",
+    "commonsArtist": "ChristianeB",
+    "commonsDate": "2012-10-13 10:44:32"
+   }
+  },
+  "gl-cyril-jerusalem": {
+   "file": "gl-cyril-jerusalem.webp",
+   "entry": "cyril-jerusalem",
+   "alt": "Seventeenth-century engraved portrait of Cyril of Jerusalem",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Cyril of Jerusalem, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:H._Cyrillus_van_Jeruzalem%2C_kerkleraar%2C_RP-P-1896-A-19368-1294.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.11
+   },
+   "width": 776,
+   "height": 770,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:H._Cyrillus_van_Jeruzalem,_kerkleraar,_RP-P-1896-A-19368-1294.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-dagg": {
+   "file": "gl-dagg.webp",
+   "entry": "dagg",
+   "alt": "Oil portrait of American theologian John Leadley Dagg",
+   "credit": "Unknown artist, portrait of John Leadley Dagg, undated, public domain, Tarver Library at Mercer University",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Leadley_Dagg.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 1378,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:John_Leadley_Dagg.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-doddridge": {
+   "file": "gl-doddridge.webp",
+   "entry": "doddridge",
+   "alt": "Engraved portrait of Philip Doddridge by Thomas Trotter",
+   "credit": "Thomas Trotter, Revd. Dr. Doddridge (1784), public domain, National Library of Wales Portrait Archive",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Revd._Dr._Doddridge_(4673683).jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 880,
+   "height": 1360,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Revd._Dr._Doddridge_(4673683).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Thomas Trotter",
+    "commonsDate": "1784 date QS:P571,+1784-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-edwards": {
+   "file": "gl-edwards.webp",
+   "entry": "edwards",
+   "alt": "Nineteenth-century portrait of Jonathan Edwards by Henry Augustus Loop after Joseph Badger, more than a century after Edwards's death",
+   "credit": "Henry Augustus Loop after Joseph Badger, Jonathan Edwards (1860); public domain, Princeton University Art Museum collection",
+   "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Edwards,_portrait.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.51,
+    "y": 0.24
+   },
+   "width": 567,
+   "height": 704,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Jonathan_Edwards,_portrait.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Henry Augustus Loop after Joseph Badger",
+    "commonsDate": "1860"
+   }
+  },
+  "gl-ephrem": {
+   "file": "gl-ephrem.webp",
+   "entry": "ephrem",
+   "alt": "Fifteenth-century Cretan icon depicting the Dormition of Ephrem the Syrian",
+   "credit": "Unknown Cretan icon painter, Dormition of Ephrem the Syrian, mid-15th century, Byzantine and Christian Museum, Athens, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Dormition_of_Saint_Ephraim_the_Syrian_(Cretan%2C_15th_c.%2C_Byzantine_museum).jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 960,
+   "height": 722,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Dormition_of_Saint_Ephraim_the_Syrian_(Cretan,_15th_c.,_Byzantine_museum).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-eusebius": {
+   "file": "gl-eusebius.webp",
+   "entry": "eusebius",
+   "alt": "Seventeenth-century engraved portrait of Eusebius of Caesarea",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Eusebius of Caesarea, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kerkvader_Eusebius_van_Caesarea%2C_RP-P-1896-A-19368-1284.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.15
+   },
+   "width": 802,
+   "height": 770,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Kerkvader_Eusebius_van_Caesarea,_RP-P-1896-A-19368-1284.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-finney": {
+   "file": "gl-finney.webp",
+   "entry": "finney",
+   "alt": "Nineteenth-century portrait of American theologian Charles Grandison Finney",
+   "credit": "Unknown artist, portrait of Charles Grandison Finney (19th century), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Charles_g_finney.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 1090,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Charles_g_finney.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "19 th century date QS:P,+1850-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-flavel": {
+   "file": "gl-flavel.webp",
+   "entry": "flavel",
+   "alt": "Engraved bust portrait of John Flavel by Michiel van der Gucht, made between 1670 and 1725",
+   "credit": "Michiel van der Gucht, John Flavel (1670–1725), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_John_Flavel,_RP-P-1909-1079.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 912,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_John_Flavel,_RP-P-1909-1079.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1670 and 1725 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1670-00-00T00:00:00Z/9,P1326,+1725-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-fuller": {
+   "file": "gl-fuller.webp",
+   "entry": "fuller",
+   "alt": "Portrait of Baptist theologian Andrew Fuller reproduced in an 1846 edition of his works",
+   "credit": "Unknown artist, portrait of Andrew Fuller in The Complete Works of the Rev. Andrew Fuller (1846), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Andrew_Fuller.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.32
+   },
+   "width": 960,
+   "height": 1225,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Andrew_Fuller.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Fuller, Andrew Gunton; London : G. & J. Dyer;",
+    "commonsDate": "1846"
+   }
+  },
+  "gl-gerhard": {
+   "file": "gl-gerhard.webp",
+   "entry": "gerhard",
+   "alt": "Engraved portrait of Johann Gerhard by Johann Dürr, made between 1637 and 1663",
+   "credit": "Johann Dürr, Johann Gerhard (1637–1663), Rijksmuseum collection, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Johann_Gerhard,_RP-P-1908-1709.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 190,
+   "height": 300,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Johann_Gerhard,_RP-P-1908-1709.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1637 and 1663 date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1637-00-00T00:00:00Z/9,P1326,+1663-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-gill": {
+   "file": "gl-gill.webp",
+   "entry": "gill",
+   "alt": "Engraved portrait of John Gill by George Vertue, dated 1745",
+   "credit": "George Vertue, portrait of John Gill (1745), public domain, engraving held by the University Library of Halle",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Gill_by_Vertue.png",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.39
+   },
+   "width": 856,
+   "height": 1390,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:John_Gill_by_Vertue.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "George Vertue",
+    "commonsDate": "1745"
+   }
+  },
+  "gl-goodwin": {
+   "file": "gl-goodwin.webp",
+   "entry": "goodwin",
+   "alt": "Engraved portrait of Thomas Goodwin by Robert White, dated 1681",
+   "credit": "Robert White, Thomas Goodwin (1681), British Museum collection, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:ThomasGoodwin.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 764,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:ThomasGoodwin.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Robert White",
+    "commonsDate": "1681 date QS:P571,+1681-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-gregory-great": {
+   "file": "gl-gregory-great.webp",
+   "entry": "gregory-great",
+   "alt": "Twelfth-century manuscript miniature of Gregory the Great writing with the Holy Spirit as a dove",
+   "credit": "Unknown illuminator, Gregory the Great writing in a 12th-century copy of the Dialogues, British Library Harley MS 3011 folio 69v, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gregory_the_Great_with_the_Holy_Spirit.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "width": 960,
+   "height": 1047,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Gregory_the_Great_with_the_Holy_Spirit.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "British Library",
+    "commonsDate": "1st quarter of the 12th century"
+   }
+  },
+  "gl-gregory-nazianzus": {
+   "file": "gl-gregory-nazianzus.webp",
+   "entry": "gregory-nazianzus",
+   "alt": "Sixteenth-century Russian icon depicting Gregory of Nazianzus",
+   "credit": "Anonymous Russian icon painter, Gregory of Nazianzus, 16th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nazianzus.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 933,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nazianzus.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Anonymous Unknown author",
+    "commonsDate": "16 th century date QS:P,+1550-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-gregory-nyssa": {
+   "file": "gl-gregory-nyssa.webp",
+   "entry": "gregory-nyssa",
+   "alt": "Eleventh-century Orthodox icon of Gregory of Nyssa",
+   "credit": "Unknown icon painter, Gregory of Nyssa, 11th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:St._Gregory_of_Nyssa.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 331,
+   "height": 450,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:St._Gregory_of_Nyssa.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "XI с."
+   }
+  },
+  "gl-henry": {
+   "file": "gl-henry.webp",
+   "entry": "henry",
+   "alt": "Engraved portrait of Matthew Henry drawn around 1707 or 1708 by J. Jenkins",
+   "credit": "J. Jenkins, Matthew Henry (drawn circa 1707–1708), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Matthew_Henry_Portrait_1707.png",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 619,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Matthew_Henry_Portrait_1707.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "J. Jenkins",
+    "commonsDate": "1828-05-03"
+   }
+  },
+  "gl-hilary": {
+   "file": "gl-hilary.webp",
+   "entry": "hilary",
+   "alt": "Seventeenth-century engraved portrait of Hilary of Poitiers",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Hilary of Poitiers, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:H._Hilarius_van_Poitiers%2C_kerkleraar%2C_RP-P-1896-A-19368-1288.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.1
+   },
+   "width": 803,
+   "height": 770,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:H._Hilarius_van_Poitiers,_kerkleraar,_RP-P-1896-A-19368-1288.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-hooker": {
+   "file": "gl-hooker.webp",
+   "entry": "hooker",
+   "alt": "Etched portrait of Richard Hooker by Wenceslaus Hollar, held by the Thomas Fisher Rare Book Library",
+   "credit": "Wenceslaus Hollar, Richard Hooker, State 1, Thomas Fisher Rare Book Library, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Wenceslas_Hollar_-_Richard_Hooker_(State_1).jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 782,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Wenceslas_Hollar_-_Richard_Hooker_(State_1).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Wenceslaus Hollar",
+    "commonsDate": "Unknown date (author lived 1607-1677)"
+   }
+  },
+  "gl-hubmaier": {
+   "file": "gl-hubmaier.webp",
+   "entry": "hubmaier",
+   "alt": "Woodcut presented in a 1905 biography as the only known historical portrait of Balthasar Hübmaier",
+   "credit": "Unknown woodcut artist, portrait of Balthasar Hübmaier published in Henry Clay Vedder’s 1905 biography, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Balthasar_H%C3%BCbmaier%E2%80%94Portrait.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.42
+   },
+   "width": 500,
+   "height": 488,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Balthasar_H%C3%BCbmaier%E2%80%94Portrait.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Henry Clay Vedder",
+    "commonsDate": "1905"
+   }
+  },
+  "gl-ignatius": {
+   "file": "gl-ignatius.webp",
+   "entry": "ignatius",
+   "alt": "Medieval Byzantine manuscript miniature depicting Ignatius of Antioch, centuries after his lifetime",
+   "credit": "Byzantine illuminators, Menologion of Basil II (c. 985); public-domain manuscript image via Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:Ignatius_of_Antioch.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.49
+   },
+   "width": 1280,
+   "height": 881,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Ignatius_of_Antioch.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Authors of Menologion of Basil II (circa 985 AC, Constantinople), Byzantine manuscript illuminators [1] : Pantoleon with Georgios, Michael the Younger, Michael of Blachernae, Symeon, Symeon of Blachernae, Menas, and Nestor ( Online on Vatican site )",
+    "commonsDate": "before XVII c."
+   }
+  },
+  "gl-irenaeus": {
+   "file": "gl-irenaeus.webp",
+   "entry": "irenaeus",
+   "alt": "Seventeenth-century engraving of Irenaeus of Lyons by Jan Luyken and Zacharias Chatelain after Jan Goeree",
+   "credit": "Jan Luyken and Zacharias Chatelain after Jan Goeree, Irenaeus of Lyons, 1698, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:H._Irene%C3%BCs_van_Lyon%2C_kerkvader_Ireneus%2C_Bisschop_van_Lions._Door_last_van_Zeverus%2C_aldaar_wreedelyk_gedoodt_(titel_op_object)%2C_RP-P-1896-A-19368-1263.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.43,
+    "y": 0.24
+   },
+   "width": 786,
+   "height": 728,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:H._Irene%C3%BCs_van_Lyon,_kerkvader_Ireneus,_Bisschop_van_Lions._Door_last_van_Zeverus,_aldaar_wreedelyk_gedoodt_(titel_op_object),_RP-P-1896-A-19368-1263.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1698"
+   }
+  },
+  "gl-jerome": {
+   "file": "gl-jerome.webp",
+   "entry": "jerome",
+   "alt": "Medieval manuscript miniature showing Saint Jerome studying classical philosophers",
+   "credit": "Limbourg Brothers, Saint Jerome studying the classical philosophers in the Belles Heures of Jean de Berry, c. 1405–1408, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Belle_Heures_du_duc_de_Berry_-_f183r_-_Saint_J%C3%A9r%C3%B4me_%C3%A9tudiant_les_philosophes_classiques.JPG",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.22,
+    "y": 0.3
+   },
+   "width": 547,
+   "height": 781,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Belle_Heures_du_duc_de_Berry_-_f183r_-_Saint_J%C3%A9r%C3%B4me_%C3%A9tudiant_les_philosophes_classiques.JPG",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Limbourg brothers",
+    "commonsDate": "circa 1405-1409"
+   }
+  },
+  "gl-john-damascus": {
+   "file": "gl-john-damascus.webp",
+   "entry": "john-damascus",
+   "alt": "Fourteenth-century icon of John of Damascus from Mount Athos",
+   "credit": "Unknown icon painter, John of Damascus, Athos, early 14th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ioann_Damaskin_ikona.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 960,
+   "height": 1309,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Ioann_Damaskin_ikona.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-john-wesley": {
+   "file": "gl-john-wesley.webp",
+   "entry": "john-wesley",
+   "alt": "Historical portrait of John Wesley reproduced in a 1923 history book",
+   "credit": "Unknown artist, portrait of John Wesley in Readings in English Social History (1923), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Wesley_portrait.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 1311,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:John_Wesley_portrait.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown",
+    "commonsDate": "2023-08-01 17:51:03"
+   }
+  },
+  "gl-josephus": {
+   "file": "gl-josephus.webp",
+   "entry": "josephus",
+   "alt": "An 1854 engraved portrait of Flavius Josephus, published long after his lifetime and not a contemporary likeness",
+   "credit": "Unknown engraver, portrait published in The Works of Flavius Josephus (1854), translated by William Whiston; public domain in the United States",
+   "source": "https://commons.wikimedia.org/wiki/File:Josephus_eng.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.34
+   },
+   "width": 427,
+   "height": 544,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Josephus_eng.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "1854"
+   }
+  },
+  "gl-justin": {
+   "file": "gl-justin.webp",
+   "entry": "justin",
+   "alt": "Fresco of Justin the Philosopher by Theophanes the Cretan, painted many centuries after Justin's life",
+   "credit": "Theophanes the Cretan, Justin the Philosopher, 1545–1546, Stavronikita Monastery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Justin_Martyr_by_Theophanes_the_Cretan.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 490,
+   "height": 616,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Saint_Justin_Martyr_by_Theophanes_the_Cretan.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Theophanes the Cretan",
+    "commonsDate": "between 1545 and 1546 date QS:P571,+1545-00-00T00:00:00Z/8,P1319,+1545-00-00T00:00:00Z/9,P1326,+1546-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-kempis": {
+   "file": "gl-kempis.webp",
+   "entry": "kempis",
+   "alt": "Seventeenth-century engraved portrait of Thomas à Kempis",
+   "credit": "Cornelis Martinus Vermeulen, portrait of Thomas à Kempis, 17th century, Rijksmuseum, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Thomas_à_Kempis,_RP-P-1937-1361.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "width": 910,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Thomas_%C3%A0_Kempis,_RP-P-1937-1361.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1654 and 1709 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1654-00-00T00:00:00Z/9,P1326,+1709-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-knox": {
+   "file": "gl-knox.webp",
+   "entry": "knox",
+   "alt": "Stipple engraving of John Knox by William Holl, circa 1860",
+   "credit": "William Holl, John Knox (circa 1860), National Library of Wales, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Knox_(4671577).jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 559,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Knox_(4671577).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "William Holl",
+    "commonsDate": "circa 1860 date QS:P571,+1860-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-kuyper": {
+   "file": "gl-kuyper.webp",
+   "entry": "kuyper",
+   "alt": "Portrait photograph of Dutch theologian Abraham Kuyper from 1880 to 1920",
+   "credit": "Anonymous photographer, portrait of Abraham Kuyper (1880–1920), CC0, Rijksmuseum RP-F-F01548",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Dr._Abraham_Kuyper,_RP-F-F01548.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 720,
+   "height": 950,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Dr._Abraham_Kuyper,_RP-F-F01548.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1880 and 1920 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1880-00-00T00:00:00Z/9,P1326,+1920-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-leo": {
+   "file": "gl-leo.webp",
+   "entry": "leo",
+   "alt": "Mosaic portrait of Pope Leo I at the Cappella Palatina in Palermo",
+   "credit": "Unknown mosaicist, Pope Leo I, Cappella Palatina, 1143. Photograph by Holger Uwe Schmitt, resized for display, CC BY 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Saint_Pope_Leo_I_the_Great_at_the_Cappella_Palatina_in_Palermo.jpg",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.28
+   },
+   "width": 490,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Saint_Pope_Leo_I_the_Great_at_the_Cappella_Palatina_in_Palermo.jpg",
+    "commonsLicence": "CC BY 4.0",
+    "commonsArtist": "anonymous",
+    "commonsDate": "1143"
+   }
+  },
+  "gl-luther": {
+   "file": "gl-luther.webp",
+   "entry": "luther",
+   "alt": "Martin Luther portrayed by Lucas Cranach the Elder during Luther’s lifetime",
+   "credit": "Lucas Cranach the Elder, Portrait of Martin Luther (Germanisches Nationalmuseum), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Portr%C3%A4t_des_Martin_Luther_(Germanisches_Nationalmuseum).jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.46
+   },
+   "width": 960,
+   "height": 1332,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Portr%C3%A4t_des_Martin_Luther_(Germanisches_Nationalmuseum).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Lucas Cranach the Elder",
+    "commonsDate": "1533 date QS:P571,+1533-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-manton": {
+   "file": "gl-manton.webp",
+   "entry": "manton",
+   "alt": "Nineteenth-century portrait of Thomas Manton by Gustavus Ellinthorpe Sintzenich",
+   "credit": "Gustavus Ellinthorpe Sintzenich, Thomas Manton (19th century), Mansfield College, Oxford, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Manton.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 567,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Thomas_Manton.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Gustavus Ellinthorpe Sintzenich",
+    "commonsDate": "circa 1821 date QS:P571,+1821-00-00T00:00:00Z/9,P1480,Q5727902 –1892"
+   }
+  },
+  "gl-mastricht": {
+   "file": "gl-mastricht.webp",
+   "entry": "mastricht",
+   "alt": "Engraved portrait of Petrus van Mastricht by Pieter van Gunst after Gerard Hoet, dated 1659 to 1731",
+   "credit": "Pieter van Gunst after Gerard Hoet, Petrus van Mastricht (1659–1731), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Petrus_van_Maastricht,_RP-P-1907-3127.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 737,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Petrus_van_Maastricht,_RP-P-1907-3127.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1659 and 1731 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1659-00-00T00:00:00Z/9,P1326,+1731-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-maximus": {
+   "file": "gl-maximus.webp",
+   "entry": "maximus",
+   "alt": "Fourteenth- or fifteenth-century Athonite fresco icon of Maximus the Confessor",
+   "credit": "Unknown Athonite fresco painter, Maximus the Confessor, 14th–15th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_Maximos_the_Confessor.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 842,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_Maximos_the_Confessor.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "14th-15th Century"
+   }
+  },
+  "gl-melanchthon": {
+   "file": "gl-melanchthon.webp",
+   "entry": "melanchthon",
+   "alt": "Portrait of Philipp Melanchthon painted by Lucas Cranach the Elder in 1543",
+   "credit": "Lucas Cranach the Elder and workshop, Philipp Melanchthon (1543), Uffizi Gallery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:PhilippMelanchthon.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.43
+   },
+   "width": 982,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:PhilippMelanchthon.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Lucas Cranach the Elder and workshop",
+    "commonsDate": "1543"
+   }
+  },
+  "gl-menno-simons": {
+   "file": "gl-menno-simons.webp",
+   "entry": "menno-simons",
+   "alt": "Engraved portrait of Menno Simons standing in his study, made in the seventeenth century",
+   "credit": "François Stuerhelt, Menno Simons (17th century), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Menno_Simons,_RP-P-OB-4715.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.24
+   },
+   "width": 840,
+   "height": 1040,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Menno_Simons,_RP-P-OB-4715.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "ca. 1602 - 1652 en/of 1687 - 1698"
+   }
+  },
+  "gl-moody": {
+   "file": "gl-moody.webp",
+   "entry": "moody",
+   "alt": "Portrait photograph of evangelist Dwight Lyman Moody by J. Sunderland, circa 1870",
+   "credit": "J. Sunderland, portrait photograph of Dwight Lyman Moody (circa 1870), public domain, National Library of Wales Portrait Archive",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Dwight_Lyman_Moody_(4669848).jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.28
+   },
+   "width": 960,
+   "height": 1396,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Dwight_Lyman_Moody_(4669848).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "J. Sunderland",
+    "commonsDate": "circa 1870 date QS:P571,+1870-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-moses": {
+   "file": "gl-moses.webp",
+   "alt": "Rembrandt’s Moses holding the tablets of the Ten Commandments",
+   "credit": "Rembrandt van Rijn, Moses with the Ten Commandments (1659), public-domain image via Wikimedia Commons.",
+   "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.42
+   },
+   "width": 1203,
+   "height": 1500,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Rembrandt",
+    "commonsDate": "1659 date QS:P571,+1659-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-murray": {
+   "file": "gl-murray.webp",
+   "entry": "murray",
+   "alt": "Portrait photograph of South African minister and author Andrew Murray",
+   "credit": "Unknown photographer, portrait of Andrew Murray, undated, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Andrew_Murray.JPG",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 843,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Andrew_Murray.JPG",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-newton": {
+   "file": "gl-newton.webp",
+   "entry": "newton",
+   "alt": "Engraved portrait of John Newton by John Moffat",
+   "credit": "John Moffat, portrait of John Newton (circa 1788), public domain, National Library of Wales Portrait Archive",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Newton_(4669866).jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.31
+   },
+   "width": 856,
+   "height": 1310,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Newton_(4669866).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "John Moffat",
+    "commonsDate": "circa 1788 date QS:P571,+1788-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-origen": {
+   "file": "gl-origen.webp",
+   "entry": "origen",
+   "alt": "Sixteenth-century engraved portrait of Origen by Guillaume Chaudière",
+   "credit": "Guillaume Chaudière, portrait of Origen, 1584, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Origen.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 960,
+   "height": 1139,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Origen.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-owen": {
+   "file": "gl-owen.webp",
+   "entry": "owen",
+   "alt": "Portrait of John Owen by John Greenhill, a near-contemporary seventeenth-century depiction",
+   "credit": "John Greenhill, portrait of John Owen (17th century); public-domain work, National Portrait Gallery, London",
+   "source": "https://commons.wikimedia.org/wiki/File:John_Owen_by_John_Greenhill.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.51,
+    "y": 0.23
+   },
+   "width": 1130,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:John_Owen_by_John_Greenhill.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Attributed to John Greenhill",
+    "commonsDate": "circa 1668 date QS:P571,+1668-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-papias": {
+   "file": "gl-papias.webp",
+   "entry": "papias",
+   "alt": "Papias of Hierapolis in a woodcut from the Nuremberg Chronicle",
+   "credit": "Michel Wolgemut and Wilhelm Pleydenwurff, Papias in the Nuremberg Chronicle, 1493, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Papias.png",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.35
+   },
+   "width": 244,
+   "height": 303,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Papias.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Michel Wolgemut, Wilhelm Pleydenwurff (Text: Hartmann Schedel )",
+    "commonsDate": "1493"
+   }
+  },
+  "gl-perkins": {
+   "file": "gl-perkins.webp",
+   "entry": "perkins",
+   "alt": "Portrait of William Perkins, an English School painting inscribed 1602",
+   "credit": "British School, William Perkins (inscribed 1602), Dulwich Picture Gallery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:British_-_William_Perkins_-_Google_Art_Project.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 1124,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:British_-_William_Perkins_-_Google_Art_Project.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "British – School Details on Google Art Project",
+    "commonsDate": "Inscribed 1602"
+   }
+  },
+  "gl-polycarp": {
+   "file": "gl-polycarp.webp",
+   "entry": "polycarp",
+   "alt": "The martyrdom of Polycarp in a miniature from the Menologion of Basil II",
+   "credit": "Byzantine manuscript illuminators, Menologion of Basil II, c. 985, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna%2C_Menologion_of_Basil_II.png",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.47
+   },
+   "width": 960,
+   "height": 655,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna,_Menologion_of_Basil_II.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Authors of Menologion of Basil II (circa 985 AC, Constantinople), Byzantine manuscript illuminators [1] : Pantoleon with Georgios, Michael the Younger, Michael of Blachernae, Symeon, Symeon of Blachernae, Menas, and Nestor ( Online on Vatican site )",
+    "commonsDate": "0985"
+   }
+  },
+  "gl-rutherford": {
+   "file": "gl-rutherford.webp",
+   "entry": "rutherford",
+   "alt": "Seventeenth-century portrait traditionally identified as Samuel Rutherford, by Robert Walker",
+   "credit": "Attributed to Robert Walker, Samuel Rutherford (17th century), University of St Andrews, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Samuel_Rutherford_St._Andrews.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 526,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Samuel_Rutherford_St._Andrews.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unidentified painter / Robert Walker",
+    "commonsDate": "17 th century date QS:P571,+1650-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-ryle": {
+   "file": "gl-ryle.webp",
+   "entry": "ryle",
+   "alt": "Portrait photograph of John Charles Ryle by John Jabez Edwin Mayall, circa 1878 to 1883",
+   "credit": "John Jabez Edwin Mayall, portrait of John Charles Ryle (circa 1878–1883), public domain, Rijksmuseum RP-F-2001-7-235G-6",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_John_Charles_Ryle_Bishop_of_Liverpool_(titel_op_object),_RP-F-2001-7-235G-6.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.43
+   },
+   "width": 288,
+   "height": 324,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_John_Charles_Ryle_Bishop_of_Liverpool_(titel_op_object),_RP-F-2001-7-235G-6.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "ca. 1878 - in of voor 1883"
+   }
+  },
+  "gl-shedd": {
+   "file": "gl-shedd.webp",
+   "entry": "shedd",
+   "alt": "Photograph of Presbyterian theologian William Greenough Thayer Shedd from the 1880s",
+   "credit": "Unknown photographer, portrait photograph of William Greenough Thayer Shedd (circa 1880s), public domain in the United States",
+   "source": "https://commons.wikimedia.org/wiki/File:W._G._T._Shedd.jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 1249,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:W._G._T._Shedd.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "circa 1880s"
+   }
+  },
+  "gl-sibbes": {
+   "file": "gl-sibbes.webp",
+   "entry": "sibbes",
+   "alt": "Nineteenth-century portrait of Richard Sibbes by Gustavus Ellinthorpe Sintzenich, after an earlier portrait",
+   "credit": "Gustavus Ellinthorpe Sintzenich and workshop, Richard Sibbes (19th century), Mansfield College, Oxford, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Richard_Sibbes.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 692,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Richard_Sibbes.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Gustavus Ellinthorpe Sintzenich and workshop",
+    "commonsDate": "19 th century date QS:P571,+1850-00-00T00:00:00Z/7 aftera portrait of the 17 th century date QS:P571,+1650-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-simpson": {
+   "file": "gl-simpson.webp",
+   "entry": "simpson",
+   "alt": "Historical photograph of A. B. Simpson seated outdoors in a chair",
+   "credit": "Unknown photographer, portrait photograph of Albert Benjamin Simpson, undated, public domain, supplied by the C&MA national office",
+   "source": "https://commons.wikimedia.org/wiki/File:Simpson.gif",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 250,
+   "height": 250,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Simpson.gif",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-spurgeon": {
+   "file": "gl-spurgeon.webp",
+   "entry": "spurgeon",
+   "alt": "Charles Haddon Spurgeon seated in a nineteenth-century photograph",
+   "credit": "Unknown photographer, Charles Haddon Spurgeon, 1870s. National Library of Wales, Welsh Portrait Collection. Public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Rev_C._H._Spurgeon_(4671162)_(cropped).jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.47,
+    "y": 0.24
+   },
+   "width": 942,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Rev_C._H._Spurgeon_(4671162)_(cropped).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "1870s date QS:P571,+1870-00-00T00:00:00Z/8"
+   }
+  },
+  "gl-strong": {
+   "file": "gl-strong.webp",
+   "entry": "strong",
+   "alt": "Portrait photograph of theologian Augustus Hopkins Strong",
+   "credit": "Unknown photographer, portrait photograph of Augustus Hopkins Strong, undated, public domain in the United States",
+   "source": "https://commons.wikimedia.org/wiki/File:AHStrong.png",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 858,
+   "height": 1395,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:AHStrong.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Contemporary photograph",
+    "commonsDate": null
+   }
+  },
+  "gl-tertullian": {
+   "file": "gl-tertullian.webp",
+   "entry": "tertullian",
+   "alt": "Sixteenth-century engraved portrait of Tertullian by André Thevet",
+   "credit": "André Thevet, portrait of Tertullian, 1584, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Tertullian2.png",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.28
+   },
+   "width": 960,
+   "height": 1173,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Tertullian2.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "André Thevet",
+    "commonsDate": "1584"
+   }
+  },
+  "gl-toplady": {
+   "file": "gl-toplady.webp",
+   "entry": "toplady",
+   "alt": "Engraved portrait of hymn writer Augustus Toplady, dated 1783",
+   "credit": "Unknown artist, portrait of Augustus Toplady (1783), public domain, Digitaler Portraitindex",
+   "source": "https://commons.wikimedia.org/wiki/File:Augustus_Toplady.png",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 816,
+   "height": 1130,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Augustus_Toplady.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown artist Unknown artist",
+    "commonsDate": "1783"
+   }
+  },
+  "gl-torrey": {
+   "file": "gl-torrey.webp",
+   "entry": "torrey",
+   "alt": "Contemporary portrait photograph of evangelist Reuben Archer Torrey",
+   "credit": "Unknown photographer, contemporary portrait of Reuben Archer Torrey, undated, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:RATorrey.jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.32
+   },
+   "width": 880,
+   "height": 1040,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:RATorrey.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Contemporary photograph",
+    "commonsDate": null
+   }
+  },
+  "gl-turretin": {
+   "file": "gl-turretin.webp",
+   "entry": "turretin",
+   "alt": "Engraved portrait of Francis Turretin by Jan van Vianen, dated 1695",
+   "credit": "Jan van Vianen, Franciscus Turrettinus (1695), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Franciscus_Turrettinus,_RP-P-1908-1659.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 662,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Franciscus_Turrettinus,_RP-P-1908-1659.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "1695"
+   }
+  },
+  "gl-tyndale": {
+   "file": "gl-tyndale.webp",
+   "entry": "tyndale",
+   "alt": "Anonymous sixteenth-century portrait identified in the source as William Tyndale, now at Hertford College, Oxford",
+   "credit": "Unknown artist, portrait identified as William Tyndale (16th century), Hertford College, Oxford, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:W_Tyndale_anonymous_portrait.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 500,
+   "height": 566,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:W_Tyndale_anonymous_portrait.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "16 th century date QS:P,+1550-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-ursinus": {
+   "file": "gl-ursinus.webp",
+   "entry": "ursinus",
+   "alt": "Engraved portrait of Zacharias Ursinus by Dietrich Meyer, made between 1582 and 1658",
+   "credit": "Dietrich Meyer, Zacharias Ursinus (1582–1658), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Zacharias_Ursinus,_RP-P-1908-1817.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.36
+   },
+   "width": 705,
+   "height": 1005,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Zacharias_Ursinus,_RP-P-1908-1817.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1582 and 1658 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1582-00-00T00:00:00Z/9,P1326,+1658-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-vermigli": {
+   "file": "gl-vermigli.webp",
+   "entry": "vermigli",
+   "alt": "Oil portrait of Peter Martyr Vermigli, made in 1560 and formerly attributed to Hans Asper",
+   "credit": "Unknown artist, Pietro Vermigli (1560), formerly attributed to Hans Asper, National Portrait Gallery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Pietro_Vermigli_by_Hans_Asper_(cropped_and_retouched).jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.34
+   },
+   "width": 960,
+   "height": 1280,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Pietro_Vermigli_by_Hans_Asper_(cropped_and_retouched).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Hans Asper",
+    "commonsDate": "1560 date QS:P571,+1560-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-warfield": {
+   "file": "gl-warfield.webp",
+   "entry": "warfield",
+   "alt": "Contemporary portrait photograph of theologian Benjamin Breckinridge Warfield",
+   "credit": "Unknown photographer, portrait of Benjamin Breckinridge Warfield, undated, public domain in the United States",
+   "source": "https://commons.wikimedia.org/wiki/File:BBWarfieldPhoto.jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 928,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:BBWarfieldPhoto.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Contemporary photograph",
+    "commonsDate": null
+   }
+  },
+  "gl-watson": {
+   "file": "gl-watson.webp",
+   "entry": "watson",
+   "alt": "Traditional engraved portrait of Thomas Watson, after James Hopwood the Elder",
+   "credit": "After James Hopwood the Elder, Thomas Watson, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Watson_(Puritan).jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 262,
+   "height": 272,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Thomas_Watson_(Puritan).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "After James Hopwood the Elder",
+    "commonsDate": "2010-06-07"
+   }
+  },
+  "gl-watts": {
+   "file": "gl-watts.webp",
+   "entry": "watts",
+   "alt": "Mezzotint portrait of hymn writer Isaac Watts by George White",
+   "credit": "George White, Isaac Watts D.D. (1727), public domain, National Library of Wales Portrait Archive",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Isaac_Watts_D.D_(4672132).jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.28
+   },
+   "width": 880,
+   "height": 1240,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Isaac_Watts_D.D_(4672132).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "George White",
+    "commonsDate": "1727 date QS:P571,+1727-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-whitefield": {
+   "file": "gl-whitefield.webp",
+   "entry": "whitefield",
+   "alt": "Engraved portrait of George Whitefield preaching, by Elisha Gallaudet",
+   "credit": "Elisha Gallaudet, portrait of George Whitefield (1774), public domain, Library of Congress Prints and Photographs Division cph.3a45700",
+   "source": "https://commons.wikimedia.org/wiki/File:George_Whitefield.png",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 929,
+   "height": 1400,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:George_Whitefield.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Gallaudet, Elisha, ca. 1730-1805, engraver.",
+    "commonsDate": "1774"
+   }
+  },
+  "gl-witsius": {
+   "file": "gl-witsius.webp",
+   "entry": "witsius",
+   "alt": "Engraved portrait of Herman Witsius by Anthony van Zijlvelt, dated 1675 to 1679",
+   "credit": "Anthony van Zijlvelt after J. Heymans, Herman Witsius (1675–1679), Rijksmuseum collection, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Portret_van_Herman_Witsius,_RP-P-1907-3586.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.38
+   },
+   "width": 500,
+   "height": 750,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Portret_van_Herman_Witsius,_RP-P-1907-3586.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Rijksmuseum",
+    "commonsDate": "between 1675 and 1679 date QS:P,+1675-00-00T00:00:00Z/8,P1319,+1675-00-00T00:00:00Z/9,P1326,+1679-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-zwingli": {
+   "file": "gl-zwingli.webp",
+   "entry": "zwingli",
+   "alt": "Oil portrait of Huldrych Zwingli after Hans Asper, made around 1550",
+   "credit": "After Hans Asper, Huldrych Zwingli (circa 1550), National Galleries of Scotland, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Hans_Asper_(1499-1571)_(after)_-_Huldrych_Zwingli_(1484%E2%80%931531)_-_NG_1927_-_National_Galleries_of_Scotland.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.29
+   },
+   "width": 960,
+   "height": 1338,
+   "origin": "ecclesia",
+   "checked": {
+    "on": "2026-12-05",
+    "at": "https://commons.wikimedia.org/wiki/File:Hans_Asper_(1499-1571)_(after)_-_Huldrych_Zwingli_(1484%E2%80%931531)_-_NG_1927_-_National_Galleries_of_Scotland.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "anonymous",
+    "commonsDate": "1550"
+   }
+  }
+ }
+}

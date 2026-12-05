@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>The Great Library (preview)</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- A development page only (it is not part of any build): the Great Library inside GoReview's shell, without an account.
+     Served by the app's dev server:  npx vite -c packages/goreview/app/vite.config.ts  →  http://localhost:5198/library/preview.html -->
+<div id="app">
+  <div class="shell">
+    <header class="topbar"><a class="go-brand" href="#/library" aria-label="The Great Library">GoReview</a></header>
+    <main id="screen" class="screen" tabindex="-1" data-route="library"></main>
+  </div>
+</div>
+<script type="module" src="./preview.ts"></script>
+</body>
+</html>

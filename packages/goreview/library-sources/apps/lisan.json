@@ -1,0 +1,148 @@
+{
+ "about": "Copied by scripts/great-library/import-apps.mjs from the application's own catalogue. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/lisan",
+  "path": "data/corpus-manifest.json",
+  "commit": "edfd887aa739f2924a82016ea4843f11c63c3f68"
+ },
+ "summary": "15 works in Arabic",
+ "route": null,
+ "language": "ar",
+ "works": [
+  {
+   "slug": "kilani-readers",
+   "author": "كامل كيلاني",
+   "title": "قصص كامل كيلاني للأطفال",
+   "titleEn": "Kāmil Kīlānī's children's stories",
+   "year": "1930s–1950s",
+   "level": 1,
+   "register": "children"
+  },
+  {
+   "slug": "kilani-bridge",
+   "author": "كامل كيلاني",
+   "title": "كامل كيلاني: مصارع الخلفاء، الوعظ القصصي",
+   "titleEn": "Kīlānī's vocalised narrative prose for older readers (bridge to the Nights)",
+   "year": null,
+   "level": 2,
+   "register": "children"
+  },
+  {
+   "slug": "storybooks-ar",
+   "author": "various",
+   "title": "قصص مصورة للأطفال (رخصة المشاع الإبداعي)",
+   "titleEn": "Open-licensed Arabic children's storybooks",
+   "year": null,
+   "level": 1,
+   "register": "children"
+  },
+  {
+   "slug": "alf-layla",
+   "author": "مجهول",
+   "title": "ألف ليلة وليلة",
+   "titleEn": "The Thousand and One Nights",
+   "year": "Būlāq 1835 edition",
+   "level": 2,
+   "register": "nights"
+  },
+  {
+   "slug": "ajurrumiyya",
+   "author": "ابن آجُرُّوم",
+   "title": "الآجرومية",
+   "titleEn": "The Ājurrūmiyya (the traditional grammar primer)",
+   "year": "c. 1300",
+   "level": 2,
+   "register": "grammar"
+  },
+  {
+   "slug": "alfiyya",
+   "author": "ابن مالك",
+   "title": "ألفية ابن مالك",
+   "titleEn": "The Alfiyya of Ibn Mālik (grammar in a thousand verses)",
+   "year": "13th c.",
+   "level": 3,
+   "register": "grammar"
+  },
+  {
+   "slug": "muallaqat",
+   "author": "شعراء الجاهلية",
+   "title": "المعلقات",
+   "titleEn": "The Muʿallaqāt",
+   "year": "6th c.",
+   "level": 3,
+   "register": "pre-islamic-poetry"
+  },
+  {
+   "slug": "quran-selections",
+   "author": null,
+   "title": "مختارات من القرآن الكريم",
+   "titleEn": "Selected sūras of the Qurʾān",
+   "year": null,
+   "level": 3,
+   "register": "quran"
+  },
+  {
+   "slug": "kalila-wa-dimna",
+   "author": "ابن المقفع",
+   "title": "كليلة ودمنة",
+   "titleEn": "Kalīla wa-Dimna",
+   "year": "c. 750",
+   "level": 4,
+   "register": "abbasid-prose"
+  },
+  {
+   "slug": "bukhala",
+   "author": "الجاحظ",
+   "title": "كتاب البخلاء",
+   "titleEn": "The Book of Misers",
+   "year": "9th c.",
+   "level": 4,
+   "register": "abbasid-prose"
+  },
+  {
+   "slug": "mutanabbi",
+   "author": "المتنبي",
+   "title": "ديوان المتنبي",
+   "titleEn": "The Dīwān of al-Mutanabbī",
+   "year": "10th c.",
+   "level": 5,
+   "register": "classical-poetry"
+  },
+  {
+   "slug": "risalat-al-ghufran",
+   "author": "أبو العلاء المعري",
+   "title": "رسالة الغفران",
+   "titleEn": "The Epistle of Forgiveness",
+   "year": "c. 1033",
+   "level": 5,
+   "register": "ornate-prose"
+  },
+  {
+   "slug": "hayy-ibn-yaqzan",
+   "author": "ابن طفيل",
+   "title": "حي بن يقظان",
+   "titleEn": "Ḥayy ibn Yaqẓān",
+   "year": "12th c.",
+   "level": 6,
+   "register": "philosophy"
+  },
+  {
+   "slug": "muqaddima",
+   "author": "ابن خلدون",
+   "title": "مقدمة ابن خلدون",
+   "titleEn": "The Muqaddimah",
+   "year": "1377",
+   "level": 6,
+   "register": "historiography"
+  },
+  {
+   "slug": "maqamat-hariri",
+   "author": "الحريري",
+   "title": "مقامات الحريري",
+   "titleEn": "The Maqāmāt of al-Ḥarīrī",
+   "year": "c. 1110",
+   "level": 7,
+   "register": "maqamat"
+  }
+ ]
+}

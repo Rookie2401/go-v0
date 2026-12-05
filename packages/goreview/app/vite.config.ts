@@ -210,6 +210,24 @@ function leanBuiltins(): Plugin {
   };
 }
 
+/**
+ * The extension's copy of GoReview has no Great Library (its pictures alone are some 12 MB): its build swaps the Library's tile and screen
+ * (library/tile.ts, library/index.ts) for library/absent.ts, so nothing of the Library, its catalogue, stylesheet or pictures is bundled.
+ */
+function withoutLibrary(): Plugin {
+  const swapped = ['tile', 'index'].map((name) => path.join(here, 'library', name));
+  const absent = path.join(here, 'library', 'absent.ts');
+  return {
+    name: 'goreview-without-library',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (!importer || !source.startsWith('.')) return null;
+      const target = path.resolve(path.dirname(importer.split('?')[0]), source).replace(/[.]ts$/, '');
+      return swapped.includes(target) ? absent : null;
+    },
+  };
+}
+
 /** Development only: serve /fonts/<file>.woff2 from packages/shared-fonts. */
 function devFonts(): Plugin {
   return {
@@ -335,14 +353,20 @@ const pwaSource = path.join(here, 'public');
 /** A language's analyser chunk (leanBuiltins.ts): fetched when the language is first used and kept by the worker, never precached. */
 const LANG_CHUNK = /^assets\/lang-[a-z]+-[^/]+\.js$/;
 
-/** Every file of the build except the on-demand dictionary and lexicon shards and language chunks, the worker itself and its source maps: what the worker precaches. */
+/**
+ * A picture of the Great Library (library/art, about 12 MB in all): fetched when the timeline first shows it and kept by the worker, never
+ * precached. The one exception is the picture at the Library's head (gl-moses), which the tile on the review home also wears.
+ */
+const LIBRARY_ART = /^assets\/gl-(?!moses-)[a-z0-9-]+-[^/]+\.webp$/;
+
+/** Every file of the build except the on-demand dictionary and lexicon shards, language chunks and Library pictures, the worker itself and its source maps: what the worker precaches. */
 function shellFiles(outDir: string): string[] {
   const out: string[] = [];
   const walk = (dir: string): void => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, e.name);
       const rel = path.relative(outDir, full).split(path.sep).join('/');
-      if (e.isDirectory()) { if (rel === 'dict' || rel === 'lexicon') continue; walk(full); } else if (rel !== 'sw.js' && !rel.endsWith('.map') && !LANG_CHUNK.test(rel)) out.push(rel);
+      if (e.isDirectory()) { if (rel === 'dict' || rel === 'lexicon') continue; walk(full); } else if (rel !== 'sw.js' && !rel.endsWith('.map') && !LANG_CHUNK.test(rel) && !LIBRARY_ART.test(rel)) out.push(rel);
     }
   };
   walk(outDir);
@@ -470,7 +494,7 @@ export default defineConfig(({ command, mode }) => {
     publicDir: false,
     logLevel: 'warn',
     define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_EXTENSION_BUILD__: extension ? 'true' : 'false' },
-    plugins: [...(extension ? [] : [leanBuiltins()]), staticFiles(outDir, review, extension), ...(review ? [reviewHtml(), reviewProvenance(outDir)] : [])],
+    plugins: [...(extension ? [withoutLibrary()] : [leanBuiltins()]), staticFiles(outDir, review, extension), ...(review ? [reviewHtml(), reviewProvenance(outDir)] : [])],
     build: {
       outDir, emptyOutDir: true, copyPublicDir: false, sourcemap: false, minify: true, target: extension ? 'chrome110' : 'es2022', cssCodeSplit: false, chunkSizeWarningLimit: 2500,
       // a language's analyser (leanBuiltins.ts) is named by its language, so the service worker can tell it from the shell's own files

@@ -14,6 +14,7 @@
  * Routes:  #/review[/deck | /session | /history/<item> | /transfer | /decks | /vocab | /details]   #/vocabulary   #/settings   #/signin
  *           #/setup (choose a language, in GoReview itself; the home opens it when there is none)
  *           #/privacy and #/terms (the legal drafts; open without an account)
+ *           #/library[/<entry>[/works[/<work>]]] (the Great Library: one screen that moves between these itself, see View.onParams)
  */
 import { append, clear, h, p } from './dom';
 import { languageName } from './format';
@@ -28,6 +29,7 @@ import * as accountScreen from './screens/account';
 import * as languagesScreen from './screens/languages';
 import * as developerScreen from './screens/developer';
 import * as signinScreen from './screens/signin';
+import * as libraryScreen from './screens/library';
 import * as setupScreen from './screens/setup';
 import { flushTermsAcceptance } from './screens/consent';
 import * as tellScreen from './screens/tell';
@@ -40,7 +42,7 @@ import { loadingMark } from './loading';
 import { homePhoto, welcomePhoto } from './homePhotos';
 
 export interface RouteDef {
-  id: 'review' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help';
+  id: 'review' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help' | 'library';
   title: string;
   render(el: HTMLElement, ctx: AppContext, view: View, params: string[]): void | Promise<void>;
 }
@@ -58,6 +60,7 @@ export const ROUTES: readonly RouteDef[] = [
   { id: 'privacy', title: 'Privacy Policy', render: legalScreen.renderPrivacy },
   { id: 'terms', title: 'Terms of use', render: legalScreen.renderTerms },
   { id: 'help', title: 'Help', render: helpScreen.render },
+  { id: 'library', title: 'The Great Library', render: libraryScreen.render },
 ];
 // The Go mark in the top bar returns to the GoReview home from every screen.
 
@@ -134,6 +137,8 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
   let route = '';
   let renderDone: Promise<void> = Promise.resolve();
   let disposers: Array<() => void> = [];
+  /** Set by a screen that moves between its own addresses itself (View.onParams); cleared with the screen. */
+  let paramsHandler: ((params: string[]) => void) | undefined;
   let destroyed = false;
 
   const langWrap = h('div', { class: 'language' });
@@ -295,6 +300,7 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     delete main.dataset.settingsMotion;
     for (const d of disposers) { try { d(); } catch { /* a screen's cleanup must not stop the next screen */ } }
     disposers = [];
+    paramsHandler = undefined;
     clear(main);
     main.setAttribute('data-route', [id, ...params].join('/'));
     delete main.dataset.homePhoto;
@@ -348,7 +354,9 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
           hub ? h('div', { class: 'home-language', id: `${def.id}-kicker` }, h('div', { class: 'language' }, h('span', { class: 'language-kicker' }, hubKicker))) : null,
           h('h1', { class: 'home-title' }, welcome ? brand : hub ? hubTitle : def.title))
       : undefined;
-    main.append(hero ?? h('h1', { class: review ? 'sr' : def.id === 'settings' ? 'settings-title' : undefined }, def.title), body);
+    // the Great Library is its own page from edge to edge and names itself (its heading is the page's h1)
+    if (def.id === 'library') main.append(body);
+    else main.append(hero ?? h('h1', { class: review ? 'sr' : def.id === 'settings' ? 'settings-title' : undefined }, def.title), body);
     placeLanguage();
     body.append(loadingMark('Loading your saved account data…'));
     let idn: Awaited<ReturnType<AppContext['identity']>>;
@@ -374,7 +382,11 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
         ' · ', h('a', { href: photo.licenseUrl }, photo.license)));
     }
     clear(body);
-    const view: View = { alive: () => my === seq && !destroyed, onDispose: (fn) => { disposers.push(fn); } };
+    const view: View = {
+      alive: () => my === seq && !destroyed,
+      onDispose: (fn) => { disposers.push(fn); },
+      onParams: (fn) => { if (my === seq && !destroyed) paramsHandler = fn; },
+    };
     try { await def.render(body, ctx, view, subs); } catch (e) {
       if (view.alive()) { clear(body); append(body, [p(`This screen could not be shown: ${e instanceof Error ? e.message : String(e)}`, 'error')]); }
     }
@@ -397,15 +409,28 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     const wanted = `#/${target.path}`;
     if (win.location.hash !== wanted) win.location.hash = wanted;
     if (route === target.path) return;
+    if (handParams(target)) return;
     renderDone = show(target.id, target.params);
     await renderDone;
+  }
+
+  /**
+   * A screen that is one place with several addresses (View.onParams: the Great Library) takes a change of address within itself:
+   * the screen stays, nothing is drawn anew, and it moves between its own states.
+   */
+  function handParams(r: ParsedRoute): boolean {
+    if (!paramsHandler || r.id !== route.split('/')[0]) return false;
+    route = r.path;
+    main.setAttribute('data-route', route);
+    paramsHandler(r.params);
+    return true;
   }
 
   const onHash = (): void => {
     const r = parseHash(win.location.hash, deps.enableGoTell);
     if (!r) return;
     if (win.location.hash !== `#/${r.path}`) win.history.replaceState(win.history.state, '', `#/${r.path}`);
-    if (r.path !== route) renderDone = show(r.id, r.params);
+    if (r.path !== route && !handParams(r)) renderDone = show(r.id, r.params);
   };
   win.addEventListener('hashchange', onHash);
 
@@ -434,6 +459,7 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
       offSync();
       for (const d of disposers) { try { d(); } catch { /* */ } }
       disposers = [];
+      paramsHandler = undefined;
       ctx.destroy();
       clear(root);
     },

@@ -1,0 +1,613 @@
+/* The Great Library: Ecclesia's timeline, in GoReview.
+   Ported from GoLearn Ecclesia (components/library.module.css and library-timeline-controls.module.css at a91868058): the same espresso
+   ground, ivory type and antique gold, the same line with its dots, the same picture breathing behind the page, the same camera that zooms
+   into a name and slides one screen to the right. What differs, and why:
+   - the type is GoReview's own EB Garamond (the only face the builds may carry); Ecclesia's Cormorant runs smaller, so display sizes are a cut lower;
+   - font sizes are in rem, so the page follows the reader's text size; Ecclesia's smallest labels (6 to 10 px) are raised to sizes that can be read;
+   - every transition and animation sits inside prefers-reduced-motion: no-preference, the rule of this stylesheet's house (styles.css);
+   - focus is GoReview's own ring (styles.css), not Ecclesia's underline;
+   - one more marker (a ringed dot, for a textual tradition) and one more screen of the gallery (a work's own page).
+   Everything is scoped under .gl; GoReview's element styles (h1, p, button, a) are put back to nothing first. */
+
+.screen[data-route^="library"] { max-width: none; padding: 0; overflow-wrap: normal; }
+
+.gl {
+  --gl-serif: var(--serif);
+  --gl-book: var(--serif);
+  --gl-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --gl-nav-height: 56px;
+  --gl-ground: #1c1915;
+  --gl-ivory: #f1e8d7;
+  --gl-gold: #b7945d;
+  --camera-ease: cubic-bezier(.4, 0, .2, 1);
+  --camera-zoom-time: .98s;
+  --camera-slide-time: .88s;
+  --timeline-rail-width: clamp(204px, 25.4vw, 360px);
+  /* Wide enough at every width that a plain year beside the docked line stays on one line, as it does in its row. */
+  --spine-dock-x: clamp(156px, 12.6vw, 170px);
+  --rail-gap: 10px;
+  --name-gutter: 24px;
+  --timeline-date-gap: calc(10px + var(--rail-gap));
+  --timeline-label-gap: 12px;
+  --timeline-marker-top: 8px;
+  /* An odd size, so a dot can sit with the one-pixel line exactly through its middle. */
+  --timeline-marker-size: 9px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: calc(100vh - var(--gl-nav-height));
+  min-height: calc(100dvh - var(--gl-nav-height));
+  background: var(--gl-ground);
+  color: var(--gl-ivory);
+  font-family: var(--gl-book);
+  text-align: start;
+}
+
+/* GoReview's element styles, put back to nothing inside the Library */
+.gl h1, .gl h2, .gl h3 { margin: 0; text-transform: none; letter-spacing: normal; text-align: start; font-weight: 500; color: inherit; }
+.gl h1::after { content: none; }
+.gl p { margin: 0; max-width: none; overflow-wrap: normal; }
+.gl ul { margin: 0; }
+.gl a { color: inherit; text-decoration: none; }
+.gl a:hover { text-decoration: none; }
+.gl button {
+  display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.gl button:hover:not(:disabled) { background: none; }
+.gl input[type="search"] { border-radius: 0; }
+.gl ::selection { color: #1e1813; background: #dbc18e; }
+.gl svg { flex: none; }
+/* what a filter or the search takes off the line is gone, whatever its own display */
+.gl [hidden] { display: none !important; }
+.gl .gl-opening { padding: 22vh 24px; text-align: center; }
+
+/* ── the picture behind the page ── */
+.gl-artwork, .gl-veil { position: fixed; inset: 0; pointer-events: none; }
+.gl-artwork { z-index: -2; overflow: hidden; container-type: size; }
+.gl-artwork[data-panned="1"] { --art-pan: clamp(56px, 17vw, 230px); }
+.gl-artwork[data-panned="2"] { --art-pan: clamp(84px, 25vw, 340px); }
+.gl-backdrop {
+  position: absolute; inset: 0; opacity: 0;
+  mask-image: radial-gradient(ellipse 72% 82% at center, #000 18%, rgba(0,0,0,.9) 47%, transparent 100%);
+}
+.gl-backdrop[data-visible="true"] { opacity: 1; }
+.gl-backdrop[data-default="true"][data-visible="true"] { opacity: .86; }
+.gl-backdrop img {
+  position: absolute; top: 50%; left: 50%;
+  width: max(100cqw, calc(100cqh * var(--art-ratio)));
+  max-width: none; height: auto;
+  transform: translate(calc(var(--art-x) - var(--art-pan, 0px)), var(--art-y));
+  filter: saturate(.69) contrast(.86) brightness(.78);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.gl-veil {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(28,25,21,.95), rgba(28,25,21,.72) 24%, rgba(28,25,21,.39) 52%, rgba(28,25,21,.54) 78%, rgba(28,25,21,.83)),
+    linear-gradient(180deg, rgba(28,25,21,.9), transparent 24%, transparent 77%, rgba(28,25,21,.9));
+}
+
+/* ── the overview: heading, filters, the line ── */
+.gl-content {
+  position: relative;
+  width: min(1340px, 100%);
+  margin: 0 auto;
+  padding: 43px max(clamp(23px, 5.2vw, 76px), env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) max(clamp(23px, 5.2vw, 76px), env(safe-area-inset-left, 0px));
+  transform-origin: 50% 0;
+}
+.gl[data-inside="true"] .gl-content {
+  transform: translate(var(--zoom-pan-x, 0px), var(--zoom-pan-y, 0px)) scale(var(--zoom-scale, 2.45));
+  opacity: 0;
+  pointer-events: none;
+}
+/* The dots show only while the line stands on them. */
+.gl[data-inside="true"] .gl-row-marker,
+.gl-spine[data-moving] ~ .gl-content .gl-row-marker { opacity: 0; }
+.gl[data-inside="true"] .gl-row[data-selected="true"],
+.gl-row:has([data-title-returning]) { visibility: hidden; }
+.gl-name [data-gl-label][data-title-returning] { visibility: hidden; }
+/* Inside, the timeline beneath does not scroll. The lock is on the body, whose overflow is the page's own (GoReview sets overflow-x there):
+   locked on the root element instead, the body would become a scroller of its own and the top bar would no longer stay at the top. */
+body:has(.gl[data-inside="true"]) { overflow-y: hidden; }
+html:has(.gl) { scrollbar-gutter: stable; }
+
+.gl-heading { position: relative; display: block; min-height: 106px; margin-bottom: 14px; padding-top: 34px; isolation: isolate; text-align: center; }
+.gl .gl-title {
+  color: #f0e5d2; text-align: center;
+  font: 500 clamp(2.4rem, 4.6vw, 3.45rem)/1 var(--gl-serif);
+  letter-spacing: -.02em;
+}
+.gl .gl-motto { margin: 12px auto 0; color: #c1ae91; text-align: center; font: italic 1rem/1.5 var(--gl-book); }
+.gl-search-dock { position: absolute; z-index: 2; top: 0; right: 0; display: flex; width: 44px; height: 44px; align-items: center; }
+.gl-search-dock[data-open="true"] { width: min(320px, calc(100vw - 48px)); }
+.gl-search-field {
+  min-width: 0; height: 40px; flex: 1 1 auto; display: flex; align-items: center; gap: 8px; overflow: hidden;
+  opacity: 0; padding: 0; color: #c6a66c; pointer-events: none;
+}
+.gl-search-dock[data-open="true"] .gl-search-field { opacity: 1; padding: 0 9px 0 12px; pointer-events: auto; box-shadow: inset 0 -1px #78613d; }
+.gl .gl-search-field input {
+  min-width: 0; width: 100%; flex: 1; padding: 8px 0; color: #eee4d4; background: transparent; border: 0;
+  font: 1rem var(--gl-sans);
+}
+.gl .gl-search-field input:focus-visible { outline-offset: -2px; }
+.gl-search-field input::placeholder { color: #a69a88; opacity: 1; }
+.gl .gl-search-toggle { position: relative; flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; color: #d1b57f; }
+.gl-search-toggle svg { grid-area: 1 / 1; }
+.gl-search-toggle svg:last-child, .gl-search-toggle[aria-expanded="true"] svg:first-child { opacity: 0; }
+.gl-search-toggle[aria-expanded="true"] svg:last-child { opacity: 1; }
+.gl .gl-search-toggle:hover, .gl .gl-search-toggle[aria-expanded="true"] { color: #f2dba9; }
+
+/* the head: the Scripture traditions, as on Ecclesia's timeline (which has four; the Greek New Testament makes five) */
+.gl-scripture { max-width: 900px; margin: 30px auto clamp(40px, 7vh, 80px); text-align: center; }
+.gl .gl-scripture h2 { color: #eddfc6; text-align: center; font: 500 clamp(1.5rem, 3.2vw, 2.1rem)/1 var(--gl-serif); }
+.gl .gl-scripture-caption { margin: 9px 0 23px; color: #c1ae91; font: italic .95rem/1.5 var(--gl-book); }
+.gl-scripture-editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 22px; }
+.gl .gl-scripture-editions button {
+  display: grid; width: 100%; justify-items: center; align-content: start; gap: 5px;
+  padding: 15px 2px 13px; color: #eadac0; border-block-start: 1px solid #ac8a5355; text-align: center;
+}
+.gl .gl-scripture-editions button:hover, .gl .gl-scripture-editions button:focus-visible { color: #ffe4ac; border-color: #e2bd79; }
+.gl-scripture-editions svg { color: #c8a56b; }
+.gl-scripture-editions strong { font: 500 clamp(1.2rem, 2.2vw, 1.6rem)/1.2 var(--gl-serif); }
+.gl-scripture-editions span { color: #c1ae91; font: .78rem var(--gl-sans); text-transform: capitalize; }
+.gl .gl-credit { color: #c4b298; font: italic .82rem/1.5 var(--gl-book); }
+.gl .gl-credit a { text-decoration: underline; text-decoration-color: #c4b29855; text-underline-offset: .2em; }
+.gl .gl-credit a:hover { color: #f1d7a3; }
+.gl .gl-head-credit { display: block; width: fit-content; max-width: 100%; margin: 22px auto 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Whose picture stands behind the page: Ecclesia says it once, at the head. Here the picture follows the page, so on a screen with room
+   for it the credit follows too, quietly, in the empty corner at the foot; every picture is also credited on its entry's own page. */
+.gl .gl-caption {
+  position: fixed; z-index: 1; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  max-width: calc(50vw - 250px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: #b9aa93; font-size: .76rem; text-shadow: 0 1px 2px #1c1915;
+}
+.gl .gl-caption:empty { display: none; }
+.gl[data-inside="true"] .gl-caption { visibility: hidden; }
+@media (max-width: 980px) { .gl .gl-caption { display: none; } }
+
+/* the filters: what is on the line. Two quiet menus, drawn like the age caps */
+.gl-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 34px; max-width: 760px; margin: 0 auto clamp(30px, 5vh, 54px); }
+.gl-filter { position: relative; z-index: 5; min-width: 0; }
+.gl-filter:has([aria-expanded="true"]) { z-index: 6; }
+.gl .gl-filter-trigger {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 4px;
+  color: #c8ad7b; font: 500 1.02rem/1.15 var(--gl-book);
+}
+.gl .gl-filter-trigger:hover, .gl .gl-filter-trigger[aria-expanded="true"], .gl .gl-filter-trigger[data-active="true"] { color: #f0d59c; }
+.gl-filter-trigger small { color: #a69a88; font: 600 .68rem/1 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
+.gl-filter .gl-menu { left: 50%; width: max(100%, 250px); transform: translate(-50%, -4px) scale(.99); transform-origin: top center; }
+.gl-filter .gl-menu[data-open="true"] { transform: translate(-50%, 0) scale(1); }
+.gl .gl-filter-clear { min-height: 44px; padding: 8px 4px; color: #a69a88; font: italic .95rem var(--gl-book); text-decoration: underline; text-underline-offset: .2em; }
+.gl .gl-filter-clear:hover { color: #f0d59c; }
+.gl .gl-filter-count { flex-basis: 100%; color: #a69a88; text-align: center; font: italic .9rem var(--gl-book); }
+
+.gl-chronicle {
+  --date-width: 154px;
+  --row-height: clamp(158px, 23vh, 220px);
+  --row-inset: 40px;
+  --marker-offset: calc(var(--row-inset) + var(--timeline-marker-top) + var(--timeline-marker-size) / 2);
+  --rail-offset: 50%;
+  --era-cap-height: 42px;
+  --era-bar: 248px;
+  --era-shade: rgba(28,25,21,.985);
+  position: relative;
+  max-width: 1160px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+.gl-chronicle-spine {
+  position: absolute;
+  /* The line begins at the lower bar of the first age's cap and ends on the last dot. */
+  inset-block: var(--era-cap-height) calc(var(--row-height) - var(--marker-offset));
+  inset-inline-start: var(--rail-offset);
+  width: 1px;
+  pointer-events: none;
+}
+.gl-period { position: relative; display: grid; grid-template-columns: calc(50% - var(--date-width) - var(--rail-gap)) minmax(0,1fr); }
+.gl-cap {
+  /* The age is the cap of the line: it stays at the top while its rows pass, until the next age pushes it away. */
+  position: sticky;
+  top: var(--gl-nav-height);
+  z-index: 3;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+  height: var(--era-cap-height);
+  isolation: isolate;
+}
+/* The age itself stands on the rail, centred over the line. */
+.gl-cap > .gl-era-control { width: min(290px, calc(100vw - 40px)); height: 100%; margin-inline-start: var(--rail-offset); transform: translateX(-50%); }
+/* The cap: one bar above the age and one beneath it, drawn like the line itself. */
+.gl-cap > .gl-era-control::before {
+  content: ""; position: absolute; z-index: -1; inset-block: 0;
+  left: calc(50% - (var(--era-bar) - 1px) / 2);
+  box-sizing: border-box; width: var(--era-bar);
+  border-block: 1px solid #b7945d9e;
+  background: var(--era-shade);
+  pointer-events: none;
+}
+.gl-cap:has([aria-expanded="true"]) { z-index: 4; }
+.gl-rows { grid-column: 2; grid-row: 1; min-width: 0; padding-block-start: 58px; }
+.gl-row {
+  position: relative; display: grid; grid-template-columns: var(--date-width) minmax(0,1fr); column-gap: var(--rail-gap);
+  box-sizing: border-box; height: var(--row-height); padding: var(--row-inset) 0;
+}
+.gl-date {
+  color: #d3b676; font: 600 1.3rem/1.15 var(--gl-serif); letter-spacing: .012em; font-variant-numeric: lining-nums;
+  text-align: right; padding-block-start: 2px;
+}
+/* A date that needs a sentence ("anonymous homily, c. 120–160") is a note, set quieter so it keeps to its row. */
+.gl-date[data-long="true"] { color: #c0a66f; font-weight: 500; font-size: .98rem; line-height: 1.25; padding-block-start: 5px; }
+.gl-row-date { padding-inline-end: 10px; }
+.gl-row-body { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding-inline-start: var(--name-gutter); }
+.gl .gl-name {
+  position: relative; display: flex; align-self: flex-start; align-items: baseline; flex-wrap: wrap; gap: var(--timeline-label-gap);
+  max-width: 100%; color: #eee4d3; text-align: left;
+  font: 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.1 var(--gl-serif);
+}
+.gl-marker {
+  box-sizing: border-box;
+  width: var(--timeline-marker-size); height: var(--timeline-marker-size);
+  border: 1px solid #a98a57; border-radius: 50%; background: #211d18;
+}
+.gl-row-marker {
+  position: absolute; z-index: 1; top: var(--timeline-marker-top);
+  /* Whole pixels either side of the line, and no transform: the dot stays sharp. */
+  inset-inline-start: calc(-1 * var(--name-gutter) - (var(--timeline-marker-size) - 1px) / 2);
+}
+.gl .gl-name:is(:hover, :focus-visible) { color: #d8b878; }
+.gl :is(.gl-name, .gl-slice):is(:hover, :focus-visible) .gl-marker { background: #e3bd78; box-shadow: 0 0 0 5px rgba(183,145,82,.14); }
+/* the row in focus as the page scrolls: its dot is lit, nothing moves */
+.gl-row[data-focus="true"] .gl-marker { background: #cfa968; }
+
+/* The markers. An author is the round dot. Each other kind differs in shape, in symbol and in colour, so none is told by colour alone.
+   A council or event: a diamond, a small temple, gold. */
+.gl .gl-row[data-kind="event"] .gl-name { color: #d7b986; }
+.gl .gl-row[data-kind="event"] .gl-name:is(:hover, :focus-visible) { color: #ffe0a7; }
+[data-kind="event"] .gl-marker { border-radius: 0; }
+.gl-row[data-kind="event"] .gl-row-marker, .gl-slice[data-kind="event"] .gl-slice-marker { transform: rotate(45deg); }
+/* A long name wraps under itself, and its symbol stays beside the first line. */
+.gl .gl-row:not([data-kind="author"]) .gl-name { flex-wrap: nowrap; }
+.gl-row:not([data-kind="author"]) [data-gl-label] { min-width: 0; }
+.gl-kind-icon { align-self: flex-start; margin-block-start: calc((1.1em - 16px) / 2); }
+/* A work that stands on the timeline in its own right: a small page for its mark, a scroll, sage. */
+.gl .gl-row[data-kind="work"] .gl-name { color: #b7c4a2; }
+.gl .gl-row[data-kind="work"] .gl-name:is(:hover, :focus-visible) { color: #e2eec9; }
+[data-kind="work"] .gl-marker { width: calc(var(--timeline-marker-size) - 2px); border-radius: 1px; }
+.gl-row[data-kind="work"] .gl-row-marker { margin-inline-start: 1px; }
+.gl-slice[data-kind="work"] .gl-slice-marker { margin-inline-start: calc((1px - var(--timeline-marker-size)) / 2 + 1px); }
+/* A textual tradition or collection: the dot with a ring round it, a row of books, clay. */
+.gl .gl-row[data-kind="collection"] .gl-name { color: #d6b8a6; }
+.gl .gl-row[data-kind="collection"] .gl-name:is(:hover, :focus-visible) { color: #f6dccb; }
+[data-kind="collection"] .gl-marker { outline: 1px solid #a98a57; outline-offset: 2px; }
+.gl-entry-arrow { align-self: center; opacity: 0; transform: translateX(-3px); }
+.gl-name:hover .gl-entry-arrow, .gl-name:focus-visible .gl-entry-arrow { opacity: 1; transform: none; }
+/* what can be opened from a row is said under the name, quietly: the applications its works are read in */
+.gl-row-note { margin-top: 9px; color: #a69a88; font: italic .92rem/1.35 var(--gl-book); }
+.gl .gl-no-matches { padding: 34px 0; color: #bdb09e; text-align: center; font: 1rem var(--gl-book); }
+
+/* the age caps and their menu (also the filters' menu) */
+.gl-era-control { position: relative; z-index: 4; display: grid; align-items: center; width: 100%; }
+.gl .gl-era-trigger {
+  /* Three columns: the age sits exactly in the middle, the arrow follows it. */
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 7px;
+  width: 100%; min-height: 38px; padding: 8px 0 9px;
+  color: #c8ad7b; text-align: center; font: 500 1.05rem/1.15 var(--gl-book); letter-spacing: .005em;
+}
+.gl .gl-era-trigger:hover, .gl .gl-era-trigger[aria-expanded="true"] { color: #f0d59c; }
+.gl-era-trigger > span { grid-column: 2; white-space: nowrap; }
+.gl-chevron { grid-column: 3; justify-self: start; opacity: .62; }
+[aria-expanded="true"] > .gl-chevron { transform: rotate(180deg); opacity: 1; }
+.gl-menu {
+  position: absolute; z-index: 40; top: calc(100% + 7px); left: 0; display: grid; width: 100%;
+  max-height: min(310px, calc(100dvh - 76px)); overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; transform: translateY(-4px) scale(.99); transform-origin: top left; visibility: hidden; pointer-events: none;
+  padding: 5px 0;
+  background: linear-gradient(180deg, #211b16f5, #1a1612f7);
+  box-shadow: inset 0 1px #78613d70, inset 0 -1px #78613d70;
+}
+.gl-menu[data-open="true"] { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
+.gl-menu[data-placement="above"] { top: auto; bottom: calc(100% + 7px); transform-origin: bottom left; }
+.gl .gl-menu button {
+  /* The list answers the centred age above it: each name in the middle, the tick after the current one. */
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 6px;
+  width: 100%; min-height: 34px; padding: 5px 8px;
+  color: #c7b99f; text-align: center; font: .98rem/1.25 var(--gl-book);
+}
+.gl .gl-menu button:hover, .gl .gl-menu button:focus-visible, .gl .gl-menu button[aria-current="true"], .gl .gl-menu button[aria-checked="true"] { color: #f1d7a3; }
+.gl .gl-menu button:focus-visible { outline-offset: -3px; }
+.gl-menu button > span { grid-column: 2; }
+.gl-menu button svg { grid-column: 3; justify-self: start; color: #c7a76b; }
+
+/* ── inside: the docked line, the author's page, the shelf, the work ── */
+.gl-gallery {
+  position: fixed; z-index: 2; inset: var(--gl-nav-height) 0 0;
+  opacity: 0; visibility: hidden; pointer-events: none; touch-action: pan-y pinch-zoom;
+}
+.gl[data-inside="true"] .gl-gallery { opacity: 1; visibility: visible; pointer-events: auto; }
+.gl[data-title-returning] .gl-gallery { opacity: 1; visibility: visible; }
+.gl-rail {
+  position: absolute; inset-block: 0; left: 0; width: var(--timeline-rail-width); pointer-events: none;
+  background: linear-gradient(90deg, #1b1714e8, #1b17149e 72%, transparent);
+  opacity: 0;
+}
+.gl[data-inside="true"] .gl-rail { opacity: 1; }
+.gl-spine {
+  position: fixed;
+  /* On the timeline the line runs beneath the dots; docked or travelling it rides above the page. */
+  z-index: 0;
+  left: var(--overview-spine-x, 0px);
+  top: var(--overview-spine-top, 0px);
+  width: 1px;
+  height: var(--overview-spine-height, 0px);
+  background: #b7945d9e;
+  pointer-events: none;
+}
+.gl-spine:is([data-stage="profile"], [data-stage="shelf"], [data-stage="work"], [data-moving]) { z-index: 3; }
+.gl-spine:is([data-stage="profile"], [data-stage="shelf"], [data-stage="work"]) {
+  left: var(--spine-dock-x);
+  top: calc(var(--gl-nav-height) + 24px);
+  height: calc(100dvh - var(--gl-nav-height) - 48px);
+}
+/* With the works the camera has moved one screen to the right: the line, its date and its dot stand where they
+   stood and so leave the screen, travelling with the author's page. */
+.gl-spine[data-stage="shelf"] { left: calc(var(--spine-dock-x) - 100vw); }
+.gl-spine[data-stage="work"] { left: calc(var(--spine-dock-x) - 200vw); }
+.gl .gl-slice {
+  position: absolute; inset-block: 0; left: calc(-1 * var(--spine-dock-x)); width: var(--timeline-rail-width);
+  display: block; text-align: left; touch-action: pan-y pinch-zoom; pointer-events: none;
+}
+.gl .gl-spine:not([data-moving]) .gl-slice:not([inert]) { pointer-events: auto; }
+.gl-spine[data-stage="overview"] .gl-slice { visibility: hidden; }
+/* Zooming back out, the date and dot travel home with the name. */
+.gl[data-title-returning] .gl-spine .gl-slice { visibility: visible; }
+.gl-pin {
+  position: absolute; inset-inline-start: 0; top: var(--spine-start-pin, 40%);
+  display: grid; grid-template-columns: var(--spine-dock-x) 0; align-items: start;
+  transform: translateY(calc(-1 * (var(--timeline-marker-top) + var(--timeline-marker-size) / 2)));
+}
+.gl-spine:is([data-stage="profile"], [data-stage="shelf"], [data-stage="work"]) .gl-pin { top: var(--spine-dock-pin, 40%); }
+.gl-slice-date { grid-area: 1 / 1; justify-self: end; max-width: min(100%, calc(var(--spine-dock-x) - 4px)); padding-inline-end: var(--timeline-date-gap); }
+.gl-slice-marker { grid-area: 1 / 2; justify-self: start; margin-inline-start: calc((1px - var(--timeline-marker-size)) / 2); margin-block-start: var(--timeline-marker-top); }
+/* The slice is as tall as the page: its ring is drawn round the date and dot, the part that is seen. */
+.gl .gl-slice:focus-visible { outline: none; }
+.gl .gl-slice:focus-visible .gl-slice-date { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+
+.gl-viewport { position: absolute; inset: 0; overflow: clip; }
+/* One scene, three screens wide: the author with the docked line, the works, one work. */
+.gl-track { position: relative; width: 300%; height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); transform: translateX(0); }
+.gl-track[data-panel="shelf"] { transform: translateX(calc(-100% / 3)); }
+.gl-track[data-panel="work"] { transform: translateX(calc(-200% / 3)); }
+.gl-panel { min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c805b60 transparent; }
+/* The author's page keeps clear of the docked line's rail. */
+.gl-profile-panel { padding-inline-start: var(--timeline-rail-width); }
+.gl-profile {
+  display: grid; min-height: 100%; max-width: 1290px; margin: 0 auto;
+  padding: clamp(36px, 6vw, 90px) max(clamp(25px, 5vw, 92px), env(safe-area-inset-right, 0px)) calc(clamp(36px, 6vw, 90px) + env(safe-area-inset-bottom, 0px)) clamp(25px, 5vw, 92px);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .92fr);
+  column-gap: clamp(22px, 5vw, 92px); row-gap: 20px;
+  align-content: center; align-items: center;
+}
+.gl .gl-profile h1, .gl .gl-shelf h1, .gl .gl-work h1 {
+  margin: 7px 0 10px; color: #f6ead5;
+  font: 500 clamp(2.6rem, 5.5vw, 5.5rem)/.94 var(--gl-serif);
+  letter-spacing: -.03em; overflow-wrap: anywhere;
+}
+.gl .gl-profile h1:focus, .gl .gl-shelf h1:focus, .gl .gl-work h1:focus { outline: 0; }
+.gl-profile h1 .gl-word { display: inline-block; max-width: 100%; transform-origin: top left; }
+.gl[data-inside="false"] .gl-profile h1 { visibility: hidden; }
+.gl[data-title-returning] .gl-profile h1 { visibility: visible; }
+.gl[data-inside="false"] :is(.gl-profile-title > p, .gl-profile-description, .gl-profile > .gl-link, .gl-profile-credit) { opacity: 0; }
+@keyframes gl-copy-in { from { opacity: 0; transform: translateX(44px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes gl-copy-out { from { opacity: 1; } to { opacity: 0; } }
+.gl .gl-label { color: #d7b986; font: 600 .7rem/1.4 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
+.gl .gl-native-name { margin: 2px 0 0; color: #d9c7a8; font: 400 clamp(1.2rem, 2vw, 1.7rem)/1.2 var(--gl-serif); }
+.gl-profile-description { max-width: 39ch; }
+.gl .gl-profile-description > p:not(.gl-label), .gl-profile-description li { color: #e2d4be; font: clamp(1rem, 1.36vw, 1.3rem)/1.6 var(--gl-book); }
+.gl .gl-profile-description > p:not(.gl-label) { margin: 10px 0 0; }
+.gl .gl-profile-description ul { margin: 13px 0 0; padding-inline-start: 19px; }
+.gl-profile-description li { font-size: .95rem; padding-inline-start: 3px; }
+.gl .gl-facts { display: grid; gap: 3px; margin: 16px 0 0; padding: 0; list-style: none; color: #c6b79e; font: .92rem/1.5 var(--gl-book); }
+.gl .gl-profile-description .gl-facts { margin: 16px 0 0; padding: 0; }
+.gl-facts li { padding: 0; font: inherit; }
+.gl .gl-facts a { text-decoration: underline; text-decoration-color: #c6b79e66; text-underline-offset: .2em; }
+.gl .gl-facts a:hover { color: #f1d7a3; }
+.gl-facts b { color: #d7b986; font: 600 .66rem/1.4 var(--gl-sans); letter-spacing: .13em; text-transform: uppercase; margin-inline-end: .6em; }
+.gl-profile > .gl-link { grid-column: 2; }
+.gl .gl-link {
+  display: inline-flex; width: fit-content; align-items: center; gap: 10px; min-height: 44px; padding: 2px 0;
+  color: #e2c495; font: 600 1.18rem/1.18 var(--gl-serif);
+}
+.gl .gl-link:hover, .gl .gl-link:focus-visible { color: #ffe6b6; }
+.gl-profile .gl-link:hover svg { transform: translateX(4px); }
+.gl .gl-profile-credit { grid-column: 1 / -1; align-self: end; margin-top: 10px; width: fit-content; }
+
+/* the shelf: an author's works, one row each, as on Ecclesia's shelf */
+.gl-shelf, .gl-work {
+  width: min(100%, 1230px); margin: 0 auto;
+  padding: clamp(50px, 10vh, 120px) max(clamp(22px, 5vw, 78px), env(safe-area-inset-right, 0px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(clamp(22px, 5vw, 78px), env(safe-area-inset-left, 0px));
+}
+.gl .gl-shelf h1 { margin-bottom: 14px; font-size: clamp(2.3rem, 5vw, 4.4rem); }
+.gl .gl-back { margin-bottom: 15px; }
+.gl .gl-shelf-summary { margin: 0 0 26px; color: #c1ae91; font: italic 1rem/1.5 var(--gl-book); }
+.gl-shelf-tools { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; margin: 0 0 6px; }
+.gl .gl-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #c8ad7b; font: 500 1rem var(--gl-book); }
+.gl .gl-toggle[aria-pressed="true"] { color: #f0d59c; }
+.gl-toggle i { display: inline-grid; place-items: center; width: 15px; height: 15px; border: 1px solid #a98a57; }
+.gl-toggle[aria-pressed="true"] i::after { content: ""; width: 7px; height: 7px; background: #e3bd78; }
+.gl-list { border-top: 1px solid #4a3c2e; }
+.gl-list-group { margin: 26px 0 6px; color: #d7b986; font: 600 .7rem/1.4 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
+.gl .gl-list-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 15px; width: 100%;
+  padding: 12px 12px; border-bottom: 1px solid #40352a; text-align: left;
+}
+.gl .gl-list-row:hover, .gl .gl-list-row:focus-visible { background: #f1e8d70a; }
+.gl .gl-list-row:focus-visible { outline-offset: -3px; }
+.gl-list-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gl-list-title { color: #eadcc5; font: 1.12rem/1.2 var(--gl-serif); }
+.gl-list-facts { color: #a69a89; font: .8rem/1.35 var(--gl-sans); }
+.gl-list-state { display: inline-flex; align-items: center; gap: 6px; color: #d0b579; font: .8rem var(--gl-sans); white-space: nowrap; }
+.gl-list-row[data-availability="reference"] .gl-list-title { color: #c9bca8; }
+.gl-list-row[data-availability="reference"] .gl-list-state { color: #a99b86; }
+.gl .gl-more { margin: 18px 0 0; min-height: 44px; color: #c8ad7b; font: italic 1rem var(--gl-book); text-decoration: underline; text-underline-offset: .2em; }
+
+/* a book, as Ecclesia binds it: cloth, a rule, the title, a seal */
+.gl-cover {
+  width: 120px; height: 173px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 14px 12px; color: #dfc99e; overflow: hidden; font-family: var(--gl-serif);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.4), transparent 12%, rgba(255,255,255,.06) 17%, transparent 25%),
+    linear-gradient(120deg, color-mix(in srgb, var(--cover), #130f0b 24%), var(--cover) 50%, color-mix(in srgb, var(--cover), #100c08 35%));
+  border: 1px solid rgba(210,175,112,.35);
+  box-shadow: 3px 7px 11px #110d0bb8, inset 0 0 0 4px rgba(8,5,2,.12), inset 0 0 0 5px rgba(205,174,115,.16);
+}
+.gl-cover::before, .gl-cover::after { content: ""; position: absolute; left: 9px; right: 9px; height: 1px; background: rgba(222,192,135,.52); }
+.gl-cover::before { top: 11px; }
+.gl-cover::after { bottom: 10px; }
+.gl-cover-top { font: .42rem var(--gl-sans); letter-spacing: .16em; opacity: .8; margin-bottom: 10px; text-transform: uppercase; }
+.gl-cover-rule { width: 45%; height: 1px; background: #c5a570; opacity: .7; margin-bottom: 10px; }
+.gl-cover-title { font: 500 1.02rem/1.05 var(--gl-serif); text-shadow: 0 1px 2px #21160e; max-width: 100%; overflow-wrap: anywhere; }
+.gl-cover-seal { margin-top: 10px; color: #d1ad70; font-size: .75rem; }
+.gl-cover-author { position: absolute; bottom: 16px; inset-inline: 10px; text-transform: uppercase; font: .42rem var(--gl-sans); letter-spacing: .1em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Two classes, so a rule for full covers does not enlarge the small ones in a list. */
+.gl-cover.gl-cover-compact { height: 76px; width: 52px; padding: 7px; }
+.gl-cover-compact :is(.gl-cover-top, .gl-cover-rule, .gl-cover-seal, .gl-cover-author) { display: none; }
+.gl-cover-compact .gl-cover-title { font-size: .5rem; }
+.gl-cover.gl-cover-large { width: clamp(150px, 17vw, 215px); height: auto; aspect-ratio: 120 / 173; padding: 20px 16px; }
+.gl-cover-large .gl-cover-title { font-size: clamp(1.25rem, 2vw, 1.8rem); }
+.gl-cover-large :is(.gl-cover-top, .gl-cover-author) { font-size: .56rem; }
+.gl-cover-large .gl-cover-author { bottom: 22px; }
+
+/* a work's own page */
+.gl-work { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(26px, 5vw, 76px); row-gap: 10px; align-items: start; }
+.gl-work > .gl-back { grid-column: 1 / -1; }
+/* the book stands beside the whole page, not only beside its title */
+.gl-work > .gl-cover { grid-row: 2 / span 2; }
+.gl-work-head { min-width: 0; }
+.gl .gl-work h1 { font-size: clamp(2.1rem, 4.4vw, 3.9rem); line-height: .98; }
+.gl .gl-work-original { margin: 0 0 6px; color: #d9c7a8; font: italic clamp(1.1rem, 1.8vw, 1.5rem)/1.25 var(--gl-serif); }
+.gl .gl-work-author { margin: 0 0 16px; color: #bd9d68; font: italic 1.1rem var(--gl-book); }
+.gl .gl-work-description { max-width: 62ch; color: #e2d4be; font: 1.08rem/1.62 var(--gl-book); }
+.gl-work-body { grid-column: 2; min-width: 0; display: grid; gap: 30px; }
+.gl-notes { display: grid; gap: 5px; max-width: 70ch; padding: 10px 14px; border-inline-start: 1px solid #9c805b; background: #211c16cc; color: #c6b79e; font: .95rem/1.55 var(--gl-book); }
+.gl-notes strong { color: #e1c08b; font: 600 .7rem/1.4 var(--gl-sans); letter-spacing: .1em; text-transform: uppercase; }
+.gl .gl-section-title { margin: 0 0 10px; color: #d7b986; font: 600 .7rem/1.4 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
+.gl-destinations { display: grid; gap: 0; border-top: 1px solid #4a3c2e; max-width: 760px; }
+.gl-destination { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 14px 4px; border-bottom: 1px solid #40352a; }
+.gl-destination-name { color: #eadcc5; font: 1.22rem/1.2 var(--gl-serif); }
+.gl-destination-facts { color: #a69a89; font: .86rem/1.45 var(--gl-sans); }
+.gl .gl-read, .gl a.gl-read {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 18px;
+  background: #b38f59; border: 1px solid #c3a06b; color: #201a13;
+  font: 600 .82rem var(--gl-sans); letter-spacing: .06em; white-space: nowrap;
+}
+.gl .gl-read:hover, .gl a.gl-read:hover { background: #c7a670; }
+.gl .gl-reference-note { max-width: 62ch; color: #b9aa93; font: italic 1rem/1.55 var(--gl-book); }
+.gl-editions { display: grid; gap: 14px; max-width: 76ch; }
+.gl-edition { display: grid; gap: 2px; color: #c6b79e; font: .95rem/1.5 var(--gl-book); }
+.gl-edition b { color: #e6d6ba; font-weight: 600; }
+.gl-edition small { color: #a69a89; font: .8rem/1.45 var(--gl-sans); }
+.gl-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+.gl-chips span { border: 1px solid #554735; padding: 5px 9px; color: #b9a785; font: .74rem var(--gl-sans); }
+
+/* a shelf or page that is still being fetched, or could not be */
+.gl .gl-wait { padding: 30px 0; color: #bdb09e; font: italic 1rem var(--gl-book); }
+.gl .gl-retry { margin-inline-start: 10px; color: #e2c495; text-decoration: underline; text-underline-offset: .2em; font: inherit; }
+
+/* (The Library's tile on the GoReview home is styled with the home, in styles.css.) */
+
+@media (min-width: 1160px) {
+  .gl-profile { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; column-gap: clamp(27px, 3.1vw, 58px); }
+  .gl .gl-profile h1 { font-size: clamp(3rem, 4.9vw, 5.3rem); }
+  .gl-profile > .gl-link { grid-column: 3; }
+}
+@media (max-width: 720px) {
+  .gl { --rail-gap: 4px; --name-gutter: 14px; --timeline-label-gap: 7px; }
+  .gl-profile { grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: 23px; }
+  .gl-profile > .gl-link, .gl .gl-profile-credit { grid-column: 1; }
+  .gl-content { padding-top: 29px; padding-bottom: calc(45px + env(safe-area-inset-bottom, 0px)); padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+  .gl-backdrop { mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgba(0,0,0,.88) 49%, transparent 100%); }
+  .gl-veil {
+    background:
+      linear-gradient(90deg, rgba(28,25,21,.78), rgba(28,25,21,.55) 46%, rgba(28,25,21,.72)),
+      linear-gradient(180deg, rgba(28,25,21,.8), transparent 29%, transparent 69%, rgba(28,25,21,.85));
+  }
+  .gl-chronicle { --date-width: 132px; --row-height: 155px; --row-inset: 29px; --era-bar: 226px; }
+  .gl-cap > .gl-era-control { width: min(250px, calc(100vw - 32px)); }
+  .gl-date { font-size: 1.14rem; }
+  .gl-date[data-long="true"] { font-size: .9rem; }
+  .gl .gl-name { font-size: 1.38rem; }
+  .gl-heading { min-height: 82px; }
+  .gl-search-dock[data-open="true"] { width: min(268px, calc(100vw - 42px)); }
+  .gl-work { grid-template-columns: minmax(0, 1fr); }
+  .gl-work-body { grid-column: 1; }
+  .gl-work > .gl-cover { display: none; }
+  /* the arrow answers a pointer; on a narrow screen it would only take a line of its own under the name */
+  .gl-entry-arrow { display: none; }
+}
+@media (max-width: 560px) {
+  .gl { --timeline-rail-width: clamp(145px, 42vw, 174px); --spine-dock-x: 118px; --name-gutter: 12px; }
+  .gl-scripture { margin-top: 17px; }
+  .gl-scripture-editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gl-chronicle { --date-width: 125px; --era-bar: 210px; }
+  .gl-cap > .gl-era-control { width: min(226px, calc(100vw - 24px)); }
+  .gl-date { font-size: 1.04rem; }
+  .gl-date[data-long="true"] { font-size: .84rem; }
+  .gl .gl-name { font-size: 1.27rem; }
+  .gl-profile { padding: 27px 18px calc(27px + env(safe-area-inset-bottom, 0px)); }
+  .gl .gl-profile h1 { font-size: clamp(2.1rem, 9.2vw, 3.2rem); }
+  .gl-shelf, .gl-work { padding: 22px max(15px, env(safe-area-inset-right, 0px)) calc(60px + env(safe-area-inset-bottom, 0px)) max(15px, env(safe-area-inset-left, 0px)); }
+  .gl .gl-list-row { grid-template-columns: auto minmax(0, 1fr); padding-inline: 4px; }
+  .gl-list-state { grid-column: 2; }
+  .gl-destination { grid-template-columns: minmax(0, 1fr); }
+  .gl-filters { gap: 0 22px; }
+}
+@media (pointer: coarse) {
+  .gl .gl-menu button { min-height: 44px; }
+  .gl .gl-era-trigger { min-height: 42px; }
+}
+
+/* Motion: Ecclesia's camera, and only when the reader has not asked for less. Without it every change is at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .gl-backdrop { transition: opacity 720ms ease-in-out; }
+  .gl-backdrop img { transition: transform var(--camera-slide-time) var(--camera-ease); }
+  /* Zooming back out, the rows appear as the line reaches them. */
+  .gl-content { transition: transform var(--camera-zoom-time) var(--camera-ease), opacity .45s ease .5s; }
+  .gl[data-inside="true"] .gl-content { transition-delay: 0s, .40s; }
+  .gl-gallery { transition: opacity .49s ease, visibility 0s linear .49s; }
+  .gl[data-inside="true"] .gl-gallery, .gl[data-title-returning] .gl-gallery { transition: none; }
+  .gl-rail { transition: opacity .49s ease; }
+  .gl[data-inside="true"] .gl-rail { transition-delay: .34s; }
+  .gl-track { transition: transform var(--camera-slide-time) var(--camera-ease); }
+  .gl[data-inside="true"] :is(.gl-profile-title > p, .gl-profile-description, .gl-profile > .gl-link, .gl-profile-credit) { animation: gl-copy-in .60s var(--camera-ease) .30s both; }
+  .gl[data-title-returning] :is(.gl-profile-title > p, .gl-profile-description, .gl-profile > .gl-link, .gl-profile-credit) { animation: gl-copy-out .40s ease both; }
+  .gl .gl-name { transition: color .2s; }
+  .gl-marker { transition: background .2s, box-shadow .2s, opacity .18s; }
+  .gl-entry-arrow { transition: opacity .24s ease, transform .24s ease; }
+  .gl-search-dock { transition: width .28s cubic-bezier(.2,.7,.2,1); }
+  .gl-search-field { transition: opacity .2s ease, padding .28s ease; }
+  .gl .gl-search-toggle { transition: color .18s ease; }
+  .gl-search-toggle svg { transition: opacity .18s ease; }
+  .gl .gl-era-trigger, .gl .gl-filter-trigger { transition: color .18s ease; }
+  .gl-chevron { transition: transform .18s ease, opacity .18s ease; }
+  .gl-menu { transition: opacity .15s ease, transform .17s ease, visibility 0s linear .17s; }
+  .gl-menu[data-open="true"] { transition-delay: 0s; }
+  .gl .gl-scripture-editions button { transition: color .25s ease, border-color .25s ease, transform .25s ease; }
+  .gl .gl-scripture-editions button:hover { transform: translateY(-3px); }
+  .gl .gl-link { transition: color .22s ease; }
+  .gl-link svg { transition: transform .22s ease; }
+  .gl .gl-read, .gl a.gl-read { transition: background .2s; }
+  .gl .gl-list-row { transition: background .18s; }
+  /* the shell fades a new screen in; the Library, which stays one screen, is simply there */
+  .screen[data-route^="library"] > .body { animation: none; }
+  /* a change with no journey (an address opened directly): nothing is seen to move */
+  .gl[data-instant], .gl[data-instant] * { transition: none !important; animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-entry-arrow, .gl-profile .gl-link:hover svg { transform: none; }
+  .gl-menu, .gl-menu[data-open="true"] { transform: none; }
+  .gl-filter .gl-menu, .gl-filter .gl-menu[data-open="true"] { transform: translateX(-50%); }
+  [aria-expanded="true"] > .gl-chevron { transform: none; }
+}

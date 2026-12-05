@@ -296,9 +296,19 @@ describe('sw.js (as built)', () => {
     for (const word of ['sync', 'vocabulary', 'candidates', 'me', 'sessions', 'events']) expect(re).toContain(word);
     expect(code).toContain("request.headers.get('Authorization')");
     // the only writes to a cache are the install precache, the config.json copy, a capped dictionary shard, and (at install) this build's
-    // analyser files of the languages the build before it had kept
+    // analyser files of the languages the build before it had kept; and, since the Great Library (2026-12-05), a picture of its timeline
+    // once it has been shown (assets/gl-<entry>-<hash>.webp only: a public file of the build itself, kept in its own capped cache)
     const puts = [...code.matchAll(/\.put\(/g)].length;
-    expect(puts).toBe(2);
+    expect(puts).toBe(3);
+    expect(code).toMatch(/var ART_FILE = \/\^assets\\\/gl-\[a-z0-9-\]\+-\[\^\/\]\+\\\.webp\$\/;/);
+    expect(code).toMatch(/if \(ART_FILE\.test\(rel\)\) \{ event\.respondWith\(artOnDemand\(request\)\); return; \}/);
+    const art = /function artOnDemand\(request\) \{[\s\S]*?\n\}/.exec(code)![0];
+    expect(art).toContain('caches.open(ART_CACHE)');
+    expect(art).toMatch(/response\.ok && response\.status === 200/); // never a failed or partial answer
+    expect(art).toContain('ART_MAX_ENTRIES');
+    // the fetch handler has already turned away anything with credentials or for the Repository before a picture is considered
+    const handler = /addEventListener\('fetch'[\s\S]*$/.exec(code)![0];
+    expect(handler.indexOf("request.headers.get('Authorization')")).toBeLessThan(handler.indexOf('ART_FILE.test(rel)'));
     expect([...code.matchAll(/cache\.add\(/g)].length).toBe(1);
     expect([...code.matchAll(/\.addAll\(/g)].length).toBe(1);
   });

@@ -10,6 +10,7 @@ import { easyAndNeverDifficult } from '../../src/planner/planner';
 import { freshModel, nextChangeAt, planCouldHaveChanged } from '../freshness';
 import { loadingMark } from '../loading';
 import { icon } from '../icons';
+import { libraryTile } from '../library/tile';
 import { attachRipple } from '../ripple';
 import { MAX_SNAPSHOT_WORDS, readSnapshot, restoreMissing, type ReviewSnapshot } from '../snapshot';
 import { beginSession, currentReviewModel, endSavedSession, forgetReviewModels, liveModelWithNewWords, RECOVERY_SCAN_MIN_INTERVAL_MS, recoverableSessions, resumeSession, reviewModelRevision, type ReviewModel } from '../workspace';
@@ -104,6 +105,8 @@ export async function render(el: HTMLElement, ctx: AppContext, view: View, param
     root.setAttribute('lang', 'en');
     append(root, [
       goReviewEntry(model, deck, review, resumeId, savedCount),
+      // the Great Library: a door of its own beside the decks (a link; the home's buttons start sessions)
+      libraryTile(ctx.deps.doc),
       vocabEntry(Math.max(words, 0), vocabCompleteness),
       ctx.deps.links?.biblia ? h('a', { class: 'home-link', href: ctx.deps.links.biblia, id: 'entry-biblia' }, 'Biblia') : null,
       status,

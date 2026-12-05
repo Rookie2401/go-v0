@@ -1,0 +1,244 @@
+{
+ "about": "Copied by scripts/great-library/import-apps.mjs from the application's own catalogue. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/slovo",
+  "path": "data/corpus-manifest.json",
+  "commit": "44b6cdafeb8f01d0ae374f5ff8fde356867d798c"
+ },
+ "summary": "33 works in Russian",
+ "route": null,
+ "language": "ru",
+ "works": [
+  {
+   "slug": "tolstoy-first-reader",
+   "author": "Лев Толстой",
+   "title": "Первая русская книга для чтения",
+   "year": 1875,
+   "level": 1
+  },
+  {
+   "slug": "tolstoy-second-reader",
+   "author": "Лев Толстой",
+   "title": "Вторая русская книга для чтения",
+   "year": 1875,
+   "level": 1
+  },
+  {
+   "slug": "tolstoy-third-reader",
+   "author": "Лев Толстой",
+   "title": "Третья русская книга для чтения",
+   "year": 1875,
+   "level": 1
+  },
+  {
+   "slug": "tolstoy-fourth-reader",
+   "author": "Лев Толстой",
+   "title": "Четвёртая русская книга для чтения",
+   "year": 1875,
+   "level": 2
+  },
+  {
+   "slug": "tolstoy-kavkazsky-plennik",
+   "author": "Лев Толстой",
+   "title": "Кавказский пленник",
+   "year": 1872,
+   "level": 2
+  },
+  {
+   "slug": "tolstoy-khozyain-i-rabotnik",
+   "author": "Лев Толстой",
+   "title": "Хозяин и работник",
+   "year": 1895,
+   "level": 2
+  },
+  {
+   "slug": "tolstoy-alyosha-gorshok",
+   "author": "Лев Толстой",
+   "title": "Алёша Горшок",
+   "year": 1905,
+   "level": 2
+  },
+  {
+   "slug": "tolstoy-tri-smerti",
+   "author": "Лев Толстой",
+   "title": "Три смерти",
+   "year": 1859,
+   "level": 2
+  },
+  {
+   "slug": "tolstoy-kholstomer",
+   "author": "Лев Толстой",
+   "title": "Холстомер",
+   "year": 1886,
+   "level": 3
+  },
+  {
+   "slug": "tolstoy-smert-ivana-ilyicha",
+   "author": "Лев Толстой",
+   "title": "Смерть Ивана Ильича",
+   "year": 1886,
+   "level": 3
+  },
+  {
+   "slug": "tolstoy-khadzhi-murat",
+   "author": "Лев Толстой",
+   "title": "Хаджи-Мурат",
+   "year": 1912,
+   "level": 3
+  },
+  {
+   "slug": "tolstoy-otets-sergiy",
+   "author": "Лев Толстой",
+   "title": "Отец Сергий",
+   "year": 1911,
+   "level": 3
+  },
+  {
+   "slug": "tolstoy-kreytserova-sonata",
+   "author": "Лев Толстой",
+   "title": "Крейцерова соната",
+   "year": 1890,
+   "level": 3
+  },
+  {
+   "slug": "tolstoy-detstvo",
+   "author": "Лев Толстой",
+   "title": "Детство",
+   "year": 1852,
+   "level": 3
+  },
+  {
+   "slug": "dostoevsky-malchik-u-khrista",
+   "author": "Фёдор Достоевский",
+   "title": "Мальчик у Христа на ёлке",
+   "year": 1876,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-belye-nochi",
+   "author": "Фёдор Достоевский",
+   "title": "Белые ночи",
+   "year": 1848,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-krotkaya",
+   "author": "Фёдор Достоевский",
+   "title": "Кроткая",
+   "year": 1876,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-son-smeshnogo-cheloveka",
+   "author": "Фёдор Достоевский",
+   "title": "Сон смешного человека",
+   "year": 1877,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-chestny-vor",
+   "author": "Фёдор Достоевский",
+   "title": "Честный вор",
+   "year": 1848,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-yolka-i-svadba",
+   "author": "Фёдор Достоевский",
+   "title": "Ёлка и свадьба",
+   "year": 1848,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-bobok",
+   "author": "Фёдор Достоевский",
+   "title": "Бобок",
+   "year": 1873,
+   "level": 4
+  },
+  {
+   "slug": "dostoevsky-zapiski-iz-podpolya",
+   "author": "Фёдор Достоевский",
+   "title": "Записки из подполья",
+   "year": 1864,
+   "level": 5
+  },
+  {
+   "slug": "dostoevsky-bednye-lyudi",
+   "author": "Фёдор Достоевский",
+   "title": "Бедные люди",
+   "year": 1846,
+   "level": 5
+  },
+  {
+   "slug": "dostoevsky-igrok",
+   "author": "Фёдор Достоевский",
+   "title": "Игрок",
+   "year": 1866,
+   "level": 5
+  },
+  {
+   "slug": "dostoevsky-dvoynik",
+   "author": "Фёдор Достоевский",
+   "title": "Двойник",
+   "year": 1846,
+   "level": 5
+  },
+  {
+   "slug": "dostoevsky-prestuplenie-i-nakazanie",
+   "author": "Фёдор Достоевский",
+   "title": "Преступление и наказание",
+   "year": 1866,
+   "level": 5
+  },
+  {
+   "slug": "dostoevsky-idiot",
+   "author": "Фёдор Достоевский",
+   "title": "Идиот",
+   "year": 1869,
+   "level": 6
+  },
+  {
+   "slug": "dostoevsky-besy",
+   "author": "Фёдор Достоевский",
+   "title": "Бесы",
+   "year": 1872,
+   "level": 6
+  },
+  {
+   "slug": "dostoevsky-podrostok",
+   "author": "Фёдор Достоевский",
+   "title": "Подросток",
+   "year": 1875,
+   "level": 6
+  },
+  {
+   "slug": "dostoevsky-bratya-karamazovy",
+   "author": "Фёдор Достоевский",
+   "title": "Братья Карамазовы",
+   "year": 1880,
+   "level": 6
+  },
+  {
+   "slug": "tolstoy-anna-karenina",
+   "author": "Лев Толстой",
+   "title": "Анна Каренина",
+   "year": 1877,
+   "level": 6
+  },
+  {
+   "slug": "tolstoy-voskresenie",
+   "author": "Лев Толстой",
+   "title": "Воскресение",
+   "year": 1899,
+   "level": 6
+  },
+  {
+   "slug": "tolstoy-voyna-i-mir",
+   "author": "Лев Толстой",
+   "title": "Война и мир",
+   "year": 1869,
+   "level": 6
+  }
+ ]
+}

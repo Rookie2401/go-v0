@@ -98,6 +98,16 @@ describe('the extension build of GoReview', () => {
     expect(bytes).toBeLessThan(15 * 1024 * 1024);
   });
 
+  it('carries nothing of the Great Library: no picture, no catalogue, none of its screen or stylesheet (it is part of GoReview on the web and in the app)', () => {
+    const assets = fs.readdirSync(path.join(out, 'assets'));
+    expect(assets.filter((f) => /^gl-|^library-/.test(f))).toEqual([]); // the Library's files are all named gl-…; its screen's chunk is library-…
+    const code = bundle();
+    expect(code).not.toMatch(/gl-chronicle|Opening the Library|entry-library/);
+    expect(code).toContain('The Great Library is part of GoReview on the web and in the GoReview app.'); // what #/library says there
+    const css = assets.filter((f) => f.endsWith('.css')).map((f) => read('assets', f)).join('\n');
+    expect(css).not.toMatch(/\.gl-chronicle|\.gl-profile/);
+  });
+
   it('leaves the rest of the extension’s dist alone (only dist/review is emptied)', () => {
     expect(sibling).toBe(true);
   });

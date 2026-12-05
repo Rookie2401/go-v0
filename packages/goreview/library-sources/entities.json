@@ -1,0 +1,646 @@
+{
+ "about": "The entries of the timeline that Ecclesia does not have: the authors and collections of the other reading applications. Reviewed by hand. For an author of the Western Canon the dates are the application's own (apps/westerncanon.json); for the others the dates, and every introduction, were checked on the page named in \"source\" on the day below. \"year\" only orders the timeline; \"dateNote\" says where it is a convention or where the source differs. An entry Ecclesia already has (\"alsoIn\") keeps Ecclesia's dates and takes only the name in its own language from here.",
+ "checkedOn": "2026-12-05",
+ "entities": {
+  "tolstoy": {
+   "name": "Leo Tolstoy",
+   "nativeName": {
+    "text": "Лев Толстой",
+    "lang": "ru"
+   },
+   "dates": "1828–1910",
+   "year": 1828,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Russian novelist and moral thinker, the author of War and Peace and Anna Karenina.",
+   "source": "https://en.wikipedia.org/wiki/Leo_Tolstoy",
+   "origin": "slovo"
+  },
+  "dostoevsky": {
+   "name": "Fyodor Dostoevsky",
+   "nativeName": {
+    "text": "Фёдор Достоевский",
+    "lang": "ru"
+   },
+   "dates": "1821–1881",
+   "year": 1821,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Russian novelist, essayist and journalist whose fiction explores the human condition amid the social and spiritual upheavals of nineteenth-century Russia and is widely counted among the greatest in Russian and world literature.",
+   "source": "https://en.wikipedia.org/wiki/Fyodor_Dostoevsky",
+   "origin": "slovo"
+  },
+  "ibn-ajurrum": {
+   "name": "Ibn Ājurrūm",
+   "nativeName": {
+    "text": "ابن آجروم",
+    "lang": "ar"
+   },
+   "dates": "1273–1323",
+   "year": 1273,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Moroccan grammarian and scholar of Quranic recitation from Fez, famous for a short, synoptic Arabic grammar, the Ājurrūmiyya, long used to introduce students to the language.",
+   "source": "https://en.wikipedia.org/wiki/Ibn_Adjurrum",
+   "origin": "lisan"
+  },
+  "ibn-malik": {
+   "name": "Ibn Mālik",
+   "nativeName": {
+    "text": "ابن مالك",
+    "lang": "ar"
+   },
+   "dates": "1203–1274",
+   "year": 1203,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Andalusian grammarian and philologist, remembered above all for the Alfiyya, a didactic poem that became one of the most studied works in the Arabic grammatical tradition.",
+   "source": "https://en.wikipedia.org/wiki/Ibn_Malik",
+   "origin": "lisan"
+  },
+  "ibn-al-muqaffa": {
+   "name": "Ibn al-Muqaffaʿ",
+   "nativeName": {
+    "text": "ابن المقفع",
+    "lang": "ar"
+   },
+   "dates": "died c. 756/759",
+   "year": 756,
+   "basis": "death",
+   "certainty": "approximate",
+   "introduction": "Persian-born translator, philosopher and author who wrote in Arabic and converted to Islam from Manichaeism.",
+   "source": "https://en.wikipedia.org/wiki/Ibn_al-Muqaffa'",
+   "dateNote": "Source gives death as c. 756/759; the earlier figure is used for ordering. The page extract seen did not mention Kalīla wa-Dimna, so the intro omits it.",
+   "origin": "lisan"
+  },
+  "al-jahiz": {
+   "name": "al-Jāḥiẓ",
+   "nativeName": {
+    "text": "الجاحظ",
+    "lang": "ar"
+   },
+   "dates": "c. 776–868/869",
+   "year": 776,
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Abbasid-era Muslim theologian and man of letters known for his Arabic prose, with works ranging across literature, theology, zoology and rhetoric.",
+   "source": "https://en.wikipedia.org/wiki/Al-Jahiz",
+   "origin": "lisan"
+  },
+  "al-mutanabbi": {
+   "name": "al-Mutanabbī",
+   "nativeName": {
+    "text": "المتنبي",
+    "lang": "ar"
+   },
+   "dates": "c. 915–965",
+   "year": 915,
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Abbasid-era Arab poet at the Hamdanid court in Aleppo. His verse was hugely popular in his day, and many lines are still read and quoted as proverbs across the Arab world.",
+   "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
+   "origin": "lisan"
+  },
+  "al-maarri": {
+   "name": "Abū al-ʿAlāʾ al-Maʿarrī",
+   "nativeName": {
+    "text": "أبو العلاء المعري",
+    "lang": "ar"
+   },
+   "dates": "973–1057",
+   "year": 973,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Arab poet, philosopher and writer from Maʿarrat al-Nuʿmān in the Emirate of Aleppo, whose religious views and critical poetry have been much debated by scholars.",
+   "source": "https://en.wikipedia.org/wiki/Al-Ma'arri",
+   "dateNote": "Source gives months only (December 973 – May 1057).",
+   "origin": "lisan"
+  },
+  "ibn-tufayl": {
+   "name": "Ibn Ṭufayl",
+   "nativeName": {
+    "text": "ابن طفيل",
+    "lang": "ar"
+   },
+   "dates": "c. 1105–1185",
+   "year": 1105,
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Andalusian polymath: writer, physician, philosopher and vizier. He wrote Ḥayy ibn Yaqẓān, often called the first philosophical novel and a major work of Arabic literature from al-Andalus.",
+   "source": "https://en.wikipedia.org/wiki/Ibn_Tufayl",
+   "origin": "lisan"
+  },
+  "ibn-khaldun": {
+   "name": "Ibn Khaldūn",
+   "nativeName": {
+    "text": "ابن خلدون",
+    "lang": "ar"
+   },
+   "dates": "1332–1406",
+   "year": 1332,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Tunisian-born scholar, historian and philosopher, widely seen as a great social thinker of the Middle Ages. His best-known book is the Muqaddimah, the introduction to his history.",
+   "source": "https://en.wikipedia.org/wiki/Ibn_Khaldun",
+   "origin": "lisan"
+  },
+  "al-hariri": {
+   "name": "al-Ḥarīrī of Basra",
+   "nativeName": {
+    "text": "الحريري",
+    "lang": "ar"
+   },
+   "dates": "c. 1054–1122",
+   "year": 1054,
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Scholar of the Arabic language and Seljuk-era official from Basra, famed for the Maqāmāt, about fifty tales in a mix of verse and rhymed prose that were read for over eight centuries.",
+   "source": "https://en.wikipedia.org/wiki/Al-Hariri_of_Basra",
+   "origin": "lisan"
+  },
+  "kamil-kilani": {
+   "name": "Kāmil Kīlānī",
+   "nativeName": {
+    "text": "كامل كيلاني",
+    "lang": "ar"
+   },
+   "dates": "1897–1959",
+   "year": 1897,
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Egyptian writer for children, born in Cairo.",
+   "source": "https://en.wikipedia.org/wiki/Kamel_Keilany",
+   "dateNote": "The years agree across the pages seen; the days differ.",
+   "origin": "lisan"
+  },
+  "muallaqat": {
+   "name": "The Muʿallaqāt",
+   "nativeName": {
+    "text": "المعلقات",
+    "lang": "ar"
+   },
+   "dates": "6th century",
+   "year": 550,
+   "basis": "composition",
+   "certainty": "approximate",
+   "introduction": "A compilation of seven long pre-Islamic Arabic poems, called the Suspended Odes, and counted among the primary sources for early written Arabic poetry.",
+   "source": "https://en.wikipedia.org/wiki/Mu'allaqat",
+   "dateNote": "Page places the poets mostly in the 6th century (Imruʾ al-Qays mid-century; others late 6th); the compiler may be Hammād al-Rāwiya (8th century). No single composition date exists; 550 is for ordering only.",
+   "origin": "lisan"
+  },
+  "thousand-and-one-nights": {
+   "name": "The Thousand and One Nights",
+   "nativeName": {
+    "text": "ألف ليلة وليلة",
+    "lang": "ar"
+   },
+   "dates": "8th century onward",
+   "year": 750,
+   "basis": "composition",
+   "certainty": "approximate",
+   "introduction": "A collection of Middle Eastern folktales compiled in Arabic in the Islamic Golden Age, gathered over many centuries from varied sources and framed by Scheherazade telling stories to King Shahryar. No single canonical text exists.",
+   "source": "https://en.wikipedia.org/wiki/One_Thousand_and_One_Nights",
+   "dateNote": "Page: core translated into Arabic probably in the early 8th century; Arab stories added in Iraq in the 9th–10th century; further layers from the 13th century in Syria and Egypt.",
+   "origin": "lisan"
+  },
+  "quran": {
+   "name": "The Qurʾān",
+   "nativeName": {
+    "text": "القرآن",
+    "lang": "ar"
+   },
+   "dates": "traditionally c. 609–632",
+   "year": 609,
+   "basis": "composition",
+   "certainty": "traditional",
+   "introduction": "The central religious text of Islam, in 114 chapters, believed by Muslims to be God's revelation to Muhammad. It is also regarded as supreme Arabic literature and shaped the language.",
+   "source": "https://en.wikipedia.org/wiki/Quran",
+   "dateNote": "Page states revelation traditionally ran about 23 years, from when Muhammad was 40 until 632 CE; 609 is derived as 632 minus 23 and is not stated on the page.",
+   "origin": "lisan"
+  },
+  "greek-new-testament": {
+   "name": "The Greek New Testament",
+   "nativeName": {
+    "text": "Ἡ Καινὴ Διαθήκη",
+    "lang": "grc"
+   },
+   "dates": "mid to late 1st century",
+   "year": 50,
+   "basis": "composition",
+   "certainty": "approximate",
+   "introduction": "A collection of 27 Christian texts in Koine Greek: four gospels, Acts, letters and Revelation. It tells of Jesus and first-century Christianity.",
+   "source": "https://en.wikipedia.org/wiki/New_Testament",
+   "dateNote": "Page: many texts written in the mid-to-late first century; no scholarly consensus on the date of the latest text. 50 is for ordering only.",
+   "origin": "biblia"
+  },
+  "aristotle": {
+   "name": "Aristotle",
+   "nativeName": {
+    "text": "Ἀριστοτέλης",
+    "lang": "grc"
+   },
+   "dates": "384–322 BC",
+   "year": -384,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Greek philosopher and polymath who wrote on natural science, philosophy, politics, language and the arts, and founded the Peripatetic school at the Lyceum in Athens.",
+   "source": "https://en.wikipedia.org/wiki/Aristotle",
+   "origin": "westerncanon"
+  },
+  "porphyry": {
+   "name": "Porphyry",
+   "nativeName": {
+    "text": "Πορφύριος",
+    "lang": "grc"
+   },
+   "dates": "c. 234–c. 305",
+   "year": 234,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Neoplatonist philosopher born in Tyre who edited Plotinus's Enneads. His Isagoge, an introduction to logic, was the standard medieval textbook on the subject.",
+   "source": "https://en.wikipedia.org/wiki/Porphyry_of_Tyre",
+   "origin": "westerncanon"
+  },
+  "aquinas": {
+   "name": "Thomas Aquinas",
+   "nativeName": {
+    "text": "Thomas de Aquino",
+    "lang": "la"
+   },
+   "introduction": "Italian Dominican friar, priest and theologian regarded as one of the most influential thinkers in Catholic theology and Western philosophy, and the father of Thomism.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Aquinas",
+   "dateNote": "Page gives c. 1225 (approximate), given date 1225 kept.",
+   "origin": "westerncanon",
+   "alsoIn": "ecclesia"
+  },
+  "euclid": {
+   "name": "Euclid",
+   "nativeName": {
+    "text": "Εὐκλείδης",
+    "lang": "grc"
+   },
+   "dates": "fl. c. 300 BC",
+   "year": -300,
+   "datesFrom": "westerncanon",
+   "basis": "floruit",
+   "certainty": "approximate",
+   "introduction": "Greek mathematician known as the father of geometry, chiefly for the Elements, whose foundations dominated geometry until the early nineteenth century.",
+   "source": "https://en.wikipedia.org/wiki/Euclid",
+   "origin": "westerncanon"
+  },
+  "archimedes": {
+   "name": "Archimedes",
+   "nativeName": {
+    "text": "Ἀρχιμήδης",
+    "lang": "grc"
+   },
+   "dates": "c. 287–212 BC",
+   "year": -250,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Mathematician, physicist, engineer and inventor from Syracuse in Sicily, counted among the leading scientists of antiquity.",
+   "source": "https://en.wikipedia.org/wiki/Archimedes",
+   "origin": "westerncanon"
+  },
+  "augustine": {
+   "name": "Augustine of Hippo",
+   "nativeName": {
+    "text": "Aurelius Augustinus Hipponensis",
+    "lang": "la"
+   },
+   "introduction": "Theologian and philosopher from Thagaste and bishop of Hippo Regius, one of the most influential Church Fathers of the Latin Church and a major figure in Western philosophy.",
+   "source": "https://en.wikipedia.org/wiki/Augustine_of_Hippo",
+   "origin": "westerncanon",
+   "alsoIn": "ecclesia"
+  },
+  "homer": {
+   "name": "Homer",
+   "nativeName": {
+    "text": "Ὅμηρος",
+    "lang": "grc"
+   },
+   "dates": "fl. c. 8th century BC",
+   "year": -750,
+   "datesFrom": "westerncanon",
+   "basis": "floruit",
+   "certainty": "disputed",
+   "introduction": "Ancient Greek poet traditionally credited with the Iliad and the Odyssey, foundational works of Greek literature. His identity and existence are debated (the Homeric Question).",
+   "source": "https://en.wikipedia.org/wiki/Homer",
+   "dateNote": "Page says only 'possibly born c. 8th century BC'; -750 is for ordering only.",
+   "origin": "westerncanon"
+  },
+  "hesiod": {
+   "name": "Hesiod",
+   "nativeName": {
+    "text": "Ἡσίοδος",
+    "lang": "grc"
+   },
+   "dates": "fl. c. 700 BC",
+   "year": -700,
+   "datesFrom": "westerncanon",
+   "basis": "floruit",
+   "certainty": "approximate",
+   "introduction": "Greek poet active around the same time as Homer, author of the Theogony on the origins of the gods and Works and Days, a poem of advice and myth.",
+   "source": "https://en.wikipedia.org/wiki/Hesiod",
+   "dateNote": "Page: generally thought active between 750 and 650 BC.",
+   "origin": "westerncanon"
+  },
+  "plato": {
+   "name": "Plato",
+   "nativeName": {
+    "text": "Πλάτων",
+    "lang": "grc"
+   },
+   "dates": "c. 428–348 BC",
+   "year": -428,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian philosopher, the foundational thinker of the Western philosophical tradition, who wrote dialogues and founded the Academy in Athens.",
+   "source": "https://en.wikipedia.org/wiki/Plato",
+   "origin": "westerncanon"
+  },
+  "virgil": {
+   "name": "Virgil",
+   "nativeName": {
+    "text": "Publius Vergilius Maro",
+    "lang": "la"
+   },
+   "dates": "70–19 BC",
+   "year": -70,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Roman poet of the Augustan age who wrote the Eclogues, the Georgics and the epic Aeneid, and became a standard school author.",
+   "source": "https://en.wikipedia.org/wiki/Virgil",
+   "origin": "westerncanon"
+  },
+  "cicero": {
+   "name": "Cicero",
+   "nativeName": {
+    "text": "Marcus Tullius Cicero",
+    "lang": "la"
+   },
+   "dates": "106–43 BC",
+   "year": -106,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Roman statesman, lawyer and orator whose many writings on rhetoric, philosophy and politics made him one of Rome's great prose stylists.",
+   "source": "https://en.wikipedia.org/wiki/Cicero",
+   "origin": "westerncanon"
+  },
+  "julius-caesar": {
+   "name": "Julius Caesar",
+   "nativeName": {
+    "text": "Gaius Iulius Caesar",
+    "lang": "la"
+   },
+   "dates": "100–44 BC",
+   "year": -100,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Roman general, statesman and author who led the Gallic Wars, won the civil war against Pompey, and was dictator of the Republic until his assassination.",
+   "source": "https://en.wikipedia.org/wiki/Julius_Caesar",
+   "dateNote": "Page: born 12 or 13 July 100 BC.",
+   "origin": "westerncanon"
+  },
+  "josephus": {
+   "name": "Josephus",
+   "nativeName": {
+    "text": "Ἰώσηπος",
+    "lang": "grc"
+   },
+   "introduction": "Roman–Jewish historian and military leader, born in Jerusalem, who wrote The Jewish War and Antiquities of the Jews after surrendering to Rome in the first Jewish revolt.",
+   "source": "https://en.wikipedia.org/wiki/Josephus",
+   "dateNote": "The page's full text gives c. AD 36; its short summary gives c. 37. The Greek form of the name is not on the page.",
+   "origin": "westerncanon",
+   "alsoIn": "ecclesia"
+  },
+  "marcus-aurelius": {
+   "name": "Marcus Aurelius",
+   "nativeName": {
+    "text": "Marcus Aurelius Antoninus",
+    "lang": "la"
+   },
+   "dates": "121–180",
+   "year": 121,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "Roman emperor from 161 to 180 and a Stoic philosopher, the last of the Five Good Emperors.",
+   "source": "https://en.wikipedia.org/wiki/Marcus_Aurelius",
+   "origin": "westerncanon"
+  },
+  "aeschylus": {
+   "name": "Aeschylus",
+   "nativeName": {
+    "text": "Αἰσχύλος",
+    "lang": "grc"
+   },
+   "dates": "c. 525–456 BC",
+   "year": -525,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian tragedian often called the father of tragedy. Seven of his estimated seventy to ninety plays survive complete, and Aristotle said he added a second actor.",
+   "source": "https://en.wikipedia.org/wiki/Aeschylus",
+   "origin": "westerncanon"
+  },
+  "sophocles": {
+   "name": "Sophocles",
+   "nativeName": {
+    "text": "Σοφοκλῆς",
+    "lang": "grc"
+   },
+   "dates": "c. 497–406 BC",
+   "year": -497,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian tragedian who wrote over 120 plays, seven surviving complete, among them Antigone and Oedipus Rex. He was the most celebrated playwright in Athens' competitions for almost fifty years.",
+   "source": "https://en.wikipedia.org/wiki/Sophocles",
+   "origin": "westerncanon"
+  },
+  "euripides": {
+   "name": "Euripides",
+   "nativeName": {
+    "text": "Εὐριπίδης",
+    "lang": "grc"
+   },
+   "dates": "c. 480–406 BC",
+   "year": -480,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian tragedian, one of three whose plays survive; nineteen attributed to him remain more or less complete, along with many fragments.",
+   "source": "https://en.wikipedia.org/wiki/Euripides",
+   "origin": "westerncanon"
+  },
+  "aristophanes": {
+   "name": "Aristophanes",
+   "nativeName": {
+    "text": "Ἀριστοφάνης",
+    "lang": "grc"
+   },
+   "dates": "c. 446–c. 386 BC",
+   "year": -446,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian comic playwright who wrote forty plays, eleven surviving nearly complete, the most valuable examples of Old Comedy.",
+   "source": "https://en.wikipedia.org/wiki/Aristophanes",
+   "origin": "westerncanon"
+  },
+  "herodotus": {
+   "name": "Herodotus",
+   "nativeName": {
+    "text": "Ἡρόδοτος",
+    "lang": "grc"
+   },
+   "dates": "c. 484–c. 425 BC",
+   "year": -484,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Greek historian from Halicarnassus who wrote the Histories, an account of the Greco-Persian Wars and much else, and is called the Father of History.",
+   "source": "https://en.wikipedia.org/wiki/Herodotus",
+   "origin": "westerncanon"
+  },
+  "thucydides": {
+   "name": "Thucydides",
+   "nativeName": {
+    "text": "Θουκυδίδης",
+    "lang": "grc"
+   },
+   "dates": "c. 460–c. 400 BC",
+   "year": -460,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian historian and general whose History of the Peloponnesian War recounts the war between Athens and Sparta to 411 BC with strict standards of evidence.",
+   "source": "https://en.wikipedia.org/wiki/Thucydides",
+   "origin": "westerncanon"
+  },
+  "xenophon": {
+   "name": "Xenophon",
+   "nativeName": {
+    "text": "Ξενοφῶν",
+    "lang": "grc"
+   },
+   "dates": "c. 430–354 BC",
+   "year": -430,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Athenian soldier, philosopher and historian who helped lead the retreating Greek mercenaries known as the Ten Thousand.",
+   "source": "https://en.wikipedia.org/wiki/Xenophon",
+   "origin": "westerncanon"
+  },
+  "polybius": {
+   "name": "Polybius",
+   "nativeName": {
+    "text": "Πολύβιος",
+    "lang": "grc"
+   },
+   "dates": "c. 200–c. 118 BC",
+   "year": -200,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Greek historian of the Hellenistic period whose Histories document Rome's rise in the Mediterranean from 264 to 146 BC, including the Punic and Macedonian Wars.",
+   "source": "https://en.wikipedia.org/wiki/Polybius",
+   "origin": "westerncanon"
+  },
+  "plutarch": {
+   "name": "Plutarch",
+   "nativeName": {
+    "text": "Πλούταρχος",
+    "lang": "grc"
+   },
+   "dates": "c. 46–c. 119",
+   "year": 46,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Greek Middle Platonist philosopher, biographer and priest at Delphi, known for the Parallel Lives of Greeks and Romans and the essay collection Moralia.",
+   "source": "https://en.wikipedia.org/wiki/Plutarch",
+   "dateNote": "Page gives only 'before AD 50 – after 120'; 50 is for ordering only.",
+   "origin": "westerncanon"
+  },
+  "ptolemy": {
+   "name": "Ptolemy",
+   "nativeName": {
+    "text": "Κλαύδιος Πτολεμαῖος",
+    "lang": "grc"
+   },
+   "dates": "c. 100–c. 170",
+   "year": 100,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Greco-Roman scholar whose treatises include the Almagest on astronomy and the Geography, both important to later Byzantine, Islamic and European science.",
+   "source": "https://en.wikipedia.org/wiki/Ptolemy",
+   "origin": "westerncanon"
+  },
+  "boethius": {
+   "name": "Boethius",
+   "nativeName": {
+    "text": "Anicius Manlius Severinus Boethius",
+    "lang": "la"
+   },
+   "dates": "c. 480–524",
+   "year": 480,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Roman senator and philosopher who was central to translating Greek classics into Latin and stands as a precursor to Scholasticism.",
+   "source": "https://en.wikipedia.org/wiki/Boethius",
+   "origin": "westerncanon"
+  },
+  "dante": {
+   "name": "Dante Alighieri",
+   "nativeName": {
+    "text": "Dante Alighieri",
+    "lang": "it"
+   },
+   "dates": "1265–1321",
+   "year": 1265,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "Italian poet and philosopher whose Divine Comedy is widely held to be one of the most important poems of the Middle Ages and the greatest work in Italian.",
+   "source": "https://en.wikipedia.org/wiki/Dante_Alighieri",
+   "dateNote": "Page gives c. May 1265.",
+   "origin": "westerncanon"
+  },
+  "shakespeare": {
+   "name": "William Shakespeare",
+   "dates": "1564–1616",
+   "year": 1564,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "approximate",
+   "introduction": "English playwright, poet and actor, widely regarded as the greatest writer in English; his works include about 39 plays, 154 sonnets and long narrative poems.",
+   "source": "https://en.wikipedia.org/wiki/William_Shakespeare",
+   "dateNote": "Page gives c. 23 April 1564 (baptism-based) – 23 April 1616.",
+   "origin": "westerncanon"
+  },
+  "isaac-newton": {
+   "name": "Isaac Newton",
+   "dates": "1643–1727",
+   "year": 1643,
+   "datesFrom": "westerncanon",
+   "basis": "birth",
+   "certainty": "exact",
+   "introduction": "English mathematician, physicist and astronomer whose Principia of 1687 unified physics and established classical mechanics; he also advanced optics.",
+   "source": "https://en.wikipedia.org/wiki/Isaac_Newton",
+   "dateNote": "Page gives 4 January 1643 (new style) / 25 December 1642 (old style); 1642 is the Old Style year.",
+   "origin": "westerncanon"
+  }
+ }
+}

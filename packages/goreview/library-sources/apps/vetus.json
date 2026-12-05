@@ -1,0 +1,1060 @@
+{
+ "about": "Copied by scripts/great-library/import-apps.mjs from the application's own catalogue. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/vetus",
+  "path": "src/data/canon.json",
+  "commit": "39142320d9637cf4ef51a68f46911fba3a3f94e9"
+ },
+ "summary": "131 books (58 Greek, 73 Latin)",
+ "route": "#/read/<id>/<chapter>",
+ "books": [
+  {
+   "id": "GenLxx",
+   "lang": "gr",
+   "en": "Genesis",
+   "native": "Γένεσις",
+   "section": "LxxLaw",
+   "chapters": 50
+  },
+  {
+   "id": "ExodLxx",
+   "lang": "gr",
+   "en": "Exodus",
+   "native": "Ἔξοδος",
+   "section": "LxxLaw",
+   "chapters": 40
+  },
+  {
+   "id": "LevLxx",
+   "lang": "gr",
+   "en": "Leviticus",
+   "native": "Λευιτικόν",
+   "section": "LxxLaw",
+   "chapters": 27
+  },
+  {
+   "id": "NumLxx",
+   "lang": "gr",
+   "en": "Numbers",
+   "native": "Ἀριθμοί",
+   "section": "LxxLaw",
+   "chapters": 36
+  },
+  {
+   "id": "DeutLxx",
+   "lang": "gr",
+   "en": "Deuteronomy",
+   "native": "Δευτερονόμιον",
+   "section": "LxxLaw",
+   "chapters": 34
+  },
+  {
+   "id": "JoshLxx",
+   "lang": "gr",
+   "en": "Joshua",
+   "native": "Ἰησοῦς Ναυῆ",
+   "section": "LxxHistory",
+   "chapters": 24
+  },
+  {
+   "id": "JudgLxx",
+   "lang": "gr",
+   "en": "Judges",
+   "native": "Κριταί",
+   "section": "LxxHistory",
+   "chapters": 21
+  },
+  {
+   "id": "JudgBLxx",
+   "lang": "gr",
+   "en": "Judges (Codex Vaticanus B)",
+   "native": "Κριταί (Β)",
+   "section": "LxxHistory",
+   "chapters": 21
+  },
+  {
+   "id": "RuthLxx",
+   "lang": "gr",
+   "en": "Ruth",
+   "native": "Ῥούθ",
+   "section": "LxxHistory",
+   "chapters": 4
+  },
+  {
+   "id": "1SamLxx",
+   "lang": "gr",
+   "en": "1 Samuel (1 Kingdoms)",
+   "native": "Βασιλειῶν Αʹ",
+   "section": "LxxHistory",
+   "chapters": 31
+  },
+  {
+   "id": "2SamLxx",
+   "lang": "gr",
+   "en": "2 Samuel (2 Kingdoms)",
+   "native": "Βασιλειῶν Βʹ",
+   "section": "LxxHistory",
+   "chapters": 24
+  },
+  {
+   "id": "1KgsLxx",
+   "lang": "gr",
+   "en": "1 Kings (3 Kingdoms)",
+   "native": "Βασιλειῶν Γʹ",
+   "section": "LxxHistory",
+   "chapters": 22
+  },
+  {
+   "id": "2KgsLxx",
+   "lang": "gr",
+   "en": "2 Kings (4 Kingdoms)",
+   "native": "Βασιλειῶν Δʹ",
+   "section": "LxxHistory",
+   "chapters": 25
+  },
+  {
+   "id": "1ChrLxx",
+   "lang": "gr",
+   "en": "1 Chronicles",
+   "native": "Παραλειπομένων Αʹ",
+   "section": "LxxHistory",
+   "chapters": 29
+  },
+  {
+   "id": "2ChrLxx",
+   "lang": "gr",
+   "en": "2 Chronicles",
+   "native": "Παραλειπομένων Βʹ",
+   "section": "LxxHistory",
+   "chapters": 36
+  },
+  {
+   "id": "1Esd",
+   "lang": "gr",
+   "en": "1 Esdras",
+   "native": "Ἔσδρας Αʹ",
+   "section": "LxxHistory",
+   "chapters": 9
+  },
+  {
+   "id": "2Esd",
+   "lang": "gr",
+   "en": "2 Esdras (Ezra–Nehemiah)",
+   "native": "Ἔσδρας Βʹ",
+   "section": "LxxHistory",
+   "chapters": 23
+  },
+  {
+   "id": "EsthLxx",
+   "lang": "gr",
+   "en": "Esther",
+   "native": "Ἐσθήρ",
+   "section": "LxxHistory",
+   "chapters": 10
+  },
+  {
+   "id": "Jdt",
+   "lang": "gr",
+   "en": "Judith",
+   "native": "Ἰουδίθ",
+   "section": "LxxHistory",
+   "chapters": 16
+  },
+  {
+   "id": "Tob",
+   "lang": "gr",
+   "en": "Tobit",
+   "native": "Τωβίτ",
+   "section": "LxxHistory",
+   "chapters": 14
+  },
+  {
+   "id": "TobS",
+   "lang": "gr",
+   "en": "Tobit (Codex Sinaiticus)",
+   "native": "Τωβίτ (Σιναϊτικός)",
+   "section": "LxxHistory",
+   "chapters": 14
+  },
+  {
+   "id": "1Macc",
+   "lang": "gr",
+   "en": "1 Maccabees",
+   "native": "Μακκαβαίων Αʹ",
+   "section": "LxxHistory",
+   "chapters": 16
+  },
+  {
+   "id": "2Macc",
+   "lang": "gr",
+   "en": "2 Maccabees",
+   "native": "Μακκαβαίων Βʹ",
+   "section": "LxxHistory",
+   "chapters": 15
+  },
+  {
+   "id": "3Macc",
+   "lang": "gr",
+   "en": "3 Maccabees",
+   "native": "Μακκαβαίων Γʹ",
+   "section": "LxxHistory",
+   "chapters": 7
+  },
+  {
+   "id": "4Macc",
+   "lang": "gr",
+   "en": "4 Maccabees",
+   "native": "Μακκαβαίων Δʹ",
+   "section": "LxxHistory",
+   "chapters": 18
+  },
+  {
+   "id": "PsLxx",
+   "lang": "gr",
+   "en": "Psalms",
+   "native": "Ψαλμοί",
+   "section": "LxxPoetry",
+   "chapters": 151
+  },
+  {
+   "id": "Odes",
+   "lang": "gr",
+   "en": "Odes",
+   "native": "ᾨδαί",
+   "section": "LxxPoetry",
+   "chapters": 14
+  },
+  {
+   "id": "PsSol",
+   "lang": "gr",
+   "en": "Psalms of Solomon",
+   "native": "Ψαλμοὶ Σολομῶντος",
+   "section": "LxxPoetry",
+   "chapters": 18
+  },
+  {
+   "id": "ProvLxx",
+   "lang": "gr",
+   "en": "Proverbs",
+   "native": "Παροιμίαι",
+   "section": "LxxPoetry",
+   "chapters": 36
+  },
+  {
+   "id": "EcclLxx",
+   "lang": "gr",
+   "en": "Ecclesiastes",
+   "native": "Ἐκκλησιαστής",
+   "section": "LxxPoetry",
+   "chapters": 12
+  },
+  {
+   "id": "SongLxx",
+   "lang": "gr",
+   "en": "Song of Songs",
+   "native": "Ἆσμα Ἀσμάτων",
+   "section": "LxxPoetry",
+   "chapters": 8
+  },
+  {
+   "id": "JobLxx",
+   "lang": "gr",
+   "en": "Job",
+   "native": "Ἰώβ",
+   "section": "LxxPoetry",
+   "chapters": 42
+  },
+  {
+   "id": "Wis",
+   "lang": "gr",
+   "en": "Wisdom of Solomon",
+   "native": "Σοφία Σαλωμῶντος",
+   "section": "LxxPoetry",
+   "chapters": 19
+  },
+  {
+   "id": "Sir",
+   "lang": "gr",
+   "en": "Sirach",
+   "native": "Σοφία Σειράχ",
+   "section": "LxxPoetry",
+   "chapters": 51
+  },
+  {
+   "id": "HosLxx",
+   "lang": "gr",
+   "en": "Hosea",
+   "native": "Ὡσηέ",
+   "section": "LxxProphets",
+   "chapters": 14
+  },
+  {
+   "id": "AmosLxx",
+   "lang": "gr",
+   "en": "Amos",
+   "native": "Ἀμώς",
+   "section": "LxxProphets",
+   "chapters": 9
+  },
+  {
+   "id": "MicLxx",
+   "lang": "gr",
+   "en": "Micah",
+   "native": "Μιχαίας",
+   "section": "LxxProphets",
+   "chapters": 7
+  },
+  {
+   "id": "JoelLxx",
+   "lang": "gr",
+   "en": "Joel",
+   "native": "Ἰωήλ",
+   "section": "LxxProphets",
+   "chapters": 4
+  },
+  {
+   "id": "ObadLxx",
+   "lang": "gr",
+   "en": "Obadiah",
+   "native": "Ὀβδιού",
+   "section": "LxxProphets",
+   "chapters": 1
+  },
+  {
+   "id": "JonahLxx",
+   "lang": "gr",
+   "en": "Jonah",
+   "native": "Ἰωνᾶς",
+   "section": "LxxProphets",
+   "chapters": 4
+  },
+  {
+   "id": "NahLxx",
+   "lang": "gr",
+   "en": "Nahum",
+   "native": "Ναούμ",
+   "section": "LxxProphets",
+   "chapters": 3
+  },
+  {
+   "id": "HabLxx",
+   "lang": "gr",
+   "en": "Habakkuk",
+   "native": "Ἀμβακούμ",
+   "section": "LxxProphets",
+   "chapters": 3
+  },
+  {
+   "id": "ZephLxx",
+   "lang": "gr",
+   "en": "Zephaniah",
+   "native": "Σοφονίας",
+   "section": "LxxProphets",
+   "chapters": 3
+  },
+  {
+   "id": "HagLxx",
+   "lang": "gr",
+   "en": "Haggai",
+   "native": "Ἁγγαῖος",
+   "section": "LxxProphets",
+   "chapters": 2
+  },
+  {
+   "id": "ZechLxx",
+   "lang": "gr",
+   "en": "Zechariah",
+   "native": "Ζαχαρίας",
+   "section": "LxxProphets",
+   "chapters": 14
+  },
+  {
+   "id": "MalLxx",
+   "lang": "gr",
+   "en": "Malachi",
+   "native": "Μαλαχίας",
+   "section": "LxxProphets",
+   "chapters": 3
+  },
+  {
+   "id": "IsaLxx",
+   "lang": "gr",
+   "en": "Isaiah",
+   "native": "Ἠσαΐας",
+   "section": "LxxProphets",
+   "chapters": 66
+  },
+  {
+   "id": "JerLxx",
+   "lang": "gr",
+   "en": "Jeremiah",
+   "native": "Ἱερεμίας",
+   "section": "LxxProphets",
+   "chapters": 52
+  },
+  {
+   "id": "Bar",
+   "lang": "gr",
+   "en": "Baruch",
+   "native": "Βαρούχ",
+   "section": "LxxProphets",
+   "chapters": 5
+  },
+  {
+   "id": "LamLxx",
+   "lang": "gr",
+   "en": "Lamentations",
+   "native": "Θρῆνοι",
+   "section": "LxxProphets",
+   "chapters": 5
+  },
+  {
+   "id": "EpJer",
+   "lang": "gr",
+   "en": "Letter of Jeremiah",
+   "native": "Ἐπιστολὴ Ἱερεμίου",
+   "section": "LxxProphets",
+   "chapters": 1
+  },
+  {
+   "id": "EzekLxx",
+   "lang": "gr",
+   "en": "Ezekiel",
+   "native": "Ἰεζεκιήλ",
+   "section": "LxxProphets",
+   "chapters": 48
+  },
+  {
+   "id": "DanLxx",
+   "lang": "gr",
+   "en": "Daniel (Old Greek)",
+   "native": "Δανιήλ (Παλαιά)",
+   "section": "LxxProphets",
+   "chapters": 12
+  },
+  {
+   "id": "DanThLxx",
+   "lang": "gr",
+   "en": "Daniel (Theodotion)",
+   "native": "Δανιήλ (Θεοδοτίων)",
+   "section": "LxxProphets",
+   "chapters": 12
+  },
+  {
+   "id": "SusLxx",
+   "lang": "gr",
+   "en": "Susanna (Old Greek)",
+   "native": "Σουσάννα (Παλαιά)",
+   "section": "LxxProphets",
+   "chapters": 1
+  },
+  {
+   "id": "SusThLxx",
+   "lang": "gr",
+   "en": "Susanna (Theodotion)",
+   "native": "Σουσάννα (Θεοδοτίων)",
+   "section": "LxxProphets",
+   "chapters": 1
+  },
+  {
+   "id": "BelLxx",
+   "lang": "gr",
+   "en": "Bel and the Dragon (Old Greek)",
+   "native": "Βὴλ καὶ Δράκων (Παλαιά)",
+   "section": "LxxProphets",
+   "chapters": 1
+  },
+  {
+   "id": "BelThLxx",
+   "lang": "gr",
+   "en": "Bel and the Dragon (Theodotion)",
+   "native": "Βὴλ καὶ Δράκων (Θεοδοτίων)",
+   "section": "LxxProphets",
+   "chapters": 1
+  },
+  {
+   "id": "GenVulg",
+   "lang": "la",
+   "en": "Genesis",
+   "native": "Genesis",
+   "section": "VulgLaw",
+   "chapters": 50
+  },
+  {
+   "id": "ExodVulg",
+   "lang": "la",
+   "en": "Exodus",
+   "native": "Exodus",
+   "section": "VulgLaw",
+   "chapters": 40
+  },
+  {
+   "id": "LevVulg",
+   "lang": "la",
+   "en": "Leviticus",
+   "native": "Leviticus",
+   "section": "VulgLaw",
+   "chapters": 27
+  },
+  {
+   "id": "NumVulg",
+   "lang": "la",
+   "en": "Numbers",
+   "native": "Numeri",
+   "section": "VulgLaw",
+   "chapters": 36
+  },
+  {
+   "id": "DeutVulg",
+   "lang": "la",
+   "en": "Deuteronomy",
+   "native": "Deuteronomium",
+   "section": "VulgLaw",
+   "chapters": 34
+  },
+  {
+   "id": "JoshVulg",
+   "lang": "la",
+   "en": "Joshua",
+   "native": "Josue",
+   "section": "VulgHistory",
+   "chapters": 24
+  },
+  {
+   "id": "JudgVulg",
+   "lang": "la",
+   "en": "Judges",
+   "native": "Judicum",
+   "section": "VulgHistory",
+   "chapters": 21
+  },
+  {
+   "id": "RuthVulg",
+   "lang": "la",
+   "en": "Ruth",
+   "native": "Ruth",
+   "section": "VulgHistory",
+   "chapters": 4
+  },
+  {
+   "id": "1SamVulg",
+   "lang": "la",
+   "en": "1 Samuel (1 Kings)",
+   "native": "Regum I",
+   "section": "VulgHistory",
+   "chapters": 31
+  },
+  {
+   "id": "2SamVulg",
+   "lang": "la",
+   "en": "2 Samuel (2 Kings)",
+   "native": "Regum II",
+   "section": "VulgHistory",
+   "chapters": 24
+  },
+  {
+   "id": "1KgsVulg",
+   "lang": "la",
+   "en": "1 Kings (3 Kings)",
+   "native": "Regum III",
+   "section": "VulgHistory",
+   "chapters": 22
+  },
+  {
+   "id": "2KgsVulg",
+   "lang": "la",
+   "en": "2 Kings (4 Kings)",
+   "native": "Regum IV",
+   "section": "VulgHistory",
+   "chapters": 25
+  },
+  {
+   "id": "1ChrVulg",
+   "lang": "la",
+   "en": "1 Chronicles",
+   "native": "Paralipomenon I",
+   "section": "VulgHistory",
+   "chapters": 29
+  },
+  {
+   "id": "2ChrVulg",
+   "lang": "la",
+   "en": "2 Chronicles",
+   "native": "Paralipomenon II",
+   "section": "VulgHistory",
+   "chapters": 36
+  },
+  {
+   "id": "EzraVulg",
+   "lang": "la",
+   "en": "Ezra (1 Esdras)",
+   "native": "Esdræ",
+   "section": "VulgHistory",
+   "chapters": 10
+  },
+  {
+   "id": "NehVulg",
+   "lang": "la",
+   "en": "Nehemiah (2 Esdras)",
+   "native": "Nehemiæ",
+   "section": "VulgHistory",
+   "chapters": 13
+  },
+  {
+   "id": "TobVulg",
+   "lang": "la",
+   "en": "Tobit",
+   "native": "Tobiæ",
+   "section": "VulgHistory",
+   "chapters": 14
+  },
+  {
+   "id": "JdtVulg",
+   "lang": "la",
+   "en": "Judith",
+   "native": "Judith",
+   "section": "VulgHistory",
+   "chapters": 16
+  },
+  {
+   "id": "EsthVulg",
+   "lang": "la",
+   "en": "Esther",
+   "native": "Esther",
+   "section": "VulgHistory",
+   "chapters": 16
+  },
+  {
+   "id": "JobVulg",
+   "lang": "la",
+   "en": "Job",
+   "native": "Job",
+   "section": "VulgWisdom",
+   "chapters": 42
+  },
+  {
+   "id": "PsVulg",
+   "lang": "la",
+   "en": "Psalms",
+   "native": "Psalmi",
+   "section": "VulgWisdom",
+   "chapters": 150
+  },
+  {
+   "id": "ProvVulg",
+   "lang": "la",
+   "en": "Proverbs",
+   "native": "Proverbia",
+   "section": "VulgWisdom",
+   "chapters": 31
+  },
+  {
+   "id": "EcclVulg",
+   "lang": "la",
+   "en": "Ecclesiastes",
+   "native": "Ecclesiastes",
+   "section": "VulgWisdom",
+   "chapters": 12
+  },
+  {
+   "id": "SongVulg",
+   "lang": "la",
+   "en": "Song of Songs",
+   "native": "Canticum Canticorum",
+   "section": "VulgWisdom",
+   "chapters": 8
+  },
+  {
+   "id": "WisVulg",
+   "lang": "la",
+   "en": "Wisdom",
+   "native": "Sapientia",
+   "section": "VulgWisdom",
+   "chapters": 19
+  },
+  {
+   "id": "SirVulg",
+   "lang": "la",
+   "en": "Sirach (Ecclesiasticus)",
+   "native": "Ecclesiasticus",
+   "section": "VulgWisdom",
+   "chapters": 51
+  },
+  {
+   "id": "IsaVulg",
+   "lang": "la",
+   "en": "Isaiah",
+   "native": "Isaias",
+   "section": "VulgProphets",
+   "chapters": 66
+  },
+  {
+   "id": "JerVulg",
+   "lang": "la",
+   "en": "Jeremiah",
+   "native": "Jeremias",
+   "section": "VulgProphets",
+   "chapters": 52
+  },
+  {
+   "id": "LamVulg",
+   "lang": "la",
+   "en": "Lamentations",
+   "native": "Lamentationes",
+   "section": "VulgProphets",
+   "chapters": 5
+  },
+  {
+   "id": "BarVulg",
+   "lang": "la",
+   "en": "Baruch",
+   "native": "Baruch",
+   "section": "VulgProphets",
+   "chapters": 6
+  },
+  {
+   "id": "EzekVulg",
+   "lang": "la",
+   "en": "Ezekiel",
+   "native": "Ezechiel",
+   "section": "VulgProphets",
+   "chapters": 48
+  },
+  {
+   "id": "DanVulg",
+   "lang": "la",
+   "en": "Daniel",
+   "native": "Daniel",
+   "section": "VulgProphets",
+   "chapters": 14
+  },
+  {
+   "id": "HosVulg",
+   "lang": "la",
+   "en": "Hosea",
+   "native": "Osee",
+   "section": "VulgProphets",
+   "chapters": 14
+  },
+  {
+   "id": "JoelVulg",
+   "lang": "la",
+   "en": "Joel",
+   "native": "Joel",
+   "section": "VulgProphets",
+   "chapters": 3
+  },
+  {
+   "id": "AmosVulg",
+   "lang": "la",
+   "en": "Amos",
+   "native": "Amos",
+   "section": "VulgProphets",
+   "chapters": 9
+  },
+  {
+   "id": "ObadVulg",
+   "lang": "la",
+   "en": "Obadiah",
+   "native": "Abdias",
+   "section": "VulgProphets",
+   "chapters": 1
+  },
+  {
+   "id": "JonahVulg",
+   "lang": "la",
+   "en": "Jonah",
+   "native": "Jonas",
+   "section": "VulgProphets",
+   "chapters": 4
+  },
+  {
+   "id": "MicVulg",
+   "lang": "la",
+   "en": "Micah",
+   "native": "Michæas",
+   "section": "VulgProphets",
+   "chapters": 7
+  },
+  {
+   "id": "NahVulg",
+   "lang": "la",
+   "en": "Nahum",
+   "native": "Nahum",
+   "section": "VulgProphets",
+   "chapters": 3
+  },
+  {
+   "id": "HabVulg",
+   "lang": "la",
+   "en": "Habakkuk",
+   "native": "Habacuc",
+   "section": "VulgProphets",
+   "chapters": 3
+  },
+  {
+   "id": "ZephVulg",
+   "lang": "la",
+   "en": "Zephaniah",
+   "native": "Sophonias",
+   "section": "VulgProphets",
+   "chapters": 3
+  },
+  {
+   "id": "HagVulg",
+   "lang": "la",
+   "en": "Haggai",
+   "native": "Aggæus",
+   "section": "VulgProphets",
+   "chapters": 2
+  },
+  {
+   "id": "ZechVulg",
+   "lang": "la",
+   "en": "Zechariah",
+   "native": "Zacharias",
+   "section": "VulgProphets",
+   "chapters": 14
+  },
+  {
+   "id": "MalVulg",
+   "lang": "la",
+   "en": "Malachi",
+   "native": "Malachias",
+   "section": "VulgProphets",
+   "chapters": 4
+  },
+  {
+   "id": "1MaccVulg",
+   "lang": "la",
+   "en": "1 Maccabees",
+   "native": "Machabæorum I",
+   "section": "VulgHistory",
+   "chapters": 16
+  },
+  {
+   "id": "2MaccVulg",
+   "lang": "la",
+   "en": "2 Maccabees",
+   "native": "Machabæorum II",
+   "section": "VulgHistory",
+   "chapters": 15
+  },
+  {
+   "id": "MattVulg",
+   "lang": "la",
+   "en": "Matthew",
+   "native": "Secundum Matthæum",
+   "section": "VulgGospels",
+   "chapters": 28
+  },
+  {
+   "id": "MarkVulg",
+   "lang": "la",
+   "en": "Mark",
+   "native": "Secundum Marcum",
+   "section": "VulgGospels",
+   "chapters": 16
+  },
+  {
+   "id": "LukeVulg",
+   "lang": "la",
+   "en": "Luke",
+   "native": "Secundum Lucam",
+   "section": "VulgGospels",
+   "chapters": 24
+  },
+  {
+   "id": "JohnVulg",
+   "lang": "la",
+   "en": "John",
+   "native": "Secundum Joannem",
+   "section": "VulgGospels",
+   "chapters": 21
+  },
+  {
+   "id": "ActsVulg",
+   "lang": "la",
+   "en": "Acts",
+   "native": "Actus Apostolorum",
+   "section": "VulgActs",
+   "chapters": 28
+  },
+  {
+   "id": "RomVulg",
+   "lang": "la",
+   "en": "Romans",
+   "native": "Ad Romanos",
+   "section": "VulgPaul",
+   "chapters": 16
+  },
+  {
+   "id": "1CorVulg",
+   "lang": "la",
+   "en": "1 Corinthians",
+   "native": "Ad Corinthios I",
+   "section": "VulgPaul",
+   "chapters": 16
+  },
+  {
+   "id": "2CorVulg",
+   "lang": "la",
+   "en": "2 Corinthians",
+   "native": "Ad Corinthios II",
+   "section": "VulgPaul",
+   "chapters": 13
+  },
+  {
+   "id": "GalVulg",
+   "lang": "la",
+   "en": "Galatians",
+   "native": "Ad Galatas",
+   "section": "VulgPaul",
+   "chapters": 6
+  },
+  {
+   "id": "EphVulg",
+   "lang": "la",
+   "en": "Ephesians",
+   "native": "Ad Ephesios",
+   "section": "VulgPaul",
+   "chapters": 6
+  },
+  {
+   "id": "PhilVulg",
+   "lang": "la",
+   "en": "Philippians",
+   "native": "Ad Philippenses",
+   "section": "VulgPaul",
+   "chapters": 4
+  },
+  {
+   "id": "ColVulg",
+   "lang": "la",
+   "en": "Colossians",
+   "native": "Ad Colossenses",
+   "section": "VulgPaul",
+   "chapters": 4
+  },
+  {
+   "id": "1ThessVulg",
+   "lang": "la",
+   "en": "1 Thessalonians",
+   "native": "Ad Thessalonicenses I",
+   "section": "VulgPaul",
+   "chapters": 5
+  },
+  {
+   "id": "2ThessVulg",
+   "lang": "la",
+   "en": "2 Thessalonians",
+   "native": "Ad Thessalonicenses II",
+   "section": "VulgPaul",
+   "chapters": 3
+  },
+  {
+   "id": "1TimVulg",
+   "lang": "la",
+   "en": "1 Timothy",
+   "native": "Ad Timotheum I",
+   "section": "VulgPaul",
+   "chapters": 6
+  },
+  {
+   "id": "2TimVulg",
+   "lang": "la",
+   "en": "2 Timothy",
+   "native": "Ad Timotheum II",
+   "section": "VulgPaul",
+   "chapters": 4
+  },
+  {
+   "id": "TitusVulg",
+   "lang": "la",
+   "en": "Titus",
+   "native": "Ad Titum",
+   "section": "VulgPaul",
+   "chapters": 3
+  },
+  {
+   "id": "PhlmVulg",
+   "lang": "la",
+   "en": "Philemon",
+   "native": "Ad Philemonem",
+   "section": "VulgPaul",
+   "chapters": 1
+  },
+  {
+   "id": "HebVulg",
+   "lang": "la",
+   "en": "Hebrews",
+   "native": "Ad Hebræos",
+   "section": "VulgGeneral",
+   "chapters": 13
+  },
+  {
+   "id": "JasVulg",
+   "lang": "la",
+   "en": "James",
+   "native": "Jacobi",
+   "section": "VulgGeneral",
+   "chapters": 5
+  },
+  {
+   "id": "1PetVulg",
+   "lang": "la",
+   "en": "1 Peter",
+   "native": "Petri I",
+   "section": "VulgGeneral",
+   "chapters": 5
+  },
+  {
+   "id": "2PetVulg",
+   "lang": "la",
+   "en": "2 Peter",
+   "native": "Petri II",
+   "section": "VulgGeneral",
+   "chapters": 3
+  },
+  {
+   "id": "1JohnVulg",
+   "lang": "la",
+   "en": "1 John",
+   "native": "Joannis I",
+   "section": "VulgGeneral",
+   "chapters": 5
+  },
+  {
+   "id": "2JohnVulg",
+   "lang": "la",
+   "en": "2 John",
+   "native": "Joannis II",
+   "section": "VulgGeneral",
+   "chapters": 1
+  },
+  {
+   "id": "3JohnVulg",
+   "lang": "la",
+   "en": "3 John",
+   "native": "Joannis III",
+   "section": "VulgGeneral",
+   "chapters": 1
+  },
+  {
+   "id": "JudeVulg",
+   "lang": "la",
+   "en": "Jude",
+   "native": "Judæ",
+   "section": "VulgGeneral",
+   "chapters": 1
+  },
+  {
+   "id": "RevVulg",
+   "lang": "la",
+   "en": "Revelation",
+   "native": "Apocalypsis",
+   "section": "VulgRevelation",
+   "chapters": 22
+  }
+ ]
+}

@@ -15,6 +15,9 @@
  *                (the app says so and offers to try again). The small shared chunk the language chunks import IS precached. A new build
  *                fetches, while it installs, its own chunks of the languages the build before it had kept (the fourth token lists them by
  *                language): an update applied later with no connection still opens those languages.
+ *   assets/gl-*.webp   the Great Library's pictures (about 12 MB) are NOT precached, except the one at its head: each is fetched when the
+ *                timeline first shows it and kept in "goreview-library-art-v1", which no activation deletes (a picture's name is a hash of
+ *                its content). Without a connection a picture never shown stays away, and the Library is read without it.
  *   lexicon/     Hebrew and Greek indexes are NOT precached: shards and the Koine index are cached on demand in a build-versioned cache, capped.
  *   everything else  untouched: the Repository service (any origin, /sync, /vocabulary, /candidates, /me, /sessions ...) is NEVER
  *                cached, and a request that carries an Authorization header is never answered from a cache.
@@ -37,6 +40,11 @@ var LANG_CACHE = LANG_PREFIX + BUILD_ID;
 // owner's Hindi recovery alone reads about 130 files, and German, Latin, Greek and Thai beside it overflowed 400, so the Hindi files
 // were dropped and fetched again on every visit (some 130 requests over a phone's connection, any failure of which left the recovery
 // incomplete). 3,000 files of about 40 KB is some 120 MB at most.
+// The Great Library's pictures (assets/gl-<entry>-<hash>.webp). A picture's name is a hash of its content, so one cache serves every build
+// and no activation deletes it; the oldest are dropped past the cap (the catalogue has about a hundred).
+var ART_CACHE = 'goreview-library-art-v1';
+var ART_FILE = /^assets\/gl-[a-z0-9-]+-[^/]+\.webp$/;
+var ART_MAX_ENTRIES = 400;
 var DICT_MAX_ENTRIES = 3000;
 var DICT_MAX_BYTES = 3 * 1024 * 1024; // one shard larger than this is served but not kept
 
@@ -183,6 +191,26 @@ function dictOnDemand(request, cacheName) {
   });
 }
 
+/** A picture of the Great Library: the precached one (its head, which the home's tile also wears) from the shell, any other kept once it has been shown. */
+function artOnDemand(request) {
+  return cachedShell(request).then(function (shell) {
+    if (shell) return shell;
+    return caches.open(ART_CACHE).then(function (cache) {
+      return cache.match(request).then(function (hit) {
+        if (hit) return hit;
+        return fetch(request).then(function (response) {
+          if (response.ok && response.status === 200) {
+            cache.put(request, response.clone()).then(function () { return cache.keys(); }).then(function (keys) {
+              return Promise.all(keys.slice(0, Math.max(0, keys.length - ART_MAX_ENTRIES)).map(function (k) { return cache.delete(k); }));
+            });
+          }
+          return response;
+        });
+      });
+    });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var request = event.request;
   if (request.method !== 'GET') return;
@@ -201,5 +229,6 @@ self.addEventListener('fetch', function (event) {
   if (rel.indexOf('dict/') === 0) { event.respondWith(dictOnDemand(request)); return; }
   if (rel.indexOf('lexicon/') === 0) { event.respondWith(dictOnDemand(request, LEXICON_CACHE)); return; }
   if (/^assets\/lang-[a-z]+-[^/]+\.js$/.test(rel)) { event.respondWith(dictOnDemand(request, LANG_CACHE)); return; }
+  if (ART_FILE.test(rel)) { event.respondWith(artOnDemand(request)); return; }
   event.respondWith(cachedShell(request).then(function (r) { return r || fetch(request); }));
 });

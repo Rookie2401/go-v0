@@ -1,0 +1,518 @@
+{
+ "about": "Introductions for the entries of Ecclesia's timeline whose own record has none (Ecclesia says only that the entry is listed in a section of its catalogue). Each was written for the Library from the page named in \"source\", read on the day below, and reviewed by hand. \"dateNote\" records where that page gives a different date from Ecclesia's record: the timeline keeps Ecclesia's date, and the difference is listed in docs/great-library/LIMITATIONS.md. An entry with no page to check has no introduction.",
+ "checkedOn": "2026-12-05",
+ "introductions": {
+  "septuagint-tradition": {
+   "text": "The earliest surviving Greek translation of the Hebrew Bible, also called the Greek Old Testament. Early Christians relied on it, and it shaped how the New Testament uses Jewish scripture and still informs Eastern Orthodox Bibles.",
+   "source": "https://en.wikipedia.org/wiki/Septuagint"
+  },
+  "papias": {
+   "text": "A Greek bishop of Hierapolis in Asia Minor and one of the Apostolic Fathers. His five-volume work on the Lord's sayings is lost, but quoted fragments record early traditions about the authorship of the Gospels of Mark and Matthew.",
+   "source": "https://en.wikipedia.org/wiki/Papias_of_Hierapolis",
+   "dateNote": "Source gives c. 65–c. 140 (infobox/text c. AD 65 to c. AD 140)."
+  },
+  "polycarp": {
+   "text": "A Christian bishop of Smyrna, traditionally linked to the apostle John, who was executed for refusing to honour the Roman emperor. His surviving letter to the Philippians is among the earliest Christian writings outside the New Testament.",
+   "source": "https://en.wikipedia.org/wiki/Polycarp"
+  },
+  "didache": {
+   "text": "A short anonymous early Christian Greek treatise covering ethics, baptism, the Eucharist and church organisation. It is the earliest known example of the church-order genre and was not included in the New Testament.",
+   "source": "https://en.wikipedia.org/wiki/Didache"
+  },
+  "justin": {
+   "text": "A Greek-born Christian philosopher and apologist from Samaria who was beheaded in Rome. His First Apology asks the emperor to stop persecuting Christians, and his Dialogue with Trypho records early arguments about the Logos, prophecy and Judaism.",
+   "source": "https://en.wikipedia.org/wiki/Justin_Martyr"
+  },
+  "barnabas": {
+   "text": "An early Greek Christian treatise, preserved complete in Codex Sinaiticus, arguing that the Hebrew Bible should be read spiritually rather than literally. It shows early Christian interpretation of Jewish scripture, and its canonical status was disputed.",
+   "source": "https://en.wikipedia.org/wiki/Epistle_of_Barnabas"
+  },
+  "second-clement": {
+   "text": "An anonymous early Christian sermon, traditionally credited to Clement of Rome and counted among the Apostolic Fathers. It may be the oldest surviving non-biblical Christian sermon and preserves sayings attributed to Jesus that are not in the New Testament.",
+   "source": "https://en.wikipedia.org/wiki/Second_Epistle_of_Clement",
+   "note": "Source dates it roughly AD 120–140."
+  },
+  "hermas": {
+   "text": "A second-century Christian work written in Rome in Greek, combining visions, moral commandments and parables. It was widely read for centuries though not accepted as scripture by early Church Fathers, and it informs the study of early ethics and penance.",
+   "source": "https://en.wikipedia.org/wiki/Shepherd_of_Hermas"
+  },
+  "clement-alexandria": {
+   "text": "A Christian theologian who taught at the Catechetical School of Alexandria, where Origen was among his pupils. His writings blend Greek philosophy with Christian teaching and helped found a tradition of Christian philosophical theology.",
+   "source": "https://en.wikipedia.org/wiki/Clement_of_Alexandria"
+  },
+  "apostles-creed": {
+   "text": "A short Trinitarian statement of faith used in Western churches in baptism and the Eucharist. It condenses core Christian belief into a brief, widely recited form.",
+   "source": "https://en.wikipedia.org/wiki/Apostles%27_Creed",
+   "dateNote": "Source gives the earliest known formula as 150–180, and the earliest appearance of the received text in Pirminius, written 710–714; the article also places development of the text in southern Gaul in the mid-5th century."
+  },
+  "tertullian": {
+   "text": "A prolific early Christian writer and apologist from Carthage in Roman Africa who also wrote against groups he considered heretical. He produced one of the first large bodies of Christian literature in Latin and is credited with introducing the term for the Trinity into Latin.",
+   "source": "https://en.wikipedia.org/wiki/Tertullian"
+  },
+  "martyrdom-polycarp": {
+   "text": "A letter from the church in Smyrna describing the execution of its elderly bishop Polycarp, the earliest account of Christian martyrdom outside the New Testament. It linked his death to Jesus's Passion, though scholars debate its historical reliability.",
+   "source": "https://en.wikipedia.org/wiki/Martyrdom_of_Polycarp",
+   "note": "Source notes Candida Moss suggesting composition around AD 200 or later."
+  },
+  "diognetus": {
+   "text": "A second-century Christian apologetic text by an unidentified author to an unidentified recipient, defending Christianity against its critics. It is an early example of the genre and is read by some scholars as describing justification in a forensic way.",
+   "source": "https://en.wikipedia.org/wiki/Epistle_to_Diognetus"
+  },
+  "origen": {
+   "text": "An early Christian theologian and ascetic of Alexandria who founded a Christian school at Caesarea and was tortured in the Decian persecution. He wrote about 2,000 treatises, including On First Principles, and compiled the Hexapla, an early critical edition of the Hebrew Bible.",
+   "source": "https://en.wikipedia.org/wiki/Origen"
+  },
+  "targums": {
+   "text": "Jewish Aramaic translations of the Hebrew Bible, first delivered orally for listeners whose everyday language was Aramaic. Targum Onkelos and Targum Jonathan became authoritative and still inform commentaries and critical editions of the Hebrew Bible.",
+   "source": "https://en.wikipedia.org/wiki/Targum"
+  },
+  "cyprian": {
+   "text": "A bishop of Carthage and early Christian writer of Berber descent, venerated in both Western and Eastern churches. His Latin works, closely tied to his pastoral duties, remain key sources on early Church leadership and unity.",
+   "source": "https://en.wikipedia.org/wiki/Cyprian",
+   "dateNote": "Source gives c. 210 for birth (given c. 200)."
+  },
+  "apostolic-tradition": {
+   "text": "A third-century church order giving guidance on conduct, liturgy and church organisation, long attributed to Hippolytus of Rome. It influenced twentieth-century liturgical reforms, though many scholars now think it was compiled later from earlier materials.",
+   "source": "https://en.wikipedia.org/wiki/Apostolic_Tradition",
+   "dateNote": "Source says many scholars now argue compilation c. 375–400 from earlier materials, possibly by a different Hippolytus."
+  },
+  "eusebius": {
+   "text": "A bishop, historian and biblical scholar from Syria Palaestina, often called the Father of Church history. His Ecclesiastical History is a key early source, and his quotations preserve many texts that would otherwise be lost.",
+   "source": "https://en.wikipedia.org/wiki/Eusebius"
+  },
+  "pseudo-clement": {
+   "text": "A late antique Christian romance telling of Clement of Rome's conversion and travels with Peter, surviving in the Homilies and Recognitions. It shows a strand of early Christianity that kept close ties to Jewish law.",
+   "source": "https://en.wikipedia.org/wiki/Clementine_literature",
+   "note": "The source page covers the Clementine romance (Homilies, Recognitions) only; not the Constitutions or Canons listed in someWorks."
+  },
+  "ephrem": {
+   "text": "A Syriac Christian theologian, deacon and hymn writer, born in Nisibis and later living in Edessa. His hymns, verse sermons and biblical commentaries shaped Syriac worship and defended Nicene teaching; he was named a Doctor of the Church in 1920.",
+   "source": "https://en.wikipedia.org/wiki/Ephrem_the_Syrian"
+  },
+  "hilary": {
+   "text": "A Roman bishop of Poitiers who opposed Arianism, venerated as a saint and Doctor of the Church. His twelve-book De Trinitate was the first major Latin expression of Nicene theology on the Trinity.",
+   "source": "https://en.wikipedia.org/wiki/Hilary_of_Poitiers",
+   "dateNote": "Source gives born c. 298 (given c. 310)."
+  },
+  "cyril-jerusalem": {
+   "text": "Bishop of Jerusalem from around 350, exiled more than once amid church and imperial disputes. His catechetical lectures to baptismal candidates explain core beliefs and give a detailed picture of early Church instruction and worship.",
+   "source": "https://en.wikipedia.org/wiki/Cyril_of_Jerusalem"
+  },
+  "basil": {
+   "text": "A bishop and theologian who defended the Nicene Creed against Arianism. His work On the Holy Spirit shaped theology, and his monastic guidelines emphasising community life, prayer and labour influenced monasticism in East and West.",
+   "source": "https://en.wikipedia.org/wiki/Basil_of_Caesarea"
+  },
+  "gregory-nazianzus": {
+   "text": "A theologian and bishop who served as Archbishop of Constantinople from 380 to 381, also called Gregory the Theologian. He is regarded as a leading rhetorical stylist among the Fathers, and his work on the Trinity shaped Greek and Latin theology.",
+   "source": "https://en.wikipedia.org/wiki/Gregory_of_Nazianzus"
+  },
+  "gregory-nyssa": {
+   "text": "A fourth-century bishop and theologian in Cappadocia, one of the three Cappadocian Fathers with his brother Basil and Gregory of Nazianzus. His writings contributed to the doctrine of the Trinity and the Nicene Creed.",
+   "source": "https://en.wikipedia.org/wiki/Gregory_of_Nyssa"
+  },
+  "ambrose": {
+   "text": "Bishop of Milan from 374, who combined theology, public service and preaching. His writings defended Nicene Christianity against Arianism, and he influenced Augustine of Hippo toward Christianity.",
+   "source": "https://en.wikipedia.org/wiki/Ambrose"
+  },
+  "chrysostom": {
+   "text": "A Church Father and Archbishop of Constantinople, honoured as a saint in several churches. Some 600 sermons and 246 letters survive, and he is known for preaching on the poor and for his ascetic outlook.",
+   "source": "https://en.wikipedia.org/wiki/John_Chrysostom"
+  },
+  "jerome": {
+   "text": "An early Christian priest, theologian, translator and historian. His Latin translation of the Bible, the Vulgate, became the dominant Latin Bible and was later declared authoritative by the Council of Trent.",
+   "source": "https://en.wikipedia.org/wiki/Jerome"
+  },
+  "cassian": {
+   "text": "A Christian monk and theologian honoured in both Western and Eastern churches. His Institutes and Conferences helped bring early monasticism to the medieval West and shaped later monastic rules, including that of Benedict.",
+   "source": "https://en.wikipedia.org/wiki/John_Cassian"
+  },
+  "pseudo-ignatius": {
+   "text": "Letters falsely attributed to Ignatius of Antioch and written by a fourth-century author, with four Latin letters added in the late medieval period. The author apparently borrowed Ignatius's name for authority and is believed to have interpolated his genuine letters.",
+   "source": "https://en.wikipedia.org/wiki/Pseudo-Ignatius",
+   "note": "Source does not mention a 'long recension' or the specific dates c. 360–380 or the 12th century; it gives only fourth century and late medieval."
+  },
+  "cyril-alexandria": {
+   "text": "An Egyptian theologian and Patriarch of Alexandria, venerated as a saint and Doctor of the Church. He was central to the Christological controversies, presided at the Council of Ephesus in 431, and championed the title Theotokos for Mary.",
+   "source": "https://en.wikipedia.org/wiki/Cyril_of_Alexandria"
+  },
+  "niceno-constantinopolitan-creed": {
+   "text": "A revised form of the 325 Nicene Creed, traditionally linked to the council at Constantinople. It is an authoritative statement of faith in Catholic, Orthodox, and Church of the East traditions and much of Protestantism, and it affirms the Holy Spirit alongside Father and Son.",
+   "source": "https://en.wikipedia.org/wiki/Nicene_Creed",
+   "note": "Source notes no surviving text appears before the Council of Chalcedon in 451."
+  },
+  "vulgate-tradition": {
+   "text": "The Latin Bible translation produced largely by Jerome, who began with the Gospels at Pope Damasus's request. It was the most widely used Bible in Western Christianity for over a thousand years and influenced vernacular translations.",
+   "source": "https://en.wikipedia.org/wiki/Vulgate",
+   "note": "Source gives Jerome beginning in 382 and the Clementine edition in 1592; it does not confirm the c. 405 end or 1598 in the text read."
+  },
+  "leo": {
+   "text": "Bishop of Rome from 440 who grounded papal authority in the succession from Peter. His Tome explained how Christ's divine and human natures are united in one person, and about 100 sermons and 150 letters survive.",
+   "source": "https://en.wikipedia.org/wiki/Pope_Leo_I",
+   "dateNote": "Source gives born c. 391 (given c. 400)."
+  },
+  "athanasian-creed": {
+   "text": "A Christian statement of belief about the Trinity and Christ, used by churches since the early sixth century. Tradition credited Athanasius, but modern scholars place its origin in southern Gaul in the late fifth or early sixth century.",
+   "source": "https://en.wikipedia.org/wiki/Athanasian_Creed"
+  },
+  "gregory-great": {
+   "text": "Bishop of Rome from 590 and one of the four Great Latin Church Fathers. His many writings, including Pastoral Care and the Dialogues, and a large surviving correspondence make him unusually well documented for his era.",
+   "source": "https://en.wikipedia.org/wiki/Pope_Gregory_I"
+  },
+  "council-constantinople-ii": {
+   "text": "An ecumenical council convened by Emperor Justinian I and presided over by Patriarch Eutychius. It condemned the Three Chapters, writings linked to the Antiochene school, to reinforce opposition to Nestorianism.",
+   "source": "https://en.wikipedia.org/wiki/Second_Council_of_Constantinople"
+  },
+  "maximus": {
+   "text": "A monk and theologian who left Byzantine imperial service and was tortured and exiled for opposing Monothelitism. His teaching that Christ has both a human and a divine will was later affirmed, and his writings on divinisation remain influential in Eastern Christianity.",
+   "source": "https://en.wikipedia.org/wiki/Maximus_the_Confessor"
+  },
+  "john-damascus": {
+   "text": "A monk, priest, hymnographer and apologist regarded as a Father of the Eastern Orthodox Church. He defended the veneration of icons, and his Fountain of Knowledge became a principal Greek Orthodox theology textbook.",
+   "source": "https://en.wikipedia.org/wiki/John_of_Damascus"
+  },
+  "council-constantinople-iii": {
+   "text": "A church council that condemned monothelitism and affirmed that Christ has both a divine and a human will. Eastern Orthodox and Catholic churches count it as the Sixth Ecumenical Council.",
+   "source": "https://en.wikipedia.org/wiki/Third_Council_of_Constantinople"
+  },
+  "masoretic-text": {
+   "text": "The authoritative Hebrew and Aramaic text of the Hebrew Bible in Rabbinic Judaism, with vocalisation, accents and marginal notes. It underlies most Protestant Old Testament translations and major critical editions.",
+   "source": "https://en.wikipedia.org/wiki/Masoretic_Text",
+   "dateNote": "Source gives the Leningrad Codex as 1009 CE (given 1008/9)."
+  },
+  "bernard": {
+   "text": "A Burgundian abbot, mystic and theologian who helped reform the Benedictines through the Cistercian Order and was named a Doctor of the Church in 1830. His sermons on the Song of Songs, letters and treatises stress personal, experiential faith.",
+   "source": "https://en.wikipedia.org/wiki/Bernard_of_Clairvaux"
+  },
+  "bonaventure": {
+   "text": "An Italian Franciscan friar, bishop, cardinal and scholastic theologian, later named a Doctor of the Church. His writings aim to unite faith and reason, and his Commentary on the Sentences influenced later thinkers.",
+   "source": "https://en.wikipedia.org/wiki/Bonaventure",
+   "dateNote": "Source gives born 1221 (given c. 1217)."
+  },
+  "kempis": {
+   "text": "A German-Dutch canon regular of the Augustinians, born in Kempen and active in the Modern Devotion movement. He wrote The Imitation of Christ, one of the most widely read works of Christian devotion.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_%C3%A0_Kempis"
+  },
+  "hubmaier": {
+   "text": "A German Anabaptist leader and theologian, ranked among the best-known thinkers of the movement. Much of his writing defended believer's baptism over infant baptism, and he was executed for heresy in Vienna.",
+   "source": "https://en.wikipedia.org/wiki/Balthasar_Hubmaier",
+   "dateNote": "Source gives born 1480 (given c. 1480)."
+  },
+  "zwingli": {
+   "text": "A Swiss theologian and leader of the Reformation in Switzerland. His writings helped establish Reformed theology, stressing the authority of Scripture and a symbolic view of the Lord's Supper.",
+   "source": "https://en.wikipedia.org/wiki/Huldrych_Zwingli"
+  },
+  "cranmer": {
+   "text": "An English theologian who led the English Reformation as Archbishop of Canterbury. He compiled the first two editions of the Book of Common Prayer and helped shape the Thirty-nine Articles.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Cranmer"
+  },
+  "bucer": {
+   "text": "An Alsatian Protestant reformer based in Strasbourg who influenced Lutheran, Anglican and Reformed practice. He sought to reconcile reformers divided over the Eucharist, and his liturgical ideas influenced the English Book of Common Prayer.",
+   "source": "https://en.wikipedia.org/wiki/Martin_Bucer"
+  },
+  "tyndale": {
+   "text": "An English biblical scholar and Protestant reformer executed for heresy near Brussels. His English Bible translations worked directly from Hebrew and Greek, were printed, and much of the King James Version's wording traces back to them.",
+   "source": "https://en.wikipedia.org/wiki/William_Tyndale"
+  },
+  "menno-simons": {
+   "text": "A Dutch Catholic priest from Friesland who left the Church in 1536 and became an influential Anabaptist leader; his followers became known as Mennonites. His writings helped establish Anabaptism as a viable movement.",
+   "source": "https://en.wikipedia.org/wiki/Menno_Simons"
+  },
+  "melanchthon": {
+   "text": "A German Lutheran reformer who worked closely with Martin Luther and helped systematise Protestant theology. He was the main author of the Augsburg Confession, and his works shaped Lutheran doctrine and education.",
+   "source": "https://en.wikipedia.org/wiki/Philip_Melanchthon"
+  },
+  "vermigli": {
+   "text": "An Italian-born Reformed theologian who left Catholic Italy and taught in Strasbourg, Oxford and Zurich. His Loci Communes became a widely used Reformed textbook, and his Eucharistic arguments helped shape the 1552 Book of Common Prayer.",
+   "source": "https://en.wikipedia.org/wiki/Peter_Martyr_Vermigli"
+  },
+  "bullinger": {
+   "text": "A Swiss reformer who succeeded Zwingli as head of the Zurich church. His Decades was among the most popular Protestant works of its era, and he helped write the Helvetic Confessions and left about 12,000 letters.",
+   "source": "https://en.wikipedia.org/wiki/Heinrich_Bullinger"
+  },
+  "knox": {
+   "text": "A Scottish minister and Reformed theologian who led the Protestant Reformation in Scotland and helped shape the Church of Scotland. He is linked to the Book of Common Order and wrote a history of the Scottish Reformation.",
+   "source": "https://en.wikipedia.org/wiki/John_Knox"
+  },
+  "beza": {
+   "text": "A French Calvinist theologian who spent most of his life in Geneva and succeeded Calvin as its spiritual leader. His Greek New Testament with Latin translation and notes was widely reprinted, and he wrote De jure magistratuum.",
+   "source": "https://en.wikipedia.org/wiki/Theodore_Beza"
+  },
+  "chemnitz": {
+   "text": "A German Lutheran theologian known as the Second Martin. He was a primary author of the Formula of Concord and helped publish the Book of Concord, and his Examination of the Council of Trent shows his doctrinal and historical skill.",
+   "source": "https://en.wikipedia.org/wiki/Martin_Chemnitz"
+  },
+  "schleitheim-confession": {
+   "text": "A statement of faith written by Swiss Anabaptists in Schleitheim, with seven articles on topics such as baptism, church discipline and nonviolence. It is described as the most representative statement of Anabaptist principles.",
+   "source": "https://en.wikipedia.org/wiki/Schleitheim_Confession"
+  },
+  "augsburg-confession": {
+   "text": "The primary confession of faith of the Lutheran Church, drawn up by Luther, Melanchthon and others and presented to Emperor Charles V. It is a foundational Lutheran text and part of the Book of Concord.",
+   "source": "https://en.wikipedia.org/wiki/Augsburg_Confession"
+  },
+  "apology-augsburg-confession": {
+   "text": "Melanchthon's defence of the Augsburg Confession, written in reply to the Catholic Confutation. It is the longest document in the Book of Concord and gives a detailed Lutheran account of justification.",
+   "source": "https://en.wikipedia.org/wiki/Apology_of_the_Augsburg_Confession"
+  },
+  "ursinus": {
+   "text": "A German Reformed theologian who led the Reformed movement in the Palatinate. He was chief author of the Heidelberg Catechism, and his catechism lectures were a widely used Reformed handbook in the 1600s.",
+   "source": "https://en.wikipedia.org/wiki/Zacharias_Ursinus"
+  },
+  "hooker": {
+   "text": "An English Anglican priest and theologian. His Of the Laws of Ecclesiastical Polity defended the Church of England against Puritan critics and framed church order in terms of Scripture, reason and tradition.",
+   "source": "https://en.wikipedia.org/wiki/Richard_Hooker"
+  },
+  "perkins": {
+   "text": "A Cambridge theologian and leading Puritan of the Church of England. His books, including The Arte of Prophesying, a guide to preaching, sold widely and shaped later Puritan writers such as William Ames and John Cotton.",
+   "source": "https://en.wikipedia.org/wiki/William_Perkins_(theologian)"
+  },
+  "belgic-confession": {
+   "text": "A Reformed confession of faith and one of the Three Forms of Unity. Guido de Brès drafted it to explain and defend Reformed belief, and synods later revised it, including at Dort.",
+   "source": "https://en.wikipedia.org/wiki/Belgic_Confession",
+   "dateNote": "Source says de Brès drafted it in 1559, presented it to Philip II in 1562, and synods revised it in 1566 and 1618-19; it does not give 1561."
+  },
+  "heidelberg-catechism": {
+   "text": "A Reformed catechism in question-and-answer form, one of the Three Forms of Unity. Elector Frederick III commissioned it to give his territory a common standard of teaching; Zacharias Ursinus is regarded as its principal author.",
+   "source": "https://en.wikipedia.org/wiki/Heidelberg_Catechism"
+  },
+  "thirty-nine-articles": {
+   "text": "The doctrinal statement of the Church of England, developed from earlier Reformation-era articles. It defined the church's teaching amid religious controversy and was incorporated into the Book of Common Prayer.",
+   "source": "https://en.wikipedia.org/wiki/Thirty-Nine_Articles"
+  },
+  "second-helvetic-confession": {
+   "text": "A Reformed statement of faith written chiefly by Heinrich Bullinger. It gained wide influence after Elector Frederick III had it translated and presented in 1566, aiming to unify Reformed churches across Europe.",
+   "source": "https://en.wikipedia.org/wiki/Second_Helvetic_Confession"
+  },
+  "ames": {
+   "text": "An English Puritan minister who spent much of his life in the Netherlands and took part in the Synod of Dort. His Medulla Theologiae served as a doctrinal manual and strongly shaped New England Puritanism.",
+   "source": "https://en.wikipedia.org/wiki/William_Ames"
+  },
+  "formula-of-concord": {
+   "text": "A Lutheran statement of faith in two parts, the Epitome and the Solid Declaration. Drafted by theologians including Jakob Andreae and Martin Chemnitz, it aimed to settle doctrinal disputes among Lutherans.",
+   "source": "https://en.wikipedia.org/wiki/Formula_of_Concord"
+  },
+  "sibbes": {
+   "text": "An Anglican theologian and moderate Puritan who remained in the Church of England. His devotional works, notably The Bruised Reed and Smoking Flax, were read across traditions, including by John Wesley and Charles Spurgeon.",
+   "source": "https://en.wikipedia.org/wiki/Richard_Sibbes"
+  },
+  "book-of-concord": {
+   "text": "The collected doctrinal standards of the Lutheran churches, containing the three ecumenical creeds, the Augsburg Confession and its Apology, Luther's catechisms and the Formula of Concord. It was compiled to end disputes among Lutherans.",
+   "source": "https://en.wikipedia.org/wiki/Book_of_Concord"
+  },
+  "gerhard": {
+   "text": "A Lutheran scholastic theologian who taught at Jena. His Loci communes theologici set out Lutheran doctrine systematically, and he is regarded as a foundational figure of Lutheran Orthodoxy.",
+   "source": "https://en.wikipedia.org/wiki/Johann_Gerhard"
+  },
+  "burroughs": {
+   "text": "An English Puritan preacher and Congregationalist who sat on the Westminster Assembly. His devotional treatise The Rare Jewel of Christian Contentment remains in print, alongside a large commentary on Hosea.",
+   "source": "https://en.wikipedia.org/wiki/Jeremiah_Burroughs"
+  },
+  "goodwin": {
+   "text": "An English Puritan theologian and leader of the Independents, chaplain to Oliver Cromwell and head of Magdalen College, Oxford. He helped draft the Savoy Declaration; his writings are mostly sermons, including The Heart of Christ in Heaven.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Goodwin"
+  },
+  "rutherford": {
+   "text": "A Scottish Presbyterian minister and commissioner to the Westminster Assembly. His political treatise Lex, Rex defended limits on rulers' authority, and his Letters are a widely reprinted devotional classic.",
+   "source": "https://en.wikipedia.org/wiki/Samuel_Rutherford"
+  },
+  "brooks": {
+   "text": "An English Nonconformist Puritan preacher who lost his London post under the 1662 Act of Uniformity. He was a prolific devotional writer; Precious Remedies Against Satan's Devices is among his best-known works.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Brooks_(Puritan)"
+  },
+  "baxter": {
+   "text": "An English theologian and Nonconformist minister, known for his pastoral work at Kidderminster. His writings include The Reformed Pastor, A Christian Directory and Call to the Unconverted.",
+   "source": "https://en.wikipedia.org/wiki/Richard_Baxter"
+  },
+  "gurnall": {
+   "text": "An English Anglican priest and rector of Lavenham, Suffolk. His The Christian in Complete Armour, built from sermons on Ephesians 6:10-20, is a long-read guide to spiritual conflict admired by Baxter and Newton.",
+   "source": "https://en.wikipedia.org/wiki/William_Gurnall",
+   "dateNote": "Source gives birth as 1616 (given 1617); death 12 October 1679."
+  },
+  "canons-of-dort": {
+   "text": "The judgment of the Synod of Dordrecht answering the Arminian Five Articles of Remonstrance. It sets out Reformed teaching on salvation in five points and remains part of the Three Forms of Unity.",
+   "source": "https://en.wikipedia.org/wiki/Canons_of_Dort"
+  },
+  "watson": {
+   "text": "An English Puritan preacher educated at Cambridge who pastored St Stephen's, Walbrook, until forced out after the Restoration. His sermons and books, such as The Godly Man's Picture, preserve Puritan teaching and remain in print.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Watson_(Puritan)"
+  },
+  "manton": {
+   "text": "An English Puritan clergyman, chaplain to Oliver Cromwell and rector of St Paul's, Covent Garden, who resigned in 1662 rather than conform. He was known for expository preaching; his commentary on James is considered his finest work.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Manton_(minister)"
+  },
+  "turretin": {
+   "text": "A Genevan Reformed scholastic theologian who taught in Geneva. His three-part Institutes of Elenctic Theology became a widely used textbook, including at Princeton, and defended Reformed orthodoxy.",
+   "source": "https://en.wikipedia.org/wiki/Francis_Turretin"
+  },
+  "charnock": {
+   "text": "An English Puritan Presbyterian clergyman, barred from public ministry after 1662. His Discourses upon the Existence and Attributes of God, left unfinished at his death and published posthumously, is his chief legacy.",
+   "source": "https://en.wikipedia.org/wiki/Stephen_Charnock"
+  },
+  "flavel": {
+   "text": "An English Puritan Presbyterian minister ejected in 1662 who kept preaching privately. His works, such as Navigation Spiritualised and Divine Conduct, used sailing and farming to teach spiritual truths to ordinary readers.",
+   "source": "https://en.wikipedia.org/wiki/John_Flavel",
+   "dateNote": "Source gives c. 1627-1691 (given c. 1630)."
+  },
+  "mastricht": {
+   "text": "A Reformed theologian who taught at Duisburg and succeeded Voetius at Utrecht. His Theoretico-practica theologia combines scholastic method with practical piety and was highly regarded by Jonathan Edwards.",
+   "source": "https://en.wikipedia.org/wiki/Petrus_van_Mastricht"
+  },
+  "brakel": {
+   "text": "A Dutch Reformed minister, mainly in Rotterdam, and a leading figure of the Dutch Further Reformation. His four-volume The Christian's Reasonable Service links doctrine to personal faith and still influences Reformed readers.",
+   "source": "https://en.wikipedia.org/wiki/Wilhelmus_à_Brakel"
+  },
+  "witsius": {
+   "text": "A Dutch Reformed theologian who taught divinity at Franeker, Utrecht and Leiden. His The Economy of the Covenants between God and Man (1677) addressed disputes between Voetians and Cocceians over covenant theology.",
+   "source": "https://en.wikipedia.org/wiki/Herman_Witsius"
+  },
+  "first-london-baptist-confession": {
+   "text": "A Particular Baptist statement of faith issued by seven London churches. It affirmed their Reformed orthodoxy and distinguished them from radical Anabaptists, and covers Christology, church order and believer's baptism.",
+   "source": "https://en.wikipedia.org/wiki/Confession_of_Faith_(1644)"
+  },
+  "westminster-confession": {
+   "text": "A Reformed confession drafted by the Westminster Assembly, which Parliament convened in 1643. The Church of Scotland adopted it in 1647, and it remains a subordinate doctrinal standard for many Presbyterian churches.",
+   "source": "https://en.wikipedia.org/wiki/Westminster_Confession_of_Faith"
+  },
+  "westminster-larger-catechism": {
+   "text": "A detailed catechism of 196 questions and answers produced by the Westminster Assembly. It was meant to help ministers prepare instruction for their congregations and explains Christian doctrine in depth.",
+   "source": "https://en.wikipedia.org/wiki/Westminster_Larger_Catechism"
+  },
+  "westminster-shorter-catechism": {
+   "text": "A manual of basic instruction in 107 questions and answers, written by the Westminster Assembly to teach the Reformed faith to children and others with limited understanding.",
+   "source": "https://en.wikipedia.org/wiki/Westminster_Shorter_Catechism"
+  },
+  "savoy-declaration": {
+   "text": "A Congregationalist confession drawn up by English Independents at the Savoy Hospital in London. It largely adapts the Westminster Confession while asserting the autonomy of local churches.",
+   "source": "https://en.wikipedia.org/wiki/Savoy_Declaration"
+  },
+  "henry": {
+   "text": "A Nonconformist Presbyterian minister, born in Wales and active mostly in England. His six-volume Exposition of the Old and New Testaments offers practical, devotional comment on Scripture and was valued by Whitefield and Spurgeon.",
+   "source": "https://en.wikipedia.org/wiki/Matthew_Henry"
+  },
+  "watts": {
+   "text": "An English Congregationalist pastor and theologian credited with about 750 hymns, including Joy to the World and Our God, Our Help in Ages Past. He helped shift worship toward newly written hymns, and his Logick was a long-used textbook.",
+   "source": "https://en.wikipedia.org/wiki/Isaac_Watts"
+  },
+  "second-london-baptist-confession": {
+   "text": "A statement of belief by English Particular Baptists, reworking the Savoy Declaration with Baptist convictions. First issued in 1677, it takes the 1689 name from the London meeting of over 100 churches that endorsed it.",
+   "source": "https://en.wikipedia.org/wiki/1689_Baptist_Confession_of_Faith"
+  },
+  "boston": {
+   "text": "A Scottish Presbyterian minister at Simprin and Ettrick. His Human Nature in Its Fourfold State is a Scottish religious classic, and he was a key figure in the Marrow Controversy.",
+   "source": "https://en.wikipedia.org/wiki/Thomas_Boston",
+   "dateNote": "Source gives birth as 17 March 1676 (given 1677); death 20 May 1732."
+  },
+  "baptist-orthodox-creed": {
+   "text": "A General Baptist confession in 50 articles, drafted after a Buckinghamshire assembly and intended as the General Assembly's official creed. It aimed to unite genuine Protestants on core doctrines and influenced Baptists in England and America.",
+   "source": "https://en.wikipedia.org/wiki/Orthodox_Creed",
+   "dateNote": "Source says it was drafted after a 1678 assembly and published in 1679 (given 1678)."
+  },
+  "gill": {
+   "text": "An English Particular Baptist theologian and biblical scholar who pastored a Southwark congregation for 51 years. His The Cause of God and Truth and his expositions of the Old and New Testaments made him a major early Baptist writer.",
+   "source": "https://en.wikipedia.org/wiki/John_Gill_(theologian)"
+  },
+  "doddridge": {
+   "text": "An English Congregationalist minister, educator and hymn writer who ran an academy at Northampton. His The Rise and Progress of Religion in the Soul was widely translated, and he wrote The Family Expositor and over 400 hymns.",
+   "source": "https://en.wikipedia.org/wiki/Philip_Doddridge"
+  },
+  "john-wesley": {
+   "text": "An English cleric and theologian who led the Methodist revival within the Church of England, known for outdoor preaching and organising societies. His Sermons on Several Occasions and Explanatory Notes Upon the New Testament shaped Methodist teaching.",
+   "source": "https://en.wikipedia.org/wiki/John_Wesley"
+  },
+  "charles-wesley": {
+   "text": "An English Anglican cleric and Methodist leader alongside his brother John. He wrote over 6,500 hymns, including And Can It Be and Hark! The Herald Angels Sing, which shaped Methodist worship.",
+   "source": "https://en.wikipedia.org/wiki/Charles_Wesley"
+  },
+  "whitefield": {
+   "text": "An English Anglican priest and itinerant preacher who helped found Methodism and the evangelical movement. He made seven voyages to the American colonies, preaching during the Great Awakening, and founded the Bethesda Orphanage in Georgia.",
+   "source": "https://en.wikipedia.org/wiki/George_Whitefield"
+  },
+  "brainerd": {
+   "text": "An American Presbyterian minister and missionary to the Delaware Indians in New Jersey. His Journal and Jonathan Edwards's biography of him inspired later missionaries such as William Carey and Jim Elliot.",
+   "source": "https://en.wikipedia.org/wiki/David_Brainerd"
+  },
+  "newton": {
+   "text": "An English Anglican cleric and former slave-ship captain who later renounced the trade and became an abolitionist. He wrote Amazing Grace and collaborated with William Cowper on Olney Hymns.",
+   "source": "https://en.wikipedia.org/wiki/John_Newton"
+  },
+  "cowper": {
+   "text": "An English poet and Anglican hymn writer, among the most popular poets of his day. His hymns, including Light Shining out of Darkness, appeared in the Olney Hymns with John Newton; his major poem is The Task.",
+   "source": "https://en.wikipedia.org/wiki/William_Cowper"
+  },
+  "toplady": {
+   "text": "An English Anglican cleric and hymn writer, best known for Rock of Ages. A prominent Calvinist, he debated John Wesley over whether the Church of England was historically Calvinist or Arminian.",
+   "source": "https://en.wikipedia.org/wiki/Augustus_Toplady"
+  },
+  "fuller": {
+   "text": "An English Particular Baptist minister at Kettering who helped found the Baptist Missionary Society in 1792, which sent William Carey abroad. His The Gospel Worthy of All Acceptation defended evangelical Calvinism against hyper-Calvinism.",
+   "source": "https://en.wikipedia.org/wiki/Andrew_Fuller"
+  },
+  "carey": {
+   "text": "An English Baptist missionary and translator, often called the father of modern missions. His 1792 Enquiry helped launch the Baptist Missionary Society, and he translated the Bible into several Indian languages.",
+   "source": "https://en.wikipedia.org/wiki/William_Carey_(missionary)"
+  },
+  "finney": {
+   "text": "An American Presbyterian minister and leading figure of the Second Great Awakening, later president of Oberlin College. His Lectures on Revivals of Religion influenced revivalist preaching and provoked theological debate.",
+   "source": "https://en.wikipedia.org/wiki/Charles_Grandison_Finney"
+  },
+  "dagg": {
+   "text": "An American Baptist clergyman and president of Mercer University. His Manual of Theology (1857) is described as the first systematic theology written by a Baptist in America.",
+   "source": "https://en.wikipedia.org/wiki/John_L._Dagg"
+  },
+  "charles-hodge": {
+   "text": "A Presbyterian theologian and principal of Princeton Theological Seminary who led the Princeton Theology. His three-volume Systematic Theology and commentary on Romans defended biblical authority and the Westminster standards.",
+   "source": "https://en.wikipedia.org/wiki/Charles_Hodge"
+  },
+  "bonar": {
+   "text": "A Scottish churchman who joined the Free Church at the 1843 Disruption and ministered in Edinburgh. He wrote many books and over 140 hymns that became known across the English-speaking world.",
+   "source": "https://en.wikipedia.org/wiki/Horatius_Bonar"
+  },
+  "ryle": {
+   "text": "An English evangelical Anglican, the first bishop of Liverpool, and a critic of ritualism. His Expository Thoughts on the Gospels and other writings and preaching reached many readers.",
+   "source": "https://en.wikipedia.org/wiki/J._C._Ryle"
+  },
+  "shedd": {
+   "text": "An American Presbyterian theologian who taught at Union Theological Seminary in New York. His three-volume Dogmatic Theology ranks among the leading American Presbyterian systematic theologies, and he edited Coleridge's works.",
+   "source": "https://en.wikipedia.org/wiki/William_G._T._Shedd"
+  },
+  "aa-hodge": {
+   "text": "An American Presbyterian theologian and principal of Princeton Theological Seminary after his father Charles Hodge. He wrote Outlines of Theology, The Atonement and a commentary on the Westminster Confession.",
+   "source": "https://en.wikipedia.org/wiki/Archibald_Alexander_Hodge"
+  },
+  "boyce": {
+   "text": "An American Baptist pastor and theologian, principal founder and first president of the Southern Baptist Theological Seminary. His Abstract of Systematic Theology shaped Southern Baptist teaching. He owned slaves.",
+   "source": "https://en.wikipedia.org/wiki/James_P._Boyce"
+  },
+  "murray": {
+   "text": "A South African pastor, teacher and writer credited with roughly 240 books and tracts, including Abide in Christ and With Christ in the School of Prayer. He co-founded the South African General Mission.",
+   "source": "https://en.wikipedia.org/wiki/Andrew_Murray_(minister)"
+  },
+  "strong": {
+   "text": "An American Baptist minister who presided over Rochester Theological Seminary from 1872 to 1912. His three-volume Systematic Theology became a core text in North American seminaries.",
+   "source": "https://en.wikipedia.org/wiki/Augustus_Hopkins_Strong"
+  },
+  "kuyper": {
+   "text": "A Dutch theologian and politician, Prime Minister from 1901 to 1905, who founded the Free University of Amsterdam and the Anti-Revolutionary Party. His neo-Calvinism influenced Dutch public life; works include Lectures on Calvinism.",
+   "source": "https://en.wikipedia.org/wiki/Abraham_Kuyper"
+  },
+  "moody": {
+   "text": "An American evangelist who left the shoe trade for revivalism and toured the U.S. and Britain with Ira Sankey. He founded the Moody Church and Moody Bible Institute and helped shape modern mass evangelism.",
+   "source": "https://en.wikipedia.org/wiki/Dwight_L._Moody"
+  },
+  "simpson": {
+   "text": "A Canadian-born minister who founded the Christian and Missionary Alliance, focused on worldwide evangelism. His The Four-Fold Gospel set out a fourfold view of Christ, and his training efforts led to Nyack College.",
+   "source": "https://en.wikipedia.org/wiki/A._B._Simpson"
+  },
+  "warfield": {
+   "text": "An American Reformed theologian who led Princeton Theological Seminary from 1886 to 1902. His essays defending biblical inerrancy shaped conservative Presbyterian and evangelical thought on Scripture.",
+   "source": "https://en.wikipedia.org/wiki/B._B._Warfield"
+  },
+  "bavinck": {
+   "text": "A Dutch Reformed theologian who taught at Kampen and then succeeded Abraham Kuyper at the Free University of Amsterdam. His multi-volume Reformed Dogmatics is a central work of Dutch neo-Calvinism.",
+   "source": "https://en.wikipedia.org/wiki/Herman_Bavinck"
+  },
+  "torrey": {
+   "text": "An American evangelist and Congregational pastor who led revival campaigns worldwide and served as dean of the Bible Institute of Los Angeles. He co-edited The Fundamentals and wrote over 40 books.",
+   "source": "https://en.wikipedia.org/wiki/R._A._Torrey"
+  }
+ }
+}

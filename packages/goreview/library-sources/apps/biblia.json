@@ -1,0 +1,540 @@
+{
+ "about": "Copied by scripts/great-library/import-apps.mjs from the application's own catalogue. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/go-v0",
+  "path": "packages/biblia/public/data/canon.json",
+  "commit": "a4c5f25168a212756f8b020abe728490199e3df3"
+ },
+ "summary": "66 books (39 Hebrew, 27 Greek)",
+ "route": "#/read/<id>/<chapter>",
+ "books": [
+  {
+   "id": "Gen",
+   "lang": "he",
+   "en": "Genesis",
+   "native": "בְּרֵאשִׁית",
+   "section": "Torah",
+   "chapters": 50
+  },
+  {
+   "id": "Exod",
+   "lang": "he",
+   "en": "Exodus",
+   "native": "שְׁמוֹת",
+   "section": "Torah",
+   "chapters": 40
+  },
+  {
+   "id": "Lev",
+   "lang": "he",
+   "en": "Leviticus",
+   "native": "וַיִּקְרָא",
+   "section": "Torah",
+   "chapters": 27
+  },
+  {
+   "id": "Num",
+   "lang": "he",
+   "en": "Numbers",
+   "native": "בְּמִדְבַּר",
+   "section": "Torah",
+   "chapters": 36
+  },
+  {
+   "id": "Deut",
+   "lang": "he",
+   "en": "Deuteronomy",
+   "native": "דְּבָרִים",
+   "section": "Torah",
+   "chapters": 34
+  },
+  {
+   "id": "Josh",
+   "lang": "he",
+   "en": "Joshua",
+   "native": "יְהוֹשֻׁעַ",
+   "section": "Neviim",
+   "chapters": 24
+  },
+  {
+   "id": "Judg",
+   "lang": "he",
+   "en": "Judges",
+   "native": "שׁוֹפְטִים",
+   "section": "Neviim",
+   "chapters": 21
+  },
+  {
+   "id": "1Sam",
+   "lang": "he",
+   "en": "1 Samuel",
+   "native": "שְׁמוּאֵל א",
+   "section": "Neviim",
+   "chapters": 31
+  },
+  {
+   "id": "2Sam",
+   "lang": "he",
+   "en": "2 Samuel",
+   "native": "שְׁמוּאֵל ב",
+   "section": "Neviim",
+   "chapters": 24
+  },
+  {
+   "id": "1Kgs",
+   "lang": "he",
+   "en": "1 Kings",
+   "native": "מְלָכִים א",
+   "section": "Neviim",
+   "chapters": 22
+  },
+  {
+   "id": "2Kgs",
+   "lang": "he",
+   "en": "2 Kings",
+   "native": "מְלָכִים ב",
+   "section": "Neviim",
+   "chapters": 25
+  },
+  {
+   "id": "Isa",
+   "lang": "he",
+   "en": "Isaiah",
+   "native": "יְשַׁעְיָהוּ",
+   "section": "Neviim",
+   "chapters": 66
+  },
+  {
+   "id": "Jer",
+   "lang": "he",
+   "en": "Jeremiah",
+   "native": "יִרְמְיָהוּ",
+   "section": "Neviim",
+   "chapters": 52
+  },
+  {
+   "id": "Ezek",
+   "lang": "he",
+   "en": "Ezekiel",
+   "native": "יְחֶזְקֵאל",
+   "section": "Neviim",
+   "chapters": 48
+  },
+  {
+   "id": "Hos",
+   "lang": "he",
+   "en": "Hosea",
+   "native": "הוֹשֵׁעַ",
+   "section": "Neviim",
+   "chapters": 14
+  },
+  {
+   "id": "Joel",
+   "lang": "he",
+   "en": "Joel",
+   "native": "יוֹאֵל",
+   "section": "Neviim",
+   "chapters": 4
+  },
+  {
+   "id": "Amos",
+   "lang": "he",
+   "en": "Amos",
+   "native": "עָמוֹס",
+   "section": "Neviim",
+   "chapters": 9
+  },
+  {
+   "id": "Obad",
+   "lang": "he",
+   "en": "Obadiah",
+   "native": "עֹבַדְיָה",
+   "section": "Neviim",
+   "chapters": 1
+  },
+  {
+   "id": "Jonah",
+   "lang": "he",
+   "en": "Jonah",
+   "native": "יוֹנָה",
+   "section": "Neviim",
+   "chapters": 4
+  },
+  {
+   "id": "Mic",
+   "lang": "he",
+   "en": "Micah",
+   "native": "מִיכָה",
+   "section": "Neviim",
+   "chapters": 7
+  },
+  {
+   "id": "Nah",
+   "lang": "he",
+   "en": "Nahum",
+   "native": "נַחוּם",
+   "section": "Neviim",
+   "chapters": 3
+  },
+  {
+   "id": "Hab",
+   "lang": "he",
+   "en": "Habakkuk",
+   "native": "חֲבַקּוּק",
+   "section": "Neviim",
+   "chapters": 3
+  },
+  {
+   "id": "Zeph",
+   "lang": "he",
+   "en": "Zephaniah",
+   "native": "צְפַנְיָה",
+   "section": "Neviim",
+   "chapters": 3
+  },
+  {
+   "id": "Hag",
+   "lang": "he",
+   "en": "Haggai",
+   "native": "חַגַּי",
+   "section": "Neviim",
+   "chapters": 2
+  },
+  {
+   "id": "Zech",
+   "lang": "he",
+   "en": "Zechariah",
+   "native": "זְכַרְיָה",
+   "section": "Neviim",
+   "chapters": 14
+  },
+  {
+   "id": "Mal",
+   "lang": "he",
+   "en": "Malachi",
+   "native": "מַלְאָכִי",
+   "section": "Neviim",
+   "chapters": 3
+  },
+  {
+   "id": "Ps",
+   "lang": "he",
+   "en": "Psalms",
+   "native": "תְּהִלִּים",
+   "section": "Ketuvim",
+   "chapters": 150
+  },
+  {
+   "id": "Prov",
+   "lang": "he",
+   "en": "Proverbs",
+   "native": "מִשְׁלֵי",
+   "section": "Ketuvim",
+   "chapters": 31
+  },
+  {
+   "id": "Job",
+   "lang": "he",
+   "en": "Job",
+   "native": "אִיּוֹב",
+   "section": "Ketuvim",
+   "chapters": 42
+  },
+  {
+   "id": "Song",
+   "lang": "he",
+   "en": "Song of Songs",
+   "native": "שִׁיר הַשִּׁירִים",
+   "section": "Ketuvim",
+   "chapters": 8
+  },
+  {
+   "id": "Ruth",
+   "lang": "he",
+   "en": "Ruth",
+   "native": "רוּת",
+   "section": "Ketuvim",
+   "chapters": 4
+  },
+  {
+   "id": "Lam",
+   "lang": "he",
+   "en": "Lamentations",
+   "native": "אֵיכָה",
+   "section": "Ketuvim",
+   "chapters": 5
+  },
+  {
+   "id": "Eccl",
+   "lang": "he",
+   "en": "Ecclesiastes",
+   "native": "קֹהֶלֶת",
+   "section": "Ketuvim",
+   "chapters": 12
+  },
+  {
+   "id": "Esth",
+   "lang": "he",
+   "en": "Esther",
+   "native": "אֶסְתֵּר",
+   "section": "Ketuvim",
+   "chapters": 10
+  },
+  {
+   "id": "Dan",
+   "lang": "he",
+   "en": "Daniel",
+   "native": "דָּנִיֵּאל",
+   "section": "Ketuvim",
+   "chapters": 12
+  },
+  {
+   "id": "Ezra",
+   "lang": "he",
+   "en": "Ezra",
+   "native": "עֶזְרָא",
+   "section": "Ketuvim",
+   "chapters": 10
+  },
+  {
+   "id": "Neh",
+   "lang": "he",
+   "en": "Nehemiah",
+   "native": "נְחֶמְיָה",
+   "section": "Ketuvim",
+   "chapters": 13
+  },
+  {
+   "id": "1Chr",
+   "lang": "he",
+   "en": "1 Chronicles",
+   "native": "דִּבְרֵי הַיָּמִים א",
+   "section": "Ketuvim",
+   "chapters": 29
+  },
+  {
+   "id": "2Chr",
+   "lang": "he",
+   "en": "2 Chronicles",
+   "native": "דִּבְרֵי הַיָּמִים ב",
+   "section": "Ketuvim",
+   "chapters": 36
+  },
+  {
+   "id": "Matt",
+   "lang": "el",
+   "en": "Matthew",
+   "native": "Κατὰ Μαθθαῖον",
+   "section": "Gospels",
+   "chapters": 28
+  },
+  {
+   "id": "Mark",
+   "lang": "el",
+   "en": "Mark",
+   "native": "Κατὰ Μᾶρκον",
+   "section": "Gospels",
+   "chapters": 16
+  },
+  {
+   "id": "Luke",
+   "lang": "el",
+   "en": "Luke",
+   "native": "Κατὰ Λουκᾶν",
+   "section": "Gospels",
+   "chapters": 24
+  },
+  {
+   "id": "John",
+   "lang": "el",
+   "en": "John",
+   "native": "Κατὰ Ἰωάννην",
+   "section": "Gospels",
+   "chapters": 21
+  },
+  {
+   "id": "Acts",
+   "lang": "el",
+   "en": "Acts",
+   "native": "Πράξεις Ἀποστόλων",
+   "section": "Acts",
+   "chapters": 28
+  },
+  {
+   "id": "Rom",
+   "lang": "el",
+   "en": "Romans",
+   "native": "Πρὸς Ῥωμαίους",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "1Cor",
+   "lang": "el",
+   "en": "1 Corinthians",
+   "native": "Πρὸς Κορινθίους Αʹ",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "2Cor",
+   "lang": "el",
+   "en": "2 Corinthians",
+   "native": "Πρὸς Κορινθίους Βʹ",
+   "section": "Paul",
+   "chapters": 13
+  },
+  {
+   "id": "Gal",
+   "lang": "el",
+   "en": "Galatians",
+   "native": "Πρὸς Γαλάτας",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Eph",
+   "lang": "el",
+   "en": "Ephesians",
+   "native": "Πρὸς Ἐφεσίους",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Phil",
+   "lang": "el",
+   "en": "Philippians",
+   "native": "Πρὸς Φιλιππησίους",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Col",
+   "lang": "el",
+   "en": "Colossians",
+   "native": "Πρὸς Κολοσσαεῖς",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "1Thess",
+   "lang": "el",
+   "en": "1 Thessalonians",
+   "native": "Πρὸς Θεσσαλονικεῖς Αʹ",
+   "section": "Paul",
+   "chapters": 5
+  },
+  {
+   "id": "2Thess",
+   "lang": "el",
+   "en": "2 Thessalonians",
+   "native": "Πρὸς Θεσσαλονικεῖς Βʹ",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "1Tim",
+   "lang": "el",
+   "en": "1 Timothy",
+   "native": "Πρὸς Τιμόθεον Αʹ",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "2Tim",
+   "lang": "el",
+   "en": "2 Timothy",
+   "native": "Πρὸς Τιμόθεον Βʹ",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Titus",
+   "lang": "el",
+   "en": "Titus",
+   "native": "Πρὸς Τίτον",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "Phlm",
+   "lang": "el",
+   "en": "Philemon",
+   "native": "Πρὸς Φιλήμονα",
+   "section": "Paul",
+   "chapters": 1
+  },
+  {
+   "id": "Heb",
+   "lang": "el",
+   "en": "Hebrews",
+   "native": "Πρὸς Ἑβραίους",
+   "section": "General",
+   "chapters": 13
+  },
+  {
+   "id": "Jas",
+   "lang": "el",
+   "en": "James",
+   "native": "Ἰακώβου",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "1Pet",
+   "lang": "el",
+   "en": "1 Peter",
+   "native": "Πέτρου Αʹ",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2Pet",
+   "lang": "el",
+   "en": "2 Peter",
+   "native": "Πέτρου Βʹ",
+   "section": "General",
+   "chapters": 3
+  },
+  {
+   "id": "1John",
+   "lang": "el",
+   "en": "1 John",
+   "native": "Ἰωάννου Αʹ",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2John",
+   "lang": "el",
+   "en": "2 John",
+   "native": "Ἰωάννου Βʹ",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "3John",
+   "lang": "el",
+   "en": "3 John",
+   "native": "Ἰωάννου Γʹ",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Jude",
+   "lang": "el",
+   "en": "Jude",
+   "native": "Ἰούδα",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Rev",
+   "lang": "el",
+   "en": "Revelation",
+   "native": "Ἀποκάλυψις Ἰωάννου",
+   "section": "Revelation",
+   "chapters": 22
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "about": "The Great Library: everything about the catalogue that is decided by hand, in one file. The records themselves are copied from the applications (ecclesia.json, apps/*.json); this file says how they are joined: the periods of the timeline, the languages, the applications and the addresses that were checked, which record in one application is the same person or work as a record in another, and the disciplines. scripts/great-library/build.mjs reads it. Nothing here is a date or a fact about a work: those come from the sources and from entities.json.",
+
+ "periods": [
+  { "id": "ancient-world", "name": "The Ancient World", "from": null, "to": -551 },
+  { "id": "classical-antiquity", "name": "Classical Antiquity", "from": -550, "to": -1 },
+  { "id": "rome-and-early-church", "name": "Rome and the Early Church", "from": 1, "to": 599 },
+  { "id": "middle-ages", "name": "The Middle Ages", "from": 600, "to": 1449 },
+  { "id": "renaissance-and-reformation", "name": "Renaissance and Reformation", "from": 1450, "to": 1599 },
+  { "id": "early-modern", "name": "The Early Modern Age", "from": 1600, "to": 1799 },
+  { "id": "modern", "name": "The Modern Age", "from": 1800, "to": null }
+ ],
+
+ "languages": [
+  { "id": "he", "name": "Hebrew" },
+  { "id": "arc", "name": "Aramaic" },
+  { "id": "grc", "name": "Greek" },
+  { "id": "la", "name": "Latin" },
+  { "id": "syr", "name": "Syriac" },
+  { "id": "ar", "name": "Arabic" },
+  { "id": "it", "name": "Italian" },
+  { "id": "de", "name": "German" },
+  { "id": "fr", "name": "French" },
+  { "id": "nl", "name": "Dutch" },
+  { "id": "en", "name": "English" },
+  { "id": "ru", "name": "Russian" },
+  { "id": "other", "name": "Other languages" }
+ ],
+ "languageIds": {
+  "about": "The names the applications use for a language, and the Library's id for it.",
+  "hebrew": "he", "aramaic": "arc", "greek": "grc", "latin": "la", "syriac": "syr", "german": "de", "french": "fr", "dutch": "nl",
+  "english": "en", "other": "other", "el": "grc", "gr": "grc", "grc": "grc", "la": "la", "he": "he", "en": "en", "it": "it", "ru": "ru", "ar": "ar"
+ },
+
+ "applications": [
+  {
+   "id": "ecclesia", "name": "GoLearn Ecclesia",
+   "description": "The theological library: the Scriptures, the Fathers, the creeds and confessions, and the writers of the Reformation and after, in the original with an English translation.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/",
+   "languages": ["he", "arc", "grc", "la", "syr", "de", "fr", "nl", "en"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200 with the title \"Ecclesia · The Great Theological Library\"; its catalogue at /library/catalogue.json answered 200." }
+  },
+  {
+   "id": "biblia", "name": "Biblia",
+   "description": "The Hebrew Bible and the Greek New Testament, read word by word.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/biblia/",
+   "languages": ["he", "grc"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200. No App Store page is recorded for it, so none is shown." }
+  },
+  {
+   "id": "vetus", "name": "Vetus",
+   "description": "The Septuagint and the whole Latin Vulgate, read word by word.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/vetus/",
+   "languages": ["grc", "la"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200." }
+  },
+  {
+   "id": "euclid", "name": "Euclid's Elements",
+   "description": "The thirteen books of the Elements in Greek, proposition by proposition, with the diagrams.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/euclid-elements/",
+   "languages": ["grc"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200." }
+  },
+  {
+   "id": "westerncanon", "name": "The Western Canon",
+   "description": "The classical and later canon in English translation, and the works written in English.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/westerncanon/",
+   "languages": ["en"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200." }
+  },
+  {
+   "id": "westerncanon-original", "name": "The Western Canon in the original",
+   "description": "The same canon in the languages it was written in: Greek, Latin, Italian and English.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/westerncanon/original/",
+   "languages": ["grc", "la", "it", "en"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200." }
+  },
+  {
+   "id": "slovo", "name": "Слово",
+   "description": "A Russian reader: Tolstoy and Dostoevsky on a reading ladder, from the children's tales to the novels.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/slovo/",
+   "languages": ["ru"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200. The application has no address for a single work, so every link opens its front page." }
+  },
+  {
+   "id": "lisan", "name": "Lisān",
+   "description": "A course in Classical Arabic that climbs a ladder of works, from children's stories to the Maqāmāt of al-Ḥarīrī.",
+   "platforms": ["web"], "url": "https://rookie2401.github.io/lisan/",
+   "languages": ["ar"],
+   "verified": { "on": "2026-12-05", "how": "The address answered 200. The application has no address for a single work, so every link opens its front page." }
+  }
+ ],
+
+ "ecclesia": {
+  "about": "How Ecclesia's timeline entries are read. An entry Ecclesia marks as a council is an event; one it marks as a text is a work that stands on its own; the four Scripture traditions are collections; every other entry is an author.",
+  "collections": ["masoretic-text", "septuagint-tradition", "vulgate-tradition", "targums"],
+  "shelfUrl": "https://rookie2401.github.io/#great-library/<entry>/works",
+  "nativeNames": {
+   "about": "None are given by Ecclesia's records; none are added here."
+  }
+ },
+
+ "scripture": {
+  "about": "The books of Scripture are the same books in Ecclesia, Biblia and Vetus. Ecclesia names a book by its three-letter code after the tradition (masoretic-gen); Biblia and Vetus by the ids below. A link is made only when the id is in that application's own list (apps/biblia.json, apps/vetus.json).",
+  "bookIds": {
+   "gen": "Gen", "exo": "Exod", "lev": "Lev", "num": "Num", "deu": "Deut", "jos": "Josh", "jdg": "Judg", "rut": "Ruth", "1sa": "1Sam", "2sa": "2Sam",
+   "1ki": "1Kgs", "2ki": "2Kgs", "1ch": "1Chr", "2ch": "2Chr", "ezr": "Ezra", "neh": "Neh", "est": "Esth", "job": "Job", "psa": "Ps", "pro": "Prov",
+   "ecc": "Eccl", "sng": "Song", "isa": "Isa", "jer": "Jer", "lam": "Lam", "ezk": "Ezek", "dan": "Dan", "hos": "Hos", "jol": "Joel", "amo": "Amos",
+   "oba": "Obad", "jon": "Jonah", "mic": "Mic", "nam": "Nah", "hab": "Hab", "zep": "Zeph", "hag": "Hag", "zec": "Zech", "mal": "Mal",
+   "tob": "Tob", "jdt": "Jdt", "wis": "Wis", "sir": "Sir", "bar": "Bar", "1ma": "1Macc", "2ma": "2Macc", "3ma": "3Macc", "4ma": "4Macc",
+   "mat": "Matt", "mrk": "Mark", "luk": "Luke", "jhn": "John", "act": "Acts", "rom": "Rom", "1co": "1Cor", "2co": "2Cor", "gal": "Gal", "eph": "Eph",
+   "php": "Phil", "col": "Col", "1th": "1Thess", "2th": "2Thess", "1ti": "1Tim", "2ti": "2Tim", "tit": "Titus", "phm": "Phlm", "heb": "Heb",
+   "jas": "Jas", "1pe": "1Pet", "2pe": "2Pet", "1jn": "1John", "2jn": "2John", "3jn": "3John", "jud": "Jude", "rev": "Rev"
+  },
+  "septuagintIds": {
+   "about": "Where Vetus names a Septuagint book otherwise than <id>Lxx or <id>.",
+   "ezr": "2Esd", "1es": "1Esd", "esg": "EsthLxx", "lje": "EpJer", "sus": "SusLxx", "bel": "BelLxx", "dag": "DanLxx", "pss": "PsSol", "oda": "Odes"
+  },
+  "traditions": {
+   "masoretic": { "app": "biblia", "id": "<id>" },
+   "septuagint": { "app": "vetus", "id": "<id>Lxx", "or": "<id>" },
+   "vulgate": { "app": "vetus", "id": "<id>Vulg" }
+  },
+  "greekNewTestament": {
+   "about": "Ecclesia has no shelf for the Greek New Testament; Biblia holds its 27 books. The entity is made here and its facts are in entities.json.",
+   "entity": "greek-new-testament", "name": "The Greek New Testament", "kind": "collection",
+   "description": "<book>, in the Greek of the New Testament."
+  },
+  "head": ["masoretic-text", "septuagint-tradition", "greek-new-testament", "vulgate-tradition", "targums"]
+ },
+
+ "westerncanon": {
+  "about": "The Western Canon's authors, and which entry of the timeline each is. An author Ecclesia already has keeps Ecclesia's id; Ecclesia's \"newton\" is John Newton, so Isaac Newton is \"isaac-newton\".",
+  "authorEntity": { "thomas-aquinas": "aquinas", "newton": "isaac-newton" },
+  "sameWork": {
+   "about": "A Western Canon work that is the same work as one on Ecclesia's shelf, by Ecclesia's work id. Listed by hand; nothing is matched by guessing at titles.",
+   "josephus": { "The Jewish War": "josephus-jewish-war", "Jewish Antiquities": "josephus-antiquities" },
+   "augustine": { "Confessions": "confessions", "City of God": "augustine-city-of-god", "On Christian Doctrine": "augustine-christian-doctrine" },
+   "thomas-aquinas": { "Summa Theologiae": "aquinas-summa" }
+  },
+  "originalLanguage": {
+   "about": "The language a work was written in, where the Western Canon holds it only in translation and so cannot say.",
+   "dante": { "The Divine Comedy": "it", "Convivio": "it" }
+  },
+  "workUrl": { "en": "https://rookie2401.github.io/westerncanon/#/work/<id>", "original": "https://rookie2401.github.io/westerncanon/original/#/work/<id>" }
+ },
+
+ "euclid": {
+  "about": "The Elements is one work. The Euclid application is that work in Greek; the Western Canon holds it in Greek and in Heath's English.",
+  "entity": "euclid", "group": "Elements", "url": "https://rookie2401.github.io/euclid-elements/"
+ },
+
+ "slovo": {
+  "about": "Слово names its authors in Russian; the entities are in entities.json.",
+  "authorEntity": { "Лев Толстой": "tolstoy", "Фёдор Достоевский": "dostoevsky" }
+ },
+
+ "lisan": {
+  "about": "Lisān's works and the entry each stands under. \"storybooks-ar\" (open-licensed storybooks by various hands) has no place on a timeline and is left out.",
+  "workEntity": {
+   "kilani-readers": "kamil-kilani", "kilani-bridge": "kamil-kilani", "alf-layla": "thousand-and-one-nights", "ajurrumiyya": "ibn-ajurrum",
+   "alfiyya": "ibn-malik", "muallaqat": "muallaqat", "quran-selections": "quran", "kalila-wa-dimna": "ibn-al-muqaffa", "bukhala": "al-jahiz",
+   "mutanabbi": "al-mutanabbi", "risalat-al-ghufran": "al-maarri", "hayy-ibn-yaqzan": "ibn-tufayl", "muqaddima": "ibn-khaldun",
+   "maqamat-hariri": "al-hariri"
+  },
+  "skipped": ["storybooks-ar"],
+  "kinds": { "thousand-and-one-nights": "work", "muallaqat": "collection", "quran": "collection" }
+ },
+
+ "disciplines": {
+  "about": "The discipline or disciplines an entry is filed under: a judgment of this catalogue, made by hand. An Ecclesia entry is Theology unless it is named here; its Scripture section is Sacred Scripture.",
+  "ecclesiaSections": { "S": ["sacred-scripture"] },
+  "ecclesiaDefault": ["theology"],
+  "entries": {
+   "first-maccabees": ["sacred-scripture", "history"],
+   "second-maccabees": ["sacred-scripture", "history"],
+   "josephus": ["history"],
+   "eusebius": ["history", "theology"],
+   "augustine": ["theology", "philosophy"],
+   "chrysostom": ["theology", "rhetoric"],
+   "anselm": ["theology", "philosophy"],
+   "aquinas": ["theology", "philosophy"],
+   "hooker": ["theology", "law-and-politics"],
+   "rutherford": ["theology", "law-and-politics"],
+   "bunyan": ["literature", "theology"],
+   "watts": ["literature", "theology"],
+   "charles-wesley": ["literature", "theology"],
+   "newton": ["literature", "theology"],
+   "cowper": ["literature"],
+   "edwards": ["theology", "philosophy"],
+   "kuyper": ["theology", "law-and-politics"],
+   "greek-new-testament": ["sacred-scripture"],
+   "aristotle": ["philosophy", "natural-philosophy", "rhetoric", "law-and-politics"],
+   "porphyry": ["philosophy"],
+   "euclid": ["mathematics"],
+   "archimedes": ["mathematics", "natural-philosophy"],
+   "homer": ["literature"],
+   "hesiod": ["literature"],
+   "plato": ["philosophy", "law-and-politics"],
+   "virgil": ["literature"],
+   "cicero": ["rhetoric", "philosophy", "law-and-politics"],
+   "julius-caesar": ["history"],
+   "marcus-aurelius": ["philosophy"],
+   "aeschylus": ["literature"],
+   "sophocles": ["literature"],
+   "euripides": ["literature"],
+   "aristophanes": ["literature"],
+   "herodotus": ["history"],
+   "thucydides": ["history"],
+   "xenophon": ["history", "philosophy"],
+   "polybius": ["history"],
+   "plutarch": ["history", "philosophy"],
+   "ptolemy": ["natural-philosophy", "mathematics"],
+   "boethius": ["philosophy", "theology"],
+   "dante": ["literature", "philosophy"],
+   "shakespeare": ["literature"],
+   "isaac-newton": ["natural-philosophy", "mathematics"],
+   "tolstoy": ["literature"],
+   "dostoevsky": ["literature"],
+   "kamil-kilani": ["literature"],
+   "thousand-and-one-nights": ["literature"],
+   "ibn-ajurrum": ["grammar"],
+   "ibn-malik": ["grammar"],
+   "muallaqat": ["literature"],
+   "quran": ["sacred-scripture"],
+   "ibn-al-muqaffa": ["literature"],
+   "al-jahiz": ["literature"],
+   "al-mutanabbi": ["literature"],
+   "al-maarri": ["literature", "philosophy"],
+   "ibn-tufayl": ["philosophy", "literature"],
+   "ibn-khaldun": ["history", "philosophy"],
+   "al-hariri": ["literature", "rhetoric"]
+  }
+ },
+
+ "imageKinds": {
+  "about": "Corrections, by hand, to the kind of a picture that scripts/great-library/import-art.mjs works out from the dates in its credit line. Each one says why."
+ }
+}

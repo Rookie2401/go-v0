@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 /**
  * Biblia's shell (packages/biblia): the library tree, the reader over the real Genesis 1 / John 1 data (when imported locally), word lookups
- * through the GoLearn parser with the he / el analysers, and the events a recorder receives — a SelectionLookedUp per tap with readerId
+ * through the GoLearn parser with the he / arc / el analysers, and the events a recorder receives — a SelectionLookedUp per tap with readerId
  * 'biblia' and the period as the enrolment's variety, an ItemMarked per knowledge mark. Parsing needs the parser's language table to list he
- * and el (the extension's LANGUAGE_META); where it does not yet, the lookup cases are skipped and the reader still renders.
+ * arc and el (the extension's LANGUAGE_META); where it does not yet, the lookup cases are skipped and the reader still renders.
  */
 import fs from 'node:fs';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -43,7 +43,7 @@ function fakeRecorder(): Recorder & { events: GoEvent[]; enrolments: string[] } 
 
 let restore: () => void;
 let app: BibliaApp | undefined;
-beforeEach(() => { restore = stubLayout(); setBody('<div id="app"></div>'); window.location.hash = ''; });
+beforeEach(() => { restore = stubLayout(); setBody('<div id="app"></div>'); window.location.hash = ''; window.scrollTo = () => undefined; });
 afterEach(() => { app?.destroy(); app = undefined; restore(); });
 
 describe.skipIf(!fs.existsSync(`${DATA}/canon.json`))('Biblia over the imported texts', () => {
@@ -102,18 +102,22 @@ describe.skipIf(!fs.existsSync(`${DATA}/canon.json`))('Biblia over the imported 
 
   describe.skipIf(!languageMeta('he'))('the card in an Aramaic verse, and where a reading comes from', () => {
     beforeAll(() => { registerAllAnalysers(); });
-    it('a word of an Aramaic verse is read as Biblical Aramaic: the period line says so and the Aramaic row of Variants is the one marked "this text"', async () => {
-      app = await createBibliaApp({ win: window, doc: document, source: localSource, recorder: fakeRecorder(), now: () => new Date() });
+    it('an Aramaic word uses the arc analyser and arc-bib enrolment for its card, lookup and exposure', async () => {
+      const rec = fakeRecorder();
+      app = await createBibliaApp({ win: window, doc: document, source: localSource, recorder: rec, now: () => new Date() });
       await app.go('#/read/Dan/2');
-      const word = document.querySelector('.verse.aramaic button.word') as HTMLButtonElement;
+      const word = document.querySelector('.verse[data-v="5"] button.word') as HTMLButtonElement;
+      expect(word.lang).toBe('arc');
       word.click();
       await new Promise((r) => setTimeout(r, 20));
       const root = app.cardRoot()!;
-      expect(root.querySelector('#panel-variants')!.textContent).toMatch(/This text is read as Biblical Aramaic/);
-      (root.querySelector('.variantsBtn') as HTMLButtonElement).click();
-      const rows = [...root.querySelectorAll('table.variants tr')].map((tr) => [tr.classList.contains('current'), tr.querySelector('th')!.textContent]);
-      expect(rows[0]).toEqual([true, 'Biblical Aramaic (this text)']);
-      expect(rows.filter(([cur]) => cur)).toHaveLength(1);
+      expect(root.querySelector('.label')?.textContent).toMatch(/Biblical Aramaic/);
+      expect(root.querySelector('.word')?.getAttribute('lang')).toBe('arc');
+      expect(rec.enrolments).toEqual(['arc|arc-bib']);
+      expect(rec.events.map((e) => e.kind)).toEqual(['SelectionLookedUp', 'EncounterRecorded']);
+      expect(rec.events.every((e) => e.languageId === 'arc')).toBe(true);
+      expect((rec.events[0]!.payload as { language?: { varietyId?: string } }).language?.varietyId).toBe('arc-bib');
+      expect((rec.events[0]!.payload as { readerId?: string }).readerId).toBe('biblia');
     });
     it('the meaning kicker and "view sources" name the Open Scriptures morphology, not the course word list', async () => {
       app = await createBibliaApp({ win: window, doc: document, source: localSource, recorder: fakeRecorder(), now: () => new Date() });

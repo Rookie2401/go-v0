@@ -2,8 +2,8 @@
  * Biblia: the library (testament → division → book → chapters), the reader (one chapter, every word tappable, the shared GoLearn card) and the
  * settings, over a hash router. Routes: #/ (library) · #/read/<book>/<chapter> · #/settings · #/about · #/sources.
  *
- * Parsing is GoLearn's: a tapped word is parsed by `parseSelection` with the he / el analyser, in the period the reader declares for the text
- * (he-bib for the Tanakh, arc-bib for its Aramaic chapters, el-koi for the New Testament); the card is `createCardUI`'s. A translation
+ * Parsing is GoLearn's: Hebrew, Biblical Aramaic and Greek words use their own he / arc / el analyser, in the period the reader declares
+ * (he-bib, arc-bib or el-koi); the card is `createCardUI`'s. A translation
  * edition (edition.ts: Hindi, Thai, German, Spanish) reads with that language's analyser, the same one the GoLearn extension uses on web pages
  * in it, with no variety (as GoLearn records a page), so its unit ids are GoLearn's and GoReview takes them in like any other lookup. Every lookup and mark is
  * a Repository event through the Recorder (repo.ts) when one exists. A tap in a verse also records, once per verse per session, one
@@ -26,9 +26,10 @@ import { hiAdapter } from '../../../src/adapters/hi';
 import { thAdapter } from '../../../src/adapters/th';
 import { deAdapter } from '../../../src/adapters/de';
 import { esAdapter } from '../../../src/adapters/es';
+import { arcAdapter } from '../../../src/adapters/arc';
 import { consonantal } from '../../../src/adapters/hebrew/text';
 import { Canon, isTranslationLang, numeral, parseCanon, type BibliaLang, type BookInfo } from './canon';
-import { Texts, greekVerseText, installFullIndexes, verseIsAramaic, type AnyBook, type DataSource, type GrVerse, type HeVerse, type IndexLoad, type TextVerse } from './data';
+import { Texts, greekVerseText, installFullIndexes, languageOfHeToken, verseIsAramaic, type AnyBook, type DataSource, type GrVerse, type HeVerse, type IndexLoad, type OriginalLanguage, type TextVerse } from './data';
 import { CHAPTER_WORD, LANGUAGE_NAME, ORIGINAL_EDITION, type Edition } from './edition';
 import { APP_VERSION, READER_ID, type Identity, type Recorder } from './repo';
 import { renderAccountScreen, renderLegalScreen, type AccountService } from './account';
@@ -58,7 +59,7 @@ export interface BibliaDeps {
 
 export type HebrewDisplay = 'full' | 'niqqud' | 'consonants';
 const POETRY = new Set(['Ps', 'Prov', 'Job', 'Lam', 'Song']);
-const ADAPTERS: Record<BibliaLang, LanguageAdapter> = { he: heAdapter, el: elAdapter, hi: hiAdapter, th: thAdapter, de: deAdapter, es: esAdapter };
+const ADAPTERS: Record<BibliaLang | 'arc', LanguageAdapter> = { he: heAdapter, arc: arcAdapter, el: elAdapter, hi: hiAdapter, th: thAdapter, de: deAdapter, es: esAdapter };
 /** Which levels of the library tree are open (a JSON list of ids), remembered on the device; the two testaments are open until the learner closes them. The original edition's key; another edition keeps its own (`<prefix>home-open`). */
 export const HOME_OPEN_KEY = 'biblia:home-open';
 export type Theme = 'auto' | 'light' | 'dark';
@@ -132,6 +133,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     if (languageMeta(lang)) registerAnalyser(lang, adapter);
     else analyserNotes.push(`The GoLearn parser does not list ${LANGUAGE_NAME[lang]} yet, so ${LANGUAGE_NAME[lang]} words cannot be looked up on this build.`);
   }
+  if (edition.langs.includes('he') && !hasAnalyser('arc')) registerAnalyser('arc', arcAdapter);
   // a translation edition's analyser carries its own word list (as in the GoLearn extension): the Hebrew / Greek indexes and tables belong to the original edition
   const indexes: IndexLoad = edition.fullIndexes ? await installFullIndexes(deps.source) : { he: false, el: false, notes: [] };
   const canon: Canon = parseCanon(await deps.source.fetchJson(edition.canonPath));
@@ -187,9 +189,9 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       if (mode === 'account') return `Your lookups and marks are recorded in your GoLearn account${account?.state().email ? ` (${account.state().email})` : ''}, under your ${ln} enrolment, the same one GoLearn uses on ${ln} web pages; GoReview reads them there. The words you have met anywhere are marked on the page by how well you know them.`;
       return deps.recorder.reason ?? 'Nothing is recorded here.';
     }
-    if (mode === 'app') return 'Your lookups and marks are recorded in your GoReview account, under a Hebrew or Greek enrolment whose variety is the period of the text; they reach your review on this phone and everywhere you sign in.';
-    if (mode === 'extension') return 'Your lookups and marks are recorded in the GoLearn extension’s on-device Repository, under a Hebrew or Greek enrolment whose variety is the period of the text (Biblical Hebrew, Biblical Aramaic, Koine Greek); GoReview reads them from there.';
-    if (mode === 'account') return `Your lookups and marks are recorded in your GoLearn account${account?.state().email ? ` (${account.state().email})` : ''}, under a Hebrew or Greek enrolment whose variety is the period of the text; GoReview and the GoLearn extension read them there. The words you have met anywhere are marked on the page by how well you know them.`;
+    if (mode === 'app') return 'Your lookups and marks are recorded in your GoReview account, under a Hebrew, Biblical Aramaic or Greek enrolment for the language of the word; they reach your review on this phone and everywhere you sign in.';
+    if (mode === 'extension') return 'Your lookups and marks are recorded in the GoLearn extension’s on-device Repository, under a Hebrew, Biblical Aramaic or Greek enrolment for the language of the word; GoReview reads them from there.';
+    if (mode === 'account') return `Your lookups and marks are recorded in your GoLearn account${account?.state().email ? ` (${account.state().email})` : ''}, under a Hebrew, Biblical Aramaic or Greek enrolment for the language of the word; GoReview and the GoLearn extension read them there. The words you have met anywhere are marked on the page by how well you know them.`;
     return deps.recorder.reason ?? 'Nothing is recorded here.';
   }
   const readerNotices = (): string[] => [...baseNotices, ...(deps.recorder.mode === 'none' && deps.recorder.reason ? [deps.recorder.reason] : [])];
@@ -344,37 +346,50 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     }
     return h('div', { class: 'sources' },
       'Texts: Miqra according to the Masorah (CC BY-SA 4.0, via Sefaria) with the Open Scriptures Hebrew Bible morphology (CC BY 4.0); The Greek New Testament: SBL Edition (CC BY 4.0) with MorphGNT (CC BY-SA 3.0). ',
-      'Every word is read by the Go analysers for Hebrew and Greek; nothing here has been reviewed by a Hebrew scholar, a classicist or a native speaker. ',
+      'Hebrew, Biblical Aramaic and Greek words are read by their respective Go analysers; nothing here has been reviewed by a Hebrew or Aramaic scholar, a classicist or a native speaker. ',
       h('a', { href: '#/sources' }, 'Sources and limits'));
   }
 
   // ── reader ──
-  interface WordRef { lang: BibliaLang; book: string; ch: number; v: number; sentence: string; start: number; end: number; surface: string; varietyId: string; gold?: { lemmaId: string; code: string; source: string };
+  interface WordRef { lang: BibliaLang | 'arc'; book: string; ch: number; v: number; sentence: string; start: number; end: number; surface: string; varietyId: string; gold?: { lemmaId: string; code: string; source: string };
     /** 'title': a word of the superscription that stands before verse v (a Psalm title), not of the verse itself */
     part?: 'title' }
 
   /** A Hebrew verse as the learner chose to see it: with everything, without the accents, or as consonants alone. The reader and the sample in Settings share it. */
   const shownHebrew = (t: string): string => hebrewDisplay === 'full' ? t : hebrewDisplay === 'niqqud' ? t.replace(/[֑-ֽֿ֯׀ׅׄ]/g, '') : consonantal(t).replace(/־/g, ' ');
+  /** The analyser needs original word boundaries even where the consonants view visually joins maqaf-linked words. */
+  const analysisHebrew = (t: string): string => hebrewDisplay === 'consonants' ? consonantal(t.replace(/־/g, ' ')) : shownHebrew(t);
 
-  function renderHebrewVerse(info: BookInfo, ch: number, v: HeVerse, aramaic: boolean, sites: LevelSite[]): HTMLElement {
+  function renderHebrewVerse(info: BookInfo, ch: number, v: HeVerse, sites: LevelSite[]): HTMLElement {
     const text = shownHebrew(v.t);
+    const sentence = analysisHebrew(v.t);
+    const aramaic = verseIsAramaic(v, info.id, ch);
     const el = h('span', { class: `verse${aramaic ? ' aramaic' : ''}`, 'data-v': String(v.n) }, h('span', { class: 'vn' }, verseNumberText('he', v.n, verseNumberMode)));
     if (v.absent) { el.append(h('span', { class: 'mark' }, '(absent from this edition)')); return el; }
-    const varietyId = aramaic ? 'arc-bib' : 'he-bib';
-    // the source's reading of each word (Open Scriptures), by word order: the maqaf-split words of the text and the `w` column align one to one
-    const toks = heAdapter.tokenize(text);
+    // Tokenize the source text before applying the display setting: consonants view removes maqaf, which can visually join two source words.
+    // Prefix lengths map each source-token span into the unchanged displayed string so every original token retains its own tap target.
+    const toks = heAdapter.tokenize(v.t);
+    const shownOffset = (offset: number): number => shownHebrew(v.t.slice(0, offset)).length;
+    const analysisOffset = (offset: number): number => analysisHebrew(v.t.slice(0, offset)).length;
     const wordCount = toks.filter((t) => t.isWord).length;
     let wi = 0;
+    let displayedAt = 0;
     for (const t of toks) {
-      const piece = text.slice(t.start, t.end);
+      const start = shownOffset(t.start); const end = shownOffset(t.end);
+      if (end <= start) continue;
+      el.append(doc.createTextNode(text.slice(displayedAt, start)));
+      const piece = text.slice(start, end);
       if (t.isWord) {
         const g = wordCount === v.w.length ? v.w[wi] : null;
         wi++;
+        const lang: OriginalLanguage = languageOfHeToken(info.id, ch, v.n, g?.[1]);
+        const varietyId = lang === 'arc' ? 'arc-bib' : 'he-bib';
         const gold = g ? { lemmaId: g[0].split('/').pop()!.replace(/\+$/, ''), code: g[1], source: 'Open Scriptures morphology' } : undefined;
-        el.append(wordButton({ lang: 'he', book: info.id, ch, v: v.n, sentence: text, start: t.start, end: t.end, surface: piece, varietyId, ...(gold ? { gold } : {}) }, sites));
+        el.append(wordButton({ lang, book: info.id, ch, v: v.n, sentence, start: analysisOffset(t.start), end: analysisOffset(t.end), surface: piece, varietyId, ...(gold ? { gold } : {}) }, sites));
       } else el.append(doc.createTextNode(piece));
-      el.append(doc.createTextNode(text.slice(t.end, nextStart(text, t.end))));
+      displayedAt = end;
     }
+    el.append(doc.createTextNode(text.slice(displayedAt)));
     if (v.pe) el.append(h('span', { class: 'mark' }, ' פ '));
     if (v.s) el.append(h('span', { class: 'mark' }, ' ס '));
     return el;
@@ -463,12 +478,12 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
 
   /** The exposure of a verse: one EncounterRecorded, the first time a word of the verse is tapped this session, for the unit ids of the verse's other words. */
   function verseExposure(ref: WordRef, button: HTMLElement, tappedIds: string[], base: { identity: Identity; version: string; sessionId: string; now: Date; language: LanguageEvidenceInfo }): GoEvent | undefined {
-    const exposureKey = `${ref.lang}|${ref.book}.${ref.ch}.${ref.v}${ref.part === 'title' ? '.title' : ''}`;
+    const exposureKey = `${ref.lang}|${ref.varietyId}|${ref.book}.${ref.ch}.${ref.v}${ref.part === 'title' ? '.title' : ''}`;
     if (verseExposed.has(exposureKey)) return undefined;
     const verseEl = button.closest('.verse');
     if (!verseEl) return undefined;
     const sites: LevelSite[] = [];
-    for (const w of verseEl.querySelectorAll<HTMLElement>('button.word')) { const s = siteByEl.get(w); if (s) sites.push(s); }
+    for (const w of verseEl.querySelectorAll<HTMLElement>('button.word')) { const s = siteByEl.get(w); if (s && s.lang === ref.lang && s.varietyId === ref.varietyId) sites.push(s); }
     if (!sites.length) return undefined;
     verseExposed.add(exposureKey);
     const readings: NonNullable<Parameters<typeof unitIdsOfSite>[1]> = new Map();
@@ -497,7 +512,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     if (!hasAnalyser(ref.lang)) { showNotice(`The GoLearn parser does not list ${LANGUAGE_NAME[ref.lang]} on this build; nothing can be looked up.`); return; }
     clearSelection();
     selectedButton = button; button.classList.add('sel');
-    const direction = ref.lang === 'he' ? 'rtl' : 'ltr';
+    const direction = ref.lang === 'he' || ref.lang === 'arc' ? 'rtl' : 'ltr';
     let model: CardModel;
     try {
       model = parseSelection({ surface: ref.surface, languageId: ref.lang, context: { kind: 'sentence', confidence: 1, sentence: ref.sentence, selStart: ref.start, selEnd: ref.end, direction, ...(ref.varietyId ? { varietyId: ref.varietyId } : {}), references: [`${ref.book}.${ref.ch}.${ref.v}`], ...(ref.gold ? { gold: ref.gold } : {}) } });
@@ -604,7 +619,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
         const r = await indexes.modernHe.ensure(keys);
         if (r.failed.length) chapterNotes.push(`${r.failed.length} of the Modern Hebrew shards this chapter needs could not be loaded (${r.failed[0][1]}); the Variants tab shows less for those words.`);
       }
-      for (const v of verses) { const ar = verseIsAramaic(v); if (ar) aramaicVerses++; prose.append(renderHebrewVerse(info, ch, v, ar, sites), doc.createTextNode(' ')); if (v.pe) prose.append(h('span', { class: 'para-break', 'aria-hidden': 'true' })); }
+      for (const v of verses) { if (verseIsAramaic(v, info.id, ch)) aramaicVerses++; prose.append(renderHebrewVerse(info, ch, v, sites), doc.createTextNode(' ')); if (v.pe) prose.append(h('span', { class: 'para-break', 'aria-hidden': 'true' })); }
     } else if (isTranslationLang(book.lang)) {
       // the edition's paragraphs as Biblia shows the Masoretic ones: a break before the verse that begins one
       for (const v of (chapter as { verses: TextVerse[] }).verses) {
@@ -792,7 +807,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
         h('ul', {},
           h('li', {}, 'Tanakh text: Miqra according to the Masorah (מקרא על פי המסורה), ed. Dovi, Hebrew Wikisource — CC BY-SA 4.0, via the Sefaria API; morphology: Open Scriptures Hebrew Bible (CC BY 4.0); glosses: BDB, Strong’s, the Open Scriptures lexical index (public domain).'),
           h('li', {}, 'Greek New Testament: The Greek New Testament: SBL Edition (Michael W. Holmes, ed.; SBL / Logos, 2010) — CC BY 4.0; analysis: MorphGNT (CC BY-SA 3.0); glosses: Dodson, Abbott-Smith, Strong’s (public domain); Septuagint counts: lxx-morph.'),
-          h('li', {}, 'Both copied from the owner’s Biblia app’s data build (npm run biblia:import). None of that app’s parsing code is used: every word is read by the Go analysers adapter-he and adapter-el, whose readings are the sources’ own readings of these very words; the compiled cores hold the commonest words and the full indexes (loaded here when built) the rest.'))),
+          h('li', {}, 'Both copied from the owner’s Biblia app’s data build (npm run biblia:import). None of that app’s parsing code is used: Hebrew and Greek words are read by adapter-he and adapter-el, and Aramaic words by adapter-arc using the edition’s OSHB language codes; the full Hebrew and Greek indexes (loaded here when built) extend their compiled cores.'))),
       kickerCard('sources-limits', 'Limits',
         para('No dictionary panel yet (BDB / Abbott-Smith entries are not shown); no search, no vocabulary list (GoReview shows the vocabulary); a form the Bible reads two ways shows both, the commoner first; nothing has been reviewed by a Hebrew scholar, a classicist or a native speaker; no voice exists for Biblical Hebrew or Koine Greek.')),
       kickerCard('sources-type', 'Type',

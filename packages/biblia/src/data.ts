@@ -65,8 +65,29 @@ export class Texts {
 /** The Greek verse as text: the printed tokens joined by spaces (MorphGNT keeps punctuation on the token). */
 export const greekVerseText = (v: GrVerse): string => v.w.map((t) => t[0]).join(' ');
 
-/** The Aramaic chapters of the Tanakh (Daniel 2:4b–7:28, Ezra 4:8–6:18, 7:12–26, Jeremiah 10:11): a verse is Aramaic when its readings carry the A language letter. */
-export const verseIsAramaic = (v: HeVerse): boolean => v.w.filter((t): t is HeTok => !!t).length > 0 && v.w.filter((t): t is HeTok => !!t).every((t) => t[1][0] === 'A');
+export type OriginalLanguage = 'he' | 'arc';
+
+/** Canonical Aramaic intervals are a fallback for an edition token whose morphology is missing. */
+export function canonicalAramaicVerse(book: string, chapter: number, verse: number): boolean {
+  const id = book.toLowerCase();
+  if (id === 'dan') return chapter >= 2 && chapter <= 7 && (chapter > 2 || verse >= 5) && (chapter < 7 || verse <= 28);
+  if (id === 'ezr' || id === 'ezra') return (chapter === 4 && verse >= 8) || (chapter === 5) || (chapter === 6 && verse <= 18) || (chapter === 7 && verse >= 12 && verse <= 26);
+  return id === 'jer' && chapter === 10 && verse === 11;
+}
+
+/** OSHB morphology begins with its language letter (H Hebrew, A Aramaic), followed by slash-separated morpheme codes. */
+export function languageOfHeToken(book: string, chapter: number, verse: number, morph?: string | null): OriginalLanguage {
+  const language = (morph ?? '')[0];
+  if (language === 'A') return 'arc';
+  if (language === 'H') return 'he';
+  return canonicalAramaicVerse(book, chapter, verse) ? 'arc' : 'he';
+}
+
+/** A verse is marked Aramaic if all of its aligned word readings resolve to Aramaic. Mixed verses remain per-token. */
+export function verseIsAramaic(v: HeVerse, book = '', chapter = 0): boolean {
+  const words = v.w.filter((t): t is HeTok => !!t);
+  return words.length > 0 && words.every((t) => languageOfHeToken(book, chapter, v.n, t[1]) === 'arc');
+}
 
 export interface IndexLoad {
   he: boolean; el: boolean;

@@ -10,13 +10,16 @@ import { connectLocalRepository } from '../../repository-local/src/proxy';
 import type { GoEvent, Enrolment } from '../../repository-contract/src';
 import type { RepositoryApi } from '../../repository-service/src/api';
 import type { BibliaLang } from './canon';
+import type { OriginalLanguage } from './data';
+import { ARC_VERSION } from '../../../src/adapters/aramaic/meta';
 import { QUEUE_CAP, type EventQueue } from './queue';
 
 const MSG_LOCAL_REPO = 'golearn:local-repo';
 export const READER_ID = 'biblia';
 export const APP_VERSION = '0.1.0';
-const PACK_VERSION: Record<BibliaLang, string> = { he: '1', el: '1', hi: '1', th: '1', de: '1', es: '1' };
-const SCRIPT: Record<BibliaLang, string> = { he: 'Hebr', el: 'Grek', hi: 'Deva', th: 'Thai', de: 'Latn', es: 'Latn' };
+type RepositoryLanguage = BibliaLang | OriginalLanguage;
+const PACK_VERSION: Record<RepositoryLanguage, string> = { he: '1', arc: ARC_VERSION, el: '1', hi: '1', th: '1', de: '1', es: '1' };
+const SCRIPT: Record<RepositoryLanguage, string> = { he: 'Hebr', arc: 'Hebr', el: 'Grek', hi: 'Deva', th: 'Thai', de: 'Latn', es: 'Latn' };
 
 export interface Identity { learnerId: string; enrolmentId: string; deviceId: string }
 /** `ok` = the events are safe (sent, or kept in the offline queue: then `queued`); `message` is for the learner either way (a refusal, a full queue, the offline note). */
@@ -30,7 +33,7 @@ export interface Recorder {
   readonly mode: 'extension' | 'app' | 'account' | 'none';
   readonly reason?: string;
   /** The identity for events of this language and period (an enrolment is made on first use); undefined when nothing is recorded. */
-  identity(lang: BibliaLang, varietyId: string): Promise<Identity | undefined>;
+  identity(lang: RepositoryLanguage, varietyId: string): Promise<Identity | undefined>;
   record(events: GoEvent[]): Promise<RecordResult>;
   /** Account mode: send what the offline queue holds now (on start, when the browser comes back online). */
   flush?(): Promise<FlushResult>;
@@ -55,7 +58,7 @@ export const noRecorder = (reason: string): Recorder => ({ mode: 'none', reason,
 /** A recorder over a Repository API with a learner id (the on-device one through the extension, or any other the host provides). */
 export function apiRecorder(api: RepositoryApi, learner: () => Promise<{ learnerId: string; deviceId?: string }>, mode: 'extension' | 'app' | 'account' = 'extension', opts: { memo?: EnrolmentMemo } = {}): Recorder {
   const enrolments = new Map<string, Promise<Enrolment | undefined>>();
-  const enrolmentFor = (lang: BibliaLang, varietyId: string): Promise<Enrolment | undefined> => {
+  const enrolmentFor = (lang: RepositoryLanguage, varietyId: string): Promise<Enrolment | undefined> => {
     const key = `${lang}|${varietyId}`;
     let p = enrolments.get(key);
     if (!p) {

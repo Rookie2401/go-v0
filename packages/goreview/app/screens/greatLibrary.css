@@ -1,0 +1,80 @@
+#entry-great-library {
+  padding: .85rem 1rem;
+  border-block: 1px solid var(--line, #ad8d60);
+  text-align: center;
+  text-decoration: none;
+}
+#entry-great-library small { display: block; font-size: .82rem; font-weight: 400; margin-top: .2rem; }
+.great-library {
+  --gl-gold: #dfbf87;
+  --gl-muted: #e0cbaa;
+  isolation: isolate;
+  display: grid;
+  position: relative;
+  border-radius: 1rem;
+  color: #fff4df;
+  background: #251813;
+  min-inline-size: 0;
+}
+.gl-backdrop, .gl-stage { grid-area: 1 / 1; min-inline-size: 0; }
+.gl-backdrop {
+  position: sticky;
+  top: 0;
+  height: min(100%, 100svh);
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gl-backdrop img, .gl-backdrop::after {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.gl-backdrop img { object-fit: cover; opacity: 0; transition: opacity 650ms ease-in-out; }
+.gl-backdrop img.is-current { opacity: 1; }
+.gl-backdrop::after {
+  content: '';
+  background: linear-gradient(90deg, rgb(34 19 13 / .95), rgb(34 19 13 / .78)), linear-gradient(transparent 60%, #251813);
+}
+.gl-stage { position: relative; padding: clamp(1.05rem, 4vw, 3rem); }
+.gl-panel { max-width: 48rem; margin-inline: auto; }
+.gl-panel[hidden] { display: none; }
+.gl-kicker, .gl-kind { color: var(--gl-gold); letter-spacing: .11em; text-transform: uppercase; font-size: .76rem; }
+.gl-kicker { margin-block: 1.2rem; }
+.gl-back, .gl-launch, .gl-credit a { color: var(--gl-gold); text-decoration: underline; text-underline-offset: .22em; }
+.gl-back { background: none; border: 0; padding: .3rem .1rem; font: inherit; cursor: pointer; }
+.gl-rail, .gl-bookcase { list-style: none; padding: 0; margin-block: 0; }
+.gl-row { display: grid; grid-template-columns: minmax(5rem, 1fr) 1.35rem minmax(0, 3fr); gap: .55rem; align-items: center; position: relative; padding-block: clamp(1.1rem, 5vh, 3.7rem); }
+.gl-row::before {
+  content: ''; position: absolute; grid-column: 2; inset: 0; margin-inline: auto;
+  width: 1px; background: #dcb77980;
+}
+.gl-date, .gl-meta { color: var(--gl-muted); font-size: .88rem; }
+.gl-date { text-align: end; hyphens: auto; overflow-wrap: anywhere; }
+.gl-marker { display: block; place-self: center; width: .67rem; height: .67rem; background: #2a1b15; border: 2px solid var(--gl-gold); z-index: 1; }
+.gl-row[data-kind=author] .gl-marker { border-radius: 50%; }
+.gl-row[data-kind=work] .gl-marker { transform: rotate(45deg); }
+.gl-row[data-kind=collection] .gl-marker { outline: 1px solid var(--gl-gold); outline-offset: 2px; }
+.gl-row[data-kind=event] .gl-marker { clip-path: polygon(50% 0, 100% 100%, 0 100%); background: var(--gl-gold); }
+.gl-pick {
+  width: 100%; text-align: start; display: grid; gap: .25rem; padding: .8rem; border: 1px solid transparent;
+  color: inherit; background: transparent; font: inherit; cursor: pointer; border-radius: .35rem;
+}
+.gl-pick:hover, .gl-pick:focus-visible { background: #251813; border-color: var(--gl-gold); }
+.gl-label { font-size: clamp(1.28rem, 3vw, 2rem); line-height: 1.15; }
+.gl-original { font-size: 1.25rem; color: var(--gl-gold); margin-block: .4rem 1rem; }
+.gl-intro { line-height: 1.55; max-width: 42ch; }
+.gl-bookcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: .75rem; margin-top: 1.4rem; }
+.gl-book { border: 1px solid #dcb77980; border-inline-start: .3rem solid #b59360; background: #332017; padding: .9rem; border-radius: .25rem; }
+.gl-book h3 { margin: 0; font-size: 1.15rem; }
+.gl-credit { grid-row: 2; position: relative; padding: 0 1.1rem .8rem; margin: 0; font-size: .72rem; color: var(--gl-muted); }
+.gl-detail { animation: gl-arrive 250ms ease-out both; }
+.gl-return { animation: gl-return 250ms ease-out both; }
+@keyframes gl-arrive { from { opacity: .2; transform: translateX(.8rem); } }
+@keyframes gl-return { from { opacity: .2; transform: translateX(-.8rem); } }
+@media (max-width: 450px) {
+  .gl-row { grid-template-columns: minmax(3.4rem, 1fr) 1.35rem minmax(0, 3fr); }
+  .gl-date { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-detail, .gl-return { animation: none; }
+  .gl-backdrop img { transition: none; }
+}

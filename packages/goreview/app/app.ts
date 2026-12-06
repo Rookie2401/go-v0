@@ -20,6 +20,7 @@ import { languageName } from './format';
 import { enrolmentName } from './enrolmentName';
 import { createContext, type AppContext, type Mode, type SyncView } from './context';
 import type { Deps } from './ports';
+import * as greatLibraryScreen from './screens/greatLibrary';
 import * as legalScreen from './screens/legal';
 import * as helpScreen from './screens/help';
 import * as reviewScreen from './screens/review';
@@ -40,13 +41,14 @@ import { loadingMark } from './loading';
 import { homePhoto, welcomePhoto } from './homePhotos';
 
 export interface RouteDef {
-  id: 'review' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help';
+  id: 'review' | 'great-library' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help';
   title: string;
   render(el: HTMLElement, ctx: AppContext, view: View, params: string[]): void | Promise<void>;
 }
 
 export const ROUTES: readonly RouteDef[] = [
   { id: 'review', title: 'GoReview', render: reviewScreen.render },
+  { id: 'great-library', title: 'The Great Library', render: greatLibraryScreen.render },
   { id: 'tell', title: 'GoTell', render: tellScreen.render },
   { id: 'vocabulary', title: 'My Vocabulary', render: vocabularyScreen.render },
   { id: 'settings', title: 'Settings', render: settingsScreen.render },

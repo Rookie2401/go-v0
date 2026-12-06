@@ -94,7 +94,7 @@ export function render(el: HTMLElement, ctx: AppContext, view: View): void {
       h('span', { class: 'gl-label' }, entry.title), h('span', { class: 'gl-meta' }, entry.category));
     pick.addEventListener('focus', () => { if (!detailOpen) activate(index); });
     const row = h('li', { class: 'gl-row', 'data-kind': entry.kind },
-      h('span', { class: 'gl-date' }, entry.date), h('span', { class: 'gl-marker', 'aria-hidden': true }), pick);
+      h('span', { class: 'gl-date' }, entry.timelineDate ?? entry.date), h('span', { class: 'gl-marker', 'aria-hidden': true }), pick);
     rail.append(row);
     return row;
   });

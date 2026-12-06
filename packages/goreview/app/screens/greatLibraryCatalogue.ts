@@ -14,6 +14,7 @@ interface LibraryArtwork {
 export interface LibraryEntry {
   id: string;
   date: string;
+  timelineDate?: string;
   kind: 'author' | 'work' | 'collection' | 'event';
   category: 'Sacred Scripture' | 'Epic Poetry' | 'Mathematics';
   title: string;
@@ -27,7 +28,7 @@ const pages = 'https://rookie2401.github.io/';
 const publicDomain = { license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/' };
 export const libraryCatalogue: readonly LibraryEntry[] = [
   {
-    id: 'bible', date: 'First millennium BC–first century AD', kind: 'collection',
+    id: 'bible', date: 'First millennium BC–first century AD', timelineDate: '1st millennium BC–1st c. AD', kind: 'collection',
     category: 'Sacred Scripture', title: 'The Bible', original: 'Biblia', originalLang: 'la',
     artwork: {
       image: new URL('../photos/library/bible.webp', import.meta.url).href,
@@ -44,7 +45,7 @@ export const libraryCatalogue: readonly LibraryEntry[] = [
     ],
   },
   {
-    id: 'homer', date: 'Traditionally placed around the eighth century BC', kind: 'author',
+    id: 'homer', date: 'Traditionally placed around the eighth century BC', timelineDate: 'c. 8th century BC', kind: 'author',
     category: 'Epic Poetry', title: 'Homer', original: 'Ὅμηρος', originalLang: 'el',
     artwork: {
       image: new URL('../photos/library/homer.webp', import.meta.url).href,
@@ -64,7 +65,7 @@ export const libraryCatalogue: readonly LibraryEntry[] = [
       image: new URL('../photos/library/euclid.webp', import.meta.url).href,
       credit: 'Raphael, The School of Athens (geometry group, c. 1509–1511), photograph by Marie-Lan Nguyen',
       source: 'https://commons.wikimedia.org/wiki/File:School_of_Athens_Raphael_detail_01.jpg',
-      ...publicDomain, desktopPosition: 'center bottom', mobilePosition: '42% bottom',
+      ...publicDomain, desktopPosition: 'center bottom', mobilePosition: '20% bottom',
     },
     intro: 'Euclid’s thirteen books present geometry and number theory through definitions, propositions, and proofs.',
     readers: [{ title: 'Elements', language: 'Ancient Greek', state: 'web', url: pages + 'euclid-elements/' }],

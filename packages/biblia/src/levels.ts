@@ -33,6 +33,7 @@ import { hiAdapter } from '../../../src/adapters/hi';
 import { thAdapter } from '../../../src/adapters/th';
 import { deAdapter } from '../../../src/adapters/de';
 import { esAdapter } from '../../../src/adapters/es';
+import { arcAdapter } from '../../../src/adapters/arc';
 import type { BibliaLang } from './canon';
 
 export const LEVEL_ATTR = 'data-level';
@@ -46,7 +47,7 @@ export const REFRESH_MS = 60_000;
 /** A word of the chapter on screen: its button and where it sits in its verse, exactly as the lookup hands them to the parser. */
 export interface LevelSite {
   el: HTMLElement;
-  lang: BibliaLang;
+  lang: BibliaLang | 'arc';
   sentence: string;
   start: number;
   end: number;
@@ -55,14 +56,14 @@ export interface LevelSite {
   gold?: { lemmaId: string; code: string };
 }
 
-type Adapter = typeof heAdapter | typeof elAdapter | typeof hiAdapter;
+type Adapter = typeof heAdapter | typeof arcAdapter | typeof elAdapter | typeof hiAdapter;
 /** The analyser of each language: for a translation edition the same one the GoLearn extension reads web pages with, so the unit ids are the same. */
-const ADAPTER: Record<BibliaLang, Adapter> = { he: heAdapter, el: elAdapter, hi: hiAdapter, th: thAdapter, de: deAdapter, es: esAdapter };
-const adapterOf = (lang: BibliaLang): Adapter => ADAPTER[lang];
+const ADAPTER: Record<BibliaLang | 'arc', Adapter> = { he: heAdapter, arc: arcAdapter, el: elAdapter, hi: hiAdapter, th: thAdapter, de: deAdapter, es: esAdapter };
+const adapterOf = (lang: BibliaLang | 'arc'): Adapter => ADAPTER[lang];
 interface VerseReading { text: string; adapter: Adapter; tokens: ReturnType<Adapter['tokenize']>; analyses: ReturnType<Adapter['analyze']> }
 const same = (a: string, b: string): boolean => a.replace(/\s+/gu, ' ').trim() === b.replace(/\s+/gu, ' ').trim();
 
-export const formUnitId = (lang: BibliaLang, surface: string): string => `form:${lang}:${adapterOf(lang).normalize(surface)}`;
+export const formUnitId = (lang: BibliaLang | 'arc', surface: string): string => `form:${lang}:${adapterOf(lang).normalize(surface)}`;
 
 function readVerse(site: LevelSite, cache: Map<string, VerseReading>): VerseReading {
   const key = `${site.lang}|${site.varietyId}|${site.sentence}`;

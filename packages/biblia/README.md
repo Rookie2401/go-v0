@@ -11,18 +11,17 @@
 |---|---|
 | texts | `public/data/he/<Book>.json` (39 books: the Miqra according to the Masorah text, CC BY-SA 4.0, with the Open Scriptures morphology per word, CC BY 4.0), `public/data/el/<Book>.json` (27 books: the SBL Greek New Testament, CC BY 4.0, with MorphGNT per word, CC BY-SA 3.0), `canon.json`, `SOURCES.json` — copied by `npm run biblia:import` from the Biblia app; git-ignored |
 | organisation | Biblia's: Tanakh → Torah / Neviʾim / Ketuvim → book → chapters (Hebrew numerals); New Testament → Histories (Gospels, Acts) / Epistles (Paul, General, Revelation) → book → chapters (Greek numerals); the reader shows one chapter, every word tappable, verse numbers in the text's own numerals, Hebrew right-to-left with the choice full Masoretic / points only / consonants |
-| parsing | `parseSelection` of the GoLearn parser with the he / el analysers; the full Biblical and Koine indexes (`public/lexicon/{he,el}/*.json`, built by `npm run he:build-biblical` / `el:build-koine`) are installed at start so every word of the text has its source's reading; the reader declares the period (`he-bib` for the Tanakh, `arc-bib` where the chapter is Aramaic, `el-koi` for the New Testament) through `ParseContext.varietyId` |
+| parsing | `parseSelection` of the GoLearn parser with separate he / arc / el analysers; the full Biblical and Koine indexes (`public/lexicon/{he,el}/*.json`, built by `npm run he:build-biblical` / `el:build-koine`) extend the Hebrew and Greek cores; the Aramaic analyser uses the edition's OSHB `A` language codes and its `arc-bib` variety. Each Hebrew/Aramaic token in mixed verses keeps its own identity (`he-bib` or `arc-bib`), and Greek uses `el-koi`. |
 | card | the shared GoLearn card (`packages/golearn-extension/src/popup/card.ts`): meaning, Go deeper (Form, Syntax, All forms, Meanings, Origin, Word structure), See full sentence, **Variants** (the word across the periods), the knowledge meter, Report |
-| events | inside the GoLearn extension (this page served from `chrome-extension://…/biblia/`) the on-device Repository receives `SelectionLookedUp`, `AssistanceRequested`, `ItemMarked` … with `readerId: 'biblia'`, the enrolment's `languageId` he / el and the period as `varietyId`; GoReview's intake then sees them like any GoLearn lookup. Outside the extension the reader works but records nothing, and says so |
+| events | inside the GoLearn extension (this page served from `chrome-extension://…/biblia/`) the on-device Repository receives `SelectionLookedUp`, `AssistanceRequested`, `ItemMarked` … with `readerId: 'biblia'`, the tapped word's language (`he`, `arc` or `el`) and its period as `varietyId`; Aramaic words use an `arc` enrolment with `arc-bib`. GoReview's intake then sees them like any GoLearn lookup. Outside the extension the reader works but records nothing, and says so |
 
 ## What it is not (yet)
 
 - No dictionary panel of its own: Biblia's BDB / Abbott-Smith HTML entries are not shown; the card's Meanings come from the analysers' glosses
-  (BDB / Strong's short glosses for the Tanakh, Dodson / Abbott-Smith / Strong's for the New Testament) until the he / el dictionaries exist.
+  (BDB / Strong's short glosses for the Tanakh, including OSHB Aramaic readings; Dodson / Abbott-Smith / Strong's for the New Testament) until the he / el dictionaries exist.
 - No search, vocabulary list or progress screens: vocabulary and knowledge live in the Repository and are shown by GoReview; Biblia keeps
   only the last position per device.
-- No per-token gold hint yet: the source's reading of the very token (the `w` column) reaches the card through the installed full index, which
-  carries every reading of that written form; a form the Bible reads two ways is shown with both, the commoner first (PLAN14 follow-up).
+- Aligned source readings (the `w` column) supply per-token hints to the analyser. Its alternatives remain available; an unaligned word has no source hint.
 - No Septuagint, no Vulgate (the Biblia app moved them to its companion Vetus); no audio beyond GoListen's device voices.
 
 ## Run

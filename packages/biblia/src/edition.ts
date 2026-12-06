@@ -305,4 +305,4 @@ export function editionOf(id: string | undefined): Edition {
 /** What a chapter is called in the text's language, before its number (the library's chapter rows, the "Continue reading" line). */
 export const CHAPTER_WORD: Record<BibliaLang, string> = { he: 'פֶּרֶק', el: 'Κεφάλαιον', hi: 'अध्याय', th: 'บทที่', de: 'Kapitel', es: 'Capítulo' };
 /** The language's name in English, for the card and the notices. */
-export const LANGUAGE_NAME: Record<BibliaLang, string> = { he: 'Hebrew', el: 'Greek', hi: 'Hindi', th: 'Thai', de: 'German', es: 'Spanish' };
+export const LANGUAGE_NAME: Record<BibliaLang | 'arc', string> = { he: 'Hebrew', arc: 'Biblical Aramaic', el: 'Greek', hi: 'Hindi', th: 'Thai', de: 'German', es: 'Spanish' };

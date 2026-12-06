@@ -28,13 +28,13 @@
 .gl-backdrop img, .gl-backdrop::after {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
-.gl-backdrop img { object-fit: cover; opacity: 0; transition: opacity 650ms ease-in-out; }
+.gl-backdrop img { object-fit: cover; object-position: var(--gl-art-position, center); opacity: 0; transition: opacity 650ms ease-in-out; }
 .gl-backdrop img.is-current { opacity: 1; }
 .gl-backdrop::after {
   content: '';
-  background: linear-gradient(90deg, rgb(34 19 13 / .95), rgb(34 19 13 / .78)), linear-gradient(transparent 60%, #251813);
+  background: linear-gradient(90deg, rgb(34 19 13 / .75), rgb(34 19 13 / .65));
 }
-.gl-stage { position: relative; padding: clamp(1.05rem, 4vw, 3rem); }
+.gl-stage { position: relative; padding: clamp(1.05rem, 4vw, 3rem); text-shadow: 0 1px 3px #160d09; }
 .gl-panel { max-width: 48rem; margin-inline: auto; }
 .gl-panel[hidden] { display: none; }
 .gl-kicker, .gl-kind { color: var(--gl-gold); letter-spacing: .11em; text-transform: uppercase; font-size: .76rem; }
@@ -71,6 +71,7 @@
 @keyframes gl-arrive { from { opacity: .2; transform: translateX(.8rem); } }
 @keyframes gl-return { from { opacity: .2; transform: translateX(-.8rem); } }
 @media (max-width: 450px) {
+  .gl-backdrop img { object-position: var(--gl-art-mobile-position, center); }
   .gl-row { grid-template-columns: minmax(3.4rem, 1fr) 1.35rem minmax(0, 3fr); }
   .gl-date { font-size: .75rem; }
 }

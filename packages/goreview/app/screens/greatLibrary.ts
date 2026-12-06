@@ -1,5 +1,4 @@
 import { button, clear, h, p } from '../dom';
-import { homePhoto } from '../homePhotos';
 import type { AppContext } from '../context';
 import type { View } from './view';
 import { libraryCatalogue, libraryKinds, type LibraryEntry } from './greatLibraryCatalogue';
@@ -10,10 +9,10 @@ export function render(el: HTMLElement, ctx: AppContext, view: View): void {
   const library = h('section', { class: 'great-library', 'aria-label': 'Historical catalogue' });
   const backdrop = h('div', { class: 'gl-backdrop', 'aria-hidden': true });
   const pictures = libraryCatalogue.map((entry) => {
-    const photo = homePhoto(entry.photo);
-    if (!photo) return undefined;
+    const photo = entry.artwork;
     const img = h('img', { src: photo.image, alt: '', decoding: 'async' }) as HTMLImageElement;
-    img.style.objectPosition = photo.desktopPosition;
+    img.style.setProperty('--gl-art-position', photo.desktopPosition);
+    img.style.setProperty('--gl-art-mobile-position', photo.mobilePosition);
     backdrop.append(img);
     return { img, photo };
   });
@@ -39,7 +38,7 @@ export function render(el: HTMLElement, ctx: AppContext, view: View): void {
     for (const item of pictures) item?.img.classList.toggle('is-current', item === picture);
     const { photo } = picture;
     clear(credit);
-    credit.append(`${photo.place} · `, h('a', { href: photo.source, target: '_blank', rel: 'noopener' }, photo.author),
+    credit.append(h('a', { href: photo.source, target: '_blank', rel: 'noopener' }, photo.credit),
       ' · ', h('a', { href: photo.licenseUrl, target: '_blank', rel: 'noopener' }, photo.license));
   };
   const activate = (i: number) => {

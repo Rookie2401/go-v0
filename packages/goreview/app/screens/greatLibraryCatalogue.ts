@@ -53,7 +53,7 @@ export const libraryCatalogue: readonly LibraryEntry[] = [
       source: 'https://commons.wikimedia.org/wiki/File:Homerus,_Rembrandt_van_Rijn,_1663,_Mauritshuis,_The_Hague.jpg',
       ...publicDomain, desktopPosition: 'center 42%', mobilePosition: '46% center',
     },
-    intro: 'The Greek epic tradition associated with Homer, from the wrath of Achilles to the long return of Odysseus. The app also includes the 33 Homeric Hymns.',
+    intro: 'The Greek epic tradition associated with Homer, from the wrath of Achilles to the long return of Odysseus.',
     readers: [
       { title: 'Iliad · Odyssey · Homeric Hymns', language: 'Homeric Greek', state: 'pending', note: 'No public reader link yet.' },
     ],

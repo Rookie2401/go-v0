@@ -71,7 +71,12 @@ async function coldStart(prev: Rig, opts: { hang?: boolean } = {}): Promise<Rig>
   prev.app.destroy();
   requestMark = prev.service.requests.length; answeredMark = prev.service.answered;
   if (opts.hang !== false) prev.service.hang();
-  return makeRig({ service: prev.service, area: prev.area, splash: true });
+  const rig = await makeRig({ service: prev.service, area: prev.area, splash: true });
+  // A cold start opens on the GoLearn home (2026-12-07), which asks nothing of the service either; GoReview is its first door, and these
+  // cases are about what GoReview paints from the device's copy.
+  await until(() => rig.app.current() === 'home' && !!rig.root.querySelector('#entry-review') && splashGone(), 'the GoLearn home, the splash gone', 600);
+  await rig.go('review');
+  return rig;
 }
 
 const splashGone = (): boolean => { const el = document.getElementById('goreview-splash'); return !el || el.classList.contains('out'); };

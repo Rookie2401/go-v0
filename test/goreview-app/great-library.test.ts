@@ -11,7 +11,7 @@ import { parseHash } from '../../packages/goreview/app/app';
 import { forgetLibrary } from '../../packages/goreview/app/library/index';
 import {
   NO_FILTERS, OVERVIEW, dateText, destinationAction, destinationFacts, filterChoices, isLongDate, matches, nameParts, neighboursWithPictures,
-  parentOf, routeOf, rowNote, settle, shelfSummary, viewOf, workState, imageKindNote,
+  parentOf, routeOf, rowNote, settle, shelfSummary, viewOf, workState, imageKindNote, creditText,
 } from '../../packages/goreview/app/library/logic';
 import { loadCatalogue, loadShelves, pictureUrl } from '../../packages/goreview/app/library/data';
 import type { Catalogue, Shelves } from '../../packages/goreview/app/library/model';
@@ -123,6 +123,13 @@ describe('the Great Library: routes, filters and the words for a record', () => 
     const later = Object.values(catalogue.images).find((i) => i.kind === 'later-portrait')!;
     expect(imageKindNote(later)).toBe('A later portrait, not made from life');
     expect(imageKindNote({ ...later, kind: 'artwork' })).toBe('');
+    // the licence is said once: the credit line is shown without the licence the record ends it with, which stands beside it as a link
+    expect(creditText({ ...later, credit: 'Marble bust of Homer; British Museum. Photograph by A. Person, 2024, resized for display, CC BY-SA 4.0.' })).toBe('Marble bust of Homer; British Museum. Photograph by A. Person, 2024, resized for display');
+    expect(creditText({ ...later, credit: 'Godfrey Kneller, Portrait of Isaac Newton, 1689, public domain' })).toBe('Godfrey Kneller, Portrait of Isaac Newton, 1689');
+    expect(creditText({ ...later, credit: 'Marble bust of Herodotos, The Metropolitan Museum of Art, CC0' })).toBe('Marble bust of Herodotos, The Metropolitan Museum of Art');
+    expect(creditText({ ...later, credit: 'Unknown artist, portrait (1783), public domain, Digitaler Portraitindex' })).toBe('Unknown artist, portrait (1783), public domain, Digitaler Portraitindex');
+    expect(creditText({ ...later, credit: 'public domain' })).toBe('public domain');
+    for (const image of Object.values(catalogue.images)) expect(creditText(image).length, image.id).toBeGreaterThan(10);
     const i = catalogue.entities.findIndex((e) => e.id === 'augustine');
     const ahead = neighboursWithPictures(catalogue.entities, i);
     expect(ahead.length).toBeGreaterThan(0);

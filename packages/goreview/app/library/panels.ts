@@ -6,7 +6,7 @@
 import { directionOf, h, type Child } from '../dom';
 import { glyph } from './glyphs';
 import {
-  aboutLabel, appName, clothOf, destinationAction, destinationFacts, editionLine, entityFacts, imageKindNote, kindLabel, languageName, nameParts,
+  aboutLabel, appName, clothOf, creditText, destinationAction, destinationFacts, editionLine, entityFacts, imageKindNote, kindLabel, languageName, nameParts,
   shelfLabels, shelfSummary, workFacts, workState,
 } from './logic';
 import type { Catalogue, Entity, LibraryImage, Work } from './model';
@@ -26,7 +26,7 @@ export function creditNodes(image: LibraryImage): Child[] {
   const kind = imageKindNote(image);
   return [
     kind ? `${kind} · ` : null,
-    h('a', { href: image.source, ...OUT }, image.credit),
+    h('a', { href: image.source, ...OUT }, creditText(image)),
     ' · ',
     image.licenceUrl ? h('a', { href: image.licenceUrl, ...OUT }, image.licence) : image.licence,
   ];

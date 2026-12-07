@@ -169,6 +169,14 @@ export function imageKindNote(image: LibraryImage): string {
   }
 }
 
+/**
+ * A picture's credit line as the screen shows it. The records end their line with the licence ("…, public domain", "…, CC BY-SA 4.0."),
+ * and the screen gives the licence beside it as a link: so the line is shown without that ending, and the licence is said once.
+ */
+export function creditText(image: LibraryImage): string {
+  return image.credit.replace(/[,.;]?\s*(?:public domain|CC0(?: 1\.0)?|CC BY(?:-SA)? \d\.\d)\.?\s*$/i, '').trim() || image.credit;
+}
+
 /** The line of small facts under a work's title in a list. */
 export function workFacts(work: Work, catalogue: Catalogue, parent?: Work): string {
   return [work.composed, languageName(catalogue, work.originalLanguage), parent ? `in ${parent.title}` : '', work.kind === 'collection' ? 'A collection' : '']

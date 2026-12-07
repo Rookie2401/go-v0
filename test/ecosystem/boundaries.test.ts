@@ -24,6 +24,16 @@ const imports = (file: string): string[] =>
 const pkgOf = (file: string): string => { const parts = path.relative(ROOT, file).split(path.sep); return parts[0] === 'goreview' && parts[1] === 'app' ? 'goreview-app' : parts[0]; };
 
 const RETIRED = ['src/course', 'src/ladder', 'src/stage0', 'src/library', '/course/', '/ladder/', '/stage0/', '/library/'];
+// GoReview's Great Library (packages/goreview/app/library, 2026-12-05) has the retired module's folder name and is not it. An import is the
+// Great Library only by where it leads: a relative import, written in a file of the GoReview app, that resolves inside that one folder.
+// Everything else with a retired name in it stays forbidden: src/library, and a folder called library anywhere else.
+const GREAT_LIBRARY = path.join(ROOT, 'goreview', 'app', 'library');
+const isGreatLibrary = (file: string, i: string): boolean => {
+  if (!i.startsWith('.') || pkgOf(file) !== 'goreview-app') return false;
+  const target = path.resolve(path.dirname(file), i);
+  return target === GREAT_LIBRARY || target.startsWith(GREAT_LIBRARY + path.sep);
+};
+const isRetired = (file: string, i: string): boolean => RETIRED.some((r) => i.includes(r)) && !isGreatLibrary(file, i);
 
 describe('package boundaries', () => {
   const files = list(ROOT);
@@ -101,7 +111,28 @@ describe('package boundaries', () => {
   });
 
   it('nothing under packages/ imports the retired course, ladder, stage0 or library modules', () => {
-    for (const f of files) for (const i of imports(f)) expect(RETIRED.some((r) => i.includes(r)), `${f} imports ${i}`).toBe(false);
+    for (const f of files) for (const i of imports(f)) expect(isRetired(f, i), `${f} imports ${i}`).toBe(false);
+  });
+
+  it('lets the GoReview app import its own Great Library and nothing else that is called library', () => {
+    const review = path.join(ROOT, 'goreview', 'app', 'screens', 'review.ts');
+    const shell = path.join(ROOT, 'goreview', 'app', 'main.ts');
+    // the Great Library, from the GoReview app
+    expect(isRetired(review, '../library/tile')).toBe(false);
+    expect(isRetired(review, '../library/index')).toBe(false);
+    expect(isRetired(shell, './library/data')).toBe(false);
+    // the retired module, from the same files, by any road
+    expect(isRetired(review, '../../../../src/library/catalogue')).toBe(true);
+    expect(isRetired(review, 'src/library/catalogue')).toBe(true);
+    expect(isRetired(review, '../library/../../../../src/library/catalogue')).toBe(true);
+    // a folder called library that is not the Great Library, and the Great Library from another package
+    expect(isRetired(review, '../../src/library/thing')).toBe(true);
+    expect(isRetired(review, '../screens/library/thing')).toBe(true);
+    expect(isRetired(path.join(ROOT, 'goreview', 'src', 'facts', 'index.ts'), '../../app/library/model')).toBe(true);
+    expect(isRetired(path.join(ROOT, 'golearn-extension', 'src', 'content', 'index.ts'), '../../../goreview/app/library/model')).toBe(true);
+    // the other retired names are untouched by the exception
+    expect(isRetired(review, '../course/tile')).toBe(true);
+    expect(isRetired(review, '../library/../ladder/x')).toBe(true);
   });
 });
 

@@ -211,7 +211,7 @@ function leanBuiltins(): Plugin {
 }
 
 /**
- * The extension's copy of GoReview has no Great Library (its pictures alone are some 12 MB): its build swaps the Library's tile and screen
+ * The extension's copy of GoReview has no Great Library (its pictures alone are some 21 MB): its build swaps the Library's tile and screen
  * (library/tile.ts, library/index.ts) for library/absent.ts, so nothing of the Library, its catalogue, stylesheet or pictures is bundled.
  */
 function withoutLibrary(): Plugin {
@@ -354,7 +354,7 @@ const pwaSource = path.join(here, 'public');
 const LANG_CHUNK = /^assets\/lang-[a-z]+-[^/]+\.js$/;
 
 /**
- * A picture of the Great Library (library/art, about 12 MB in all): fetched when the timeline first shows it and kept by the worker, never
+ * A picture of the Great Library (library/art, about 21 MB in all): fetched when the timeline first shows it and kept by the worker, never
  * precached. The one exception is the picture at the Library's head (gl-moses), which the tile on the review home also wears.
  */
 const LIBRARY_ART = /^assets\/gl-(?!moses-)[a-z0-9-]+-[^/]+\.webp$/;

@@ -4,7 +4,9 @@ const config: CapacitorConfig = {
   appId: process.env.BIBLIA_BUNDLE_ID || 'com.example.provisional.biblia',
   appName: 'Biblia',
   webDir: 'web',
-  ios: { contentInset: 'automatic', zoomEnabled: true },
+  // Biblia uses viewport-fit=cover and CSS env(safe-area-inset-*) for its own
+  // edge spacing; UIKit must not apply a second automatic inset to the WebView.
+  ios: { contentInset: 'never', zoomEnabled: true },
   // Intentionally no server.url: release builds load the bundled app files.
 };
 

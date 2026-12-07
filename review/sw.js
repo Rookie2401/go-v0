@@ -15,13 +15,16 @@
  *                (the app says so and offers to try again). The small shared chunk the language chunks import IS precached. A new build
  *                fetches, while it installs, its own chunks of the languages the build before it had kept (the fourth token lists them by
  *                language): an update applied later with no connection still opens those languages.
+ *   assets/gl-*.webp   the Great Library's pictures (about 21 MB) are NOT precached, except the one at its head: each is fetched when the
+ *                timeline first shows it and kept in "goreview-library-art-v1", which no activation deletes (a picture's name is a hash of
+ *                its content). Without a connection a picture never shown stays away, and the Library is read without it.
  *   lexicon/     Hebrew and Greek indexes are NOT precached: shards and the Koine index are cached on demand in a build-versioned cache, capped.
  *   everything else  untouched: the Repository service (any origin, /sync, /vocabulary, /candidates, /me, /sessions ...) is NEVER
  *                cached, and a request that carries an Authorization header is never answered from a cache.
  */
 'use strict';
 
-var BUILD_ID = '1bde13aea8f0';
+var BUILD_ID = 'd0372e8bdca9';
 var PRECACHE = [
   "./",
   "./EB-Garamond-OFL.txt",
@@ -41,6 +44,9 @@ var PRECACHE = [
   "./assets/fonts/eb-garamond-latin-400.woff2",
   "./assets/fonts/eb-garamond-latin-600.woff2",
   "./assets/fr-bMcXCsxG.js",
+  "./assets/gl-catalogue-BV8wae8z.js",
+  "./assets/gl-moses-CrSC9FwP.webp",
+  "./assets/gl-shelves-O73eSqb_.js",
   "./assets/go-globe-frame-D8kaNpyf.png",
   "./assets/go-globe-rim-CzbKbQV5.png",
   "./assets/go-globe-turn-Dop5YaWE.png",
@@ -48,11 +54,12 @@ var PRECACHE = [
   "./assets/he-CDT9jrOs.js",
   "./assets/hebrew-script-CnsZhqS-.js",
   "./assets/hi-DahJF875.js",
-  "./assets/index-u2MxbXj0.js",
+  "./assets/index-Bzm5piO7.js",
   "./assets/jerusalem-YWyJNBCG.webp",
-  "./assets/ko-4M4v7zXm.js",
+  "./assets/ko-DEEDM7L3.js",
   "./assets/la-CwaQG1iI.js",
-  "./assets/languageChoices-Cr9lrTfB.js",
+  "./assets/languageChoices-ExxFLpjk.js",
+  "./assets/library-BmN89iyX.js",
   "./assets/moscow-CML-W2YG.webp",
   "./assets/nb-DD4vZ02j.js",
   "./assets/nn-BFIvrq7f.js",
@@ -69,9 +76,9 @@ var PRECACHE = [
   "./assets/shared-f3Tn5VdE.js",
   "./assets/sq-BV_-FP7T.js",
   "./assets/src-BhmRQ92X.js",
-  "./assets/style-fPEHlXe0.css",
+  "./assets/style-BfQpQ2F8.css",
   "./assets/syntax-CGmPxLTF.js",
-  "./assets/th-BbnJ3vLR.js",
+  "./assets/th-Db4IsJhZ.js",
   "./assets/valle-de-angeles-BxOTzEvC.webp",
   "./assets/varanasi-D-p-TlCF.webp",
   "./config.json",
@@ -90,7 +97,7 @@ var LANG_CHUNKS = {
     "./assets/lang-albanian-BE5vTq3L.js"
   ],
   "ar": [
-    "./assets/lang-ar-vaXz8MEt.js"
+    "./assets/lang-ar-C2-DQmQJ.js"
   ],
   "arabic": [
     "./assets/lang-arabic-DskV609w.js"
@@ -99,42 +106,42 @@ var LANG_CHUNKS = {
     "./assets/lang-aramaic-B5WkUau3.js"
   ],
   "de": [
-    "./assets/lang-de-DBNR88sq.js"
+    "./assets/lang-de-D7ystWEv.js"
   ],
   "el": [
-    "./assets/lang-el-c_1h-8pE.js"
+    "./assets/lang-el-BudqqHQF.js"
   ],
   "es": [
-    "./assets/lang-es-CZajADW2.js"
+    "./assets/lang-es-DMnaMT00.js"
   ],
   "fr": [
-    "./assets/lang-fr-Bjk30DOh.js"
+    "./assets/lang-fr-C12D6UTI.js"
   ],
   "french": [
     "./assets/lang-french-CIGjcOcX.js",
     "./assets/lang-french-LVX0gXcx.js"
   ],
   "he": [
-    "./assets/lang-he-CJPpa-vD.js"
+    "./assets/lang-he-BuMDwdca.js"
   ],
   "hebrew": [
     "./assets/lang-hebrew-Bsnip4qd.js",
     "./assets/lang-hebrew-apRjTzMX.js"
   ],
   "hi": [
-    "./assets/lang-hi-Bgu0QAMh.js"
+    "./assets/lang-hi-t4LiDSv0.js"
   ],
   "hindi": [
     "./assets/lang-hindi-DyM6_O99.js"
   ],
   "ko": [
-    "./assets/lang-ko-NFebSeZD.js"
+    "./assets/lang-ko-B1tMG19A.js"
   ],
   "korean": [
     "./assets/lang-korean-C85yTfln.js"
   ],
   "la": [
-    "./assets/lang-la-DdhpjSTQ.js"
+    "./assets/lang-la-Bg83cSRu.js"
   ],
   "latin": [
     "./assets/lang-latin-BIDFCMcr.js",
@@ -143,19 +150,19 @@ var LANG_CHUNKS = {
     "./assets/lang-latin-DuUtURpr.js"
   ],
   "nb": [
-    "./assets/lang-nb-rDVaX9bu.js"
+    "./assets/lang-nb-3ohtQMYz.js"
   ],
   "nn": [
-    "./assets/lang-nn-C5mBxU_x.js"
+    "./assets/lang-nn-CXOK7UsQ.js"
   ],
   "norwegian": [
-    "./assets/lang-norwegian-CWpYbmqu.js"
+    "./assets/lang-norwegian-qYN3sjlS.js"
   ],
   "ru": [
-    "./assets/lang-ru-B67hUnLe.js"
+    "./assets/lang-ru-CFlMcgEx.js"
   ],
   "sq": [
-    "./assets/lang-sq-Daf1HiOt.js"
+    "./assets/lang-sq-DiSopsoh.js"
   ],
   "th": [
     "./assets/lang-th-PKk-XJpB.js"
@@ -176,6 +183,11 @@ var LANG_CACHE = LANG_PREFIX + BUILD_ID;
 // owner's Hindi recovery alone reads about 130 files, and German, Latin, Greek and Thai beside it overflowed 400, so the Hindi files
 // were dropped and fetched again on every visit (some 130 requests over a phone's connection, any failure of which left the recovery
 // incomplete). 3,000 files of about 40 KB is some 120 MB at most.
+// The Great Library's pictures (assets/gl-<entry>-<hash>.webp). A picture's name is a hash of its content, so one cache serves every build
+// and no activation deletes it; the oldest are dropped past the cap (the catalogue has about a hundred).
+var ART_CACHE = 'goreview-library-art-v1';
+var ART_FILE = /^assets\/gl-[a-z0-9-]+-[^/]+\.webp$/;
+var ART_MAX_ENTRIES = 400;
 var DICT_MAX_ENTRIES = 3000;
 var DICT_MAX_BYTES = 3 * 1024 * 1024; // one shard larger than this is served but not kept
 
@@ -322,6 +334,26 @@ function dictOnDemand(request, cacheName) {
   });
 }
 
+/** A picture of the Great Library: the precached one (its head, which the home's tile also wears) from the shell, any other kept once it has been shown. */
+function artOnDemand(request) {
+  return cachedShell(request).then(function (shell) {
+    if (shell) return shell;
+    return caches.open(ART_CACHE).then(function (cache) {
+      return cache.match(request).then(function (hit) {
+        if (hit) return hit;
+        return fetch(request).then(function (response) {
+          if (response.ok && response.status === 200) {
+            cache.put(request, response.clone()).then(function () { return cache.keys(); }).then(function (keys) {
+              return Promise.all(keys.slice(0, Math.max(0, keys.length - ART_MAX_ENTRIES)).map(function (k) { return cache.delete(k); }));
+            });
+          }
+          return response;
+        });
+      });
+    });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var request = event.request;
   if (request.method !== 'GET') return;
@@ -340,5 +372,6 @@ self.addEventListener('fetch', function (event) {
   if (rel.indexOf('dict/') === 0) { event.respondWith(dictOnDemand(request)); return; }
   if (rel.indexOf('lexicon/') === 0) { event.respondWith(dictOnDemand(request, LEXICON_CACHE)); return; }
   if (/^assets\/lang-[a-z]+-[^/]+\.js$/.test(rel)) { event.respondWith(dictOnDemand(request, LANG_CACHE)); return; }
+  if (ART_FILE.test(rel)) { event.respondWith(artOnDemand(request)); return; }
   event.respondWith(cachedShell(request).then(function (r) { return r || fetch(request); }));
 });

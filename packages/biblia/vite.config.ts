@@ -74,6 +74,24 @@ function copyIndexes(outDir: string): Plugin {
   };
 }
 
+/** GoReview's thin native reader: retain the fonts/UI but remove all reference corpora from the staged app. */
+function thinNativeReferenceFiles(outDir: string): Plugin {
+  return { name: 'biblia-thin-native-reference-files', apply: 'build', closeBundle() {
+    for (const dir of ['data', 'lexicon']) fs.rmSync(path.join(outDir, dir), { recursive: true, force: true });
+  } };
+}
+
+function resolveReferenceBase(raw: string | undefined): string {
+  if (!raw) return '';
+  let u: URL;
+  try { u = new URL(raw); } catch { throw new Error(`BIBLIA_REFERENCE_ASSET_BASE is not a URL: ${raw}`); }
+  if (u.protocol !== 'https:' || !/^\/datasets\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\/resolve\/[a-f0-9]{40}\/$/i.test(u.pathname)
+    || u.hostname !== 'huggingface.co' || u.search || u.hash || u.username || u.password) {
+    throw new Error('BIBLIA_REFERENCE_ASSET_BASE must be an immutable Hugging Face dataset revision URL without query, fragment, or credentials.');
+  }
+  return u.href.replace(/\/+$/, '') + '/';
+}
+
 // ---- the standalone (installable) edition -------------------------------------------------------------------------------------------------
 
 const pwaSource = path.join(here, 'public');
@@ -253,6 +271,7 @@ export default defineConfig(({ mode }) => {
   if (id && !ids.includes(id)) throw new Error(`BIBLIA_EDITION must be one of ${ids.join(', ')} or unset: ${id}`);
   const edition = id ? editionOf(id) : undefined;
   const standalone = mode === 'standalone' || (mode.startsWith('standalone-') && !!edition);
+  const referenceBase = resolveReferenceBase(process.env.BIBLIA_REFERENCE_ASSET_BASE);
   // BIBLIA_OUT=<folder> puts the build there instead (the GoReview iPhone stage builds Biblia into its web/biblia/)
   const outDir = process.env.BIBLIA_OUT ? path.resolve(repoRoot, process.env.BIBLIA_OUT)
     : mode === 'extension' ? path.join(repoRoot, 'packages', 'golearn-extension', 'dist', edition ? `biblia-${edition.id}` : 'biblia')
@@ -268,10 +287,11 @@ export default defineConfig(({ mode }) => {
     root: here,
     base: './',
     publicDir,
-    define: { __BIBLIA_EDITION__: JSON.stringify(edition ? edition.id : 'original') },
+    define: { __BIBLIA_EDITION__: JSON.stringify(edition ? edition.id : 'original'), __BIBLIA_REFERENCE_ASSET_BASE__: JSON.stringify(referenceBase) },
     plugins: [
-      ...(edition ? [editionHtml(edition)] : [devLexicon(), copyIndexes(outDir)]),
+      ...(edition ? [editionHtml(edition)] : [devLexicon(), ...(referenceBase ? [] : [copyIndexes(outDir)])]),
       ...(standalone ? [standaloneFiles(outDir, publicDir, edition ? `${edition.site.slug}-` : 'biblia-'), standaloneHtml(edition ? edition.site.appName : 'Biblia')] : [withoutStandaloneFiles(outDir)]),
+      ...(referenceBase ? [thinNativeReferenceFiles(outDir)] : []),
     ],
     build: { outDir, emptyOutDir: true, target: 'es2022', sourcemap: false, rollupOptions: { input: path.join(here, 'index.html') } },
     server: { port: 5199, strictPort: true, host: '127.0.0.1', fs: { allow: [repoRoot] } },

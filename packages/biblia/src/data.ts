@@ -28,7 +28,7 @@ export interface HeBook { book: string; chapters: Chapter<HeVerse>[] }
 export interface GrBook { book: string; chapters: Chapter<GrVerse>[] }
 export type AnyBook = ({ lang: 'he' } & HeBook) | ({ lang: 'el' } & GrBook) | ({ lang: TranslationLang } & TextBook);
 
-export interface DataSource { fetchJson(path: string): Promise<unknown>; fetchBytes?(path: string): Promise<Uint8Array> }
+export interface DataSource { fetchJson(path: string): Promise<unknown>; fetchBytes?(path: string): Promise<Uint8Array>; invalidate?(path: string): Promise<void>; remoteReferences?: boolean }
 
 export const fetchJsonWith = (fetcher: typeof fetch, base = './'): DataSource => ({
   async fetchJson(path) {
@@ -43,6 +43,52 @@ export const fetchJsonWith = (fetcher: typeof fetch, base = './'): DataSource =>
   },
 });
 
+export interface RemoteReferenceOptions {
+  /** Immutable Hugging Face snapshot URL (ending in a slash). */
+  baseUrl: string;
+  fetcher: typeof fetch & { invalidate?: (input: RequestInfo | URL) => Promise<void> };
+}
+
+/** Maps the original reader's logical paths to the immutable Language Store layout. */
+export function remoteReferencePath(path: string): string {
+  if (path === 'data/canon.json') return 'scripture/canon.json';
+  const book = /^data\/(he|el)\/([A-Za-z0-9_-]+\.json)$/.exec(path);
+  if (book) return `scripture/${book[1]}/${book[2]}`;
+  if (path.startsWith('lexicon/')) return path;
+  throw new Error(`Unsupported remote Biblia reference asset: ${path}`);
+}
+
+/** On-demand, cache-first access to public reference assets. No credentials or learner data are sent. */
+export function remoteReferenceSource(options: RemoteReferenceOptions): DataSource {
+  const base = options.baseUrl.replace(/\/+$/, '') + '/';
+  const invalidate = async (path: string): Promise<void> => {
+    const remotePath = remoteReferencePath(path);
+    await options.fetcher.invalidate?.(new URL(remotePath, base));
+  };
+  async function bytes(path: string): Promise<Uint8Array> {
+    const remotePath = remoteReferencePath(path);
+    let response: Response;
+    try { response = await options.fetcher(new URL(remotePath, base).href, { method: 'GET', credentials: 'omit', headers: { Accept: 'application/json' } }); }
+    catch { throw new Error('Reference data is unavailable offline; connect to the internet and retry.'); }
+    if (!response.ok) throw new Error(`Reference data is unavailable (${response.status}); check your connection and retry.`);
+    return new Uint8Array(await response.arrayBuffer());
+  }
+  return {
+    async fetchBytes(path) { return bytes(path); },
+    async fetchJson(path) {
+      const value = new TextDecoder().decode(await bytes(path));
+      let parsed: unknown;
+      try { parsed = JSON.parse(value) as unknown; } catch {
+        await invalidate(path);
+        throw new Error(`Reference data is invalid: ${path}. Check your connection and retry.`);
+      }
+      return parsed;
+    },
+    invalidate,
+    remoteReferences: true,
+  };
+}
+
 export class Texts {
   private readonly books = new Map<string, Promise<AnyBook>>();
   constructor(private readonly src: DataSource) {}
@@ -50,9 +96,12 @@ export class Texts {
     const key = `${lang}/${id}`;
     let p = this.books.get(key);
     if (!p) {
-      p = this.src.fetchJson(`data/${lang}/${id}.json`).then((j) => {
+      p = this.src.fetchJson(`data/${lang}/${id}.json`).then(async (j) => {
         const b = j as { book?: string; chapters?: unknown };
-        if (!b || b.book !== id || !Array.isArray(b.chapters)) throw new Error(`${key}: not a book file`);
+        if (!b || b.book !== id || !Array.isArray(b.chapters)) {
+          await this.src.invalidate?.(`data/${lang}/${id}.json`);
+          throw new Error(`${key}: not a book file`);
+        }
         return { lang, ...(b as HeBook | GrBook | HiBook) } as AnyBook;
       });
       this.books.set(key, p);
@@ -98,13 +147,35 @@ export interface IndexLoad {
 }
 
 /** Installs the full Biblical and Koine form indexes (public/lexicon/{he,el}, built locally) so every word of the text has its source's reading; says which could not be loaded. */
-export async function installFullIndexes(src: DataSource): Promise<IndexLoad> {
+export async function installFullIndexes(src: DataSource, onlyLang?: 'he' | 'el', strict = false): Promise<IndexLoad> {
   const out: IndexLoad = { he: false, el: false, notes: [] };
-  try { installHebrewIndex((await src.fetchJson('lexicon/he/biblical-index.json')) as HebrewFormIndex); out.he = true; } catch (e) { out.notes.push(`The full Biblical Hebrew index is not available (${e instanceof Error ? e.message : String(e)}): only the commonest Biblical words are read.`); }
-  // the Ancient Greek tables are 130 shards (12 MB gzipped); the reader loads the shards of each chapter's words (src/adapters/greek/shards.ts)
-  try { out.ancient = await createGreekShardLoader(src, { base: 'lexicon/el/ancient', maxLoaded: 48 }); } catch (e) { out.notes.push(`The Ancient Greek tables (Attic, Homeric readings for the Variants tab) are not available (${e instanceof Error ? e.message : String(e)}): run npm run el:build-ancient and npm run lexicon:shard.`); }
-  try { out.modernEl = await createGreekShardLoader(src, { base: 'lexicon/el/modern', maxLoaded: 24 }); } catch (e) { out.notes.push(`The Modern Greek tables (the Modern row of the Variants tab) are not available (${e instanceof Error ? e.message : String(e)}): run npm run el:build-modern and npm run lexicon:shard.`); }
-  try { out.modernHe = await createHebrewShardLoader(src, { base: 'lexicon/he/modern', maxLoaded: 24 }); } catch (e) { out.notes.push(`The Modern Hebrew tables (the Modern row of the Variants tab) are not available (${e instanceof Error ? e.message : String(e)}): run npm run he:build-modern and npm run lexicon:shard.`); }
-  try { installGreekIndex((await src.fetchJson('lexicon/el/koine-index.json')) as GreekFormIndex); out.el = true; } catch (e) { out.notes.push(`The full Koine index is not available (${e instanceof Error ? e.message : String(e)}): only the commonest New Testament words are read.`); }
+  let heIndex: HebrewFormIndex | undefined;
+  let elIndex: GreekFormIndex | undefined;
+  if (!onlyLang || onlyLang === 'he') {
+    try {
+      const index = await src.fetchJson('lexicon/he/biblical-index.json') as HebrewFormIndex;
+      if (!index || index.schema !== 1 || typeof index.id !== 'string' || !index.lemmas || !index.forms || !index.consonantal || !index.source) throw new Error('Biblical Hebrew index has an invalid schema.');
+      heIndex = index;
+      out.modernHe = await createHebrewShardLoader(src, { base: 'lexicon/he/modern', maxLoaded: 24 });
+    } catch (e) {
+      await Promise.all(['lexicon/he/biblical-index.json', 'lexicon/he/modern/manifest.json'].map((path) => src.invalidate?.(path)));
+      out.notes.push(`Biblical Hebrew reference data could not be loaded (${e instanceof Error ? e.message : String(e)}). Check your connection and retry.`);
+    }
+  }
+  if (!onlyLang || onlyLang === 'el') {
+    try {
+      const index = await src.fetchJson('lexicon/el/koine-index.json') as GreekFormIndex;
+      if (!index || index.schema !== 1 || typeof index.id !== 'string' || !index.lemmas || !index.forms || !index.bare || !index.source) throw new Error('Koine Greek index has an invalid schema.');
+      elIndex = index;
+      out.ancient = await createGreekShardLoader(src, { base: 'lexicon/el/ancient', maxLoaded: 48 });
+      out.modernEl = await createGreekShardLoader(src, { base: 'lexicon/el/modern', maxLoaded: 24 });
+    } catch (e) {
+      await Promise.all(['lexicon/el/koine-index.json', 'lexicon/el/ancient/manifest.json', 'lexicon/el/modern/manifest.json'].map((path) => src.invalidate?.(path)));
+      out.notes.push(`Koine Greek reference data could not be loaded (${e instanceof Error ? e.message : String(e)}). Check your connection and retry.`);
+    }
+  }
+  if (strict && out.notes.length) throw new Error(out.notes.join(' '));
+  if (heIndex) { installHebrewIndex(heIndex); out.he = true; }
+  if (elIndex) { installGreekIndex(elIndex); out.el = true; }
   return out;
 }

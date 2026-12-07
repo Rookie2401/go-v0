@@ -243,6 +243,14 @@ The Albanian word list, word-form rules, phrase list, construction rules, tutori
 sentences are owner-authored and machine-drafted (not reviewed by a native speaker) and are labelled so in the
 product.
 
+## Great Library backgrounds
+
+The three catalogue backgrounds are historical paintings supplied through Wikimedia Commons. Each linked file record identifies the faithful reproduction as public domain and carries the [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
+
+- `packages/goreview/app/photos/library/bible.webp` reproduces Philippe de Champaigne's *Moses with the Ten Commandments* (1648), Hermitage Museum. The two stone tablets remain in the phone framing. Resized and encoded as WebP from the [source reproduction](https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_Moses_with_the_Ten_Commandments_-_WGA04717.jpg).
+- `packages/goreview/app/photos/library/euclid.webp` is a portrait crop of the geometry group in Raphael's *The School of Athens* (c. 1509–1511), Vatican Museums. Photograph by Marie-Lan Nguyen, 2009, uploaded by Jastrow. Cropped to retain the bent figure, compass, and diagram, then resized and encoded as WebP from the [source reproduction](https://commons.wikimedia.org/wiki/File:School_of_Athens_Raphael_detail_01.jpg). The [Vatican Museums identify the right-hand geometry teacher as Euclid](https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html).
+- `packages/goreview/app/photos/library/homer.webp` reproduces Rembrandt van Rijn's *Homerus* (1663), Mauritshuis, The Hague. Source photograph credited in its metadata to Margareta Svensson. Resized and encoded as WebP, preserving the composition, from the [source reproduction](https://commons.wikimedia.org/wiki/File:Homerus,_Rembrandt_van_Rijn,_1663,_Mauritshuis,_The_Hague.jpg).
+
 ## Corpus texts
 
 - **Biblical Aramaic text and linguistic data** (`data/corpus/arc`, `src/adapters/aramaic`):

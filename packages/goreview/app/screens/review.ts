@@ -76,7 +76,9 @@ export async function render(el: HTMLElement, ctx: AppContext, view: View, param
   if (sub === 'details') return renderDetails(el, ctx, view);
 
   const root = h('div', { id: 'review-home', class: 'home' });
-  el.append(root);
+  el.append(root, h('section', { class: 'entry', 'data-entry': 'great-library' },
+    h('a', { class: 'home-link', href: '#/great-library', id: 'entry-great-library' },
+      'The Great Library', h('small', {}, 'Discover the texts and their dedicated readers'))));
   const status = statusLine();
   /** What the drawn home shows, so the live model that follows a provisional one redraws only when it differs. */
   let drawnLook = '';

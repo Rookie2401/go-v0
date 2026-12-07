@@ -14,8 +14,9 @@ if (args.some((arg) => !['--developer', '--release', '--web-only'].includes(arg)
   throw new Error('Usage: node scripts/release-preflight.mjs [--developer | --release] [--web-only]');
 }
 const mode = modeArgs.includes('--release') || webOnly ? 'release' : 'developer';
+const referenceAssets = webOnly ? 'local' : 'remote';
 const sourceCommitAtStart = git('rev-parse', 'HEAD');
-const sourceFingerprintAtStart = captureReleaseSourceFingerprint(repo);
+const sourceFingerprintAtStart = captureReleaseSourceFingerprint(repo, { referenceAssets });
 const receiptPath = path.join(pkg, '.preflight', 'release-preflight-receipt.json');
 const testReportPath = path.join(pkg, '.preflight', 'regression-tests.json');
 const history = [];
@@ -95,7 +96,7 @@ try {
   run('npx', ['vitest', 'run', '--configLoader', 'runner', '--maxWorkers=4', '--reporter=default', '--reporter=json',
     `--outputFile.json=${path.relative(repo, testReportPath)}`,
     'test/contract', 'test/repository', 'test/golearn', 'test/golearn-app', 'test/golearn-e2e', 'test/golisten', 'test/gotell',
-    'test/goreview', 'test/goreview-app', 'test/server/review-optimizer.test.ts']);
+    'test/goreview', 'test/goreview-app', 'test/biblia', 'test/server/review-optimizer.test.ts']);
   if (webOnly) {
     const artifactDir = path.join(pkg, '.preflight', 'web-release');
     run('node', ['node_modules/vite/bin/vite.js', 'build', '-c', 'packages/goreview/app/vite.config.ts', '--mode', 'review'], {
@@ -110,7 +111,7 @@ try {
     run('node', ['packages/goreview-ios/scripts/verify-native-payload.mjs', 'packages/goreview-ios/web', ...(mode === 'release' ? ['--release'] : [])]);
     nativePayloadVerified = true;
   }
-  const sourceFingerprintAtEnd = captureReleaseSourceFingerprint(repo);
+  const sourceFingerprintAtEnd = captureReleaseSourceFingerprint(repo, { referenceAssets });
   if (git('rev-parse', 'HEAD') !== sourceCommitAtStart) throw new Error('Git HEAD changed during preflight.');
   if (sourceFingerprintAtEnd.sha256 !== sourceFingerprintAtStart.sha256) throw new Error('Source files changed during preflight.');
   await writeReceipt(true);

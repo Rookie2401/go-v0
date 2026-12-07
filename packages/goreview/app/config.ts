@@ -13,6 +13,8 @@ export interface AppConfig {
   extensionUrl?: string;
   /** Where audio files for recorded stimuli are served from; relative to the app page, or absolute. */
   assetBaseUrl?: string;
+  /** Pinned public language-store root used by the native app for on-demand lexicons and reference files. */
+  referenceDataBaseUrl?: string;
   /** Absolute speech proxy endpoint. Relative paths use the current origin, which is wrong for the extension page. */
   speechProxyBase?: string;
   /** Biblia (the Hebrew Bible and the Greek New Testament on GoLearn) when it ships beside this app: a relative page ("./biblia/index.html") or https. */
@@ -53,12 +55,25 @@ export function validateSpeechProxyBase(input: string): UrlCheck {
   return { ok: true, url: u.origin + u.pathname.replace(/\/+$/, '') };
 }
 
+/** Native reference files must come from the immutable GoLearn/language-store snapshot, never an account or arbitrary URL. */
+export function validateReferenceDataBaseUrl(input: string): UrlCheck {
+  const raw = input.trim();
+  let u: URL;
+  try { u = new URL(raw); } catch { return { ok: false, message: 'Reference data must use the pinned public language store.' }; }
+  if (u.protocol !== 'https:' || u.host !== 'huggingface.co' || u.username || u.password || u.search || u.hash
+    || !/^\/datasets\/GoLearn\/language-store\/resolve\/[a-f0-9]{40}\/?$/i.test(u.pathname)) {
+    return { ok: false, message: 'Reference data must use the pinned public GoLearn language store.' };
+  }
+  return { ok: true, url: `${u.origin}${u.pathname.replace(/\/?$/, '/')}` };
+}
+
 /** The values of a parsed config.json that are valid; anything else is left out. */
 function sanitizeConfig(j: Record<string, unknown>): AppConfig {
   const out: AppConfig = {};
   if (typeof j.supportEmail === 'string' && /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(j.supportEmail)) out.supportEmail = j.supportEmail;
   if (typeof j.serviceUrl === 'string') { const c = validateServiceUrl(j.serviceUrl); if (c.ok) out.serviceUrl = c.url; }
   if (typeof j.assetBaseUrl === 'string' && j.assetBaseUrl) out.assetBaseUrl = j.assetBaseUrl;
+  if (typeof j.referenceDataBaseUrl === 'string') { const c = validateReferenceDataBaseUrl(j.referenceDataBaseUrl); if (c.ok) out.referenceDataBaseUrl = c.url; }
   if (typeof j.speechProxyBase === 'string' && j.speechProxyBase) { const c = validateSpeechProxyBase(j.speechProxyBase); if (c.ok) out.speechProxyBase = c.url; }
   if (typeof j.extensionUrl === 'string' && /^(https:|chrome-extension:)/.test(j.extensionUrl)) out.extensionUrl = j.extensionUrl;
   if (typeof j.bibliaUrl === 'string' && /^(\.\/[A-Za-z0-9_./-]+|https:\/\/[^\s]+)$/.test(j.bibliaUrl)) out.bibliaUrl = j.bibliaUrl;

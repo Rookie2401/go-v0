@@ -38,12 +38,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../../..');
 
 const bundledByDefault = (): string[] => (process.env.GOREVIEW_DICT ?? 'sq,es,de,hi,th,la,he,nb,nn,ru,fr,ko,ar').split(',').map((s) => s.trim()).filter(Boolean);
+const referenceAssetMode = process.env.GOREVIEW_REFERENCE_ASSETS ?? 'local';
 
 /**
  * The dictionaries copied into the build. The extension's GoReview copies NONE unless GOREVIEW_DICT names some (owner, 2026-12-02: the
  * extension stops carrying its own 1.1 GB copy now that the Language Store is read); the web and review builds keep the default list.
  */
-const dictLanguages = (extension = false): string[] => (extension && process.env.GOREVIEW_DICT === undefined ? [] : bundledByDefault());
+const dictLanguages = (extension = false): string[] => referenceAssetMode === 'remote' ? [] : (extension && process.env.GOREVIEW_DICT === undefined ? [] : bundledByDefault());
 
 /** The Language Store at its pinned revision (packages/language-packs/language-store.json): where a build with no dictionaries of its own reads them. */
 const languageStoreBase = (): string => (JSON.parse(fs.readFileSync(path.join(repoRoot, 'packages', 'language-packs', 'language-store.json'), 'utf8')) as { base: string }).base;
@@ -199,12 +200,20 @@ function copyArabicLexicon(outDir: string): void {
 function leanBuiltins(): Plugin {
   const full = path.join(repoRoot, 'packages', 'language-packs', 'src', 'builtins.ts');
   const lean = path.join(here, 'leanBuiltins.ts');
+  const nativeReplacement = new Map([
+    [path.resolve(repoRoot, 'src/adapters/latin/lexicon-load'), path.join(here, 'nativeLatinLexiconLoad.ts')],
+    [path.resolve(repoRoot, 'src/adapters/french/lexicon-full'), path.join(here, 'nativeFrenchLexiconFull.ts')],
+  ]);
   return {
     name: 'goreview-lean-builtins',
     enforce: 'pre',
     resolveId(source, importer) {
       if (!importer || !source.startsWith('.')) return null;
       const target = path.resolve(path.dirname(importer.split('?')[0]), source);
+      if (referenceAssetMode === 'remote') {
+        const replacement = nativeReplacement.get(target.replace(/\.ts$/, ''));
+        if (replacement) return replacement;
+      }
       return target === full || target === full.replace(/\.ts$/, '') ? lean : null;
     },
   };
@@ -282,7 +291,7 @@ function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
       // GOREVIEW_SERVICE_URL (https, or http on localhost) replaces config.json's serviceUrl in the copy: the installable review
       // edition is built against the public Repository address (e.g. https://repo.golearn-global-languages.com), the source file
       // keeps the local development address. Anything else is refused so a typo cannot ship.
-      const config = JSON.parse(fs.readFileSync(path.join(here, 'config.json'), 'utf8')) as { serviceUrl: string; assetBaseUrl?: string };
+      const config = JSON.parse(fs.readFileSync(path.join(here, 'config.json'), 'utf8')) as { serviceUrl: string; assetBaseUrl?: string; referenceDataBaseUrl?: string };
       const override = process.env.GOREVIEW_SERVICE_URL;
       if (override) {
         const u = new URL(override);
@@ -294,12 +303,15 @@ function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
       // Language Store). Left out, a build that bundles its dictionaries keeps './'; the extension's build, which bundles none, reads the
       // Language Store at its pinned revision: with './' and no dict/ folder every meaning would be a 404.
       const languages = dictLanguages(extension);
-      const assetBase = process.env.GOREVIEW_ASSET_BASE || (extension && languages.length === 0 ? languageStoreBase() : undefined);
+      const pinnedBase = referenceAssetMode === 'remote' ? languageStoreBase() : undefined;
+      if (pinnedBase && process.env.GOREVIEW_ASSET_BASE && process.env.GOREVIEW_ASSET_BASE !== pinnedBase) throw new Error('GOREVIEW_ASSET_BASE must match the pinned Language Store when GOREVIEW_REFERENCE_ASSETS=remote.');
+      const assetBase = pinnedBase ?? (process.env.GOREVIEW_ASSET_BASE || (extension && languages.length === 0 ? languageStoreBase() : undefined));
       if (assetBase) {
         const u = new URL(assetBase, 'https://asset-base.invalid/review/');
         if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash || assetBase.startsWith('//')) throw new Error('GOREVIEW_ASSET_BASE must be a relative path or an https URL without credentials, query or fragment.');
         config.assetBaseUrl = assetBase;
       }
+      if (pinnedBase) config.referenceDataBaseUrl = pinnedBase;
       fs.writeFileSync(path.join(outDir, 'config.json'), JSON.stringify(config, null, 2) + '\n');
       for (const lang of languages) {
         const from = path.join(repoRoot, 'public', 'dict', lang);
@@ -312,7 +324,7 @@ function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
       }
       // The word charts: the web and review builds carry their own. The extension's GoReview carries none (owner, 2026-12-05): its page asks
       // the extension's worker, which reads them from the Language Store (extensionLexicon.ts, main.ts).
-      if (!extension) {
+      if (!extension && referenceAssetMode !== 'remote') {
         copyHebrewLexicons(outDir);
         copyGreekLexicons(outDir);
         copyRussianLexicon(outDir);
@@ -461,6 +473,9 @@ export default defineConfig(({ command, mode }) => {
   if (mode !== 'production' && mode !== 'extension' && mode !== 'review') throw new Error('mode must be "extension" or "review" (or left out for the web build)');
   const extension = mode === 'extension';
   const review = mode === 'review';
+  if (!['local', 'remote'].includes(referenceAssetMode)) throw new Error('GOREVIEW_REFERENCE_ASSETS must be "local" or "remote".');
+  if (referenceAssetMode === 'remote' && !review) throw new Error('Remote reference assets are supported only by the native review build.');
+  if (referenceAssetMode === 'remote' && (process.env.GOREVIEW_DICT ?? '').trim()) throw new Error('GOREVIEW_DICT cannot bundle local dictionaries when GOREVIEW_REFERENCE_ASSETS=remote.');
   // GOREVIEW_OUT builds somewhere else (the tests build into a scratch folder and leave the real dist and dist-review alone)
   const outDir = process.env.GOREVIEW_OUT ? path.resolve(process.env.GOREVIEW_OUT)
     : extension ? path.resolve(here, '..', '..', 'golearn-extension', 'dist', 'review') : path.join(here, review ? 'dist-review' : 'dist');

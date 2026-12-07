@@ -1,4 +1,4 @@
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -13,6 +13,11 @@ const web = path.join(pkg, 'web');
 const args = process.argv.slice(2);
 const mode = resolveNativeBuildMode(args);
 const release = mode === 'release';
+const languageStore = JSON.parse(await readFile(path.join(repo, 'packages/language-packs/language-store.json'), 'utf8'));
+const pinnedReferenceBase = languageStore.base;
+if (typeof pinnedReferenceBase !== 'string' || !/^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[a-f0-9]{40}\/$/.test(pinnedReferenceBase)) {
+  throw new Error('Native GoReview builds require the immutable pinned Hugging Face Language Store base URL.');
+}
 const sourceCommitAtStart = release ? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim() : undefined;
 function assertReleaseHeadUnchanged() {
   if (release && execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim() !== sourceCommitAtStart) {
@@ -79,7 +84,8 @@ if (release) await verifyRepositoryEndpoint(healthCheckUrl ? healthCheckUrl.orig
 const vite = path.join(repo, 'node_modules', 'vite', 'bin', 'vite.js');
 const build = spawnSync(process.execPath, [vite, 'build', '-c', 'packages/goreview/app/vite.config.ts', '--mode', 'review'], {
   cwd: repo,
-  env: { ...process.env, GOREVIEW_OUT: path.join(pkg, '.review-build'), GOREVIEW_RELEASE_MODE: mode },
+  env: { ...process.env, GOREVIEW_OUT: path.join(pkg, '.review-build'), GOREVIEW_RELEASE_MODE: mode,
+    GOREVIEW_REFERENCE_ASSETS: 'remote', GOREVIEW_ASSET_BASE: pinnedReferenceBase },
   stdio: 'inherit',
 });
 if (build.status !== 0) throw new Error(`GoReview review build failed (exit ${build.status ?? 'unknown'}).`);
@@ -92,16 +98,15 @@ await mkdir(web, { recursive: true });
 await cp(source, web, { recursive: true });
 await rm(source, { recursive: true, force: true });
 
-// Biblia (packages/biblia): the Hebrew Bible and the Greek New Testament on GoLearn, as a page of the app at web/biblia/ (its texts and
-// sharded indexes come with it, about 50 MB); the app's home links to it and Biblia records into the app's account
+// Biblia (packages/biblia): keep the reader shell in the app, but fetch scripture and its indexes lazily from the same immutable Language Store.
 const biblia = spawnSync(process.execPath, [vite, 'build', '-c', 'packages/biblia/vite.config.ts'], {
   cwd: repo,
-  env: { ...process.env, BIBLIA_OUT: path.join(web, 'biblia') },
+  env: { ...process.env, BIBLIA_OUT: path.join(web, 'biblia'), BIBLIA_REFERENCE_ASSET_BASE: pinnedReferenceBase },
   stdio: 'inherit',
 });
 if (biblia.status !== 0) throw new Error(`Biblia build failed (exit ${biblia.status ?? 'unknown'}).`);
 
-const transformations = transformNativeWebPayload(web, { ...(releaseServiceUrl ? { serviceUrl: releaseServiceUrl } : {}) });
+const transformations = transformNativeWebPayload(web, { ...(releaseServiceUrl ? { serviceUrl: releaseServiceUrl } : {}), referenceDataBaseUrl: pinnedReferenceBase });
 assertReleaseHeadUnchanged();
 
 createNativePayloadManifest(web, {

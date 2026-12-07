@@ -4,13 +4,15 @@
  */
 import { createBibliaApp } from './src/app';
 import { editionOf, namespacedStorage } from './src/edition';
-import { fetchJsonWith } from './src/data';
+import { fetchJsonWith, remoteReferenceSource } from './src/data';
 import { accountRecorder, extensionSend, makeRecorder, noRecorder, type AccountRecorder, type Recorder } from './src/repo';
 import { createAccountService, type AccountService } from './src/account';
 import { createEventQueue } from './src/queue';
 import { createSyncStatus } from './src/syncStatus';
 import { createMobileRuntime } from '../goreview/app/mobile';
+import { createPublicReferenceFetch } from '../goreview/app/referenceData';
 import { loadConfig } from '../goreview/app/config';
+import { referenceStartupError } from './src/startupError';
 import { createRepositoryApi } from '../repository-service/src/api';
 import { withRequestTimeout } from '../repository-service/src/requestTimeout';
 import { createBibliaPronouncer, type BibliaSpeechAccount } from './src/audio';
@@ -36,6 +38,7 @@ const isStandalone = (): boolean => document.querySelector('meta[name="biblia-ed
 
 /** Which edition this build is (vite.config.ts defines it: "hi" for BIBLIA_EDITION=hi, else "original"). */
 declare const __BIBLIA_EDITION__: string;
+declare const __BIBLIA_REFERENCE_ASSET_BASE__: string;
 const edition = editionOf(typeof __BIBLIA_EDITION__ === 'string' ? __BIBLIA_EDITION__ : undefined);
 
 // Biblia: localStorage itself, as always. The Hindi edition: the same storage under its own prefix, so it never touches Biblia's sign-in, queue or settings.
@@ -65,6 +68,11 @@ async function standalone(): Promise<{ recorder: AccountRecorder; account: Accou
 
 const started = (async () => {
   const mobile = createMobileRuntime(window);
+  const referenceBase = typeof __BIBLIA_REFERENCE_ASSET_BASE__ === 'string' ? __BIBLIA_REFERENCE_ASSET_BASE__ : '';
+  if (mobile.native && referenceBase && mobile.probe) await mobile.probe();
+  const referenceFetcher = mobile.native && referenceBase
+    ? createPublicReferenceFetch({ baseUrl: referenceBase, fetch: globalThis.fetch.bind(globalThis), ...(mobile.area ? { area: mobile.area } : {}) })
+    : undefined;
   const app = await inApp();
   // The standalone marker wins wherever the GoReview app's session is not present: the hosted web edition, and (2026-10-24) Biblia's own
   // native shell (packages/biblia-ios), which bundles the standalone edition and signs in on its own.
@@ -81,7 +89,9 @@ const started = (async () => {
   const running = await createBibliaApp({
     win: window, doc: document,
     edition,
-    source: fetchJsonWith((input, init) => globalThis.fetch(input, init), './'),
+    source: mobile.native && referenceBase
+      ? remoteReferenceSource({ baseUrl: referenceBase, fetcher: referenceFetcher! })
+      : fetchJsonWith((input, init) => globalThis.fetch(input, init), './'),
     recorder,
     ...(speechAccount ? { createPronouncer: (consent: () => boolean, consentOwner: () => string | undefined) => createBibliaPronouncer({
       speech: (window as unknown as { speechSynthesis?: SpeechLike }).speechSynthesis ?? null,
@@ -116,7 +126,7 @@ const started = (async () => {
 })();
 started.catch((e) => {
   const el = document.getElementById('app');
-  if (el) el.textContent = `Biblia could not start: ${e instanceof Error ? e.message : String(e)}`;
+  el?.replaceChildren(referenceStartupError(document, window, e, () => window.location.reload()));
 });
 // development only: a handle for inspecting the running app (the card's closed shadow root) from the browser console; never in a build
 if ((import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV) void started.then((app) => { (window as unknown as { __biblia?: unknown }).__biblia = app; });

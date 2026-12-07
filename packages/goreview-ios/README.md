@@ -16,6 +16,10 @@ npx cap sync ios
 
 `prepare:web` explicitly runs the developer-mode GoReview Vite build and stages it at `web/`. Each output contains `goreview-release-manifest.json`, which records the verified GoReview source/build, and `goreview-native-payload-manifest.json`, which links that parent build to the final transformed native payload (including Biblia). The latter hashes the final files after configuration changes and PWA removal. `sync:ios` verifies the copied Capacitor web directory too. On a Mac with Xcode installed, open the app with `npm run open:ios` or open `ios/App/App.xcodeproj`.
 
+All native builds, including developer builds, bundle the GoReview and Biblia screens, fonts, and app assets without embedding dictionary, lexicon, chart, or scripture corpora. They use the immutable Language Store revision recorded in `packages/language-packs/language-store.json`; a language or Bible text is downloaded from its public Hugging Face files when first needed and cached on the device for later offline use.
+
+These public language files contain no learner data. GoReview review progress remains in the existing GoRepository account sync, which this change does not alter.
+
 Run the local regression and artifact check before changing or staging a native release:
 
 ```sh

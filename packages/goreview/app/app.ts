@@ -30,6 +30,8 @@ import * as languagesScreen from './screens/languages';
 import * as developerScreen from './screens/developer';
 import * as signinScreen from './screens/signin';
 import * as libraryScreen from './screens/library';
+import * as homeScreen from './screens/home';
+import { HAS_LIBRARY } from './library/tile';
 import * as setupScreen from './screens/setup';
 import { flushTermsAcceptance } from './screens/consent';
 import * as tellScreen from './screens/tell';
@@ -42,7 +44,7 @@ import { loadingMark } from './loading';
 import { homePhoto, welcomePhoto } from './homePhotos';
 
 export interface RouteDef {
-  id: 'review' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help' | 'library';
+  id: 'review' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help' | 'library' | 'home';
   title: string;
   render(el: HTMLElement, ctx: AppContext, view: View, params: string[]): void | Promise<void>;
 }
@@ -61,8 +63,15 @@ export const ROUTES: readonly RouteDef[] = [
   { id: 'terms', title: 'Terms of use', render: legalScreen.renderTerms },
   { id: 'help', title: 'Help', render: helpScreen.render },
   { id: 'library', title: 'The Great Library', render: libraryScreen.render },
+  { id: 'home', title: 'GoLearn', render: homeScreen.render },
 ];
-// The Go mark in the top bar returns to the GoReview home from every screen.
+/**
+ * The GoLearn home (the owner, 2026-12-07): GoLearn is the homepage, with two peer destinations, GoReview and the Great Library. A build
+ * that has the Library opens on #/home, and the Go mark in the top bar returns there from every screen. The extension's copy has no
+ * Library and no such home (and is told apart twice over: its build swaps the Library out, and it runs on the device's own Repository):
+ * it opens on the GoReview home, as before, and the Go mark returns to it.
+ */
+const hasGoLearnHome = (deps: Deps): boolean => HAS_LIBRARY && !deps.local;
 
 /** The Settings cog: a plain SVG (no icon font, nothing fetched), named for assistive technology by the link. */
 function cogIcon(doc: Document): Element {
@@ -140,6 +149,8 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
   /** Set by a screen that moves between its own addresses itself (View.onParams); cleared with the screen. */
   let paramsHandler: ((params: string[]) => void) | undefined;
   let destroyed = false;
+  const hasHome = hasGoLearnHome(deps);
+  const HOME: 'home' | 'review' = hasHome ? 'home' : 'review';
 
   const langWrap = h('div', { class: 'language' });
   const syncEl = h('p', { id: 'sync-indicator', class: 'sync', role: 'status', 'aria-live': 'polite' });
@@ -147,7 +158,7 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
   // the Go mark (the G and the globe, packages/shared-brand) as a silhouette filled with the accent colour: the Western Canon brown on paper, the lighter brown of the dark theme
   const logoUrl = new URL('../../shared-brand/go-logo.png', import.meta.url).href;
   // the top bar carries the Go mark alone (the launch screen showed the full GO / REVIEW wordmark); the link's label says the name
-  const brandLink = h('a', { class: 'go-brand', href: '#/review', 'aria-label': 'GoReview home' },
+  const brandLink = h('a', { class: 'go-brand', href: `#/${HOME}`, 'aria-label': hasHome ? 'GoLearn home' : 'GoReview home' },
     h('span', { class: 'go-brand-mark', 'aria-hidden': 'true', style: `--go-brand-mask: url("${logoUrl}")` }));
   // the top bar is the same on every screen: the Go mark, the sync line (visually hidden unless it errs), the account and Settings icons
   const header = h('header', { class: 'topbar' }, brandLink, syncEl, acctEl);
@@ -329,11 +340,13 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
       target = 'languages'; subs = [];
       if (win.location.hash !== '#/languages') win.location.hash = '#/languages';
     }
+    // a build without the Library has no GoLearn home: the address opens the review
+    if (target === 'home' && !hasHome) { target = 'review'; subs = []; if (win.location.hash !== '#/review') win.history.replaceState(win.history.state, '', '#/review'); }
     if (my !== seq) return;
     const def = ROUTES.find((r) => r.id === target)!;
     route = [def.id, ...subs].join('/');
     updateCog();
-    deps.doc.title = def.id === 'review' ? brand : `${brand} — ${def.title}`;
+    deps.doc.title = def.id === 'review' ? brand : def.id === 'home' ? def.title : `${brand} — ${def.title}`;
     clear(main);
     main.setAttribute('data-route', route);
     const body = h('div', { class: 'body' });
@@ -347,7 +360,9 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     const hub = def.id === 'account' || def.id === 'setup' || def.id === 'languages';
     const hubKicker = def.id === 'account' ? 'Your account' : def.id === 'languages' ? 'Your languages' : 'Choose your language';
     const hubTitle = def.id === 'account' ? 'Account' : 'Languages';
-    const hero = home || session || welcome || hub
+    // the GoLearn home wears the same hero as the sign-in page: the Earth and its own name
+    const golearn = def.id === 'home' && mode !== 'none';
+    const hero = home || session || welcome || hub || golearn
       ? h('div', { class: 'home-hero' },
           home ? h('div', { class: 'home-language', id: 'home-language' }) : null,
           welcome ? h('div', { class: 'home-language', id: 'signin-welcome' }, h('div', { class: 'language' }, h('span', { class: 'language-kicker' }, 'Welcome'))) : null,
@@ -371,7 +386,7 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     if (my !== seq) return;
     if (idn) main.setAttribute('data-language', idn.varietyId ?? idn.languageId); else main.removeAttribute('data-language');
     const photoLanguage = (session ? ctx.run.active?.ctx.languageId : undefined) ?? idn?.languageId;
-    const photo = hero && welcome ? welcomePhoto() : hero && photoLanguage ? homePhoto(photoLanguage) ?? (hub ? welcomePhoto() : undefined) : hero && hub ? welcomePhoto() : undefined;
+    const photo = hero && (welcome || golearn) ? welcomePhoto() : hero && photoLanguage ? homePhoto(photoLanguage) ?? (hub ? welcomePhoto() : undefined) : hero && hub ? welcomePhoto() : undefined;
     if (hero && photo) {
       main.dataset.homePhoto = photo.id;
       hero.style.setProperty('--home-photo-image', `url("${photo.image}")`);
@@ -437,7 +452,7 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
   renderDone = (async () => {
     const initial = parseHash(win.location.hash, deps.enableGoTell);
     const open = (await ctx.mode()) !== 'none';
-    const first = initial ?? { id: (open ? 'review' : 'signin') as RouteDef['id'], params: [], path: open ? 'review' : 'signin' };
+    const first = initial ?? { id: (open ? HOME : 'signin') as RouteDef['id'], params: [], path: open ? HOME : 'signin' };
     if (win.location.hash !== `#/${first.path}`) win.history.replaceState(win.history.state, '', `#/${first.path}`);
     // the launch screen (review build) fades once the first screen is there, whatever that screen is
     try { await show(first.id, first.params); } finally { dismissSplash(deps.doc, win); }

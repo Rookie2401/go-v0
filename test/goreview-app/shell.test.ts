@@ -32,7 +32,7 @@ describe('the hash router', () => {
     const rig = await makeRig({ signedIn: true });
     expect(rig.app.current()).toBe('review');
     expect(rig.root.querySelector('.topnav')).toBeNull();
-    expect([...rig.root.querySelectorAll('header a')].map((a) => a.getAttribute('aria-label'))).toEqual(['GoReview home', 'Languages', 'Account', 'Settings']); // Languages: its own tab since #26, a globe since 2026-11-26
+    expect([...rig.root.querySelectorAll('header a')].map((a) => a.getAttribute('aria-label'))).toEqual(['GoLearn home', 'Languages', 'Account', 'Settings']); // Languages: its own tab since #26, a globe since 2026-11-26
     // the Go mark (the G and the globe) as a silhouette the accent colour fills, beside the name
     const mark = rig.q<HTMLElement>('header .go-brand-mark');
     expect(mark.getAttribute('aria-hidden')).toBe('true');
@@ -40,11 +40,11 @@ describe('the hash router', () => {
     expect(rig.root.querySelector('header .go-brand img')).toBeNull();
     expect(rig.q('header .go-brand').textContent).toBe(''); // the mark alone: the launch screen showed GO over REVIEW
     expect(rig.root.querySelector('.go-brand-word')).toBeNull();
-    expect(rig.q('header .go-brand').getAttribute('aria-label')).toBe('GoReview home');
+    expect(rig.q('header .go-brand').getAttribute('aria-label')).toBe('GoLearn home'); // the GoLearn home since 2026-12-07 (screens/home.ts)
     expect(rig.q('#home-language #language-name')).toBeTruthy(); // the language stands on the home, never in the top bar
     expect(rig.root.querySelector('header .language')).toBeNull();
     expect(rig.root.querySelector('#back-home')).toBeNull();
-    expect(rig.q('header .go-brand').getAttribute('href')).toBe('#/review');
+    expect(rig.q('header .go-brand').getAttribute('href')).toBe('#/home');
     const headerOf = (): string => rig.q('header').innerHTML;
     const homeHeader = headerOf();
     await rig.go('review/decks');
@@ -127,7 +127,7 @@ describe('sign-in', () => {
     expect(holders).toEqual([KEYS.session]);
     expect(JSON.stringify(all)).not.toContain('correct-horse-battery');
     expect(rig.root.querySelector('#signin-password')).toBeNull(); // the form is gone with the screen
-    expect(rig.app.current()).toBe('review');
+    expect(rig.app.current()).toBe('home'); // a sign-in lands on the GoLearn home
     expect(rig.q('#sync-indicator').textContent).toMatch(/^Online/);
   });
 

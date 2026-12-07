@@ -142,7 +142,10 @@ describe('GoReview native runtime', () => {
     type(rig.q<HTMLInputElement>('#signin-password'), 'correct-horse-battery');
     rig.q<HTMLFormElement>('#signin-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
 
-    await until(() => !!mobile.secret() && rig.app.current() === 'review' && !!rig.root.querySelector('#review-home'), 'the authenticated home render');
+    // a sign-in lands on the GoLearn home (2026-12-07); GoReview is its first door
+    await until(() => !!mobile.secret() && rig.app.current() === 'home' && !!rig.root.querySelector('#entry-review'), 'the GoLearn home after sign-in');
+    await rig.go('review');
+    await until(() => rig.app.current() === 'review' && !!rig.root.querySelector('#review-home'), 'the authenticated home render');
     await until(() => !!rig.root.querySelector('#start-session') && readyCards(rig) === 1, 'the first synced candidate card');
     expect(rig.root.querySelector('#language-name')?.textContent).toContain('Albanian');
     expect(rig.root.querySelector('#entry-tell')).toBeNull();

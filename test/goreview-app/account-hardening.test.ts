@@ -99,12 +99,12 @@ describe('#/signin', () => {
     expect(acct.scheduledPurgeAt).toBeUndefined();
   });
 
-  it('a normal sign-in goes straight to GoReview', async () => {
+  it('a normal sign-in goes straight to the GoLearn home, where GoReview and the Great Library stand side by side', async () => {
     const acct = new FakeAccountService();
     const rig = await makeRig({ fetch: acct.fetch });
     await rig.go('signin');
     submitSignIn(rig);
-    await until(() => rig.app.current() === 'review', 'GoReview');
+    await until(() => rig.app.current() === 'home' && !!rig.root.querySelector('#entry-review') && !!rig.root.querySelector('#entry-library'), 'the GoLearn home');
   });
 
   it('is open to the terms and the privacy policy before any sign-in', async () => {
@@ -294,7 +294,7 @@ describe('the legal pages', () => {
     expect(rig.q<HTMLAnchorElement>('#legal-links #link-terms').getAttribute('href')).toBe('#/terms');
     await rig.go('privacy');
     expect(rig.root.querySelector('#back-home')).toBeNull(); // no "← GoReview" on any screen: the Go mark in the top bar is the way home
-    expect(rig.q('header .go-brand').getAttribute('href')).toBe('#/review');
+    expect(rig.q('header .go-brand').getAttribute('href')).toBe('#/home'); // the GoLearn home since 2026-12-07, GoReview one tap from it
   });
 });
 

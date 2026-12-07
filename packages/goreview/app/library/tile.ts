@@ -1,11 +1,15 @@
 /**
- * The Great Library's tile on the GoReview home: a door of its own beside the decks, wearing the picture at the Library's head.
+ * The Great Library's tile on the GoLearn home (screens/home.ts), beside GoReview's: a door wearing the picture at the Library's head.
+ * (Until 2026-12-07 it stood on the GoReview home, beside the decks; the owner: "The Great Library should not be nested inside GoReview.")
  * It is a link (not a button of the home, whose buttons start sessions), and the Library itself is fetched only when it is opened.
  *
  * The copy of GoReview inside the browser extension has no Library: its build swaps this file for library/absent.ts, whose tile is `null`.
  */
 import { h } from '../dom';
 import { icon } from '../icons';
+
+/** This build has the Library, and so the GoLearn home that leads to it (app.ts). */
+export const HAS_LIBRARY = true;
 
 export const LIBRARY_MOTTO = 'The great works of civilization, united through language.';
 

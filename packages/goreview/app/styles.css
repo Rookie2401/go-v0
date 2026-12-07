@@ -452,7 +452,11 @@ html[data-edition="review"] body:has(#screen:is([data-route="review"], [data-rou
   text-underline-offset: .25em;
 }
 .home .home-link:hover { text-decoration-color: currentColor; }
-/* The Great Library's tile: a door of its own beside the decks, wearing the picture at the Library's head (library/tile.ts). */
+/* The GoLearn home (screens/home.ts): its two doors, GoReview and the Great Library, one under the other and of one kind. */
+.golearn-home { display: grid; gap: .2rem; padding-bottom: 1.2rem; }
+/* a grid item with auto side margins shrinks to its words: both doors take the same width whatever they say */
+.golearn-home > .library-entry { width: 100%; }
+/* A door of the GoLearn home: a tile wearing a picture (library/tile.ts, screens/home.ts). */
 .library-entry { max-width: 47rem; margin: .8rem auto 0; }
 .library-tile {
   --tile: #211a15;

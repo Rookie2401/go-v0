@@ -145,7 +145,8 @@ export async function render(el: HTMLElement, ctx: AppContext, view: View): Prom
         }
         if (mode !== 'device') {
           setStatus(status, who, 'ok');
-          ctx.go('review');
+          // a build with the Library opens on the GoLearn home, any other on the review (app.ts sends #/home there)
+          ctx.go('home');
           return;
         }
         // inside the extension the upload of the device's history is part of the step: say how many, then let the learner go on

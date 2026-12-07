@@ -140,24 +140,33 @@ describe('the Great Library: routes, filters and the words for a record', () => 
 
 // ───────────────────────────── its place in GoReview ─────────────────────────────
 
-describe('the Great Library on the GoReview home', () => {
-  it('has a tile of its own, a link beside the decks and never among them, that says what it is', async () => {
+describe('the Great Library on the GoLearn home', () => {
+  it('has a tile of its own beside GoReview, never inside it, that says what it is', async () => {
     const rig = await makeRig({ signedIn: true });
+    // the GoReview home has no door to the Library (the owner, 2026-12-07: "The Great Library should not be nested inside GoReview")
+    await rig.go('review');
+    expect(rig.root.querySelector('#entry-library')).toBeNull();
+    await rig.go('home');
     const tile = rig.q<HTMLAnchorElement>('#entry-library');
     expect(tile.tagName).toBe('A');
     expect(tile.getAttribute('href')).toBe('#/library');
-    expect(tile.closest('.deck-tiles')).toBeNull();
     expect(tile.closest('section.library-entry')).toBeTruthy();
+    // its peer on the same home: GoReview, a tile of the same kind, and nothing else
+    expect(rig.qa('.golearn-home .library-tile').map((a) => [a.id, a.getAttribute('href')])).toEqual([['entry-review', '#/review'], ['entry-library', '#/library']]);
+    expect(rig.q('#entry-review').textContent).toContain('GoReview');
+    expect(rig.qa('main h1').map((h1) => h1.textContent)).toEqual(['GoLearn']);
     expect(tile.textContent).toContain('The Great Library');
     expect(tile.textContent).toContain(LIBRARY_MOTTO);
     expect(tile.style.getPropertyValue('--library-tile-image')).toMatch(/gl-moses/);
-    // the vocabulary functions are as they were
+    // GoReview's own home and its vocabulary functions are as they were
+    await rig.go('review');
     expect(rig.qa('#review-home .deck-tiles > .deck-tile').map((t) => t.dataset.deck)).toEqual(['current', 'review', 'saved']);
     expect(rig.qa('#review-home button').map((b) => b.id)).toEqual(['start-session', 'start-new', 'start-review']);
   });
 
   it('opens from the tile as a screen of GoReview: the same top bar, no page reload, its own heading', async () => {
     const rig = await makeRig({ signedIn: true });
+    await rig.go('home');
     const header = rig.q('header').innerHTML;
     const shell = rig.q('main');
     window.location.hash = rig.q<HTMLAnchorElement>('#entry-library').getAttribute('href')!;

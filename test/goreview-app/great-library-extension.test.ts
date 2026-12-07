@@ -26,8 +26,14 @@ describe('the Great Library in the extension’s copy of GoReview', () => {
   });
 
   it('stands in for everything the shell takes from the tile and the screen', () => {
-    // what the shell imports from the two modules the build swaps (screens/review.ts, screens/library.ts)
-    const fromTile = /import \{([^}]+)\} from '\.\.\/library\/tile'/.exec(read('packages/goreview/app/screens/review.ts'))![1]!.split(',').map((s) => s.trim());
+    // what the shell imports from the two modules the build swaps (the tile: screens/home.ts and app.ts; the screen: screens/library.ts)
+    const fromTile = /import \{([^}]+)\} from '\.\.\/library\/tile'/.exec(read('packages/goreview/app/screens/home.ts'))![1]!.split(',').map((s) => s.trim());
+    // the GoReview home takes nothing from the Library any more (the owner, 2026-12-07: not nested inside GoReview)
+    expect(read('packages/goreview/app/screens/review.ts')).not.toMatch(/library\/tile/);
+    // the shell asks one thing more of the tile's module: whether there is a Library, and so a GoLearn home that leads to it
+    expect(read('packages/goreview/app/app.ts')).toMatch(/import \{ HAS_LIBRARY \} from '\.\/library\/tile'/);
+    expect(absent.HAS_LIBRARY).toBe(false);
+    expect(tile.HAS_LIBRARY).toBe(true);
     const fromIndex = /const \{([^}]+)\} = await import\('\.\.\/library\/index'\)/.exec(read('packages/goreview/app/screens/library.ts'))![1]!.split(',').map((s) => s.trim());
     for (const name of [...fromTile, ...fromIndex]) expect(typeof (absent as Record<string, unknown>)[name], name).toBe('function');
     expect(absent.LIBRARY_MOTTO).toBe(tile.LIBRARY_MOTTO);

@@ -18,6 +18,8 @@ npx cap sync ios
 
 All native builds, including developer builds, bundle the GoReview and Biblia screens, fonts, and app assets without embedding dictionary, lexicon, chart, or scripture corpora. They use the immutable Language Store revision recorded in `packages/language-packs/language-store.json`; a language or Bible text is downloaded from its public Hugging Face files when first needed and cached on the device for later offline use.
 
+The Great Library's catalogue is in the app; its pictures (about 21 MB) are not, but for the one a tile of the home wears. Each picture is read, when the timeline first shows it, from the hosted GoReview (`libraryArtBase` in `scripts/prepare-web.mjs`), which is built from the same pictures and so serves each under the same hashed file name. A picture changed or removed there later is simply not shown by an older app. Before a release, check that every address the build names is served (the names are in the built scripts under `web/assets`).
+
 These public language files contain no learner data. GoReview review progress remains in the existing GoRepository account sync, which this change does not alter.
 
 Run the local regression and artifact check before changing or staging a native release:

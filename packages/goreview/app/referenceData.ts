@@ -1,13 +1,27 @@
 /** Public, immutable reference files (language-store at a pinned Hugging Face revision), separate from learner sync. */
 import type { KeyValueArea } from '../../repository-sync/src';
-import { parseManifest } from '../../../src/dict/format';
-import type { LanguageCode } from '../../../src/core';
 
 const CACHE_NAME = 'goreview-public-reference-v1';
 const NATIVE_PREFIX = 'goreview:public-reference:v1:';
 const DEFAULT_NATIVE_LIMIT = 32 * 1024 * 1024;
-const PINNED_BASE = /^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[a-f0-9]{40}\/$/i;
-const LANGUAGE_CODES = new Set<LanguageCode>(['sq', 'es', 'de', 'hi', 'th', 'nb', 'nn', 'la', 'he', 'el', 'arc', 'ru', 'fr', 'ko']);
+// The shape of a pinned Language Store root: an https dataset address at one exact 40-character revision. The address itself is the build's
+// (config.json, written from packages/language-packs/language-store.json and checked against it by packages/goreview-ios/scripts/native-payload.mjs);
+// no source of the app names the host (test/audit/conformance.imports.test.ts, charter principle 13).
+const PINNED_BASE = /^https:\/\/[a-z0-9.-]+\/datasets\/[\w.-]+\/[\w.-]+\/resolve\/[a-f0-9]{40}\/$/i;
+// every language the review build can enrol (leanBuiltins.ts); Arabic was missing, which refused its dictionary on the phone
+const LANGUAGE_CODES = new Set<string>(['sq', 'es', 'de', 'hi', 'th', 'nb', 'nn', 'la', 'he', 'el', 'arc', 'ru', 'fr', 'ko', 'ar']);
+
+const nonEmpty = (v: unknown): boolean => typeof v === 'string' && v.length > 0;
+const count = (v: unknown): boolean => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+/**
+ * Whether a dictionary manifest is whole enough to keep on the device. This guards the cache only: the dictionary reader's own parser
+ * (src/dict/format.ts, reached through packFacts.ts, the app's one door into that tree) stays the judge of what is read from it.
+ */
+function dictionaryManifestLooksWhole(value: unknown, lang: string): boolean {
+  return isRecord(value) && (value.schema === 2 || value.schema === 3) && value.lang === lang
+    && nonEmpty(value.id) && nonEmpty(value.attribution) && nonEmpty(value.licence) && nonEmpty(value.builtAt)
+    && count(value.entries) && count(value.shards) && typeof value.hasFrequency === 'boolean';
+}
 const validatedLexiconManifests = new Map<string, { id: string; shards: Record<string, { file: string }> }>();
 
 export interface PublicReferenceFetchOptions {
@@ -159,8 +173,8 @@ function validateKnownJsonShape(url: URL, value: unknown): void {
   const path = decodeURIComponent(url.pathname);
   const dictManifest = /\/dict\/([a-z]{2,3})\/manifest\.json$/u.exec(path);
   if (dictManifest) {
-    const lang = dictManifest[1] as LanguageCode;
-    if (!LANGUAGE_CODES.has(lang) || !parseManifest(value, lang)) throw new Error('The public dictionary manifest is invalid.');
+    const lang = dictManifest[1]!;
+    if (!LANGUAGE_CODES.has(lang) || !dictionaryManifestLooksWhole(value, lang)) throw new Error('The public dictionary manifest is invalid.');
     return;
   }
   const lexiconManifest = /\/lexicon\/([a-z]{2,3})\/[^/]+\/manifest\.json$/u.exec(path);
@@ -191,7 +205,7 @@ function validateKnownJsonShape(url: URL, value: unknown): void {
   }
   const dictShard = /\/dict\/([a-z]{2,3})\/s-[0-9a-f]{2,4}\.json$/u.exec(path);
   if (dictShard) {
-    const lang = dictShard[1] as LanguageCode;
+    const lang = dictShard[1]!;
     if (!LANGUAGE_CODES.has(lang) || !isRecord(value) || Object.values(value).some((entries) => !Array.isArray(entries))) {
       throw new Error('The public dictionary shard is invalid.');
     }

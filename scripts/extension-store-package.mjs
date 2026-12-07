@@ -29,7 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // The Language Store on Hugging Face at its pinned revision (packages/language-packs/language-store.json; test/language-store/pin.test.ts
 // keeps the two the same). It was the project's GitHub Pages site until 2026-12-02.
-export const STORE_ASSET_BASE = 'https://huggingface.co/datasets/GoLearn/language-store/resolve/24b7b982479578277329eb103245a65c08ff2794/';
+export const STORE_ASSET_BASE = 'https://huggingface.co/datasets/GoLearn/language-store/resolve/51d635c90349e8bcc4996c2c292bdce326b7ea9e/';
 export const STORE_SERVICE_URL = 'https://go-v0.onrender.com';
 /** Measured 2026-11-26: 104 MiB unpacked (75 MiB zipped). One dictionary slipping back in adds tens to hundreds of MiB, so this catches it. (Far less since the charts left: 2026-12-02 the reader's, 2026-12-05 GoReview's.) */
 export const STORE_MAX_BYTES = 150 * 1024 * 1024;

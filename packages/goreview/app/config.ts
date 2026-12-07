@@ -55,13 +55,18 @@ export function validateSpeechProxyBase(input: string): UrlCheck {
   return { ok: true, url: u.origin + u.pathname.replace(/\/+$/, '') };
 }
 
-/** Native reference files must come from the immutable GoLearn/language-store snapshot, never an account or arbitrary URL. */
+/**
+ * Native reference files come from the Language Store at one exact revision: an https dataset address pinned to a 40-character revision, with
+ * no credentials, query or fragment. This checks the shape only. Which address it is belongs to the build: config.json is written from
+ * packages/language-packs/language-store.json, and packages/goreview-ios/scripts/native-payload.mjs refuses a payload whose address is not
+ * that pin. The app's own source names no host (test/audit/conformance.imports.test.ts, charter principle 13).
+ */
 export function validateReferenceDataBaseUrl(input: string): UrlCheck {
   const raw = input.trim();
   let u: URL;
   try { u = new URL(raw); } catch { return { ok: false, message: 'Reference data must use the pinned public language store.' }; }
-  if (u.protocol !== 'https:' || u.host !== 'huggingface.co' || u.username || u.password || u.search || u.hash
-    || !/^\/datasets\/GoLearn\/language-store\/resolve\/[a-f0-9]{40}\/?$/i.test(u.pathname)) {
+  if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash
+    || !/^\/datasets\/[\w.-]+\/[\w.-]+\/resolve\/[a-f0-9]{40}\/?$/i.test(u.pathname)) {
     return { ok: false, message: 'Reference data must use the pinned public GoLearn language store.' };
   }
   return { ok: true, url: `${u.origin}${u.pathname.replace(/\/?$/, '/')}` };

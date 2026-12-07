@@ -18,6 +18,9 @@ const pinnedReferenceBase = languageStore.base;
 if (typeof pinnedReferenceBase !== 'string' || !/^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[a-f0-9]{40}\/$/.test(pinnedReferenceBase)) {
   throw new Error('Native GoReview builds require the immutable pinned Hugging Face Language Store base URL.');
 }
+// The Great Library's pictures (about 21 MB) are not put in the app: each is read, when the timeline first shows it, from the hosted GoReview,
+// which is built from the same pictures and so serves each under the same hashed file name (packages/goreview/app/vite.config.ts, libraryArtBase).
+const libraryArtBase = 'https://rookie2401.github.io/go-v0/review/assets/';
 const sourceCommitAtStart = release ? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim() : undefined;
 function assertReleaseHeadUnchanged() {
   if (release && execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim() !== sourceCommitAtStart) {
@@ -85,7 +88,7 @@ const vite = path.join(repo, 'node_modules', 'vite', 'bin', 'vite.js');
 const build = spawnSync(process.execPath, [vite, 'build', '-c', 'packages/goreview/app/vite.config.ts', '--mode', 'review'], {
   cwd: repo,
   env: { ...process.env, GOREVIEW_OUT: path.join(pkg, '.review-build'), GOREVIEW_RELEASE_MODE: mode,
-    GOREVIEW_REFERENCE_ASSETS: 'remote', GOREVIEW_ASSET_BASE: pinnedReferenceBase },
+    GOREVIEW_REFERENCE_ASSETS: 'remote', GOREVIEW_ASSET_BASE: pinnedReferenceBase, GOREVIEW_LIBRARY_ART_BASE: libraryArtBase },
   stdio: 'inherit',
 });
 if (build.status !== 0) throw new Error(`GoReview review build failed (exit ${build.status ?? 'unknown'}).`);

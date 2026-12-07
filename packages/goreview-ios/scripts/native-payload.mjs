@@ -12,6 +12,9 @@ const PINNED_REFERENCE_BASE = /^https:\/\/huggingface\.co\/datasets\/GoLearn\/la
 function assertThinReferencePayload(payloadDir, files) {
   const bulk = files.filter(({ path: file }) => /^(?:dict|lexicon)\//.test(file) || /^biblia\/(?:data|lexicon)\//.test(file));
   if (bulk.length) throw new Error(`A native GoReview payload cannot embed bulk reference data: ${bulk.slice(0, 5).map((file) => file.path).join(', ')}`);
+  // the Great Library's pictures are read from their hosted copies; only the one a tile of the home wears (gl-moses) is carried
+  const pictures = files.filter(({ path: file }) => /^assets\/gl-(?!moses-)[a-z0-9-]+-[^/]+\.webp$/.test(file));
+  if (pictures.length) throw new Error(`A native GoReview payload cannot embed the Great Library's pictures: ${pictures.slice(0, 5).map((file) => file.path).join(', ')}`);
   const config = JSON.parse(fs.readFileSync(path.join(payloadDir, 'config.json'), 'utf8'));
   if (typeof config.referenceDataBaseUrl !== 'string' || !PINNED_REFERENCE_BASE.test(config.referenceDataBaseUrl)
     || config.assetBaseUrl !== config.referenceDataBaseUrl) {

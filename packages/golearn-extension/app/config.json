@@ -1,7 +1,7 @@
 {
   "serviceUrl": "https://go-v0.onrender.com",
   "assetBaseUrl": "./",
-  "dictionaryFallbackUrl": "https://huggingface.co/datasets/GoLearn/language-store/resolve/24b7b982479578277329eb103245a65c08ff2794/",
+  "dictionaryFallbackUrl": "https://huggingface.co/datasets/GoLearn/language-store/resolve/51d635c90349e8bcc4996c2c292bdce326b7ea9e/",
   "bibliaUrl": "https://rookie2401.github.io/biblia/",
   "sourceLinks": {
     "wiktionary": "https://en.wiktionary.org/wiki/{lemma}#{language}",

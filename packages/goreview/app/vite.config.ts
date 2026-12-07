@@ -371,6 +371,33 @@ const LANG_CHUNK = /^assets\/lang-[a-z]+-[^/]+\.js$/;
  */
 const LIBRARY_ART = /^assets\/gl-(?!moses-)[a-z0-9-]+-[^/]+\.webp$/;
 
+/**
+ * The iPhone edition (GOREVIEW_REFERENCE_ASSETS=remote) has no service worker to keep the Library's pictures and must not carry 21 MB of
+ * them: with GOREVIEW_LIBRARY_ART_BASE set, the build writes none of them but gl-moses (the one a tile wears) and each picture's address
+ * becomes that base plus the file name the build gave it. The name carries a hash of the picture's bytes, so the hosted GoReview, built
+ * from the same pictures, serves every one under the same name (packages/goreview-ios/scripts/prepare-web.mjs names its assets/ folder).
+ */
+function libraryArtBase(): string | undefined {
+  const raw = (process.env.GOREVIEW_LIBRARY_ART_BASE ?? '').trim();
+  if (!raw) return undefined;
+  if (referenceAssetMode !== 'remote') throw new Error('GOREVIEW_LIBRARY_ART_BASE is for the native review build (GOREVIEW_REFERENCE_ASSETS=remote) only.');
+  const u = new URL(raw);
+  if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash || !u.pathname.endsWith('/')) {
+    throw new Error('GOREVIEW_LIBRARY_ART_BASE must be an https folder address ending in "/", without credentials, query or fragment.');
+  }
+  return u.href;
+}
+
+/** Leaves the Library's on-demand pictures out of the build: their addresses point at the hosted copies (libraryArtBase). */
+function remoteLibraryArt(): Plugin {
+  return {
+    name: 'goreview-remote-library-art',
+    generateBundle(_options, bundle) {
+      for (const name of Object.keys(bundle)) if (LIBRARY_ART.test(name)) delete bundle[name];
+    },
+  };
+}
+
 /** Every file of the build except the on-demand dictionary and lexicon shards, language chunks and Library pictures, the worker itself and its source maps: what the worker precaches. */
 function shellFiles(outDir: string): string[] {
   const out: string[] = [];
@@ -501,6 +528,7 @@ export default defineConfig(({ command, mode }) => {
   if (referenceAssetMode === 'remote' && !review) throw new Error('Remote reference assets are supported only by the native review build.');
   if (referenceAssetMode === 'remote' && (process.env.GOREVIEW_DICT ?? '').trim()) throw new Error('GOREVIEW_DICT cannot bundle local dictionaries when GOREVIEW_REFERENCE_ASSETS=remote.');
   // GOREVIEW_OUT builds somewhere else (the tests build into a scratch folder and leave the real dist and dist-review alone)
+  const artBase = libraryArtBase();
   const outDir = process.env.GOREVIEW_OUT ? path.resolve(process.env.GOREVIEW_OUT)
     : extension ? path.resolve(here, '..', '..', 'golearn-extension', 'dist', 'review') : path.join(here, review ? 'dist-review' : 'dist');
   return {
@@ -509,7 +537,9 @@ export default defineConfig(({ command, mode }) => {
     publicDir: false,
     logLevel: 'warn',
     define: { 'process.env.NODE_ENV': '"production"', __GOLEARN_EXTENSION_BUILD__: extension ? 'true' : 'false' },
-    plugins: [...(extension ? [withoutLibrary()] : [leanBuiltins()]), staticFiles(outDir, review, extension), ...(review ? [reviewHtml(), reviewProvenance(outDir)] : [])],
+    plugins: [...(extension ? [withoutLibrary()] : [leanBuiltins()]), staticFiles(outDir, review, extension), ...(artBase ? [remoteLibraryArt()] : []), ...(review ? [reviewHtml(), reviewProvenance(outDir)] : [])],
+    // the iPhone edition: a Library picture's address is its hosted copy; every other file stays relative to the page
+    ...(artBase ? { experimental: { renderBuiltUrl: (filename: string) => (LIBRARY_ART.test(filename) ? artBase + filename.slice('assets/'.length) : undefined) } } : {}),
     build: {
       outDir, emptyOutDir: true, copyPublicDir: false, sourcemap: false, minify: true, target: extension ? 'chrome110' : 'es2022', cssCodeSplit: false, chunkSizeWarningLimit: 2500,
       // a language's analyser (leanBuiltins.ts) is named by its language, so the service worker can tell it from the shell's own files

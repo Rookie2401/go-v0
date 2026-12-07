@@ -77,7 +77,7 @@ jobs:
           # says "./" and every dictionary request 404s (live 2026-11-21 to 2026-11-26). Since 2026-12-02 that is the Language Store
           # on Hugging Face at its pinned revision (packages/language-packs/language-store.json; test/language-store/pin.test.ts
           # keeps this line the same). It was "../", the dict/ tree of this Pages site.
-          GOREVIEW_ASSET_BASE: https://huggingface.co/datasets/GoLearn/language-store/resolve/24b7b982479578277329eb103245a65c08ff2794/
+          GOREVIEW_ASSET_BASE: https://huggingface.co/datasets/GoLearn/language-store/resolve/51d635c90349e8bcc4996c2c292bdce326b7ea9e/
         run: npx vite build -c packages/goreview/app/vite.config.ts --mode review
 
       - name: Build GoLearn setup web

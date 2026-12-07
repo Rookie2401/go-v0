@@ -146,10 +146,28 @@ In [LIMITATIONS.md](LIMITATIONS.md). The ones that matter most: not tested on th
 Слово and Lisān have no address for a single work; no App Store links; 89 entries have no picture; introductions were checked against
 Wikipedia only.
 
+## Pictures from Wikimedia Commons (added 2026-12-07)
+
+The owner said yes to both questions this report ended with (land it; add pictures). The branch was rebased on master and 69 of the 89
+entries without a picture were given one from Wikimedia Commons, by the same rule as Ecclesia's: Commons' own licence record for the file,
+read on the day, and only public domain, CC0, CC BY or CC BY-SA.
+
+| | |
+| --- | --- |
+| Pictures now | 171 (102 from Ecclesia, 69 chosen on Commons); `art/` is 21.4 MB (was 11.8 MB) |
+| Licences of the 69 | 53 public domain, 3 CC0 1.0, 13 CC BY-SA (ten 4.0, two 3.0, one 2.0) |
+| Entries still without a picture | 20, named in SOURCES.md with the reason |
+| New files | `packages/goreview/library-sources/commons-pictures.json` (the hand-written list), `scripts/great-library/import-commons-art.mjs`, `scripts/great-library/commons.mjs` (the Commons check, now shared with `import-art.mjs`) |
+| Checked | every picture looked at after import; a new test holds the list, the records and the catalogue together; the figures in this report above this section are those of 2026-12-05 and were not rewritten |
+
+The pictures were made no wider or taller than 1,280 px (Ecclesia's are 1,500 px) to keep the added weight down. They are fetched one at a
+time as the timeline shows them, as before; nothing more is precached. The extension still carries none of it.
+
 ## Deployment status
 
-**Not deployed.** The work is committed on the local branch `feat/great-library`. It is not pushed, not on `master`, not on the hosted
-GoReview, not in an iPhone build and not in the extension.
+**Not deployed.** The owner said yes to landing it on 2026-12-07. The work is on the branch `feat/great-library` (two commits on master
+`0c702b995`), pushed for the release manager to land. Until the release manager does so it is not on `master`, not on the hosted GoReview and
+not in an iPhone build. It is not in the extension by design.
 
 Landing it changes `packages/goreview/**`, so the hosted review page and the next iPhone build would carry it. Both go through the release
 manager and need the owner's yes.

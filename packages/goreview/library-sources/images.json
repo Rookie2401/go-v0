@@ -1,5 +1,5 @@
 {
- "about": "The pictures of the Great Library. Written by scripts/great-library/import-art.mjs; each licence is the one Wikimedia Commons recorded for the file on the day named.",
+ "about": "The pictures of the Great Library. Written by scripts/great-library/import-art.mjs (the pictures GoLearn Ecclesia has, origin \"ecclesia\") and scripts/great-library/import-commons-art.mjs (the pictures listed in commons-pictures.json, origin \"commons\"); each licence is the one Wikimedia Commons recorded for the file on the day named.",
  "images": {
   "gl-aa-hodge": {
    "file": "gl-aa-hodge.webp",
@@ -22,6 +22,122 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Not named.",
     "commonsDate": "No later than 1884"
+   }
+  },
+  "gl-aeschylus": {
+   "file": "gl-aeschylus.webp",
+   "entry": "aeschylus",
+   "alt": "Roman marble herm of Aeschylus, after a Greek bronze of the fourth century BC",
+   "credit": "Herm of Aeschylus, Roman, about 30 BC, after a Greek bronze of 340–320 BC; National Archaeological Museum, Naples. Photograph by Zde, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Herma_of_Aeschylus,_Klas08.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 864,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Herma_of_Aeschylus,_Klas08.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Zde",
+    "commonsDate": "2002-04-16 16:06:46"
+   }
+  },
+  "gl-al-hariri": {
+   "file": "gl-al-hariri.webp",
+   "entry": "al-hariri",
+   "alt": "Thirteenth-century miniature of a seated figure thought to be al-Ḥarīrī, from a manuscript of his Maqāmāt",
+   "credit": "Unknown painter, a figure thought to be al-Ḥarīrī, in a manuscript of his Maqāmāt, 1237, probably Baghdad, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Possible_depiction_of_al-Hariri,_in_the_Maqamat_of_al-Hariri,_1237_CE,_probably_Baghdad.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 812,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Possible_depiction_of_al-Hariri,_in_the_Maqamat_of_al-Hariri,_1237_CE,_probably_Baghdad.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author, 1237 CE",
+    "commonsDate": "2021-12-19"
+   }
+  },
+  "gl-al-jahiz": {
+   "file": "gl-al-jahiz.webp",
+   "entry": "al-jahiz",
+   "alt": "Decorated opening of an eighteenth-century manuscript of al-Maḥāsin wa-l-aḍdād, a book ascribed to al-Jāḥiẓ",
+   "credit": "Decorated title of the second part of al-Maḥāsin wa-l-aḍdād, a book ascribed to al-Jāḥiẓ, 18th-century manuscript, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Al-mahasen_wa_aladad_by_al-jahez.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 702,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Al-mahasen_wa_aladad_by_al-jahez.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "18 th century date QS:P,+1750-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-al-maarri": {
+   "file": "gl-al-maarri.webp",
+   "entry": "al-maarri",
+   "alt": "Imagined portrait of al-Maʿarrī drawn by Kahlil Gibran in 1917",
+   "credit": "Kahlil Gibran, imagined portrait of al-Maʿarrī, 1917, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Al-Ma%CA%BFarri_by_Khalil_Gibran_(cropped).png",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 362,
+   "height": 565,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Al-Ma%CA%BFarri_by_Khalil_Gibran_(cropped).png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Kahlil Gibran",
+    "commonsDate": "1917"
+   }
+  },
+  "gl-al-mutanabbi": {
+   "file": "gl-al-mutanabbi.webp",
+   "entry": "al-mutanabbi",
+   "alt": "Page of a manuscript of al-Wāḥidī's commentary on the Dīwān of al-Mutanabbī",
+   "credit": "al-Wāḥidī, commentary on the Dīwān of al-Mutanabbī, manuscript, Bibliothèque nationale de France, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:%CA%BFAl%C4%AB_ibn_A%E1%B8%A5mad_al-W%C4%81%E1%B8%A5id%C4%AB,_%C5%A0ar%E1%B8%A5_d%C4%ABw%C4%81n_al-Mutanabb%C4%AB._-_btv1b100300871_(018_of_444).jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 1075,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:%CA%BFAl%C4%AB_ibn_A%E1%B8%A5mad_al-W%C4%81%E1%B8%A5id%C4%AB,_%C5%A0ar%E1%B8%A5_d%C4%ABw%C4%81n_al-Mutanabb%C4%AB._-_btv1b100300871_(018_of_444).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Wāḥidī, ʿAlī ibn Aḥmad al-Nīsābūrī Abū al-Ḥasan al- (1008-1075). Auteur du commentaire الواحدي, علي بن أحمد النيسابوري أبو الحسن (1008-1075). Auteur du commentaire Mutanabbī, Abū al-Ṭayyib Aḥmad ibn al-Ḥusayn al- (0915-0965). Auteur du texte",
+    "commonsDate": "between 1766 and 1767 date QS:P571,+1766-00-00T00:00:00Z/8,P1319,+1766-00-00T00:00:00Z/9,P1326,+1767-00-00T00:00:00Z/9"
    }
   },
   "gl-ambrose": {
@@ -94,6 +210,52 @@
     "commonsDate": "Late 16th century"
    }
   },
+  "gl-apology-augsburg-confession": {
+   "file": "gl-apology-augsburg-confession.webp",
+   "entry": "apology-augsburg-confession",
+   "alt": "Title page of the Apology of the Augsburg Confession, 1531",
+   "credit": "Title page of the Apologia Confessionis Augustanae, 1531, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Apologia.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 688,
+   "height": 986,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Apologia.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "artist unknown",
+    "commonsDate": "1531"
+   }
+  },
+  "gl-apostles-creed": {
+   "file": "gl-apostles-creed.webp",
+   "entry": "apostles-creed",
+   "alt": "Thirteenth-century miniature of the twelve Apostles receiving the Holy Spirit and composing the Creed",
+   "credit": "The twelve Apostles composing the Creed, miniature in a manuscript of La Somme le Roy, 1295, British Library Add MS 54180, fol. 10v, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Somme_le_Roy_f.10v_(cropped).png",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "width": 832,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Somme_le_Roy_f.10v_(cropped).png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Laurent",
+    "commonsDate": "1295"
+   }
+  },
   "gl-aquinas": {
    "file": "gl-aquinas.webp",
    "entry": "aquinas",
@@ -117,6 +279,99 @@
     "commonsDate": "1476"
    }
   },
+  "gl-archimedes": {
+   "file": "gl-archimedes.webp",
+   "entry": "archimedes",
+   "alt": "Seventeenth-century painting of a scholar at a table with a globe and compasses, taken to be Archimedes, by Domenico Fetti",
+   "credit": "Domenico Fetti, Portrait of a scholar (Archimedes?), about 1620, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.7,
+    "y": 0.25
+   },
+   "width": 960,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Domenico-Fetti_Archimedes_1620.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Domenico Fetti",
+    "commonsDate": "circa 1620 date QS:P571,+1620-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-aristophanes": {
+   "file": "gl-aristophanes.webp",
+   "entry": "aristophanes",
+   "alt": "Marble head of Aristophanes on a herm, first century AD, in the Uffizi Gallery",
+   "credit": "Bust of Aristophanes on a herm, 1st century AD; Uffizi Gallery, Florence (inv. 1914 n. 372). Photograph by Alexander Mayatsky, 2018, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Aristophanes.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "width": 879,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Bust_of_Aristophanes.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Alexander Mayatsky",
+    "commonsDate": "2018-10-07 12:13:15"
+   }
+  },
+  "gl-aristotle": {
+   "file": "gl-aristotle.webp",
+   "entry": "aristotle",
+   "alt": "Marble bust of Aristotle, a Roman copy after a Greek bronze by Lysippos, in the Palazzo Altemps",
+   "credit": "Marble bust of Aristotle, Roman copy after a Greek bronze by Lysippos of about 330 BC; Palazzo Altemps, Rome (inv. 8575). Photograph by Jastrow, 2006, public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 956,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "After Lysippos",
+    "commonsDate": "after 330 BC"
+   }
+  },
+  "gl-athanasian-creed": {
+   "file": "gl-athanasian-creed.webp",
+   "entry": "athanasian-creed",
+   "alt": "Thirteenth-century diagram of the Trinity, the Shield of the Faith, setting out the doctrine the creed confesses",
+   "credit": "The Shield of the Faith (Scutum Fidei), a diagram of the Trinity in a manuscript of Peter of Poitiers, about 1210, British Library, Cotton MS Faustina B VII, fol. 42v, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:PetrusPictaviensis_CottonFaustinaBVII-folio42v_ScutumFidei_early13thc.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 494,
+   "height": 568,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:PetrusPictaviensis_CottonFaustinaBVII-folio42v_ScutumFidei_early13thc.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown Unknown (13th century scribe)",
+    "commonsDate": "circa 1210 date QS:P,+1210-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
   "gl-athanasius": {
    "file": "gl-athanasius.webp",
    "entry": "athanasius",
@@ -138,6 +393,29 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Unknown author Unknown author",
     "commonsDate": "17 th century date QS:P,+1650-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-augsburg-confession": {
+   "file": "gl-augsburg-confession.webp",
+   "entry": "augsburg-confession",
+   "alt": "Seventeenth-century engraving of the Augsburg Confession being read before the Emperor Charles V",
+   "credit": "Johann Dürr, The reading of the Augsburg Confession before Charles V on 25 June 1530, engraving, 1630, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Verlesung_der_Confessio_Augustana.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 993,
+   "height": 749,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Verlesung_der_Confessio_Augustana.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Johann Dürr",
+    "commonsDate": "1630"
    }
   },
   "gl-augustine": {
@@ -233,6 +511,29 @@
     "commonsDate": "1670 date QS:P571,+1670-00-00T00:00:00Z/9"
    }
   },
+  "gl-belgic-confession": {
+   "file": "gl-belgic-confession.webp",
+   "entry": "belgic-confession",
+   "alt": "Title page of the Belgic Confession in the edition of 1566",
+   "credit": "Title page of the Belgic Confession, edition of 1566, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Belgic_Confession_1566.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 766,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Belgic_Confession_1566.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "w:Guido de Bres",
+    "commonsDate": "1566"
+   }
+  },
   "gl-bernard": {
    "file": "gl-bernard.webp",
    "entry": "bernard",
@@ -279,6 +580,29 @@
     "commonsDate": "17 th century date QS:P571,+1650-00-00T00:00:00Z/7"
    }
   },
+  "gl-boethius": {
+   "file": "gl-boethius.webp",
+   "entry": "boethius",
+   "alt": "Twelfth-century manuscript miniature of Boethius",
+   "credit": "Unknown illuminator, Boethius, early 12th century, Cambridge University Library MS Ii.3.12, fol. 61v, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Boethius.jpeg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.15
+   },
+   "width": 499,
+   "height": 705,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Boethius.jpeg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "early 1100s"
+   }
+  },
   "gl-bonar": {
    "file": "gl-bonar.webp",
    "entry": "bonar",
@@ -323,6 +647,29 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Vittore Crivelli",
     "commonsDate": "1481 - 1502"
+   }
+  },
+  "gl-book-of-concord": {
+   "file": "gl-book-of-concord.webp",
+   "entry": "book-of-concord",
+   "alt": "Title page of the Book of Concord printed at Dresden in 1580",
+   "credit": "Title page of the Book of Concord (Concordia), Dresden, 1580, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Concordia,_Dresden_1580_-_fba.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 740,
+   "height": 1185,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Concordia,_Dresden_1580_-_fba.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
    }
   },
   "gl-boston": {
@@ -556,6 +903,29 @@
     "commonsDate": "16 th century date QS:P,+1550-00-00T00:00:00Z/7"
    }
   },
+  "gl-canons-of-dort": {
+   "file": "gl-canons-of-dort.webp",
+   "entry": "canons-of-dort",
+   "alt": "Title page of the Canons of Dort, 1619",
+   "credit": "Title page of the Canons of Dort, 1619, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Canons_of_Dort.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 575,
+   "height": 752,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Canons_of_Dort.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Synod of Dort",
+    "commonsDate": "1619"
+   }
+  },
   "gl-carey": {
    "file": "gl-carey.webp",
    "entry": "carey",
@@ -718,6 +1088,30 @@
     "commonsDate": "1502"
    }
   },
+  "gl-cicero": {
+   "file": "gl-cicero.webp",
+   "entry": "cicero",
+   "alt": "Marble bust of Cicero in the Capitoline Museums, Rome",
+   "credit": "Marble bust of Cicero, 1st century BC; Palazzo Nuovo, Capitoline Museums, Rome. Photograph by José Luiz, 2016, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Cicero_(1st-cent._BC)_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.45,
+    "y": 0.4
+   },
+   "width": 853,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Bust_of_Cicero_(1st-cent._BC)_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "José Luiz",
+    "commonsDate": "2016-09-24 13:48:30"
+   }
+  },
   "gl-clement": {
    "file": "gl-clement.webp",
    "entry": "clement",
@@ -762,6 +1156,213 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "André Thévet",
     "commonsDate": "1584"
+   }
+  },
+  "gl-council-chalcedon": {
+   "file": "gl-council-chalcedon.webp",
+   "entry": "council-chalcedon",
+   "alt": "Painting of the Council of Chalcedon by Vasily Surikov, 1876",
+   "credit": "Vasily Surikov, The Fourth Ecumenical Council of Chalcedon, 1876, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Fourth_ecumenical_council_of_chalcedon_-_1876.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 1137,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Fourth_ecumenical_council_of_chalcedon_-_1876.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Vasily Surikov",
+    "commonsDate": "1876 date QS:P571,+1876-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-council-constantinople-i": {
+   "file": "gl-council-constantinople-i.webp",
+   "entry": "council-constantinople-i",
+   "alt": "Ninth-century miniature of the First Council of Constantinople from the Homilies of Gregory of Nazianzus",
+   "credit": "Unknown illuminator, The First Council of Constantinople, in the Homilies of Gregory of Nazianzus, about 880, Bibliothèque nationale de France, MS grec 510, fol. 355, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:CouncilOfConstantinople381BnFMSGr510.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1000,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:CouncilOfConstantinople381BnFMSGr510.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "circa 880"
+   }
+  },
+  "gl-council-constantinople-ii": {
+   "file": "gl-council-constantinople-ii.webp",
+   "entry": "council-constantinople-ii",
+   "alt": "Fresco of the Second Council of Constantinople painted by Dionisius in the Ferapontov Monastery in 1502",
+   "credit": "Dionisius, The Second Council of Constantinople, fresco, 1502, Ferapontov Monastery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:EcumenicalCouncil_5th_11-22.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 800,
+   "height": 738,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:EcumenicalCouncil_5th_11-22.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Dionisius",
+    "commonsDate": "1502"
+   }
+  },
+  "gl-council-constantinople-iii": {
+   "file": "gl-council-constantinople-iii.webp",
+   "entry": "council-constantinople-iii",
+   "alt": "Fourteenth-century miniature of the Sixth Ecumenical Council from the Chronicle of Constantine Manasses",
+   "credit": "Unknown illuminator, The Sixth Ecumenical Council, miniature 45 of the Chronicle of Constantine Manasses, 14th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:45-manasses-chronicle.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 854,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:45-manasses-chronicle.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Original: Constantine Manasses",
+    "commonsDate": "Original: 14 century"
+   }
+  },
+  "gl-council-ephesus": {
+   "file": "gl-council-ephesus.webp",
+   "entry": "council-ephesus",
+   "alt": "Fresco of the Council of Ephesus painted by Dionisius in the Ferapontov Monastery in 1502",
+   "credit": "Dionisius, The Council of Ephesus, fresco, 1502, Ferapontov Monastery, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:EcumenicalCouncil_3rd_09-07.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 800,
+   "height": 1076,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:EcumenicalCouncil_3rd_09-07.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Dionisius",
+    "commonsDate": "1502"
+   }
+  },
+  "gl-council-lateran-iv": {
+   "file": "gl-council-lateran-iv.webp",
+   "entry": "council-lateran-iv",
+   "alt": "Thirteenth-century drawing of the Fourth Lateran Council by Matthew Paris in his Chronica Maiora",
+   "credit": "Matthew Paris, The Fourth Lateran Council, drawing in the Chronica Maiora, about 1250, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Matthew_Paris_Chronica_Maiora_Fourth_Lateran_Council.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 603,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Matthew_Paris_Chronica_Maiora_Fourth_Lateran_Council.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Matthew Paris",
+    "commonsDate": "1250-01-01"
+   }
+  },
+  "gl-council-nicaea-i": {
+   "file": "gl-council-nicaea-i.webp",
+   "entry": "council-nicaea-i",
+   "alt": "Icon of the First Council of Nicaea painted by Michael Damaskinos in 1591",
+   "credit": "Michael Damaskinos, The First Council of Nicaea, 1591, from the Vrontisi Monastery, now in Heraklion. Photograph by C messier, 2015, public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B9%CF%87%CE%B1%CE%AE%CE%BB_%CE%94%CE%B1%CE%BC%CE%B1%CF%83%CE%BA%CE%B7%CE%BD%CF%8C%CF%82_-_%CE%91%CE%84_%CE%9F%CE%B9%CE%BA%CE%BF%CF%85%CE%BC%CE%B5%CE%BD%CE%B9%CE%BA%CE%AE_%CE%A3%CF%8D%CE%BD%CE%BF%CE%B4%CE%BF%CF%82_7741.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "width": 960,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B9%CF%87%CE%B1%CE%AE%CE%BB_%CE%94%CE%B1%CE%BC%CE%B1%CF%83%CE%BA%CE%B7%CE%BD%CF%8C%CF%82_-_%CE%91%CE%84_%CE%9F%CE%B9%CE%BA%CE%BF%CF%85%CE%BC%CE%B5%CE%BD%CE%B9%CE%BA%CE%AE_%CE%A3%CF%8D%CE%BD%CE%BF%CE%B4%CE%BF%CF%82_7741.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "C messier",
+    "commonsDate": "2015-03-19"
+   }
+  },
+  "gl-council-nicaea-ii": {
+   "file": "gl-council-nicaea-ii.webp",
+   "entry": "council-nicaea-ii",
+   "alt": "Miniature of the Second Council of Nicaea from the Menologion of Basil II",
+   "credit": "The Second Council of Nicaea, miniature in the Menologion of Basil II, about 1000, Vatican Library, Vat. gr. 1613, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_024.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1097,
+   "height": 764,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_024.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Authors of Menologion of Basil II (circa 985 AC, Constantinople), Byzantine manuscript illuminators [1] : Pantoleon with Georgios, Michael the Younger, Michael of Blachernae, Symeon, Symeon of Blachernae, Menas, and Nestor ( Online on Vatican site )",
+    "commonsDate": "11 th century date QS:P,+1050-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-council-trent": {
+   "file": "gl-council-trent.webp",
+   "entry": "council-trent",
+   "alt": "Fresco of the Council of Trent in session, painted by Pasquale Cati in 1588",
+   "credit": "Pasquale Cati, The Council of Trent, fresco, 1588, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Council_of_Trent_by_Pasquale_Cati.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 1259,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Council_of_Trent_by_Pasquale_Cati.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Pasquale Cati",
+    "commonsDate": "1588 date QS:P571,+1588-00-00T00:00:00Z/9"
    }
   },
   "gl-cowper": {
@@ -905,6 +1506,52 @@
     "commonsDate": null
    }
   },
+  "gl-dante": {
+   "file": "gl-dante.webp",
+   "entry": "dante",
+   "alt": "Profile portrait of Dante in a red cap crowned with laurel, painted by Botticelli about 1495",
+   "credit": "Sandro Botticelli, Portrait of Dante, about 1495, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Portrait_of_Dante_-_WGA02802.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.4,
+    "y": 0.3
+   },
+   "width": 730,
+   "height": 1092,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Portrait_of_Dante_-_WGA02802.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Sandro Botticelli",
+    "commonsDate": "circa 1495 date QS:P571,+1495-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-didache": {
+   "file": "gl-didache.webp",
+   "entry": "didache",
+   "alt": "Facsimile of the last page of the Didache in the Jerusalem manuscript",
+   "credit": "Facsimile of the last page of the Didache in the Jerusalem manuscript, from Philip Schaff's edition of 1885, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Didache_Colofon.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 910,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Didache_Colofon.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Schaff, Phillip",
+    "commonsDate": "1885"
+   }
+  },
   "gl-doddridge": {
    "file": "gl-doddridge.webp",
    "entry": "doddridge",
@@ -926,6 +1573,29 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Thomas Trotter",
     "commonsDate": "1784 date QS:P571,+1784-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-dostoevsky": {
+   "file": "gl-dostoevsky.webp",
+   "entry": "dostoevsky",
+   "alt": "Portrait of Fyodor Dostoevsky seated with clasped hands, painted by Vasily Perov in 1872",
+   "credit": "Vasily Perov, Portrait of Fyodor Dostoevsky, 1872, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.45,
+    "y": 0.3
+   },
+   "width": 1024,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Vasily Perov",
+    "commonsDate": "1872"
    }
   },
   "gl-edwards": {
@@ -974,6 +1644,53 @@
     "commonsDate": null
    }
   },
+  "gl-euclid": {
+   "file": "gl-euclid.webp",
+   "entry": "euclid",
+   "alt": "Seventeenth-century painting of Euclid holding a book of geometrical figures, by Jusepe de Ribera",
+   "credit": "Jusepe de Ribera, Euclid, about 1630–1635, J. Paul Getty Museum, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Italian_-_Euclid_-_Google_Art_Project.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.6,
+    "y": 0.25
+   },
+   "width": 947,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Italian_-_Euclid_-_Google_Art_Project.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Jusepe de Ribera (Spanish / Italian, 1591 - 1652) (1591 - 1652) – artist (Spanish / Italian) Details on Google Art Project",
+    "commonsDate": "about 1630 - 1635"
+   }
+  },
+  "gl-euripides": {
+   "file": "gl-euripides.webp",
+   "entry": "euripides",
+   "alt": "Marble bust of Euripides",
+   "credit": "Marble bust of Euripides. Photograph by NikonZ7II, 2022, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Euripide_(cropped).jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 949,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Euripide_(cropped).jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "NikonZ7II",
+    "commonsDate": "2022-04-09"
+   }
+  },
   "gl-eusebius": {
    "file": "gl-eusebius.webp",
    "entry": "eusebius",
@@ -1019,6 +1736,54 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Unknown author Unknown author",
     "commonsDate": "19 th century date QS:P,+1850-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-first-london-baptist-confession": {
+   "file": "gl-first-london-baptist-confession.webp",
+   "entry": "first-london-baptist-confession",
+   "alt": "Title page of the second impression, 1646, of the confession the seven London congregations first published in 1644",
+   "credit": "Title page of A Confession of Faith of seven Congregations or Churches of Christ in London, second impression, 1646. Photograph by Reformed-baptists, 2014, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Confession_of_Faith.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 461,
+   "height": 674,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:A_Confession_of_Faith.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Reformed-baptists",
+    "commonsDate": "2014-10-26 10:13:29"
+   }
+  },
+  "gl-first-maccabees": {
+   "file": "gl-first-maccabees.webp",
+   "entry": "first-maccabees",
+   "alt": "Illuminated initial A with the battle of the Maccabees, cut from a fourteenth-century Italian choir book",
+   "credit": "Unknown Italian illuminator, Initial A with the Battle of the Maccabees, cutting from an antiphonary, about 1360–70, The Metropolitan Museum of Art, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Initial_A_with_the_Battle_of_the_Maccabees_MET_DP164982.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 996,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Initial_A_with_the_Battle_of_the_Maccabees_MET_DP164982.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": null,
+    "commonsDate": "circa 1360 date QS:P571,+1360-00-00T00:00:00Z/9,P1480,Q5727902 –70"
    }
   },
   "gl-flavel": {
@@ -1138,6 +1903,29 @@
     "commonsDate": "1681 date QS:P571,+1681-00-00T00:00:00Z/9"
    }
   },
+  "gl-greek-new-testament": {
+   "file": "gl-greek-new-testament.webp",
+   "entry": "greek-new-testament",
+   "alt": "A leaf of Papyrus 46 with 2 Corinthians 11:33–12:9 in Greek",
+   "credit": "Papyrus 46, fol. 142r (2 Corinthians 11:33–12:9), about 175–225, University of Michigan, P.Mich.inv. 6238, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ann_Arbor,_University_of_Michigan_P.Mich.inv._6238_(Papyrus_46)_fol._142r_-_2_Corinthians_11,33-12,9.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 809,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Ann_Arbor,_University_of_Michigan_P.Mich.inv._6238_(Papyrus_46)_fol._142r_-_2_Corinthians_11,33-12,9.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "c. 175–225"
+   }
+  },
   "gl-gregory-great": {
    "file": "gl-gregory-great.webp",
    "entry": "gregory-great",
@@ -1208,6 +1996,29 @@
     "commonsDate": "XI с."
    }
   },
+  "gl-heidelberg-catechism": {
+   "file": "gl-heidelberg-catechism.webp",
+   "entry": "heidelberg-catechism",
+   "alt": "Title page of the Heidelberg Catechism, 1563",
+   "credit": "Title page of the Heidelberg Catechism, 1563, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Heidelberger_Katechismus_1563_(2).jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 812,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Heidelberger_Katechismus_1563_(2).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": "1563"
+   }
+  },
   "gl-henry": {
    "file": "gl-henry.webp",
    "entry": "henry",
@@ -1229,6 +2040,54 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "J. Jenkins",
     "commonsDate": "1828-05-03"
+   }
+  },
+  "gl-herodotus": {
+   "file": "gl-herodotus.webp",
+   "entry": "herodotus",
+   "alt": "Roman marble bust of Herodotus, second century AD, in the Metropolitan Museum of Art",
+   "credit": "Marble bust of Herodotos, Roman, 2nd century AD, The Metropolitan Museum of Art, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742_(cropped).jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 959,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742_(cropped).jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": null,
+    "commonsDate": "2nd century A.D."
+   }
+  },
+  "gl-hesiod": {
+   "file": "gl-hesiod.webp",
+   "entry": "hesiod",
+   "alt": "Ancient Roman bust in the Neues Museum, Berlin, thought to show Hesiod",
+   "credit": "Roman bust, perhaps of Hesiod; Neues Museum, Berlin. Photograph by Yair Haklai, 2019, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Hesiod_(%3F)-Ancient_Roman_busts_in_the_Neues_Museum.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 744,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Bust_of_Hesiod_(%3F)-Ancient_Roman_busts_in_the_Neues_Museum.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Yair Haklai",
+    "commonsDate": "2019-07-27 13:02:18"
    }
   },
   "gl-hilary": {
@@ -1253,6 +2112,30 @@
     "commonsLicence": "CC0",
     "commonsArtist": "Rijksmuseum",
     "commonsDate": "1698"
+   }
+  },
+  "gl-homer": {
+   "file": "gl-homer.webp",
+   "entry": "homer",
+   "alt": "Marble bust of Homer in the British Museum, a Roman copy of a lost Hellenistic portrait",
+   "credit": "Marble bust of Homer, Roman copy after a lost Hellenistic original of the 2nd century BC, from Baiae; British Museum. Photograph by Mike Peel (www.mikepeel.net), 2024, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Homer_At_the_British_Museum_2024_(3x4_cropped).jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 960,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Homer_At_the_British_Museum_2024_(3x4_cropped).jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Photograph by Mike Peel ( www.mikepeel.net ).",
+    "commonsDate": "2024-04-01"
    }
   },
   "gl-hooker": {
@@ -1301,6 +2184,75 @@
     "commonsDate": "1905"
    }
   },
+  "gl-ibn-al-muqaffa": {
+   "file": "gl-ibn-al-muqaffa.webp",
+   "entry": "ibn-al-muqaffa",
+   "alt": "Imagined portrait of Ibn al-Muqaffaʿ drawn by Kahlil Gibran in 1917",
+   "credit": "Kahlil Gibran, imagined portrait of Ibn al-Muqaffaʿ, 1917, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ibn_al-Muqaffa'_by_Khalil_Gibran.png",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.45,
+    "y": 0.35
+   },
+   "width": 523,
+   "height": 560,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Ibn_al-Muqaffa'_by_Khalil_Gibran.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Kahlil Gibran",
+    "commonsDate": "1917"
+   }
+  },
+  "gl-ibn-khaldun": {
+   "file": "gl-ibn-khaldun.webp",
+   "entry": "ibn-khaldun",
+   "alt": "A note in Ibn Khaldūn's own hand in a manuscript of the Muqaddima",
+   "credit": "Ibn Khaldūn, autograph in a manuscript of the Muqaddima, 14th century, Istanbul, MS Atıf Efendi 1936, fol. 7a, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ibn_Khald%C5%ABn_autograph,_al-Muqaddima,_MS_At%C4%B1f_Efendi_1936,_f._7a.png",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 869,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Ibn_Khald%C5%ABn_autograph,_al-Muqaddima,_MS_At%C4%B1f_Efendi_1936,_f._7a.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Ibn Khaldūn",
+    "commonsDate": "14 th century date QS:P,+1350-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-ibn-malik": {
+   "file": "gl-ibn-malik.webp",
+   "entry": "ibn-malik",
+   "alt": "First page of a manuscript commentary on the Alfiyya of Ibn Mālik",
+   "credit": "First page of a manuscript commentary on the Alfiyya of Ibn Mālik, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:%D8%B4%D8%B1%D8%AD_%D8%A3%D9%84%D9%81%D9%8A%D8%A9_%D8%A7%D8%A8%D9%86_%D9%85%D8%A7%D9%84%D9%83.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 905,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:%D8%B4%D8%B1%D8%AD_%D8%A3%D9%84%D9%81%D9%8A%D8%A9_%D8%A7%D8%A8%D9%86_%D9%85%D8%A7%D9%84%D9%83.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "ابن مالك",
+    "commonsDate": "2018-04-24"
+   }
+  },
   "gl-ignatius": {
    "file": "gl-ignatius.webp",
    "entry": "ignatius",
@@ -1346,6 +2298,29 @@
     "commonsLicence": "CC0",
     "commonsArtist": "Rijksmuseum",
     "commonsDate": "1698"
+   }
+  },
+  "gl-isaac-newton": {
+   "file": "gl-isaac-newton.webp",
+   "entry": "isaac-newton",
+   "alt": "Portrait of Isaac Newton at forty-six, painted by Godfrey Kneller in 1689",
+   "credit": "Godfrey Kneller, Portrait of Isaac Newton, 1689, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg",
+   "licence": "Public domain",
+   "kind": "contemporary-portrait",
+   "focus": {
+    "x": 0.55,
+    "y": 0.25
+   },
+   "width": 1063,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Godfrey Kneller",
+    "commonsDate": "1689"
    }
   },
   "gl-jerome": {
@@ -1438,6 +2413,29 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Unknown author Unknown author",
     "commonsDate": "1854"
+   }
+  },
+  "gl-julius-caesar": {
+   "file": "gl-julius-caesar.webp",
+   "entry": "julius-caesar",
+   "alt": "Marble portrait head of Julius Caesar, the Tusculum portrait",
+   "credit": "Marble portrait of Julius Caesar (the Tusculum portrait). Photograph by Ángel M. Felicísimo, public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.35
+   },
+   "width": 943,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Ángel M. Felicísimo from Mérida, España",
+    "commonsDate": null
    }
   },
   "gl-justin": {
@@ -1602,6 +2600,77 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Gustavus Ellinthorpe Sintzenich",
     "commonsDate": "circa 1821 date QS:P571,+1821-00-00T00:00:00Z/9,P1480,Q5727902 –1892"
+   }
+  },
+  "gl-marcus-aurelius": {
+   "file": "gl-marcus-aurelius.webp",
+   "entry": "marcus-aurelius",
+   "alt": "Marble bust of the emperor Marcus Aurelius in the Musée Saint-Raymond, Toulouse",
+   "credit": "Marble bust of Marcus Aurelius; Musée Saint-Raymond, Toulouse. Photograph by Daniel Martin, 2020, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:MSR-ra-61-b-1-DM.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "width": 960,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:MSR-ra-61-b-1-DM.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Daniel Martin",
+    "commonsDate": "17:35; 29th of November, C.E.2020/H.E.12020"
+   }
+  },
+  "gl-martyrdom-polycarp": {
+   "file": "gl-martyrdom-polycarp.webp",
+   "entry": "martyrdom-polycarp",
+   "alt": "Fresco of the martyrdom of Polycarp of Smyrna in the Dionysiou Monastery on Mount Athos",
+   "credit": "The martyrdom of Polycarp of Smyrna, detail of a fresco in the Dionysiou Monastery, Mount Athos. Photograph by Octave 444, 2019, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Polycarpe_au_b%C3%BBcher.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "width": 912,
+   "height": 916,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Saint_Polycarpe_au_b%C3%BBcher.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Octave 444",
+    "commonsDate": "2019-05-11"
+   }
+  },
+  "gl-masoretic-text": {
+   "file": "gl-masoretic-text.webp",
+   "entry": "masoretic-text",
+   "alt": "Carpet page of the Leningrad Codex with a star formed of micrographic text",
+   "credit": "Shmuel ben Yaʿakov, carpet page of the Leningrad Codex (fol. 474a), about 1010, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_474a.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1072,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Leningrad_Codex_Folio_474a.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Shmuel ben Ya'akov",
+    "commonsDate": "\"The manuscript was written around the year 1010 C. E.\" [1]"
    }
   },
   "gl-mastricht": {
@@ -1881,6 +2950,76 @@
     "commonsDate": "Inscribed 1602"
    }
   },
+  "gl-plato": {
+   "file": "gl-plato.webp",
+   "entry": "plato",
+   "alt": "Marble head of Plato in the Capitoline Museums, a copy of the portrait made by Silanion",
+   "credit": "Marble head of Plato, a copy of the portrait made by Silanion about 370 BC for the Academy in Athens; Capitoline Museums, Rome (MC 1377). Photograph by Marie-Lan Nguyen, 2009, public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "width": 853,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Marie-Lan Nguyen",
+    "commonsDate": "2009"
+   }
+  },
+  "gl-plutarch": {
+   "file": "gl-plutarch.webp",
+   "entry": "plutarch",
+   "alt": "Marble portrait of a philosopher in the Archaeological Museum of Delphi, perhaps Plutarch",
+   "credit": "Marble portrait of a philosopher, perhaps Plutarch, 2nd century AD; Archaeological Museum of Delphi. Photograph by Zde, 2017, resized for display, CC BY-SA 4.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_philosopher,_maybe_Plutarch,_2nd_century_BC,_AM_Delphi,_0135.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.35
+   },
+   "width": 799,
+   "height": 1199,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_philosopher,_maybe_Plutarch,_2nd_century_BC,_AM_Delphi,_0135.jpg",
+    "commonsLicence": "CC BY-SA 4.0",
+    "commonsArtist": "Zde",
+    "commonsDate": "2017-02-11 17:37:39"
+   }
+  },
+  "gl-polybius": {
+   "file": "gl-polybius.webp",
+   "entry": "polybius",
+   "alt": "Cast of a relief found at Kleitor in Arcadia, thought to show Polybius",
+   "credit": "Cast of a relief found at Kleitor in Arcadia in 1880, thought to show the historian Polybius. German Archaeological Institute at Athens, 1881, public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:Relief_aus_Kleitor.JPG",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.55,
+    "y": 0.2
+   },
+   "width": 666,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Relief_aus_Kleitor.JPG",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "en:German Archaeological Institute at Athens",
+    "commonsDate": "1881"
+   }
+  },
   "gl-polycarp": {
    "file": "gl-polycarp.webp",
    "entry": "polycarp",
@@ -1902,6 +3041,75 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "Authors of Menologion of Basil II (circa 985 AC, Constantinople), Byzantine manuscript illuminators [1] : Pantoleon with Georgios, Michael the Younger, Michael of Blachernae, Symeon, Symeon of Blachernae, Menas, and Nestor ( Online on Vatican site )",
     "commonsDate": "0985"
+   }
+  },
+  "gl-porphyry": {
+   "file": "gl-porphyry.webp",
+   "entry": "porphyry",
+   "alt": "Sixteenth-century engraved portrait of Porphyry of Tyre from André Thevet's book of illustrious men",
+   "credit": "Unknown engraver, Porphyry of Tyre, in André Thevet, Les vrais pourtraits et vies des hommes illustres (1584), public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Porphyry_of_Tyre_from_Les_vrais_pourtraits_et_vies_des_hommes_illustres_grecz,_latins_et_payens.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "width": 1058,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Portrait_of_Porphyry_of_Tyre_from_Les_vrais_pourtraits_et_vies_des_hommes_illustres_grecz,_latins_et_payens.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "1584"
+   }
+  },
+  "gl-ptolemy": {
+   "file": "gl-ptolemy.webp",
+   "entry": "ptolemy",
+   "alt": "Fifteenth-century painting of Ptolemy holding an armillary sphere, from a series of famous men",
+   "credit": "Justus van Gent and Pedro Berruguete, Ptolemy, from the series of Famous Men, about 1476, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Ptolemy_1476_with_armillary_sphere_model.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "width": 870,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Ptolemy_1476_with_armillary_sphere_model.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Justus van Gent / Pedro Berruguete",
+    "commonsDate": "circa 1476 date QS:P571,+1476-00-00T00:00:00Z/9,P1480,Q5727902"
+   }
+  },
+  "gl-quran": {
+   "file": "gl-quran.webp",
+   "entry": "quran",
+   "alt": "Two leaves of the Birmingham Qurʾān manuscript in Hijazi script",
+   "credit": "The Birmingham Qurʾān manuscript, folio 2 recto and folio 1 verso, parchment dated by radiocarbon to 568–645, University of Birmingham, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_full.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1280,
+   "height": 833,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_full.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Anonymous Unknown author",
+    "commonsDate": "the parchment was carbon-dated to 568–645 (2σ CI)"
    }
   },
   "gl-rutherford": {
@@ -1949,6 +3157,145 @@
     "commonsLicence": "CC0",
     "commonsArtist": "Rijksmuseum",
     "commonsDate": "ca. 1878 - in of voor 1883"
+   }
+  },
+  "gl-savoy-declaration": {
+   "file": "gl-savoy-declaration.webp",
+   "entry": "savoy-declaration",
+   "alt": "Title page of the Savoy Declaration, 1658",
+   "credit": "Title page of A Declaration of the Faith and Order owned and practised in the Congregational Churches in England, 1658, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Savoy_Declaration_Title_Page.png",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 810,
+   "height": 1200,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Savoy_Declaration_Title_Page.png",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "A Declaration of the Faith and Order owned and practised in the Congregational Churches in England",
+    "commonsDate": "1658"
+   }
+  },
+  "gl-schleitheim-confession": {
+   "file": "gl-schleitheim-confession.webp",
+   "entry": "schleitheim-confession",
+   "alt": "Title page of a printing of the Schleitheim Articles",
+   "credit": "Title page of the Schleitheim Articles of 1527, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Titelseite_Schleitheimer_Artikel.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 505,
+   "height": 445,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Titelseite_Schleitheimer_Artikel.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
+  "gl-second-clement": {
+   "file": "gl-second-clement.webp",
+   "entry": "second-clement",
+   "alt": "A leaf of the Epistles of Clement in the Codex Alexandrinus, photographed by Roger Fenton in 1856",
+   "credit": "Roger Fenton, Photographic Facsimiles of the Remains of the Epistles of Clement of Rome, made from the copy in the Codex Alexandrinus, 1856, The Metropolitan Museum of Art, CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Photographic_Facsimiles_of_the_Remains_of_the_Epistles_of_Clement_of_Rome._Made_from_the_Unique_Copy_Preserved_in_the_Codex_Alexandrinus._MET_DP212803.jpg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1094,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Photographic_Facsimiles_of_the_Remains_of_the_Epistles_of_Clement_of_Rome._Made_from_the_Unique_Copy_Preserved_in_the_Codex_Alexandrinus._MET_DP212803.jpg",
+    "commonsLicence": "CC0",
+    "commonsArtist": "Roger Fenton",
+    "commonsDate": "1856 date QS:P571,+1856-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-second-maccabees": {
+   "file": "gl-second-maccabees.webp",
+   "entry": "second-maccabees",
+   "alt": "Painting by Rubens and his workshop of Judas Maccabeus standing among the fallen after battle",
+   "credit": "Peter Paul Rubens and workshop, The Triumph of Judas Maccabeus, 1634–1636, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_and_workshop_-_The_Triumph_of_Judas_Maccabeus.jpg",
+   "licence": "Public domain",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.6,
+    "y": 0.3
+   },
+   "width": 730,
+   "height": 1000,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_and_workshop_-_The_Triumph_of_Judas_Maccabeus.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Peter Paul Rubens and workshop",
+    "commonsDate": "between 1634 and 1636 date QS:P571,+1634-00-00T00:00:00Z/8,P1319,+1634-00-00T00:00:00Z/9,P1326,+1636-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-septuagint-tradition": {
+   "file": "gl-septuagint-tradition.webp",
+   "entry": "septuagint-tradition",
+   "alt": "Fragments of a second-century BC papyrus of Deuteronomy in Greek, Papyrus Rylands 458",
+   "credit": "Papyrus Rylands 458, fragments of Deuteronomy in the Septuagint, 2nd century BC, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:P._Rylands_458.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 767,
+   "height": 599,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:P._Rylands_458.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "2 nd century BC date QS:P,-150-00-00T00:00:00Z/7"
+   }
+  },
+  "gl-shakespeare": {
+   "file": "gl-shakespeare.webp",
+   "entry": "shakespeare",
+   "alt": "Engraved portrait of William Shakespeare from the title page of the First Folio of 1623",
+   "credit": "Martin Droeshout, William Shakespeare, engraving for the First Folio, 1623, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Shakespeare_Droeshout_1623.jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.45,
+    "y": 0.4
+   },
+   "width": 1280,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Shakespeare_Droeshout_1623.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Martin Droeshout",
+    "commonsDate": "1623 date QS:P571,+1623-00-00T00:00:00Z/9"
    }
   },
   "gl-shedd": {
@@ -2020,6 +3367,30 @@
     "commonsDate": null
    }
   },
+  "gl-sophocles": {
+   "file": "gl-sophocles.webp",
+   "entry": "sophocles",
+   "alt": "Cast of an ancient bust of Sophocles in the Pushkin Museum, Moscow",
+   "credit": "Cast of an ancient bust of Sophocles; Pushkin Museum, Moscow. Photograph by shakko, 2008, resized for display, CC BY-SA 3.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Sophocles_pushkin.jpg",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 779,
+   "height": 1058,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Sophocles_pushkin.jpg",
+    "commonsLicence": "CC BY-SA 3.0",
+    "commonsArtist": "user:shakko",
+    "commonsDate": "2008"
+   }
+  },
   "gl-spurgeon": {
    "file": "gl-spurgeon.webp",
    "entry": "spurgeon",
@@ -2066,6 +3437,29 @@
     "commonsDate": null
    }
   },
+  "gl-targums": {
+   "file": "gl-targums.webp",
+   "entry": "targums",
+   "alt": "Page of an eleventh-century Hebrew Bible written with its Targum",
+   "credit": "Hebrew Bible with Targum, Iraq, first half of the 11th century, Schøyen Collection MS 206, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Targum.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 946,
+   "height": 1102,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Targum.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": null,
+    "commonsDate": null
+   }
+  },
   "gl-tertullian": {
    "file": "gl-tertullian.webp",
    "entry": "tertullian",
@@ -2087,6 +3481,76 @@
     "commonsLicence": "Public domain",
     "commonsArtist": "André Thevet",
     "commonsDate": "1584"
+   }
+  },
+  "gl-thousand-and-one-nights": {
+   "file": "gl-thousand-and-one-nights.webp",
+   "entry": "thousand-and-one-nights",
+   "alt": "Two pages of the Galland Manuscript of the Thousand and One Nights",
+   "credit": "Two pages of the Galland Manuscript of the Thousand and One Nights, Bibliothèque nationale de France, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Arabian_nights_manuscript.jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 600,
+   "height": 427,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Arabian_nights_manuscript.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "AD 1450-1593"
+   }
+  },
+  "gl-thucydides": {
+   "file": "gl-thucydides.webp",
+   "entry": "thucydides",
+   "alt": "Plaster cast of a Roman bust of Thucydides, from the cast collection of the Pushkin Museum",
+   "credit": "Plaster cast of a Roman bust of Thucydides, from the cast collection of the Pushkin Museum, Moscow. Photograph by shakko, 2008, resized for display, CC BY-SA 3.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Thucydides_pushkin01.jpg",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "kind": "artwork",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 775,
+   "height": 1077,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Thucydides_pushkin01.jpg",
+    "commonsLicence": "CC BY-SA 3.0",
+    "commonsArtist": "user:shakko",
+    "commonsDate": "2008"
+   }
+  },
+  "gl-tolstoy": {
+   "file": "gl-tolstoy.webp",
+   "entry": "tolstoy",
+   "alt": "Colour photograph of Leo Tolstoy at Yasnaya Polyana in 1908",
+   "credit": "Sergei Prokudin-Gorskii, Leo Tolstoy at Yasnaya Polyana, 23 May 1908, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Leo_Tolstoy_1908_Portrait_(3x4_cropped).jpg",
+   "licence": "Public domain",
+   "kind": "photograph",
+   "focus": {
+    "x": 0.55,
+    "y": 0.25
+   },
+   "width": 966,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Leo_Tolstoy_1908_Portrait_(3x4_cropped).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Sergei Prokudin-Gorskii",
+    "commonsDate": "23 May 1908 date QS:P571,+1908-05-23T00:00:00Z/11"
    }
   },
   "gl-toplady": {
@@ -2229,6 +3693,52 @@
     "commonsDate": "1560 date QS:P571,+1560-00-00T00:00:00Z/9"
    }
   },
+  "gl-virgil": {
+   "file": "gl-virgil.webp",
+   "entry": "virgil",
+   "alt": "Third-century mosaic of Virgil seated with a scroll of the Aeneid between the Muses Clio and Melpomene",
+   "credit": "Mosaic of Virgil between the Muses Clio and Melpomene, 3rd century AD, from Hadrumetum (Sousse); Bardo National Museum, Tunis. Photograph by Boyd Dwyer, 2014, public domain.",
+   "source": "https://commons.wikimedia.org/wiki/File:Virgil_mosaic_in_the_Bardo_National_Museum_(Tunis)_(12241228546).jpg",
+   "licence": "Public domain",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "width": 1256,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Virgil_mosaic_in_the_Bardo_National_Museum_(Tunis)_(12241228546).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Boyd Dwyer",
+    "commonsDate": "2014-01-26 10:10"
+   }
+  },
+  "gl-vulgate-tradition": {
+   "file": "gl-vulgate-tradition.webp",
+   "entry": "vulgate-tradition",
+   "alt": "Page of a ninth-century Latin Bible manuscript, Codex Sangallensis 63",
+   "credit": "Codex Sangallensis 63, page 277, 9th century, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Cod._Sangallensis_63_(277).jpg",
+   "licence": "Public domain",
+   "kind": "manuscript",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "width": 1056,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Cod._Sangallensis_63_(277).jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Unknown author Unknown author",
+    "commonsDate": "9 th century date QS:P,+850-00-00T00:00:00Z/7"
+   }
+  },
   "gl-warfield": {
    "file": "gl-warfield.webp",
    "entry": "warfield",
@@ -2298,6 +3808,75 @@
     "commonsDate": "1727 date QS:P571,+1727-00-00T00:00:00Z/9"
    }
   },
+  "gl-westminster-confession": {
+   "file": "gl-westminster-confession.webp",
+   "entry": "westminster-confession",
+   "alt": "Title page of the Westminster Confession of Faith as reprinted at Edinburgh in 1647",
+   "credit": "Title page of The Humble Advice of the Assembly of Divines concerning a Confession of Faith, printed at London and reprinted at Edinburgh by Evan Tyler, 1647, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Westminster_Confession_of_Faith_title_page.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 868,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Westminster_Confession_of_Faith_title_page.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Westminster Assembly",
+    "commonsDate": null
+   }
+  },
+  "gl-westminster-larger-catechism": {
+   "file": "gl-westminster-larger-catechism.webp",
+   "entry": "westminster-larger-catechism",
+   "alt": "Title page of a 1658 printing of the Westminster Confession of Faith together with the Larger and Lesser Catechisms",
+   "credit": "Title page of The Confession of Faith, together with the Larger and Lesser Catechismes, composed by the Assembly of Divines at Westminster, printing of 1658, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Westminster_Standards.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 819,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Westminster_Standards.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "Westminster Assembly",
+    "commonsDate": "1658"
+   }
+  },
+  "gl-westminster-shorter-catechism": {
+   "file": "gl-westminster-shorter-catechism.webp",
+   "entry": "westminster-shorter-catechism",
+   "alt": "Title page of the first printing of the Westminster Shorter Catechism, from a facsimile",
+   "credit": "Title page of the first printing of the Westminster Shorter Catechism, 1647, from a facsimile, public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Westminster_Shorter_Catechism.jpg",
+   "licence": "Public domain",
+   "kind": "printed-page",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "width": 871,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Westminster_Shorter_Catechism.jpg",
+    "commonsLicence": "Public domain",
+    "commonsArtist": "en:w:Westminster Assembly",
+    "commonsDate": "1647-11-25"
+   }
+  },
   "gl-whitefield": {
    "file": "gl-whitefield.webp",
    "entry": "whitefield",
@@ -2343,6 +3922,30 @@
     "commonsLicence": "CC0",
     "commonsArtist": "Rijksmuseum",
     "commonsDate": "between 1675 and 1679 date QS:P,+1675-00-00T00:00:00Z/8,P1319,+1675-00-00T00:00:00Z/9,P1326,+1679-00-00T00:00:00Z/9"
+   }
+  },
+  "gl-xenophon": {
+   "file": "gl-xenophon.webp",
+   "entry": "xenophon",
+   "alt": "Marble bust of Xenophon, dated to AD 120, in the Bibliotheca Alexandrina",
+   "credit": "Marble bust of Xenophon, dated to AD 120; Bibliotheca Alexandrina. Photograph by Carole Raddato, 2020, resized for display, CC BY-SA 2.0.",
+   "source": "https://commons.wikimedia.org/wiki/File:Bust_of_Xenophon.jpg",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "kind": "later-portrait",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "width": 848,
+   "height": 1280,
+   "origin": "commons",
+   "checked": {
+    "on": "2026-12-07",
+    "at": "https://commons.wikimedia.org/wiki/File:Bust_of_Xenophon.jpg",
+    "commonsLicence": "CC BY-SA 2.0",
+    "commonsArtist": "Carole Raddato",
+    "commonsDate": "2020-02-15"
    }
   },
   "gl-zwingli": {

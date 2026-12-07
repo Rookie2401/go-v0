@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { RECORDS_ABOUT, accept, commons, pageOf, titleOf } from './commons.mjs';
 
 const opt = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : fallback; };
 const flag = (name) => process.argv.includes(`--${name}`);
@@ -41,62 +42,6 @@ const wanted = [
   { id: 'gl-moses', entry: null, dates: null, artwork: ecclesia.defaultArtwork },
   ...ecclesia.entries.filter((e) => e.artwork).map((e) => ({ id: `gl-${e.id}`, entry: e.id, dates: e.dates, year: e.year, artwork: e.artwork })),
 ].filter((w) => !ONLY || ONLY.includes(w.id) || ONLY.includes(w.entry ?? ''));
-
-const plain = (html) => String(html ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-
-const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const titleOf = (pageUrl) => decodeURIComponent(new URL(pageUrl).pathname.replace(/^\/wiki\//, '')).replace(/_/g, ' ');
-
-/**
- * Commons' own record of each file: licence and authorship. Fifty files to a request (the API's limit), and when Commons says it is busy
- * the script waits as long as it asks. A generic client name; nothing about this PC or its owner is sent.
- */
-async function commons(pageUrls) {
-  const records = new Map();
-  const titles = [...new Set(pageUrls.map(titleOf))];
-  for (let i = 0; i < titles.length; i += 50) {
-    const batch = titles.slice(i, i + 50);
-    const form = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'extmetadata', titles: batch.join('|') });
-    let body;
-    for (let attempt = 0; ; attempt += 1) {
-      // a read, sent as a form because fifty file names do not fit an address
-      const response = await fetch('https://commons.wikimedia.org/w/api.php', { method: 'POST', body: form, headers: { 'User-Agent': 'great-library-catalogue-build/1.0 (licence check of files already in use)' } });
-      if (response.ok) { body = await response.json(); break; }
-      if (response.status !== 429 || attempt >= 8) throw new Error(`Commons answered ${response.status}`);
-      const seconds = Math.min(120, Number(response.headers.get('retry-after')) || 30) + 3;
-      console.error(`Commons is busy; waiting ${seconds} s`);
-      await wait(seconds * 1000);
-    }
-    const renamed = new Map((body.query.normalized ?? []).map((n) => [n.to, n.from.replace(/_/g, ' ')]));
-    for (const page of Object.values(body.query.pages)) {
-      const info = page.imageinfo?.[0];
-      if (!info) continue;
-      const m = info.extmetadata ?? {};
-      const record = {
-        title: page.title,
-        licence: plain(m.LicenseShortName?.value),
-        licenceUrl: m.LicenseUrl?.value ?? null,
-        copyrighted: m.Copyrighted?.value ?? null,
-        artist: plain(m.Artist?.value) || null,
-        date: plain(m.DateTimeOriginal?.value) || null,
-        usage: plain(m.UsageTerms?.value) || null,
-      };
-      records.set(page.title, record);
-      if (renamed.has(page.title)) records.set(renamed.get(page.title), record);
-    }
-    if (i + 50 < titles.length) await wait(2000);
-  }
-  return records;
-}
-
-/** The licences the Library may ship, as Commons names them. Anything else stops the import of that picture. */
-function accept(c) {
-  const name = c.licence.toLowerCase();
-  if (/^(public domain|pd\b|pd-|cc0|cc-zero|no restrictions)/.test(name) || name === 'cc pd-mark 1.0' || /public domain mark/.test(name)) return { licence: /cc0|cc-zero/.test(name) ? 'CC0 1.0' : 'Public domain', licenceUrl: /cc0|cc-zero/.test(name) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : c.licenceUrl };
-  const cc = /^cc by(-sa)? (\d\.\d)/.exec(name);
-  if (cc && c.licenceUrl) return { licence: c.licence.replace(/^cc/i, 'CC'), licenceUrl: c.licenceUrl.replace(/^http:/, 'https:') };
-  return null;
-}
 
 /** The year a picture was made, as its credit line gives it: a year, a span of years (its end), or a century (its last year). */
 function madeIn(credit) {
@@ -168,7 +113,7 @@ for (const w of wanted) {
     if (!c) { console.error(`NOT CHECKED ${w.id}: Commons has no file ${titleOf(a.url)}`); refused += 1; continue; }
     const ok = accept(c);
     if (!ok) { console.error(`REFUSED ${w.id}: Commons gives the licence as "${c.licence}" (${c.licenceUrl ?? 'no address'})`); refused += 1; continue; }
-    rights = { ...ok, checked: { on: TODAY, at: `https://commons.wikimedia.org/wiki/${encodeURI(c.title.replace(/ /g, '_')).replace(/\?/g, '%3F')}`, commonsLicence: c.licence, commonsArtist: c.artist, commonsDate: c.date } };
+    rights = { ...ok, checked: { on: TODAY, at: pageOf(c.title), commonsLicence: c.licence, commonsArtist: c.artist, commonsDate: c.date } };
   }
   const file = `${w.id}.webp`;
   const out = await sharp(from).rotate().resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true }).webp({ quality: 74, effort: 6 }).toFile(path.join(ART, file));
@@ -190,7 +135,7 @@ for (const w of wanted) {
 }
 const sorted = Object.fromEntries(Object.entries(images).sort(([a], [b]) => a.localeCompare(b)));
 fs.writeFileSync(RECORDS, JSON.stringify({
-  about: 'The pictures of the Great Library. Written by scripts/great-library/import-art.mjs; each licence is the one Wikimedia Commons recorded for the file on the day named.',
+  about: RECORDS_ABOUT,
   images: sorted,
 }, null, 1) + '\n');
 const total = fs.readdirSync(ART).filter((f) => f.endsWith('.webp')).reduce((n, f) => n + fs.statSync(path.join(ART, f)).size, 0);

@@ -345,10 +345,10 @@ describe('the Great Library: an entry, its shelf and a work', () => {
     expect(rig.q('.gl-work h1').textContent).toBe(shelves.shelves.aquinas!.find((w) => w.id === 'aquinas-summa')!.title);
     // the shell hands a new address to the screen that is already there
     const gl = rig.q('.gl');
-    await rig.go('library/homer');
+    await rig.go('library/diognetus');
     expect(rig.q('.gl')).toBe(gl);
-    expect(rig.q('.gl-profile h1').textContent).toBe('Homer');
-    // Homer has no picture: the page says whose picture stands behind it, so it is not taken for his
+    expect(rig.q('.gl-profile h1').textContent).toBe('Epistle to Diognetus');
+    // the Epistle to Diognetus has no picture (its one manuscript burned in 1870): the page says whose picture stands behind it, so it is not taken for his
     expect(rig.q('.gl-profile .gl-credit').textContent).toMatch(/^No picture of this entry is held\. Behind the page, the Library’s own: .*Rembrandt/);
     await rig.go('library/nobody-at-all');
     await hashIs('#/library');

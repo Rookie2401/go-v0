@@ -11,7 +11,7 @@ GoLearn Ecclesia's timeline as the way a reader finds a work; Ecclesia stays as 
 | --- | --- |
 | Where it is | `#/library` in GoReview on the web and in the GoReview app; a tile of its own on the GoReview home |
 | Where it is not | the copy of GoReview inside the browser extension (see "Builds") |
-| What it holds | 190 entries, 1,413 works (944 readable in an application), 102 pictures, 8 applications |
+| What it holds | 190 entries, 1,413 works (944 readable in an application), 171 pictures, 8 applications |
 | What it does not hold | any text of a work, any account, vocabulary, analyser or review schedule of its own |
 
 Other documents: [SOURCES.md](SOURCES.md) (where every record and picture came from), [LIMITATIONS.md](LIMITATIONS.md) (what is not done, and
@@ -24,9 +24,9 @@ report).
 packages/goreview/library-sources/     the sources of the catalogue (copied from the applications, or reviewed by hand)
 scripts/great-library/                 import-ecclesia.mjs, import-apps.mjs, import-art.mjs, build.mjs
 packages/goreview/app/library/
-  data/gl-catalogue.json               the timeline (243 KB): periods, languages, applications, pictures, entities
+  data/gl-catalogue.json               the timeline (279 KB): periods, languages, applications, pictures, entities
   data/gl-shelves.json                 every entity's works, editions and destinations (1.4 MB), fetched after the timeline
-  art/gl-<entry>.webp                  the pictures (11.8 MB), each fetched when its entry comes into view
+  art/gl-<entry>.webp                  the pictures (21.4 MB), each fetched when its entry comes into view
   model.ts                             the records: Entity, Work, Edition, Destination, Application, LibraryImage, Period
   logic.ts                             routes, filters, the words for a record (touches no page)
   data.ts                              loads the two data files and resolves picture addresses

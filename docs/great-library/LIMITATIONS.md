@@ -44,9 +44,18 @@ What the Library does not do, what was not checked, and every place a source dis
 - **Disciplines are an editorial filing.** Ecclesia's entries are filed from the section of Ecclesia's catalogue they stand in; the others by
   hand. A tenth discipline, "Grammar and Language", was added to the brief's nine for the Arabic grammarians.
 - **The Western Canon's rights statements** are shown as that application records them; they were not re-examined.
-- **89 entries have no picture** and stand before the Library's head picture (Rembrandt's Moses), including Homer, Plato, Euclid, Dante,
-  Shakespeare, Tolstoy, Dostoevsky and every Arabic author. Finding a public-domain picture for each on Wikimedia Commons, with the same
-  licence check, is the natural next piece of work.
+- **20 entries have no picture** and stand before the Library's head picture (Rembrandt's Moses); they are named in SOURCES.md. 69 others
+  were given a picture from Wikimedia Commons on 2026-12-07, with the same licence check. For these 20 no picture of the entry itself was
+  found there that passed the checks: nothing at all for most (William Gurnall, the Second Helvetic Confession, the Formula of Concord, the
+  Thirty-Nine Articles, the pseudonymous collections), only a very small or recent picture for the rest (Kāmil Kīlānī, Ibn Ṭufayl, Ibn
+  Ājurrūm, the two later Baptist confessions), and for the Niceno-Constantinopolitan Creed an icon whose date and maker Commons does not
+  record. Commons was searched through its API on one day; a picture may exist under a name the searches did not find.
+- **The pictures chosen on Commons were chosen by one reader.** Each was looked at and its credit written from Commons' own description of
+  the file; the museums' own records were not read. Where an identification is uncertain the credit says so. 14 of them are under CC BY-SA
+  licences, which ask for the credit and licence that the screen and `THIRD-PARTY-NOTICES.md` give.
+- **Several pictures show something near the entry, not the entry**, and say so: a diagram of the Trinity for the Athanasian Creed, a
+  manuscript of a book ascribed to al-Jāḥiẓ, commentaries for al-Mutanabbī and Ibn Mālik, a leaf of the Codex Alexandrinus for Second
+  Clement, a painting of Judas Maccabeus for 2 Maccabees, a later printing's title page for three confessions.
 - **20 pictures are filed only as "artwork"**: their credit does not settle whether they were made in the subject's lifetime, so the screen
   makes no claim about them.
 - **Ecclesia's catalogue is a copy** taken at Ecclesia's commit `a9186805` (2026-11-11). A work added to Ecclesia later appears in the

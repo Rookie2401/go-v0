@@ -155,6 +155,25 @@ describe('the Great Library pictures', () => {
     }
   });
 
+  it('are, where they were taken from Commons for the Library itself, exactly the pictures of the hand-written list, in its words', () => {
+    const list = JSON.parse(read(path.join(REPO, 'packages/goreview/library-sources/commons-pictures.json'))) as { pictures: Array<{ entry: string; file: string; alt: string; credit: string; kind: string; focus: { x: number; y: number } }> };
+    const all = JSON.parse(read(path.join(REPO, 'packages/goreview/library-sources/images.json'))) as { images: Record<string, { entry?: string; origin: string }> };
+    const fromCommons = Object.entries(all.images).filter(([, i]) => i.origin === 'commons').map(([id]) => id).sort();
+    expect(fromCommons).toEqual(list.pictures.map((p) => `gl-${p.entry}`).sort());
+    expect(fromCommons.length).toBeGreaterThan(0);
+    for (const p of list.pictures) {
+      const image = catalogue.images[`gl-${p.entry}`]!;
+      expect(catalogue.entities.find((e) => e.id === p.entry)?.image, p.entry).toBe(image.id);
+      expect({ alt: image.alt, credit: image.credit, kind: image.kind, focus: image.focus }, p.entry).toEqual({ alt: p.alt, credit: p.credit, kind: p.kind, focus: p.focus });
+      expect(decodeURIComponent(image.source), p.entry).toBe(`https://commons.wikimedia.org/wiki/${p.file.replace(/ /g, '_')}`);
+      // a picture under an attribution licence names who is to be credited and says that it was resized
+      if (/^CC BY/.test(image.licence)) expect(image.credit, p.entry).toMatch(/Photograph by .+, resized for display, CC BY/);
+    }
+    // every entry of the timeline either has a picture or stands before the Library's own
+    const without = catalogue.entities.filter((e) => !e.image).map((e) => e.id);
+    expect(without.length + Object.keys(catalogue.images).length - 1).toBe(catalogue.entities.length);
+  });
+
   it('are used only by entries that exist, one picture to an entry', () => {
     const used = catalogue.entities.filter((e) => e.image).map((e) => e.image!);
     for (const id of used) expect(catalogue.images[id], id).toBeTruthy();

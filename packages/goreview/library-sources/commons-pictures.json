@@ -1,0 +1,764 @@
+{
+ "about": "Pictures chosen by hand on Wikimedia Commons for entries GoLearn Ecclesia has no picture for. For each: the file of Commons, what the picture shows (alt), its credit line, what kind of picture it is, and the point kept in view when it is cropped. scripts/great-library/import-commons-art.mjs checks each file's licence at Commons, fetches it and records it in images.json. An entry that is not here has no picture.",
+ "pictures": [
+  {
+   "entry": "homer",
+   "file": "File:Homer At the British Museum 2024 (3x4 cropped).jpg",
+   "kind": "later-portrait",
+   "alt": "Marble bust of Homer in the British Museum, a Roman copy of a lost Hellenistic portrait",
+   "credit": "Marble bust of Homer, Roman copy after a lost Hellenistic original of the 2nd century BC, from Baiae; British Museum. Photograph by Mike Peel (www.mikepeel.net), 2024, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "hesiod",
+   "file": "File:Bust of Hesiod (?)-Ancient Roman busts in the Neues Museum.jpg",
+   "kind": "artwork",
+   "alt": "Ancient Roman bust in the Neues Museum, Berlin, thought to show Hesiod",
+   "credit": "Roman bust, perhaps of Hesiod; Neues Museum, Berlin. Photograph by Yair Haklai, 2019, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "aeschylus",
+   "file": "File:Herma of Aeschylus, Klas08.jpg",
+   "kind": "later-portrait",
+   "alt": "Roman marble herm of Aeschylus, after a Greek bronze of the fourth century BC",
+   "credit": "Herm of Aeschylus, Roman, about 30 BC, after a Greek bronze of 340–320 BC; National Archaeological Museum, Naples. Photograph by Zde, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "sophocles",
+   "file": "File:Sophocles pushkin.jpg",
+   "kind": "artwork",
+   "alt": "Cast of an ancient bust of Sophocles in the Pushkin Museum, Moscow",
+   "credit": "Cast of an ancient bust of Sophocles; Pushkin Museum, Moscow. Photograph by shakko, 2008, resized for display, CC BY-SA 3.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "herodotus",
+   "file": "File:Marble bust of Herodotos MET DT11742 (cropped).jpg",
+   "kind": "later-portrait",
+   "alt": "Roman marble bust of Herodotus, second century AD, in the Metropolitan Museum of Art",
+   "credit": "Marble bust of Herodotos, Roman, 2nd century AD, The Metropolitan Museum of Art, CC0",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "euripides",
+   "file": "File:Euripide (cropped).jpg",
+   "kind": "artwork",
+   "alt": "Marble bust of Euripides",
+   "credit": "Marble bust of Euripides. Photograph by NikonZ7II, 2022, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "thucydides",
+   "file": "File:Thucydides pushkin01.jpg",
+   "kind": "artwork",
+   "alt": "Plaster cast of a Roman bust of Thucydides, from the cast collection of the Pushkin Museum",
+   "credit": "Plaster cast of a Roman bust of Thucydides, from the cast collection of the Pushkin Museum, Moscow. Photograph by shakko, 2008, resized for display, CC BY-SA 3.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "aristophanes",
+   "file": "File:Bust of Aristophanes.jpg",
+   "kind": "later-portrait",
+   "alt": "Marble head of Aristophanes on a herm, first century AD, in the Uffizi Gallery",
+   "credit": "Bust of Aristophanes on a herm, 1st century AD; Uffizi Gallery, Florence (inv. 1914 n. 372). Photograph by Alexander Mayatsky, 2018, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   }
+  },
+  {
+   "entry": "xenophon",
+   "file": "File:Bust of Xenophon.jpg",
+   "kind": "later-portrait",
+   "alt": "Marble bust of Xenophon, dated to AD 120, in the Bibliotheca Alexandrina",
+   "credit": "Marble bust of Xenophon, dated to AD 120; Bibliotheca Alexandrina. Photograph by Carole Raddato, 2020, resized for display, CC BY-SA 2.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "plato",
+   "file": "File:Plato Silanion Musei Capitolini MC1377.png",
+   "kind": "artwork",
+   "alt": "Marble head of Plato in the Capitoline Museums, a copy of the portrait made by Silanion",
+   "credit": "Marble head of Plato, a copy of the portrait made by Silanion about 370 BC for the Academy in Athens; Capitoline Museums, Rome (MC 1377). Photograph by Marie-Lan Nguyen, 2009, public domain.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   }
+  },
+  {
+   "entry": "aristotle",
+   "file": "File:Aristotle Altemps Inv8575.jpg",
+   "kind": "artwork",
+   "alt": "Marble bust of Aristotle, a Roman copy after a Greek bronze by Lysippos, in the Palazzo Altemps",
+   "credit": "Marble bust of Aristotle, Roman copy after a Greek bronze by Lysippos of about 330 BC; Palazzo Altemps, Rome (inv. 8575). Photograph by Jastrow, 2006, public domain.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "euclid",
+   "file": "File:Italian - Euclid - Google Art Project.jpg",
+   "kind": "later-portrait",
+   "alt": "Seventeenth-century painting of Euclid holding a book of geometrical figures, by Jusepe de Ribera",
+   "credit": "Jusepe de Ribera, Euclid, about 1630–1635, J. Paul Getty Museum, public domain",
+   "focus": {
+    "x": 0.6,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "archimedes",
+   "file": "File:Domenico-Fetti Archimedes 1620.jpg",
+   "kind": "later-portrait",
+   "alt": "Seventeenth-century painting of a scholar at a table with a globe and compasses, taken to be Archimedes, by Domenico Fetti",
+   "credit": "Domenico Fetti, Portrait of a scholar (Archimedes?), about 1620, public domain",
+   "focus": {
+    "x": 0.7,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "polybius",
+   "file": "File:Relief aus Kleitor.JPG",
+   "kind": "artwork",
+   "alt": "Cast of a relief found at Kleitor in Arcadia, thought to show Polybius",
+   "credit": "Cast of a relief found at Kleitor in Arcadia in 1880, thought to show the historian Polybius. German Archaeological Institute at Athens, 1881, public domain.",
+   "focus": {
+    "x": 0.55,
+    "y": 0.2
+   }
+  },
+  {
+   "entry": "cicero",
+   "file": "File:Bust of Cicero (1st-cent. BC) - Palazzo Nuovo - Musei Capitolini - Rome 2016.jpg",
+   "kind": "artwork",
+   "alt": "Marble bust of Cicero in the Capitoline Museums, Rome",
+   "credit": "Marble bust of Cicero, 1st century BC; Palazzo Nuovo, Capitoline Museums, Rome. Photograph by José Luiz, 2016, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.45,
+    "y": 0.4
+   }
+  },
+  {
+   "entry": "julius-caesar",
+   "file": "File:Retrato de Julio César (26724093101) (cropped).jpg",
+   "kind": "artwork",
+   "alt": "Marble portrait head of Julius Caesar, the Tusculum portrait",
+   "credit": "Marble portrait of Julius Caesar (the Tusculum portrait). Photograph by Ángel M. Felicísimo, public domain.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.35
+   }
+  },
+  {
+   "entry": "virgil",
+   "file": "File:Virgil mosaic in the Bardo National Museum (Tunis) (12241228546).jpg",
+   "kind": "later-portrait",
+   "alt": "Third-century mosaic of Virgil seated with a scroll of the Aeneid between the Muses Clio and Melpomene",
+   "credit": "Mosaic of Virgil between the Muses Clio and Melpomene, 3rd century AD, from Hadrumetum (Sousse); Bardo National Museum, Tunis. Photograph by Boyd Dwyer, 2014, public domain.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   }
+  },
+  {
+   "entry": "plutarch",
+   "file": "File:Portrait of a philosopher, maybe Plutarch, 2nd century BC, AM Delphi, 0135.jpg",
+   "kind": "artwork",
+   "alt": "Marble portrait of a philosopher in the Archaeological Museum of Delphi, perhaps Plutarch",
+   "credit": "Marble portrait of a philosopher, perhaps Plutarch, 2nd century AD; Archaeological Museum of Delphi. Photograph by Zde, 2017, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.35
+   }
+  },
+  {
+   "entry": "ptolemy",
+   "file": "File:Ptolemy 1476 with armillary sphere model.jpg",
+   "kind": "later-portrait",
+   "alt": "Fifteenth-century painting of Ptolemy holding an armillary sphere, from a series of famous men",
+   "credit": "Justus van Gent and Pedro Berruguete, Ptolemy, from the series of Famous Men, about 1476, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   }
+  },
+  {
+   "entry": "marcus-aurelius",
+   "file": "File:MSR-ra-61-b-1-DM.jpg",
+   "kind": "artwork",
+   "alt": "Marble bust of the emperor Marcus Aurelius in the Musée Saint-Raymond, Toulouse",
+   "credit": "Marble bust of Marcus Aurelius; Musée Saint-Raymond, Toulouse. Photograph by Daniel Martin, 2020, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   }
+  },
+  {
+   "entry": "porphyry",
+   "file": "File:Portrait of Porphyry of Tyre from Les vrais pourtraits et vies des hommes illustres grecz, latins et payens.jpg",
+   "kind": "later-portrait",
+   "alt": "Sixteenth-century engraved portrait of Porphyry of Tyre from André Thevet's book of illustrious men",
+   "credit": "Unknown engraver, Porphyry of Tyre, in André Thevet, Les vrais pourtraits et vies des hommes illustres (1584), public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.2
+   }
+  },
+  {
+   "entry": "boethius",
+   "file": "File:Boethius.jpeg",
+   "kind": "manuscript",
+   "alt": "Twelfth-century manuscript miniature of Boethius",
+   "credit": "Unknown illuminator, Boethius, early 12th century, Cambridge University Library MS Ii.3.12, fol. 61v, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.15
+   }
+  },
+  {
+   "entry": "ibn-al-muqaffa",
+   "file": "File:Ibn al-Muqaffa' by Khalil Gibran.png",
+   "kind": "later-portrait",
+   "alt": "Imagined portrait of Ibn al-Muqaffaʿ drawn by Kahlil Gibran in 1917",
+   "credit": "Kahlil Gibran, imagined portrait of Ibn al-Muqaffaʿ, 1917, public domain",
+   "focus": {
+    "x": 0.45,
+    "y": 0.35
+   }
+  },
+  {
+   "entry": "al-jahiz",
+   "file": "File:Al-mahasen wa aladad by al-jahez.jpg",
+   "kind": "manuscript",
+   "alt": "Decorated opening of an eighteenth-century manuscript of al-Maḥāsin wa-l-aḍdād, a book ascribed to al-Jāḥiẓ",
+   "credit": "Decorated title of the second part of al-Maḥāsin wa-l-aḍdād, a book ascribed to al-Jāḥiẓ, 18th-century manuscript, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "al-mutanabbi",
+   "file": "File:ʿAlī ibn Aḥmad al-Wāḥidī, Šarḥ dīwān al-Mutanabbī. - btv1b100300871 (018 of 444).jpg",
+   "kind": "manuscript",
+   "alt": "Page of a manuscript of al-Wāḥidī's commentary on the Dīwān of al-Mutanabbī",
+   "credit": "al-Wāḥidī, commentary on the Dīwān of al-Mutanabbī, manuscript, Bibliothèque nationale de France, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "al-maarri",
+   "file": "File:Al-Maʿarri by Khalil Gibran (cropped).png",
+   "kind": "later-portrait",
+   "alt": "Imagined portrait of al-Maʿarrī drawn by Kahlil Gibran in 1917",
+   "credit": "Kahlil Gibran, imagined portrait of al-Maʿarrī, 1917, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "al-hariri",
+   "file": "File:Possible depiction of al-Hariri, in the Maqamat of al-Hariri, 1237 CE, probably Baghdad.jpg",
+   "kind": "manuscript",
+   "alt": "Thirteenth-century miniature of a seated figure thought to be al-Ḥarīrī, from a manuscript of his Maqāmāt",
+   "credit": "Unknown painter, a figure thought to be al-Ḥarīrī, in a manuscript of his Maqāmāt, 1237, probably Baghdad, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "ibn-malik",
+   "file": "File:شرح ألفية ابن مالك.jpg",
+   "kind": "manuscript",
+   "alt": "First page of a manuscript commentary on the Alfiyya of Ibn Mālik",
+   "credit": "First page of a manuscript commentary on the Alfiyya of Ibn Mālik, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "dante",
+   "file": "File:Sandro Botticelli - Portrait of Dante - WGA02802.jpg",
+   "kind": "later-portrait",
+   "alt": "Profile portrait of Dante in a red cap crowned with laurel, painted by Botticelli about 1495",
+   "credit": "Sandro Botticelli, Portrait of Dante, about 1495, public domain",
+   "focus": {
+    "x": 0.4,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "ibn-khaldun",
+   "file": "File:Ibn Khaldūn autograph, al-Muqaddima, MS Atıf Efendi 1936, f. 7a.png",
+   "kind": "manuscript",
+   "alt": "A note in Ibn Khaldūn's own hand in a manuscript of the Muqaddima",
+   "credit": "Ibn Khaldūn, autograph in a manuscript of the Muqaddima, 14th century, Istanbul, MS Atıf Efendi 1936, fol. 7a, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "shakespeare",
+   "file": "File:Shakespeare Droeshout 1623.jpg",
+   "kind": "later-portrait",
+   "alt": "Engraved portrait of William Shakespeare from the title page of the First Folio of 1623",
+   "credit": "Martin Droeshout, William Shakespeare, engraving for the First Folio, 1623, public domain",
+   "focus": {
+    "x": 0.45,
+    "y": 0.4
+   }
+  },
+  {
+   "entry": "isaac-newton",
+   "file": "File:Portrait of Sir Isaac Newton, 1689 (brightened).jpg",
+   "kind": "contemporary-portrait",
+   "alt": "Portrait of Isaac Newton at forty-six, painted by Godfrey Kneller in 1689",
+   "credit": "Godfrey Kneller, Portrait of Isaac Newton, 1689, public domain",
+   "focus": {
+    "x": 0.55,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "dostoevsky",
+   "file": "File:Vasily Perov - Портрет Ф.М.Достоевского - Google Art Project.jpg",
+   "kind": "contemporary-portrait",
+   "alt": "Portrait of Fyodor Dostoevsky seated with clasped hands, painted by Vasily Perov in 1872",
+   "credit": "Vasily Perov, Portrait of Fyodor Dostoevsky, 1872, public domain",
+   "focus": {
+    "x": 0.45,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "tolstoy",
+   "file": "File:Leo Tolstoy 1908 Portrait (3x4 cropped).jpg",
+   "kind": "photograph",
+   "alt": "Colour photograph of Leo Tolstoy at Yasnaya Polyana in 1908",
+   "credit": "Sergei Prokudin-Gorskii, Leo Tolstoy at Yasnaya Polyana, 23 May 1908, public domain",
+   "focus": {
+    "x": 0.55,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "septuagint-tradition",
+   "file": "File:P. Rylands 458.jpg",
+   "kind": "manuscript",
+   "alt": "Fragments of a second-century BC papyrus of Deuteronomy in Greek, Papyrus Rylands 458",
+   "credit": "Papyrus Rylands 458, fragments of Deuteronomy in the Septuagint, 2nd century BC, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "greek-new-testament",
+   "file": "File:Ann Arbor, University of Michigan P.Mich.inv. 6238 (Papyrus 46) fol. 142r - 2 Corinthians 11,33-12,9.jpg",
+   "kind": "manuscript",
+   "alt": "A leaf of Papyrus 46 with 2 Corinthians 11:33–12:9 in Greek",
+   "credit": "Papyrus 46, fol. 142r (2 Corinthians 11:33–12:9), about 175–225, University of Michigan, P.Mich.inv. 6238, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "first-maccabees",
+   "file": "File:Initial A with the Battle of the Maccabees MET DP164982.jpg",
+   "kind": "manuscript",
+   "alt": "Illuminated initial A with the battle of the Maccabees, cut from a fourteenth-century Italian choir book",
+   "credit": "Unknown Italian illuminator, Initial A with the Battle of the Maccabees, cutting from an antiphonary, about 1360–70, The Metropolitan Museum of Art, CC0",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "second-maccabees",
+   "file": "File:Peter Paul Rubens and workshop - The Triumph of Judas Maccabeus.jpg",
+   "kind": "artwork",
+   "alt": "Painting by Rubens and his workshop of Judas Maccabeus standing among the fallen after battle",
+   "credit": "Peter Paul Rubens and workshop, The Triumph of Judas Maccabeus, 1634–1636, public domain",
+   "focus": {
+    "x": 0.6,
+    "y": 0.3
+   }
+  },
+  {
+   "entry": "didache",
+   "file": "File:Didache Colofon.jpg",
+   "kind": "manuscript",
+   "alt": "Facsimile of the last page of the Didache in the Jerusalem manuscript",
+   "credit": "Facsimile of the last page of the Didache in the Jerusalem manuscript, from Philip Schaff's edition of 1885, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "second-clement",
+   "file": "File:Photographic Facsimiles of the Remains of the Epistles of Clement of Rome. Made from the Unique Copy Preserved in the Codex Alexandrinus. MET DP212803.jpg",
+   "kind": "manuscript",
+   "alt": "A leaf of the Epistles of Clement in the Codex Alexandrinus, photographed by Roger Fenton in 1856",
+   "credit": "Roger Fenton, Photographic Facsimiles of the Remains of the Epistles of Clement of Rome, made from the copy in the Codex Alexandrinus, 1856, The Metropolitan Museum of Art, CC0",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "apostles-creed",
+   "file": "File:Somme le Roy f.10v (cropped).png",
+   "kind": "manuscript",
+   "alt": "Thirteenth-century miniature of the twelve Apostles receiving the Holy Spirit and composing the Creed",
+   "credit": "The twelve Apostles composing the Creed, miniature in a manuscript of La Somme le Roy, 1295, British Library Add MS 54180, fol. 10v, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.55
+   }
+  },
+  {
+   "entry": "martyrdom-polycarp",
+   "file": "File:Saint Polycarpe au bûcher.jpg",
+   "kind": "artwork",
+   "alt": "Fresco of the martyrdom of Polycarp of Smyrna in the Dionysiou Monastery on Mount Athos",
+   "credit": "The martyrdom of Polycarp of Smyrna, detail of a fresco in the Dionysiou Monastery, Mount Athos. Photograph by Octave 444, 2019, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.45
+   }
+  },
+  {
+   "entry": "targums",
+   "file": "File:Targum.jpg",
+   "kind": "manuscript",
+   "alt": "Page of an eleventh-century Hebrew Bible written with its Targum",
+   "credit": "Hebrew Bible with Targum, Iraq, first half of the 11th century, Schøyen Collection MS 206, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-nicaea-i",
+   "file": "File:Μιχαήλ Δαμασκηνός - Α΄ Οικουμενική Σύνοδος 7741.jpg",
+   "kind": "artwork",
+   "alt": "Icon of the First Council of Nicaea painted by Michael Damaskinos in 1591",
+   "credit": "Michael Damaskinos, The First Council of Nicaea, 1591, from the Vrontisi Monastery, now in Heraklion. Photograph by C messier, 2015, public domain.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.4
+   }
+  },
+  {
+   "entry": "council-constantinople-i",
+   "file": "File:CouncilOfConstantinople381BnFMSGr510.jpg",
+   "kind": "manuscript",
+   "alt": "Ninth-century miniature of the First Council of Constantinople from the Homilies of Gregory of Nazianzus",
+   "credit": "Unknown illuminator, The First Council of Constantinople, in the Homilies of Gregory of Nazianzus, about 880, Bibliothèque nationale de France, MS grec 510, fol. 355, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-ephesus",
+   "file": "File:EcumenicalCouncil 3rd 09-07.jpg",
+   "kind": "artwork",
+   "alt": "Fresco of the Council of Ephesus painted by Dionisius in the Ferapontov Monastery in 1502",
+   "credit": "Dionisius, The Council of Ephesus, fresco, 1502, Ferapontov Monastery, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-chalcedon",
+   "file": "File:Fourth ecumenical council of chalcedon - 1876.jpg",
+   "kind": "artwork",
+   "alt": "Painting of the Council of Chalcedon by Vasily Surikov, 1876",
+   "credit": "Vasily Surikov, The Fourth Ecumenical Council of Chalcedon, 1876, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-constantinople-ii",
+   "file": "File:EcumenicalCouncil 5th 11-22.jpg",
+   "kind": "artwork",
+   "alt": "Fresco of the Second Council of Constantinople painted by Dionisius in the Ferapontov Monastery in 1502",
+   "credit": "Dionisius, The Second Council of Constantinople, fresco, 1502, Ferapontov Monastery, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-constantinople-iii",
+   "file": "File:45-manasses-chronicle.jpg",
+   "kind": "manuscript",
+   "alt": "Fourteenth-century miniature of the Sixth Ecumenical Council from the Chronicle of Constantine Manasses",
+   "credit": "Unknown illuminator, The Sixth Ecumenical Council, miniature 45 of the Chronicle of Constantine Manasses, 14th century, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-nicaea-ii",
+   "file": "File:Menologion of Basil 024.jpg",
+   "kind": "manuscript",
+   "alt": "Miniature of the Second Council of Nicaea from the Menologion of Basil II",
+   "credit": "The Second Council of Nicaea, miniature in the Menologion of Basil II, about 1000, Vatican Library, Vat. gr. 1613, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-lateran-iv",
+   "file": "File:Matthew Paris Chronica Maiora Fourth Lateran Council.jpg",
+   "kind": "manuscript",
+   "alt": "Thirteenth-century drawing of the Fourth Lateran Council by Matthew Paris in his Chronica Maiora",
+   "credit": "Matthew Paris, The Fourth Lateran Council, drawing in the Chronica Maiora, about 1250, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "council-trent",
+   "file": "File:Council of Trent by Pasquale Cati.jpg",
+   "kind": "artwork",
+   "alt": "Fresco of the Council of Trent in session, painted by Pasquale Cati in 1588",
+   "credit": "Pasquale Cati, The Council of Trent, fresco, 1588, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "vulgate-tradition",
+   "file": "File:Cod. Sangallensis 63 (277).jpg",
+   "kind": "manuscript",
+   "alt": "Page of a ninth-century Latin Bible manuscript, Codex Sangallensis 63",
+   "credit": "Codex Sangallensis 63, page 277, 9th century, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "athanasian-creed",
+   "file": "File:PetrusPictaviensis CottonFaustinaBVII-folio42v ScutumFidei early13thc.jpg",
+   "kind": "manuscript",
+   "alt": "Thirteenth-century diagram of the Trinity, the Shield of the Faith, setting out the doctrine the creed confesses",
+   "credit": "The Shield of the Faith (Scutum Fidei), a diagram of the Trinity in a manuscript of Peter of Poitiers, about 1210, British Library, Cotton MS Faustina B VII, fol. 42v, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "quran",
+   "file": "File:Birmingham Quran manuscript full.jpg",
+   "kind": "manuscript",
+   "alt": "Two leaves of the Birmingham Qurʾān manuscript in Hijazi script",
+   "credit": "The Birmingham Qurʾān manuscript, folio 2 recto and folio 1 verso, parchment dated by radiocarbon to 568–645, University of Birmingham, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "thousand-and-one-nights",
+   "file": "File:Arabian nights manuscript.jpg",
+   "kind": "manuscript",
+   "alt": "Two pages of the Galland Manuscript of the Thousand and One Nights",
+   "credit": "Two pages of the Galland Manuscript of the Thousand and One Nights, Bibliothèque nationale de France, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "masoretic-text",
+   "file": "File:Leningrad Codex Folio 474a.jpg",
+   "kind": "manuscript",
+   "alt": "Carpet page of the Leningrad Codex with a star formed of micrographic text",
+   "credit": "Shmuel ben Yaʿakov, carpet page of the Leningrad Codex (fol. 474a), about 1010, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "schleitheim-confession",
+   "file": "File:Titelseite Schleitheimer Artikel.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of a printing of the Schleitheim Articles",
+   "credit": "Title page of the Schleitheim Articles of 1527, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "augsburg-confession",
+   "file": "File:Verlesung der Confessio Augustana.jpg",
+   "kind": "artwork",
+   "alt": "Seventeenth-century engraving of the Augsburg Confession being read before the Emperor Charles V",
+   "credit": "Johann Dürr, The reading of the Augsburg Confession before Charles V on 25 June 1530, engraving, 1630, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "entry": "apology-augsburg-confession",
+   "file": "File:Apologia.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the Apology of the Augsburg Confession, 1531",
+   "credit": "Title page of the Apologia Confessionis Augustanae, 1531, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "belgic-confession",
+   "file": "File:Belgic Confession 1566.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the Belgic Confession in the edition of 1566",
+   "credit": "Title page of the Belgic Confession, edition of 1566, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "heidelberg-catechism",
+   "file": "File:Heidelberger Katechismus 1563 (2).jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the Heidelberg Catechism, 1563",
+   "credit": "Title page of the Heidelberg Catechism, 1563, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "book-of-concord",
+   "file": "File:Concordia, Dresden 1580 - fba.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the Book of Concord printed at Dresden in 1580",
+   "credit": "Title page of the Book of Concord (Concordia), Dresden, 1580, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "canons-of-dort",
+   "file": "File:Canons of Dort.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the Canons of Dort, 1619",
+   "credit": "Title page of the Canons of Dort, 1619, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "first-london-baptist-confession",
+   "file": "File:A Confession of Faith.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the second impression, 1646, of the confession the seven London congregations first published in 1644",
+   "credit": "Title page of A Confession of Faith of seven Congregations or Churches of Christ in London, second impression, 1646. Photograph by Reformed-baptists, 2014, resized for display, CC BY-SA 4.0.",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "westminster-confession",
+   "file": "File:Westminster Confession of Faith title page.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the Westminster Confession of Faith as reprinted at Edinburgh in 1647",
+   "credit": "Title page of The Humble Advice of the Assembly of Divines concerning a Confession of Faith, printed at London and reprinted at Edinburgh by Evan Tyler, 1647, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "westminster-larger-catechism",
+   "file": "File:Westminster Standards.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of a 1658 printing of the Westminster Confession of Faith together with the Larger and Lesser Catechisms",
+   "credit": "Title page of The Confession of Faith, together with the Larger and Lesser Catechismes, composed by the Assembly of Divines at Westminster, printing of 1658, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "westminster-shorter-catechism",
+   "file": "File:Westminster Shorter Catechism.jpg",
+   "kind": "printed-page",
+   "alt": "Title page of the first printing of the Westminster Shorter Catechism, from a facsimile",
+   "credit": "Title page of the first printing of the Westminster Shorter Catechism, 1647, from a facsimile, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  },
+  {
+   "entry": "savoy-declaration",
+   "file": "File:Savoy Declaration Title Page.png",
+   "kind": "printed-page",
+   "alt": "Title page of the Savoy Declaration, 1658",
+   "credit": "Title page of A Declaration of the Faith and Order owned and practised in the Congregational Churches in England, 1658, public domain",
+   "focus": {
+    "x": 0.5,
+    "y": 0.25
+   }
+  }
+ ]
+}

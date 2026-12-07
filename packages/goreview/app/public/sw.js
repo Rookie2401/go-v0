@@ -15,7 +15,7 @@
  *                (the app says so and offers to try again). The small shared chunk the language chunks import IS precached. A new build
  *                fetches, while it installs, its own chunks of the languages the build before it had kept (the fourth token lists them by
  *                language): an update applied later with no connection still opens those languages.
- *   assets/gl-*.webp   the Great Library's pictures (about 12 MB) are NOT precached, except the one at its head: each is fetched when the
+ *   assets/gl-*.webp   the Great Library's pictures (about 21 MB) are NOT precached, except the one at its head: each is fetched when the
  *                timeline first shows it and kept in "goreview-library-art-v1", which no activation deletes (a picture's name is a hash of
  *                its content). Without a connection a picture never shown stays away, and the Library is read without it.
  *   lexicon/     Hebrew and Greek indexes are NOT precached: shards and the Koine index are cached on demand in a build-versioned cache, capped.

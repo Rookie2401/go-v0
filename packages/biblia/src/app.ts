@@ -133,8 +133,34 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     else analyserNotes.push(`The GoLearn parser does not list ${LANGUAGE_NAME[lang]} yet, so ${LANGUAGE_NAME[lang]} words cannot be looked up on this build.`);
   }
   // a translation edition's analyser carries its own word list (as in the GoLearn extension): the Hebrew / Greek indexes and tables belong to the original edition
-  const indexes: IndexLoad = edition.fullIndexes ? await installFullIndexes(deps.source) : { he: false, el: false, notes: [] };
-  const canon: Canon = parseCanon(await deps.source.fetchJson(edition.canonPath));
+  let indexes: IndexLoad = edition.fullIndexes && !deps.source.remoteReferences
+    ? await installFullIndexes(deps.source)
+    : { he: false, el: false, notes: [] };
+  const lazyIndexLoads = new Map<'he' | 'el', Promise<IndexLoad>>();
+  async function ensureIndexes(lang: BibliaLang): Promise<void> {
+    if (lang !== 'he' && lang !== 'el') return;
+    if (!edition.fullIndexes || !deps.source.remoteReferences) return;
+    let pending = lazyIndexLoads.get(lang);
+    if (!pending) {
+      pending = installFullIndexes(deps.source, lang, true).then((loaded) => {
+        indexes = {
+          he: indexes.he || loaded.he, el: indexes.el || loaded.el,
+          ancient: loaded.ancient ?? indexes.ancient, modernEl: loaded.modernEl ?? indexes.modernEl, modernHe: loaded.modernHe ?? indexes.modernHe,
+          notes: [...indexes.notes, ...loaded.notes],
+        };
+        return loaded;
+      });
+      lazyIndexLoads.set(lang, pending);
+      pending.catch(() => lazyIndexLoads.delete(lang));
+    }
+    await pending;
+  }
+  let canon: Canon;
+  try { canon = parseCanon(await deps.source.fetchJson(edition.canonPath)); }
+  catch (e) {
+    await deps.source.invalidate?.(edition.canonPath);
+    throw e;
+  }
   const texts = new Texts(deps.source);
   const sessionId = `biblia:${deps.now().getTime().toString(36)}`;
   let hebrewDisplay = pref<HebrewDisplay>('hebrewDisplay', 'full', ['full', 'niqqud', 'consonants']);
@@ -580,7 +606,16 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     setPref('last', `${bookId}/${ch}`);
     let book: AnyBook;
     try { book = await texts.loadBook(info.lang, bookId); } catch (e) {
-      return h('div', {}, plainBar(canon.refLabel(bookId, ch)), h('div', { class: 'screen' }, h('div', { class: 'notice err' }, `The text could not be loaded (${e instanceof Error ? e.message : String(e)}). Run npm run biblia:import to copy the texts from the Biblia app.`)));
+      const notice = h('div', { class: 'notice err', role: 'alert' }, `The text could not be loaded (${e instanceof Error ? e.message : String(e)}). Check your connection and retry.`);
+      const retry = h('button', { class: 'btn', type: 'button' }, 'Retry');
+      retry.addEventListener('click', () => { void render(); });
+      return h('div', {}, plainBar(canon.refLabel(bookId, ch)), h('div', { class: 'screen' }, notice, retry));
+    }
+    try { await ensureIndexes(info.lang); } catch (e) {
+      const notice = h('div', { class: 'notice err', role: 'alert' }, `Language reference data could not be loaded (${e instanceof Error ? e.message : String(e)}). Check your connection and retry.`);
+      const retry = h('button', { class: 'btn', type: 'button' }, 'Retry');
+      retry.addEventListener('click', () => { void render(); });
+      return h('div', {}, plainBar(canon.refLabel(bookId, ch)), h('div', { class: 'screen' }, notice, retry));
     }
     const chapter = book.chapters[ch - 1];
     const prev = canon.adjacent(bookId, ch, -1);

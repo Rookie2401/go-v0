@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { assertBuildModeAllowed, createReleaseManifest, normalizeCompiledModuleId, parseVerifyArgs, REQUIRED_CAPABILITIES, verifyReleaseArtifact } from '../../scripts/goreview-release.mjs';
+import { assertBuildModeAllowed, captureReleaseSourceFingerprint, createReleaseManifest, normalizeCompiledModuleId, parseVerifyArgs, REQUIRED_CAPABILITIES, verifyReleaseArtifact } from '../../scripts/goreview-release.mjs';
 
 const temporary: string[] = [];
 const hash = (text: string | Buffer) => createHash('sha256').update(text).digest('hex');
@@ -95,6 +95,49 @@ describe('GoReview release traceability', () => {
     ]);
     expect(verifyReleaseArtifact(dir, { compareCurrentSource: true })).toMatchObject({ artifactKind: 'embedded-web', releaseEligible: false });
     expect(() => verifyReleaseArtifact(dir, { requireRelease: true })).toThrow(/development-only/);
+  });
+
+  it('fingerprints the pinned Store for remote native references without walking unused local corpora', () => {
+    const root = cleanProject();
+    const pin = path.join(root, 'packages/language-packs/language-store.json');
+    fs.mkdirSync(path.dirname(pin), { recursive: true });
+    fs.writeFileSync(pin, '{"revision":"test","base":"https://huggingface.co/datasets/GoLearn/language-store/resolve/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/"}\n');
+    for (const file of ['packages/biblia/public/data/he/Gen.json', 'public/dict/sq/manifest.json', 'public/lexicon/he/biblical-index.json']) {
+      const target = path.join(root, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, 'local-only reference input');
+    }
+    const remote = captureReleaseSourceFingerprint(root, { referenceAssets: 'remote' });
+    const paths = remote.files.map((file) => file.path);
+    expect(paths).toContain('packages/language-packs/language-store.json');
+    expect(paths).not.toContain('packages/biblia/public/data/he/Gen.json');
+    expect(paths).not.toContain('public/dict/sq/manifest.json');
+    expect(paths).not.toContain('public/lexicon/he/biblical-index.json');
+    const local = captureReleaseSourceFingerprint(root, { referenceAssets: 'local' });
+    expect(local.files.map((file) => file.path)).toContain('public/dict/sq/manifest.json');
+    expect(local.files.map((file) => file.path)).toContain('public/lexicon/he/biblical-index.json');
+  });
+
+  it('fails closed when a remote-reference build tries to embed charts or full local lexicon modules', () => {
+    const previous = process.env.GOREVIEW_REFERENCE_ASSETS;
+    process.env.GOREVIEW_REFERENCE_ASSETS = 'remote';
+    try {
+      const root = cleanProject();
+      const artifact = artifactDir();
+      const dictionary = path.join(artifact, 'dict/sq/manifest.json');
+      fs.mkdirSync(path.dirname(dictionary), { recursive: true });
+      fs.writeFileSync(dictionary, '{}');
+      expect(() => createReleaseManifest(artifact, 'developer', [...REQUIRED_CAPABILITIES], root)).toThrow(/cannot embed local dictionaries or charts/);
+
+      fs.rmSync(path.join(artifact, 'dict'), { recursive: true, force: true });
+      const fullData = path.join(root, 'src/adapters/latin/lexicon-full-data.ts');
+      fs.mkdirSync(path.dirname(fullData), { recursive: true });
+      fs.writeFileSync(fullData, 'export const FULL_LEXICON = "test";');
+      expect(() => createReleaseManifest(artifact, 'developer', [...REQUIRED_CAPABILITIES, fullData], root)).toThrow(/cannot compile local full dictionary data/);
+    } finally {
+      if (previous === undefined) delete process.env.GOREVIEW_REFERENCE_ASSETS;
+      else process.env.GOREVIEW_REFERENCE_ASSETS = previous;
+    }
   });
 
   it('rejects an artifact file modified after the build manifest was written', () => {

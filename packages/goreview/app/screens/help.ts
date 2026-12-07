@@ -14,7 +14,8 @@ const QUESTIONS: ReadonlyArray<readonly [string, string]> = [
   ['What if a question is wrong?', 'Open Report an analysis error on the card. Your report goes to a reviewer, the answer does not count, and the card waits until the word is corrected. Other learners are not affected by a report.'],
   ['Why does it say a language is experimental or unreviewed?', 'The dictionaries are built from open sources by machine. No native speaker has reviewed them yet, so they can be wrong. GoReview says so rather than hide it.'],
   ['Do I need an account?', 'Inside the GoLearn extension, no: everything stays on your device. On a phone or on this website, yes, because your reviews are kept on your account so that they follow you between devices.'],
-  ['What happens when I am offline?', 'Your answers are saved on this device and sent when you are back online. Due reviews keep working; finding new words needs a connection.'],
+  ['What happens when I am offline?', 'Cached reviews and language data remain available on this device, and your answers are saved here until you are back online. The first time you open a language or Bible text, GoReview needs a connection to download it. If a download fails, reconnect and try again.'],
+  ['How does language data work on my phone?', 'GoReview downloads public language files when you first need them and keeps them on this phone for offline use. Your review progress is separate: it syncs with your GoReview account through GoRepository.'],
   ['How do I get my data, or delete it?', 'Settings has Download my data, and Delete my account. Deleting waits 14 days, in case you change your mind, and then everything held about you is erased.'],
 ];
 

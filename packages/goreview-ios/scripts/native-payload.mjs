@@ -7,6 +7,22 @@ export const PARENT_SOURCE_MANIFEST = 'goreview-release-manifest.json';
 const sha256 = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 const json = (value) => JSON.stringify(value, null, 2) + '\n';
 const relative = (value) => value.split(path.sep).join('/');
+const PINNED_REFERENCE_BASE = /^https:\/\/huggingface\.co\/datasets\/GoLearn\/language-store\/resolve\/[a-f0-9]{40}\/$/i;
+
+function assertThinReferencePayload(payloadDir, files) {
+  const bulk = files.filter(({ path: file }) => /^(?:dict|lexicon)\//.test(file) || /^biblia\/(?:data|lexicon)\//.test(file));
+  if (bulk.length) throw new Error(`A native GoReview payload cannot embed bulk reference data: ${bulk.slice(0, 5).map((file) => file.path).join(', ')}`);
+  const config = JSON.parse(fs.readFileSync(path.join(payloadDir, 'config.json'), 'utf8'));
+  if (typeof config.referenceDataBaseUrl !== 'string' || !PINNED_REFERENCE_BASE.test(config.referenceDataBaseUrl)
+    || config.assetBaseUrl !== config.referenceDataBaseUrl) {
+    throw new Error('A thin native payload requires matching assetBaseUrl and referenceDataBaseUrl values pinned to the Language Store.');
+  }
+  if (config.bibliaUrl !== './biblia/index.html') throw new Error('A thin native payload must retain the bundled Biblia reader shell.');
+  const bibleRuntime = files.filter(({ path: file }) => /^biblia\/assets\/[^/]+\.js$/.test(file));
+  if (!bibleRuntime.length || !bibleRuntime.some(({ path: file }) => fs.readFileSync(path.join(payloadDir, file), 'utf8').includes(config.referenceDataBaseUrl))) {
+    throw new Error('The native Biblia shell is not configured to fetch from the same pinned Language Store.');
+  }
+}
 
 /** CLI flags, never inherited environment defaults, choose the native preparation mode. */
 export function resolveNativeBuildMode(args) {
@@ -21,6 +37,11 @@ export function transformNativeWebPayload(payloadDir, options = {}) {
   const configPath = path.join(payloadDir, 'config.json');
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   if (options.serviceUrl) config.serviceUrl = options.serviceUrl;
+  if (options.referenceDataBaseUrl) {
+    if (!PINNED_REFERENCE_BASE.test(options.referenceDataBaseUrl)) throw new Error('Native reference assets must use an immutable pinned Language Store URL.');
+    config.assetBaseUrl = options.referenceDataBaseUrl;
+    config.referenceDataBaseUrl = options.referenceDataBaseUrl;
+  }
   config.bibliaUrl = options.bibliaUrl ?? './biblia/index.html';
   fs.writeFileSync(configPath, json(config));
 
@@ -34,7 +55,7 @@ export function transformNativeWebPayload(payloadDir, options = {}) {
   fs.rmSync(path.join(payloadDir, 'sw.js'), { force: true });
   fs.rmSync(path.join(payloadDir, 'manifest.webmanifest'), { force: true });
   return [
-    'Build and add the Biblia page and its static text/index payload.',
+    'Build and add the Biblia reader shell; fetch scripture and indexes from the immutable Language Store when needed.',
     'Set the bundled Repository URL for the selected build mode and add the Biblia home link.',
     'Remove browser PWA registration, manifest, worker, and browser-only metadata.',
   ];
@@ -114,6 +135,7 @@ function parentProof(root, manifestName = PARENT_SOURCE_MANIFEST) {
     ...(manifest.compiledDependencyManifestSha256 ? { compiledDependencyManifestSha256: manifest.compiledDependencyManifestSha256 } : {}),
     releaseEligible: manifest.releaseEligible === true,
     buildMode: manifest.buildMode,
+    referenceAssets: manifest.referenceAssets ?? 'local',
   };
 }
 
@@ -126,6 +148,8 @@ export function createNativePayloadManifest(payloadDir, options = {}) {
     throw new Error('A release native payload requires a clean, release-eligible GoReview parent build.');
   }
   const files = payloadFiles(payloadDir);
+  if (parentBuild.referenceAssets !== 'remote') throw new Error('A native GoReview payload requires a build configured for remote reference assets.');
+  assertThinReferencePayload(payloadDir, files);
   const manifest = {
     schemaVersion: 1,
     product: 'GoReview',
@@ -151,6 +175,8 @@ export function verifyNativePayloadManifest(payloadDir, options = {}) {
     throw new Error('Native payload release eligibility contradicts the parent source state.');
   }
   if (options.requireRelease && !manifest.releaseEligible) throw new Error('Native payload is development-only and is not release-eligible.');
+  if (manifest.parentBuild?.referenceAssets !== 'remote') throw new Error('A native GoReview payload requires a build configured for remote reference assets.');
+  assertThinReferencePayload(payloadDir, payloadFiles(payloadDir));
   const actualParent = parentProof(payloadDir, manifest.parentBuild?.manifestPath ?? PARENT_SOURCE_MANIFEST);
   if (json(actualParent) !== json(manifest.parentBuild)) throw new Error('Native payload no longer matches its linked GoReview source build.');
   const actualFiles = payloadFiles(payloadDir);

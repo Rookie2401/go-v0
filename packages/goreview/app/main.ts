@@ -17,6 +17,7 @@ import { packFactsFor, withDataManifestNames } from './packFacts';
 import type { Deps } from './ports';
 import { createIndexedDbKeyValueArea, createWebKeyValueArea } from './state';
 import { createMobileRuntime } from './mobile';
+import { configurePublicReferenceData, createPublicReferenceFetch } from './referenceData';
 import { withRequestTimeout } from '../../repository-service/src/requestTimeout';
 import { resolveServiceUrl } from './config';
 import { APP_VERSION } from './version';
@@ -79,9 +80,22 @@ export async function createRealDeps(fetcher?: typeof fetch): Promise<Deps> {
   // the extension works on the device with no service address at all (an account is optional there)
   if (resolved.source === 'none' && isProductionBuild() && !ext) throw new ConfigUnavailableError();
   const config = resolved.config;
+  const area = storageArea(mobile);
+  if (mobile.native && !config.referenceDataBaseUrl) throw new ConfigUnavailableError();
+  const referenceBaseUrl = mobile.native ? config.referenceDataBaseUrl! : config.assetBaseUrl ?? './';
+  // Large immutable public reference files have their own 30-second transport budget; this does not affect API or learner-data requests.
+  const nativeReferenceFetch = mobile.native
+    ? createPublicReferenceFetch({ baseUrl: referenceBaseUrl, fetch: withRequestTimeout(rawFetch, 30_000), area })
+    : undefined;
+  const referenceFetch: typeof fetch = nativeReferenceFetch ?? doFetch;
+  configurePublicReferenceData(nativeReferenceFetch);
   // The word charts. As a page of the extension GoReview carries none (owner, 2026-12-05): the extension's worker reads them from the Language
-  // Store and keeps what it read. Everywhere else (the hosted copy, the iPhone edition) they are the build's own lexicon/ folder.
-  const packFacts = packFactsFor({ fetch: doFetch, baseUrl: config.assetBaseUrl ?? './', ...(ext ? { storeLexicon: extensionLexiconSource(ext) } : { lexiconBaseUrl: './' }) });
+  // Store and keeps what it read. The hosted copy uses its bundled lexicon; the iPhone edition fetches public charts on demand.
+  const packFacts = packFactsFor({
+    fetch: referenceFetch,
+    baseUrl: referenceBaseUrl,
+    ...(ext ? { storeLexicon: extensionLexiconSource(ext) } : { lexiconBaseUrl: mobile.native ? referenceBaseUrl : './' }),
+  });
   const engine = createReviewEngine({
     builders: registry, evidenceFor, ratingFor,
     warmLanguage: (languageId) => { loadBuiltInAdapter(languageId).catch(() => { /* met again, and reported, when the language is first used */ }); },
@@ -91,7 +105,7 @@ export async function createRealDeps(fetcher?: typeof fetch): Promise<Deps> {
   // on-device Repository is reached through the extension's worker. Anywhere else (the hosted copy) there is none, and an account is needed.
   const HOSTED_SETUP = 'https://rookie2401.github.io/go-v0/app/index.html#/languages';
   return {
-    win: window, doc: document, fetch: doFetch, area: storageArea(mobile), config, mobile,
+    win: window, doc: document, fetch: doFetch, area, config, mobile,
     ...(ext ? { local: async () => localRepoFor(ext) } : {}),
     links: {
       // the extension's GoReview links to no Biblia (the owner, 2026-11-19: "Look at the web browser build for GoReview. Remove Biblia"); a build that

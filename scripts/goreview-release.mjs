@@ -30,6 +30,7 @@ const BUILD_INPUTS = [
   'package-lock.json', 'package.json', 'pnpm-lock.yaml', 'THIRD-PARTY-NOTICES.md', 'tsconfig.json', 'yarn.lock',
   // the web builds and this release tooling
   'packages/biblia/index.html', 'packages/biblia/vite.config.ts', 'packages/goreview/app/vite.config.ts',
+  'packages/language-packs/language-store.json',
   'scripts/goreview-release.d.mts', 'scripts/goreview-release.mjs', 'scripts/vite.config.ts',
   // native shells: package manifests
   'packages/biblia-ios/package-lock.json', 'packages/biblia-ios/package.json',
@@ -119,13 +120,14 @@ const json = (value) => JSON.stringify(value, null, 2) + '\n';
 const git = (root, ...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
 const normalized = (p) => p.split(path.sep).join('/');
 
-function sourceFiles(root, compiledSourceModules = [], staticInputs = []) {
+function sourceFiles(root, compiledSourceModules = [], staticInputs = [], referenceAssets = 'local') {
   const files = [];
   const visit = (relative) => {
     const absolute = path.join(root, relative);
     if (!fs.existsSync(absolute)) return;
     for (const entry of fs.readdirSync(absolute, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       if (entry.name === 'node_modules' || entry.name.startsWith('dist') || entry.name === 'web' || entry.name === '.eas-project' || entry.name === '.review-build') continue;
+      if (referenceAssets === 'remote' && relative === 'packages/biblia/public' && entry.name === 'data') continue;
       const child = path.join(relative, entry.name);
       if (entry.isDirectory()) visit(child);
       else if (entry.isFile()) files.push(normalized(child));
@@ -138,8 +140,8 @@ function sourceFiles(root, compiledSourceModules = [], staticInputs = []) {
   return [...new Set(files)].sort();
 }
 
-function sourceSnapshot(root, compiledSourceModules = [], staticInputs = []) {
-  const paths = sourceFiles(root, compiledSourceModules, staticInputs);
+function sourceSnapshot(root, compiledSourceModules = [], staticInputs = [], referenceAssets = 'local') {
+  const paths = sourceFiles(root, compiledSourceModules, staticInputs, referenceAssets);
   const files = paths.map((file) => ({ path: file, sha256: sha256(fs.readFileSync(path.join(root, file))) }));
   const missing = REQUIRED_CAPABILITIES.filter((file) => !files.some((entry) => entry.path === file));
   if (missing.length) throw new Error(`Required GoReview capability source missing: ${missing.join(', ')}`);
@@ -162,13 +164,15 @@ function walkFiles(root, directory) {
 }
 
 /** Source fingerprint captured before local preflight commands run, including expected copied static inputs. */
-export function captureReleaseSourceFingerprint(projectRoot = ROOT) {
+export function captureReleaseSourceFingerprint(projectRoot = ROOT, options = {}) {
+  const referenceAssets = options.referenceAssets ?? process.env.GOREVIEW_REFERENCE_ASSETS ?? 'local';
+  if (!['local', 'remote'].includes(referenceAssets)) throw new Error('Reference asset fingerprint mode must be "local" or "remote".');
   const languages = (process.env.GOREVIEW_DICT ?? 'sq,es,de,hi,th,la,he,nb,nn,ru,fr,ko,ar').split(',').map(value => value.trim()).filter(Boolean);
-  const staticInputs = [
+  const staticInputs = referenceAssets === 'remote' ? [] : [
     ...languages.flatMap(language => walkFiles(projectRoot, `public/dict/${language}`).filter(file => path.basename(file) !== 'frequency.json')),
     ...walkFiles(projectRoot, 'public/lexicon'),
   ];
-  return sourceSnapshot(projectRoot, [], staticInputs);
+  return sourceSnapshot(projectRoot, [], staticInputs, referenceAssets);
 }
 
 function dependencySnapshot(root, paths = []) {
@@ -288,8 +292,16 @@ export function createReleaseManifest(outDir, mode = process.env.GOREVIEW_RELEAS
   const dependencyPackages = packageFingerprints(projectRoot, dependencies);
   const scheduler = schedulerEntry(projectRoot, dependencies, dependencyPackages);
   const artifacts = artifactFiles(outDir);
+  const referenceAssets = process.env.GOREVIEW_REFERENCE_ASSETS ?? 'local';
+  if (!['local', 'remote'].includes(referenceAssets)) throw new Error('GOREVIEW_REFERENCE_ASSETS must be "local" or "remote".');
+  if (referenceAssets === 'remote') {
+    const embeddedFiles = artifacts.filter(({ path: file }) => /^(?:dict|lexicon)\//.test(file));
+    if (embeddedFiles.length) throw new Error(`A remote-reference GoReview build cannot embed local dictionaries or charts: ${embeddedFiles.slice(0, 5).map((file) => file.path).join(', ')}`);
+    const fullDataModules = compiled.filter((file) => /^src\/adapters\/(?:latin\/(?:lexicon-(?:full|ls|names)-data|priors-data)|french\/lexicon-full-data)\.ts$/.test(file));
+    if (fullDataModules.length) throw new Error(`A remote-reference GoReview build cannot compile local full dictionary data: ${fullDataModules.join(', ')}`);
+  }
   const staticInputs = staticSourceInputs(artifacts);
-  const source = sourceSnapshot(projectRoot, compiled, staticInputs);
+  const source = sourceSnapshot(projectRoot, compiled, staticInputs, referenceAssets);
   const missingCompiled = REQUIRED_CAPABILITIES.filter((file) => !compiled.includes(file));
   if (missingCompiled.length) throw new Error(`Required GoReview capability was not compiled into the web artifact: ${missingCompiled.join(', ')}`);
   if (compiled.includes(SCHEDULER_SOURCE) && !scheduler) throw new Error(`The scheduler adapter was compiled into the web artifact but no bundled ${SCHEDULER_LIBRARY} package was recorded.`);
@@ -299,6 +311,7 @@ export function createReleaseManifest(outDir, mode = process.env.GOREVIEW_RELEAS
     artifactKind: 'embedded-web',
     releaseEligible: mode === 'release' && !dirty,
     buildMode: mode,
+    referenceAssets,
     git: { commit: git(projectRoot, 'rev-parse', 'HEAD'), tree: git(projectRoot, 'rev-parse', 'HEAD^{tree}'), dirty },
     sourceManifestSha256: source.sha256,
     sourceFiles: source.files,
@@ -412,7 +425,9 @@ export function verifyReleaseArtifact(outDir, options = {}) {
     if (!manifest.compiledSourceModules?.includes(capability)) throw new Error(`Required GoReview capability was not recorded as compiled into the artifact: ${capability}`);
   }
   if (options.compareCurrentSource) {
-    const current = sourceSnapshot(options.projectRoot ?? ROOT, manifest.compiledSourceModules ?? [], manifest.staticSourceInputs ?? []);
+    const referenceAssets = manifest.referenceAssets ?? 'local';
+    if (!['local', 'remote'].includes(referenceAssets)) throw new Error('GoReview manifest has an invalid reference asset mode.');
+    const current = sourceSnapshot(options.projectRoot ?? ROOT, manifest.compiledSourceModules ?? [], manifest.staticSourceInputs ?? [], referenceAssets);
     if (json(current.files) !== json(manifest.sourceFiles)) throw new Error('Current GoReview source differs from the source recorded in the artifact.');
     assertInstalledPackagesMatch(manifest, options.projectRoot ?? ROOT);
     const currentDependencies = dependencySnapshot(options.projectRoot ?? ROOT, (manifest.compiledDependencyFiles ?? []).map((file) => file.path));

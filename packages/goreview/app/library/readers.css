@@ -39,6 +39,9 @@
   -webkit-mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
   mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
 }
+/* each painting is brought to the same quiet level: Rembrandt's Homer is far darker than the other two, the fresco a little */
+.gl-art[data-art="homer"] { filter: saturate(.78) contrast(.92) brightness(1.55); }
+.gl-art[data-art="euclid"] { filter: saturate(.72) contrast(.9) brightness(1.05); }
 .gl-art.is-current { opacity: 1; z-index: 1; }
 .gl-scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, rgb(28 25 21 / .92), rgb(28 25 21 / .66) 24%, rgb(28 25 21 / .3) 52%, rgb(28 25 21 / .54) 78%, rgb(28 25 21 / .83)),

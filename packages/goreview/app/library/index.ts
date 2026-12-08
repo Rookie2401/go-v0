@@ -23,7 +23,7 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
   stops.forEach((stop, i) => {
     const image = catalogue.images[stop.image as keyof typeof catalogue.images];
     const img = h('img', {
-      class: 'gl-art', src: pictures[stop.image], alt: image.alt, width: image.width, height: image.height, decoding: 'async',
+      class: 'gl-art', 'data-art': stop.image, src: pictures[stop.image], alt: image.alt, width: image.width, height: image.height, decoding: 'async',
       loading: i === 0 ? 'eager' : 'lazy', style: `--pos-d: ${image.focus.desktop}; --pos-m: ${image.focus.mobile}`,
     });
     arts.set(stop.id, img); stage.append(img);

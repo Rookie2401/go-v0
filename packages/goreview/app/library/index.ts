@@ -42,7 +42,7 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
       h('section', { class: 'gl-panel', 'aria-labelledby': `gl-h-${stop.id}` },
         h('p', { class: 'gl-date' }, stop.dates),
         h('h2', { id: `gl-h-${stop.id}` }, stop.title),
-        h('p', { class: 'gl-original', lang: 'grc' }, stop.original),
+        h('p', { class: 'gl-original', lang: stop.originalLang }, stop.original),
         h('p', { class: 'gl-intro' }, stop.intro),
         h('ul', { class: 'gl-readers', 'aria-label': `Readers: ${stop.title}` }, ...links),
         h('p', { class: 'gl-credit' }, `Artwork: ${image.credit}. ${image.licence}. Source: `, h('span', { class: 'gl-source' }, image.source.replace(/^https:\/\//, '')))));
@@ -55,7 +55,7 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
       h('a', { href: '#/review' }, 'GoReview'),
       h('a', { href: '#/library', 'aria-current': 'page' }, 'The Great Library')),
     h('h1', {}, 'The Great Library'),
-    h('p', {}, 'Three works, in the order they were made. Scroll, and the picture follows.'));
+    h('p', {}, 'Three works, in order of time. Scroll, and the picture follows.'));
   const root = h('div', { class: 'gl', 'data-active': stops[0]!.id }, h('div', { class: 'gl-frame' }, stage, h('div', { class: 'gl-flow' }, head, list)));
 
   const focusOn = (id: string): void => {

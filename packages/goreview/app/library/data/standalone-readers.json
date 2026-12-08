@@ -1,11 +1,12 @@
 {
-  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and the Public domain line are those recorded by PR #30 (greatLibraryCatalogue.ts); they were not re-checked against Commons here.",
+  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and the Public domain line are those recorded by PR #30 (greatLibraryCatalogue.ts); each file's Commons page carried the Public Domain Mark when it was checked on 2026-12-08 (THIRD-PARTY-NOTICES.md).",
   "stops": [
     {
       "id": "bible",
       "dates": "First millennium BC – first century AD",
       "title": "The Bible",
-      "original": "Βίβλος",
+      "original": "Biblia",
+      "originalLang": "la",
       "intro": "Scripture was written over many centuries. Choose an edition to open its own reader.",
       "image": "bible",
       "readers": [
@@ -21,6 +22,7 @@
       "dates": "Traditionally the eighth century BC",
       "title": "Homer",
       "original": "Ὅμηρος",
+      "originalLang": "grc",
       "intro": "The Iliad, the Odyssey and the thirty-three Homeric Hymns, in Greek.",
       "image": "homer",
       "readers": [
@@ -32,6 +34,7 @@
       "dates": "About 300 BC",
       "title": "Euclid’s Elements",
       "original": "Στοιχεῖα",
+      "originalLang": "grc",
       "intro": "The thirteen books of geometry and number, built from definitions, postulates and proofs, in Greek.",
       "image": "euclid",
       "readers": [

@@ -444,3 +444,13 @@ The pictures behind the timeline of the Great Library (GoReview). Each is a file
 | `gl-xenophon.webp` | Marble bust of Xenophon, dated to AD 120; Bibliotheca Alexandrina. Photograph by Carole Raddato, 2020, resized for display, CC BY-SA 2.0. | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bust_of_Xenophon.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | `gl-zwingli.webp` | After Hans Asper, Huldrych Zwingli (circa 1550), National Galleries of Scotland, public domain | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hans_Asper_%281499-1571%29_%28after%29_-_Huldrych_Zwingli_%281484%E2%80%931531%29_-_NG_1927_-_National_Galleries_of_Scotland.jpg) | Public domain |
 <!-- great-library-pictures:end -->
+
+### The Great Library: the three pictures of the timeline's stage
+
+The large pictures behind the three stops of the Great Library (`packages/goreview/app/library/stage/`). Each is a file of Wikimedia Commons, resized and re-encoded as WebP; each file's Commons page carried the Public Domain Mark when it was checked on 2026-12-08.
+
+| File | Credit | Source | Licence |
+|---|---|---|---|
+| `gl-stage-bible.webp` | Philippe de Champaigne, Moses with the Ten Commandments (1648), Hermitage Museum | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_Moses_with_the_Ten_Commandments_-_WGA04717.jpg) | Public domain |
+| `gl-stage-homer.webp` | Rembrandt van Rijn, Homerus (1663), Mauritshuis | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Homerus,_Rembrandt_van_Rijn,_1663,_Mauritshuis,_The_Hague.jpg) | Public domain |
+| `gl-stage-euclid.webp` | Raphael, The School of Athens (geometry group, about 1509–1511), photograph by Marie-Lan Nguyen | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:School_of_Athens_Raphael_detail_01.jpg) | Public domain |

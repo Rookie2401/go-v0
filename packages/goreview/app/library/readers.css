@@ -33,7 +33,7 @@
 .gl-flow::before { content: ''; position: absolute; z-index: 0; top: 0; bottom: 0; left: var(--rail); width: 2px; background: linear-gradient(180deg, transparent, rgb(224 183 128 / .8) 14%, rgb(224 183 128 / .8) 96%, transparent); }
 
 .gl-head { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: .75rem; min-height: 62vh; min-height: 62svh;
-  padding: 1.1rem max(1.25rem, env(safe-area-inset-right, 0px)) 2rem calc(var(--rail) + 1.4rem); text-shadow: 0 1px 4px #0009; }
+  padding: 1.1rem max(1.25rem, env(safe-area-inset-right, 0px)) 2rem calc(var(--rail) + 1.4rem); text-shadow: 0 1px 3px #000d, 0 0 18px #000c; }
 .gl-destinations { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-bottom: auto; }
 .gl-destinations a { display: inline-block; padding: .55rem 0; color: var(--ivory); min-height: 2.75rem; box-sizing: border-box; text-decoration: underline; text-underline-offset: .22em; }
 .gl-destinations a[aria-current] { font-weight: 700; text-decoration: none; }

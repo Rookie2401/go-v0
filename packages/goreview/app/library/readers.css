@@ -19,6 +19,9 @@
   --gutter: clamp(.8rem, 3vw, 1.5rem);
   --span: min(48rem, calc(100% - 2rem));
   --dot: 9px;
+  --camera-ease: cubic-bezier(.4, 0, .2, 1);
+  --camera-slide: .88s;
+  --art-pan: clamp(56px, 17vw, 230px);
   color: var(--gl-ivory);
   background: var(--gl-ground);
   font-family: var(--serif);
@@ -34,8 +37,9 @@
 /* the picture behind the page */
 .gl-stage { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; overflow: hidden; background: var(--gl-ground); }
 .gl-art {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-m); opacity: 0; z-index: 0;
+  position: absolute; inset: 0 calc(-1 * var(--art-pan)) 0 0; width: calc(100% + var(--art-pan)); max-width: none; height: 100%; object-fit: cover; object-position: var(--pos-m); opacity: 0; z-index: 0;
   filter: saturate(.69) contrast(.86) brightness(.9);
+  /* the box is wider than the screen on the right by the amount the picture shifts with the editions (--art-pan), so no edge is ever shown */
   -webkit-mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
   mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
 }
@@ -48,8 +52,8 @@
     linear-gradient(180deg, rgb(28 25 21 / .9), transparent 24%, transparent 77%, rgb(28 25 21 / .9)); }
 @media (prefers-reduced-motion: no-preference) {
   /* the incoming picture fades in over the outgoing one, which is taken away only once it is covered */
-  .gl-art { transition: opacity 0s linear .8s; }
-  .gl-art.is-current { transition: opacity 720ms ease-in-out; }
+  .gl-art { transition: opacity 0s linear .8s, transform var(--camera-slide) var(--camera-ease); }
+  .gl-art.is-current { transition: opacity 720ms ease-in-out, transform var(--camera-slide) var(--camera-ease); }
 }
 
 .gl-flow { position: relative; z-index: 3; min-width: 0; }
@@ -85,11 +89,11 @@
 .gl-original { margin-top: .5rem; color: #c1ae91; font: italic 1.15rem/1.35 var(--serif); }
 .gl-intro { margin: .9rem 0 1.2rem; max-width: 39ch; color: #e2d4be; font: clamp(1rem, 1.36vw, 1.3rem)/1.6 var(--serif); }
 .gl-readers { list-style: none; margin: 0; padding: 0; }
-.gl-reader { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: center; min-height: 2.75rem; padding: .7rem 0 .75rem; box-sizing: border-box;
+.gl-reader, .gl-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: center; min-height: 2.75rem; padding: .7rem 0 .75rem; box-sizing: border-box;
   color: var(--gl-ivory); text-decoration: none; border-top: 1px solid rgb(183 148 93 / .5); }
-.gl-readers li:last-child .gl-reader { border-bottom: 1px solid rgb(183 148 93 / .5); }
-.gl-reader:hover .gl-reader-title, .gl-reader:focus-visible .gl-reader-title { color: #ffe6b6; }
-.gl-reader:focus-visible { outline: 3px solid #e0b780; outline-offset: 2px; }
+.gl-readers li:last-child :is(.gl-reader, .gl-item) { border-bottom: 1px solid rgb(183 148 93 / .5); }
+:is(.gl-reader, .gl-item):hover .gl-reader-title, :is(.gl-reader, .gl-item):focus-visible .gl-reader-title { color: #ffe6b6; }
+:is(.gl-reader, .gl-item):focus-visible { outline: 3px solid #e0b780; outline-offset: 2px; }
 .gl-reader-title { color: #eee4d3; font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.15 var(--serif); overflow-wrap: anywhere; }
 .gl-reader-edition { grid-column: 1; color: #bdb09e; font: 400 1rem/1.35 var(--gl-sans); overflow-wrap: anywhere; }
 .gl-reader-go { grid-column: 2; grid-row: 1 / span 2; color: #e2c495; font-size: 1.4rem; }
@@ -107,3 +111,27 @@
   .gl-date { font-size: 1.3rem; }
 }
 @media (max-width: 30rem) { .gl-date { font-size: .95rem; } }
+
+/* ── the editions panel: Biblia slides in from the right, as the earlier timeline's shelf did (library.css .gl-track, .gl-shelf) ── */
+.gl-frame { overflow-x: clip; }
+.gl-flow[data-panel="editions"] { transform: translateX(-100%); }
+.gl[data-panel="editions"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
+.gl-side { position: absolute; top: 0; bottom: 0; left: 100%; width: 100%; pointer-events: none; }
+.gl-side-in { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
+  padding: clamp(4.5rem, 12vh, 7.5rem) max(1rem, env(safe-area-inset-right, 0px)) calc(4rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); }
+.gl-side-in > * { width: var(--span); margin-inline: auto; box-sizing: border-box; }
+.gl-back { display: inline-flex; align-items: center; gap: 10px; min-height: 2.75rem; margin: 0 auto .9rem; padding: 2px 0; border: 0; border-radius: 0; background: none;
+  color: #e2c495; font: 600 1.18rem/1.18 var(--serif); cursor: pointer; text-shadow: inherit; }
+.gl-side-in > .gl-back { display: flex; width: var(--span); }
+.gl-back:hover:not(:disabled) { background: none; color: #ffe6b6; }
+.gl-back:focus-visible { outline: 3px solid #e0b780; outline-offset: 3px; }
+.gl-back svg { flex: none; fill: none; stroke: currentColor; }
+.gl-works .gl-date { text-align: start; padding: 0; }
+.gl-works h2 { margin: .35rem 0 .2rem; font-size: clamp(2.3rem, 5vw, 4.4rem); color: #f6ead5; line-height: 1; }
+.gl-item { width: 100%; margin: 0; border: 0; border-top: 1px solid rgb(183 148 93 / .5); border-radius: 0; background: none; text-align: start; font: inherit; color: var(--gl-ivory); cursor: pointer; text-shadow: inherit; }
+.gl-item:hover:not(:disabled) { background: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .gl-flow { transition: transform var(--camera-slide) var(--camera-ease); }
+}
+/* the heading takes focus by script when the panel opens (as the old screens' headings did): it is not a control, so it draws no ring */
+.gl-works h2:focus { outline: 0; }

@@ -9,6 +9,7 @@
       "originalLang": "la",
       "intro": "Scripture was written over many centuries. Choose an edition to open its own reader.",
       "image": "bible",
+      "group": { "id": "biblia", "title": "Biblia", "line": "The Bible in the original languages and in four translations", "back": "Back to the timeline" },
       "readers": [
         { "id": "biblia", "title": "Biblia", "edition": "Hebrew Bible and Greek New Testament, in the original languages", "lang": "en", "url": "https://rookie2401.github.io/biblia/", "verifiedOn": "2026-12-08" },
         { "id": "biblia-es", "title": "Biblia en español", "edition": "Reina-Valera 1909", "lang": "es", "url": "https://rookie2401.github.io/biblia-spanish/", "verifiedOn": "2026-12-08" },

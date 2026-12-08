@@ -4,6 +4,7 @@
  * by keyboard focus; the stage then changes the picture, with an opacity cross-fade that library readers.css turns off for reduced motion.
  */
 import { h } from '../dom';
+import { glyph } from './glyphs';
 import type { View } from '../screens/view';
 import catalogue from './data/standalone-readers.json';
 import './readers.css';
@@ -30,14 +31,27 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
   });
   stage.append(h('div', { class: 'gl-scrim', 'aria-hidden': 'true' }));
 
+  type Reader = { id: string; title: string; edition: string; lang: string; url: string };
+  const link = (reader: Reader): HTMLElement => h('li', {},
+    h('a', { class: 'gl-reader', href: reader.url, lang: reader.lang, 'data-reader': reader.id },
+      h('span', { class: 'gl-reader-title' }, reader.title), h('span', { class: 'gl-reader-edition' }, reader.edition),
+      h('span', { class: 'gl-reader-go', 'aria-hidden': 'true' }, '→')));
+  let opener: HTMLButtonElement | undefined;
+  let groupStop: (typeof stops)[number] | undefined;
   const rows = new Map<string, HTMLElement>();
   const list = h('ol', { class: 'gl-stops' });
   stops.forEach((stop) => {
     const image = catalogue.images[stop.image as keyof typeof catalogue.images];
-    const links = stop.readers.map((reader) => h('li', {},
-      h('a', { class: 'gl-reader', href: reader.url, lang: reader.lang, 'data-reader': reader.id },
-        h('span', { class: 'gl-reader-title' }, reader.title), h('span', { class: 'gl-reader-edition' }, reader.edition),
-        h('span', { class: 'gl-reader-go', 'aria-hidden': 'true' }, '→'))));
+    const group = 'group' in stop ? stop.group : undefined;
+    let links: HTMLElement[];
+    if (group) {
+      // one item stands for the editions: it opens the side panel (below) instead of linking out
+      opener = h('button', { type: 'button', class: 'gl-item', 'aria-expanded': 'false', 'aria-controls': 'gl-editions', 'data-open': group.id },
+        h('span', { class: 'gl-reader-title' }, group.title), h('span', { class: 'gl-reader-edition' }, group.line),
+        h('span', { class: 'gl-reader-go', 'aria-hidden': 'true' }, '→')) as HTMLButtonElement;
+      links = [h('li', {}, opener)];
+      groupStop = stop;
+    } else links = stop.readers.map(link);
     const row = h('li', { class: 'gl-stop', 'data-stop': stop.id },
       h('section', { class: 'gl-panel', 'aria-labelledby': `gl-h-${stop.id}` },
         h('p', { class: 'gl-date' }, stop.dates),
@@ -56,7 +70,22 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
       h('a', { href: '#/library', 'aria-current': 'page' }, 'The Great Library')),
     h('h1', {}, 'The Great Library'),
     h('p', {}, 'Three works, in order of time. Scroll, and the picture follows.'));
-  const root = h('div', { class: 'gl', 'data-active': stops[0]!.id }, h('div', { class: 'gl-frame' }, stage, h('div', { class: 'gl-flow' }, head, list)));
+  let open = false;
+  // the side panel: the works of the one item, off to the right of the timeline (the earlier timeline's shelf panel)
+  const group = groupStop && 'group' in groupStop ? groupStop.group : undefined;
+  const side = h('div', { class: 'gl-side', id: 'gl-editions', inert: true });
+  let sideTitle: HTMLElement | undefined;
+  let backButton: HTMLButtonElement | undefined;
+  if (group && groupStop) {
+    sideTitle = h('h2', { id: 'gl-h-editions', tabindex: -1 }, group.title);
+    backButton = h('button', { type: 'button', class: 'gl-back', 'aria-keyshortcuts': 'Escape' }, glyph(document, 'back', 16), group.back) as HTMLButtonElement;
+    side.append(h('div', { class: 'gl-side-in' }, backButton,
+      h('section', { class: 'gl-works', 'aria-labelledby': 'gl-h-editions' },
+        h('p', { class: 'gl-date' }, groupStop.dates), sideTitle, h('p', { class: 'gl-intro' }, groupStop.intro),
+        h('ul', { class: 'gl-readers', 'aria-label': 'Editions of the Bible' }, ...groupStop.readers.map(link)))));
+  }
+  const flow = h('div', { class: 'gl-flow', 'data-panel': 'timeline' }, head, list, side);
+  const root = h('div', { class: 'gl', 'data-active': stops[0]!.id }, h('div', { class: 'gl-frame' }, stage, flow));
 
   const focusOn = (id: string): void => {
     if (root.getAttribute('data-active') === id && arts.get(id)?.classList.contains('is-current')) return;
@@ -75,9 +104,42 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
   if (typeof IntersectionObserver === 'function') {
     // the stop that crosses the middle band of the screen is the one in focus; it fires on a change, never per frame
     const watcher = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) focusOn((e.target as HTMLElement).dataset.stop!);
+      for (const e of entries) if (e.isIntersecting && !open) focusOn((e.target as HTMLElement).dataset.stop!);
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
     for (const el of [head, ...rows.values()]) watcher.observe(el);
     view.onDispose(() => watcher.disconnect());
   }
+
+  // ── the slide: Biblia opens its editions to the side, and the address says so (#/library/biblia) ──
+  const win = window;
+  let savedY = 0;
+  let viaClick = false;
+  const apply = (want: boolean, instant: boolean): void => {
+    if (!group || !sideTitle || want === open) return;
+    open = want;
+    flow.toggleAttribute('data-instant', instant);
+    if (open) { savedY = win.scrollY; focusOn(groupStop!.id); }
+    flow.setAttribute('data-panel', open ? 'editions' : 'timeline');
+    root.setAttribute('data-panel', open ? 'editions' : 'timeline');
+    side.toggleAttribute('inert', !open);
+    for (const part of [head, list]) part.toggleAttribute('inert', open);
+    opener?.setAttribute('aria-expanded', String(open));
+    if (open) sideTitle.focus({ preventScroll: true });
+    else { win.scrollTo(0, savedY); opener?.focus(); }
+  };
+  const close = (): void => {
+    if (!open) return;
+    if (viaClick) { viaClick = false; win.history.back(); } else win.location.hash = '#/library';
+    apply(false, false);
+  };
+  const wants = (params: readonly string[]): boolean => !!group && params.length === 1 && params[0] === group.id;
+  opener?.addEventListener('click', () => {
+    viaClick = true;
+    if (win.location.hash !== '#/library/' + group!.id) win.location.hash = '#/library/' + group!.id;
+    apply(true, false);
+  });
+  backButton?.addEventListener('click', close);
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); close(); } });
+  view.onParams?.((next) => { if (!wants(next)) viaClick = false; apply(wants(next), false); });
+  apply(wants(_params), true);
 }

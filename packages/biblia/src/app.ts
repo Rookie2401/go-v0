@@ -36,6 +36,7 @@ import { renderAccountScreen, renderLegalScreen, type AccountService } from './a
 import { SAMPLE_VERSE } from './sample';
 import { createLevels, unitIdsOfSite, type LevelSite } from './levels';
 import { bookMark } from './loading';
+import { createPlaceStore, watchPlace } from './place';
 import type { GoEvent } from '../../repository-contract/src';
 import type { Pronouncer } from '../../golearn-extension/src/popup/view';
 
@@ -243,12 +244,10 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   }
 
   // ── library ──
-  const storedLast = (): { id: string; ch: number } | undefined => {
-    try {
-      const m = /^([^/]+)\/(\d+)$/.exec(deps.storage?.getItem(key('last')) ?? '');
-      return m && canon.validRef(m[1], Number(m[2])) ? { id: m[1], ch: Number(m[2]) } : undefined;
-    } catch { return undefined; }
-  };
+  // where the reader was in each book (src/place.ts): the library continues the newest and each book resumes its own; `last` is still written beside
+  const places = createPlaceStore({ storage: deps.storage, key, books: () => canon.books.map((b) => b.id), valid: (id, ch) => canon.validRef(id, ch), now: () => deps.now().getTime() });
+  /** `#/read/<id>/<ch>`, with `?v=<unit>` when the place knows it */
+  const placeHref = (p: { id: string; ch: number; v?: string }): string => `#/read/${p.id}/${p.ch}${p.v ? `?v=${p.v}` : ''}`;
   const loadOpen = (): Set<string> => {
     try {
       const raw = deps.storage?.getItem(key('home-open'));
@@ -261,7 +260,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
 
   /** The tree, as the Biblia app drew it: testament → division → book → chapters, each level a button head with a chevron over a height-animated collapsible. */
   function renderLibrary(): HTMLElement {
-    const last = storedLast();
+    const last = places.latest();
     const open = loadOpen();
     const remember = (): void => { try { deps.storage?.setItem(key('home-open'), JSON.stringify([...open])); } catch { /* storage blocked */ } };
     function group(id: string, level: 1 | 2 | 3, title: string, native: string, lang: BibliaLang, meta: string, children: Node[], current = false): HTMLElement {
@@ -288,15 +287,22 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       const divisions = t.divisions.map((d) => {
         const books = canon.booksOf(d).map((b) => {
           const chapters = h('div', { class: 'entrylist', role: 'list', 'aria-label': `${b.en} chapters` });
+          const p = places.get(b.id);
+          if (p) {
+            const ref = `${canon.refLabel(b.id, p.ch)}${p.v ? `:${p.v}` : ''}`;
+            chapters.append(h('a', { href: placeHref(p), role: 'listitem', class: 'entry entry--resume', 'aria-label': `Resume ${ref}` },
+              h('span', { class: 'entry__num' }, 'Resume'),
+              h('span', { class: 'entry__preview' }, ref)));
+          }
           b.verses.forEach((count, i) => {
             const ch = i + 1;
-            const at = last?.id === b.id && last.ch === ch;
+            const at = p?.ch === ch;
             chapters.append(h('a', { href: `#/read/${b.id}/${ch}`, role: 'listitem', class: `entry entry--chapter${at ? ' entry--at' : ''}`, 'aria-label': `${b.en} ${ch}, ${plural(count, 'verse', 'verses')}` },
               h('span', { class: 'entry__num' }, `Chapter ${ch}`),
               h('span', { class: `entry__native ${b.lang}`, lang: b.lang, dir: 'auto' }, `${CHAPTER_WORD[b.lang]} ${numeral(b.lang, ch)}`),
               h('span', { class: 'entry__preview' }, `${plural(count, 'verse', 'verses')}${at ? ' · reading' : ''}`)));
           });
-          return group(b.id, 3, b.en, b.native, b.lang, `${b.verses.length} ch`, [chapters], last?.id === b.id);
+          return group(b.id, 3, b.en, b.native, b.lang, p ? `at ${p.ch}` : `${b.verses.length} ch`, [chapters], last?.id === b.id);
         });
         return group(d.id, 2, d.title, d.native, t.lang, plural(books.length, 'book', 'books'), books);
       });
@@ -305,9 +311,9 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     }
     const lastBook = last ? canon.book(last.id) : undefined;
     const resume = last && lastBook
-      ? h('a', { class: 'home__continue', href: `#/read/${last.id}/${last.ch}` },
+      ? h('a', { class: 'home__continue', href: placeHref(last) },
         h('span', { class: 'home__continue-label' }, 'Continue reading'),
-        h('div', { class: 'home__continue-ref' }, canon.refLabel(last.id, last.ch)),
+        h('div', { class: 'home__continue-ref' }, `${canon.refLabel(last.id, last.ch)}${last.v ? `:${last.v}` : ''}`),
         h('div', { class: 'home__continue-sub', lang: lastBook.lang, dir: 'auto' }, `${lastBook.native} ${numeral(lastBook.lang, last.ch)}`))
       : null;
     const page = h('div', { class: 'page home route-fade' },
@@ -585,14 +591,15 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     return h('div', { class: 'legend', id: 'level-legend' }, 'How well you know each word: ', item('new', 'New'), ' · ', item('seen', 'Seen'), ' · ', item('recognized', 'Recognized'), ' · ', item('familiar', 'Familiar'), '; known words carry no mark.');
   }
 
-  async function renderReader(bookId: string, ch: number): Promise<HTMLElement> {
+  async function renderReader(bookId: string, ch: number, v?: string): Promise<HTMLElement> {
     const info = canon.book(bookId);
     if (!info || !canon.validRef(bookId, ch)) {
       return h('div', {}, plainBar('Biblia'), h('div', { class: 'screen' }, h('h1', {}, 'Not found'),
         h('div', { class: 'notice err' }, info ? `${info.en} has ${info.verses.length} chapters; there is no chapter ${ch}.` : `No book called “${bookId}”.`),
         h('p', {}, info ? h('a', { class: 'btn', href: `#/read/${info.id}/1` }, `${info.en} 1`) : null, info ? ' ' : null, h('a', { class: 'btn', href: '#/' }, 'Library'))));
     }
-    setPref('last', `${bookId}/${ch}`);
+    // arriving records the chapter (and the verse the address names); reading on moves it verse by verse (watchPlace, in render)
+    places.save(bookId, ch, v);
     let book: AnyBook;
     try { book = await texts.loadBook(info.lang, bookId); } catch (e) {
       return h('div', {}, plainBar(canon.refLabel(bookId, ch)), h('div', { class: 'screen' }, h('div', { class: 'notice err' }, `The text could not be loaded (${e instanceof Error ? e.message : String(e)}). Run npm run biblia:import to copy the texts from the Biblia app.`)));
@@ -767,7 +774,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       para(installed
         ? 'This installed edition keeps the app itself after your first visit. Each chapter, lexicon file, and dictionary shard is available offline after you open it once. Chapters you have not opened yet need a connection.'
         : 'This edition loads each chapter from the connection where it was opened. It is not installed for offline use.'),
-      para(`Also kept on this device by this page: your place (the last chapter you read), which parts of the library are open, and your settings${account ? `, and the sign-in${waiting ? `, with ${waiting} lookup${waiting === 1 ? '' : 's'} and mark${waiting === 1 ? '' : 's'} not yet sent` : ''}` : ''}.`, 'muted'));
+      para(`Also kept on this device by this page: your place (the verse you last read in each book), which parts of the library are open, and your settings${account ? `, and the sign-in${waiting ? `, with ${waiting} lookup${waiting === 1 ? '' : 's'} and mark${waiting === 1 ? '' : 's'} not yet sent` : ''}` : ''}.`, 'muted'));
     const sources = section('about-sources', 'Sources and licences', sourcesNote(),
       para(tr ? `Type: ${tr.typeNote}` : 'Type: EB Garamond (Latin and Greek) and Frank Ruhl Libre (Hebrew), under the SIL Open Font License 1.1, copied with their licences.', 'muted'),
       h('p', { class: 'muted' },
@@ -819,19 +826,33 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   // The hash rendered last. `go()` renders at once; the browser then fires `hashchange` for the same hash asynchronously, and that second
   // render must not happen: it would replace the page, drop the selection and dismiss a card opened in between.
   let renderedHash = '';
+  let stopWatch: () => void = () => {};
+  /** True for the first render only: the page being loaded (or reloaded), not a move inside the app. */
+  let opening = true;
   async function render(): Promise<void> {
     const hash = win.location.hash || '#/';
     renderedHash = hash;
+    stopWatch(); stopWatch = () => {};
     const m = /^#\/?([a-z]*)(?:\/([^/]+))?(?:\/(\d+))?/.exec(hash);
     const id = m?.[1] ?? '';
     try { if (card.isOpen()) card.dismiss('escape'); } catch { /* no card */ }
     clearSelection();
     let view: HTMLElement;
+    let readRef: { bookId: string; ch: number; v?: string } | undefined;
     if (id === 'read' && m?.[2]) {
       route = `read/${m[2]}/${m[3] ?? '1'}`;
       // a book not read yet this session has to be fetched: past a moment's wait the open book turns its pages where the chapter will be
       const waiting = win.setTimeout(() => { root.replaceChildren(h('div', {}, plainBar('Biblia'), bookMark(doc, 'Loading the text…'))); }, LOADING_AFTER_MS);
-      try { view = await renderReader(decodeURIComponent(m[2]), Number(m[3] ?? '1')); } finally { win.clearTimeout(waiting); }
+      const bookId = decodeURIComponent(m[2]), ch = Number(m[3] ?? '1');
+      // `?v=<n>` after the chapter: the verse to open at, when the chapter has it
+      const vq = /[?&]v=(\d{1,4})(?:&|$)/.exec(hash)?.[1];
+      const asked = vq !== undefined && canon.validRef(bookId, ch) && Number(vq) >= 1 && Number(vq) <= (canon.book(bookId)?.verses[ch - 1] ?? 0) ? String(Number(vq)) : undefined;
+      // a reload, or the page opened again at a chapter's address: back to the verse this book was left at, when that was in this chapter
+      // (a chapter opened from inside the app starts at its top, as in Vetus)
+      const kept = asked === undefined && opening && canon.validRef(bookId, ch) ? places.get(bookId) : undefined;
+      const v = asked ?? (kept?.ch === ch ? kept.v : undefined);
+      if (canon.validRef(bookId, ch)) readRef = { bookId, ch, v };
+      try { view = await renderReader(bookId, ch, v); } finally { win.clearTimeout(waiting); }
     }
     else if (id === 'settings') { route = 'settings'; view = renderSettings(); }
     else if (id === 'about') { route = 'about'; view = renderAbout(); }
@@ -846,11 +867,18 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     else { route = 'library'; view = renderLibrary(); }
     root.replaceChildren(view);
     try { win.scrollTo(0, 0); } catch { /* jsdom has no layout */ }
+    if (readRef) {
+      const { bookId, ch, v } = readRef;
+      const target = v ? view.querySelector<HTMLElement>(`.verse[data-v="${v}"]`) : null;
+      if (target) { target.classList.add('is-place-target'); try { target.scrollIntoView({ block: 'center' }); } catch { /* jsdom has no layout */ } }
+      stopWatch = watchPlace(win, view.querySelectorAll('.verse[data-v]'), 'data-v', (unit) => places.save(bookId, ch, unit), { skipInitial: !!target });
+    }
     if (levels) { const sites = sitesOfView.get(view); if (id === 'read' && sites) void levels.setChapter(route, sites); else void levels.setChapter(undefined, []); }
   }
   const onHash = (): void => { if ((win.location.hash || '#/') !== renderedHash) void render(); };
   win.addEventListener('hashchange', onHash);
   await render();
+  opening = false;
 
   const api: BibliaApp = {
     get route() { return route; },
@@ -858,6 +886,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     cardRoot: () => card.root() ?? undefined,
     destroy() {
       win.removeEventListener('hashchange', onHash);
+      stopWatch();
       for (const a of ['data-theme', 'data-verse-numbers', 'data-level-marks']) docEl.removeAttribute(a);
       for (const p of ['--reading-font-size', '--greek-font-size', ...(tr ? [sizeVar] : []), '--reading-line-height']) { try { docEl.style.removeProperty(p); } catch { /* no styles */ } }
       offAppended?.(); offAccount?.(); levels?.destroy(); deps.recorder.destroy?.();

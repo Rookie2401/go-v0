@@ -186,6 +186,10 @@ button.linklike:focus-visible { outline: 2px solid var(--accent); outline-offset
 .entry__preview { flex-basis: 100%; color: var(--ink-faint); font-style: italic; font-size: 0.85rem; }
 .entry--at .entry__num, .entry--at .entry__native { color: var(--accent); }
 .entry--at .entry__num { font-weight: 600; }
+.entry--resume { color: var(--accent); }
+.entry--resume .entry__num { color: var(--accent); font-size: 0.78rem; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 600; }
+.entry--resume .entry__preview { color: var(--accent); font-style: normal; }
+.verse.is-place-target .vn { color: var(--accent); font-weight: 600; }
 
 .sources { font-size: 0.85rem; color: var(--ink-faint); line-height: 1.5; }
 .sources a { color: var(--accent); }

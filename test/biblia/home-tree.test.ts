@@ -161,8 +161,8 @@ describe.skipIf(!fs.existsSync(`${DATA}/canon.json`))('the library tree', () => 
     expect(text(link.querySelector('.home__continue-label'))).toBe('Continue reading');
     expect(text(link.querySelector('.home__continue-ref'))).toBe('John 3');
     expect(text(link.querySelector('.home__continue-sub'))).toContain('γʹ');
-    expect(q('a.entry[href="#/read/John/3"]').classList.contains('entry--at')).toBe(true);
-    expect(q('a.entry[href="#/read/John/2"]').classList.contains('entry--at')).toBe(false);
+    expect(q('a.entry--chapter[href="#/read/John/3"]').classList.contains('entry--at')).toBe(true);
+    expect(q('a.entry--chapter[href="#/read/John/2"]').classList.contains('entry--at')).toBe(false);
     expect(group('John').classList.contains('lib__group--current')).toBe(true);
     // it comes before the tree
     expect(link.compareDocumentPosition(q('nav.lib')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

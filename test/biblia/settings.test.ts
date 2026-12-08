@@ -205,7 +205,7 @@ describe.skipIf(!fs.existsSync(`${DATA}/canon.json`))('Biblia settings', () => {
     expect(pill('Hebrew marks', 'niqqud').getAttribute('aria-pressed')).toBe('true');
     q<HTMLButtonElement>('#settings-reset').click();
     await vi.waitFor(() => expect(pill('Theme', 'auto').getAttribute('aria-pressed')).toBe('true'));
-    expect([...storage.data.keys()].filter((k) => k.startsWith('biblia:') && k !== 'biblia:last')).toEqual([]);
+    expect([...storage.data.keys()].filter((k) => k.startsWith('biblia:') && k !== 'biblia:last' && !k.startsWith('biblia:place:'))).toEqual([]);
     expect(root.hasAttribute('data-theme')).toBe(false);
     expect(root.getAttribute('data-verse-numbers')).toBe('native');
     expect(root.style.getPropertyValue('--reading-font-size')).toBe(`${READING_DEFAULTS.hebrewSize}px`);

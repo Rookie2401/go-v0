@@ -1,3 +1,5 @@
+Current requirement: standalone readers only. See [the prepared change and Homer release blocker](STANDALONE-READERS.md). The timeline documentation below is historical and no longer describes the mounted Library screen.
+
 # The Great Library
 
 *The great works of civilization, united through language.*

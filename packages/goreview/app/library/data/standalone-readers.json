@@ -1,0 +1,90 @@
+{
+  "readers": [
+    {
+      "id": "biblia",
+      "title": "Biblia in the original languages",
+      "edition": "Hebrew Bible and Greek New Testament",
+      "url": "https://rookie2401.github.io/biblia/",
+      "group": "biblia",
+      "image": "gl-moses",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "biblia-es",
+      "title": "Spanish Biblia",
+      "edition": "Español",
+      "url": "https://rookie2401.github.io/biblia-spanish/",
+      "group": "biblia",
+      "image": "gl-moses",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "biblia-hi",
+      "title": "Hindi Biblia",
+      "edition": "हिंदी · Indian Revised Version (2019)",
+      "url": "https://rookie2401.github.io/biblia-hindi/",
+      "group": "biblia",
+      "image": "gl-moses",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "biblia-de",
+      "title": "German Biblia",
+      "edition": "Deutsch",
+      "url": "https://rookie2401.github.io/biblia-german/",
+      "group": "biblia",
+      "image": "gl-moses",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "biblia-th",
+      "title": "Thai Biblia",
+      "edition": "ไทย · Open Thai Common Version (2025)",
+      "url": "https://rookie2401.github.io/biblia-thai/",
+      "group": "biblia",
+      "image": "gl-moses",
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "euclid",
+      "title": "Euclid’s Elements",
+      "edition": "The thirteen books in Greek",
+      "url": "https://rookie2401.github.io/euclid-elements/",
+      "group": "classics",
+      "image": "gl-euclid",
+      "verifiedOn": "2026-12-08"
+    }
+  ],
+  "images": {
+    "gl-moses": {
+      "id": "gl-moses",
+      "src": "gl-moses.webp",
+      "alt": "Rembrandt’s Moses holding the tablets of the Ten Commandments",
+      "credit": "Rembrandt van Rijn, Moses with the Ten Commandments (1659), public-domain image via Wikimedia Commons.",
+      "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+      "licence": "Public domain",
+      "kind": "artwork",
+      "focus": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "width": 1203,
+      "height": 1500
+    },
+    "gl-euclid": {
+      "id": "gl-euclid",
+      "src": "gl-euclid.webp",
+      "alt": "Seventeenth-century painting of Euclid holding a book of geometrical figures, by Jusepe de Ribera",
+      "credit": "Jusepe de Ribera, Euclid, about 1630–1635, J. Paul Getty Museum, public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Italian_-_Euclid_-_Google_Art_Project.jpg",
+      "licence": "Public domain",
+      "kind": "later-portrait",
+      "focus": {
+        "x": 0.6,
+        "y": 0.25
+      },
+      "width": 947,
+      "height": 1280
+    }
+  }
+}

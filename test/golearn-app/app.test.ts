@@ -272,4 +272,14 @@ describe('the router and the shell', () => {
       expect(rig.q('.topbar').textContent, screen.id).not.toMatch(/team|leader/i);
     }
   });
+  it('keeps GoLearn home with Review and Library as sibling web destinations', async () => {
+    const rig = await makeRig();
+    expect(rig.q('.go-brand').getAttribute('aria-label')).toBe('GoLearn home');
+    expect([...rig.root.querySelectorAll('.product-destinations a')].map(a => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['GoLearn', '#/languages'], ['GoReview', 'https://rookie2401.github.io/go-v0/review/'],
+      ['The Great Library', 'https://rookie2401.github.io/go-v0/review/#/library'],
+    ]);
+    const extension = await makeRig({ extension: true });
+    expect(extension.root.querySelector('.product-destinations')).toBeNull();
+  });
 });

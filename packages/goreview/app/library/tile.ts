@@ -12,7 +12,7 @@ export const LIBRARY_MOTTO = 'The great works of civilization, united through la
 export function libraryTile(doc: Document): HTMLElement | null {
   const tile = h('a', { class: 'library-tile', id: 'entry-library', href: '#/library' },
     h('span', { class: 'library-tile-label' },
-      h('span', { class: 'library-tile-kicker' }, 'A timeline of authors and their works'),
+      h('span', { class: 'library-tile-kicker' }, 'Standalone readers'),
       h('span', { class: 'library-tile-title' }, 'The Great Library'),
       h('span', { class: 'library-tile-caption' }, LIBRARY_MOTTO)),
     icon(doc, 'arrow'));

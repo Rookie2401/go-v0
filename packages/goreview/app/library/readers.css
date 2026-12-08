@@ -1,0 +1,15 @@
+.reader-library { max-width: 76rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+.reader-destinations { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-bottom: 2rem; }
+.reader-destinations a[aria-current] { font-weight: 700; }
+.reader-library h1 { margin: 0; }
+.reader-library section { margin-top: 2.5rem; }
+.reader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; }
+.reader-card { min-width: 0; }
+.reader-open { display: block; color: inherit; text-decoration: none; }
+.reader-open img { width: 100%; height: 17rem; object-fit: cover; object-position: 50% 30%; border-radius: .3rem; }
+.reader-label { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 0; overflow-wrap: anywhere; }
+.reader-label h3 { margin: 0; font-size: 1.4rem; }
+.reader-action { text-decoration: underline; text-underline-offset: .2em; }
+.reader-credit { font-size: .9rem; opacity: .8; overflow-wrap: anywhere; }
+.reader-credit summary { cursor: pointer; }
+.reader-open:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }

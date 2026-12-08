@@ -122,6 +122,13 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     h('nav', { class: 'top-actions', 'aria-label': 'GoLearn' }, languagesLink, accountLink, settingsLink));
   const main = h('main', { id: 'screen', class: 'screen', tabindex: '-1' });
   const shell = h('div', { class: 'shell' }, bar, main);
+  if (!deps.chrome) {
+    const destinations = h('nav', { class: 'product-destinations', 'aria-label': 'Go destinations' },
+      h('a', { href: '#/languages', 'aria-current': 'page' }, 'GoLearn'),
+      h('a', { href: 'https://rookie2401.github.io/go-v0/review/' }, 'GoReview'),
+      h('a', { href: 'https://rookie2401.github.io/go-v0/review/#/library' }, 'The Great Library'));
+    shell.insertBefore(destinations, main);
+  }
   clear(root);
   root.append(shell);
 

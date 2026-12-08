@@ -1,0 +1,136 @@
+{
+ "about": "The Great Library: what it shows. The owner, 2026-12-07: show only works that have already been built into their own standalone application, like Biblia; leave out other works and future placeholders; limit what is shown without deleting the underlying catalogue data. So the whole catalogue (ecclesia.json, apps/*.json, entities.json, ecosystem.json) is kept and still built into data/gl-catalogue.json and data/gl-shelves.json, which the application no longer reads; this file names the entries that are shown, and scripts/great-library/build.mjs writes them to data/gl-shown.json and data/gl-shown-shelves.json, which it does read. To show another work, its standalone application must exist first: then add its application and its entry here and run the build. Nothing here is a promise of an application to come.",
+
+ "rule": {
+  "decidedOn": "2026-12-07",
+  "decidedBy": "the owner",
+  "entries": "Exactly these seven: Biblia (the Bible in the original languages), the Bible in Spanish, in Hindi, in German and in Thai, Euclid's Elements, and Homer.",
+  "addresses": "A link is given only to an address that answered on the day recorded. No App Store page is recorded for any of the seven, so none is shown. An application with no recorded public address is named and not linked."
+ },
+
+ "languages": [
+  { "id": "es", "name": "Spanish" },
+  { "id": "hi", "name": "Hindi" },
+  { "id": "th", "name": "Thai" }
+ ],
+ "languageIds": {
+  "about": "The names the translation editions use for their language, and the Library's id for it.",
+  "es": "es", "hi": "hi", "de": "de", "th": "th"
+ },
+
+ "applications": {
+  "about": "The standalone applications the full catalogue does not have. Biblia and Euclid's Elements are in ecosystem.json, with the address checked there.",
+  "list": [
+   {
+    "id": "biblia-spanish", "name": "Bible in Spanish",
+    "description": "The Bible in Spanish, in the Reina-Valera revision of 1909, read word by word.",
+    "platforms": ["web"], "url": "https://rookie2401.github.io/biblia-spanish/",
+    "languages": ["es"],
+    "verified": { "on": "2026-12-07", "how": "The address answered 200. No App Store page is recorded for it, so none is shown." }
+   },
+   {
+    "id": "biblia-hindi", "name": "Bible in Hindi",
+    "description": "The Bible in Hindi, in the Indian Revised Version of 2019, read word by word.",
+    "platforms": ["web"], "url": "https://rookie2401.github.io/biblia-hindi/",
+    "languages": ["hi"],
+    "verified": { "on": "2026-12-07", "how": "The address answered 200. No App Store page is recorded for it, so none is shown." }
+   },
+   {
+    "id": "biblia-german", "name": "Bible in German",
+    "description": "The Bible in German, in the Schlachter version of 1951, read word by word.",
+    "platforms": ["web"], "url": "https://rookie2401.github.io/biblia-german/",
+    "languages": ["de"],
+    "verified": { "on": "2026-12-07", "how": "The address answered 200. No App Store page is recorded for it, so none is shown." }
+   },
+   {
+    "id": "biblia-thai", "name": "Bible in Thai",
+    "description": "The Bible in Thai, in the Biblica Open Thai Common Version of 2025, read word by word.",
+    "platforms": ["web"], "url": "https://rookie2401.github.io/biblia-thai/",
+    "languages": ["th"],
+    "verified": { "on": "2026-12-07", "how": "The address answered 200. No App Store page is recorded for it, so none is shown." }
+   },
+   {
+    "id": "homer", "name": "Homer",
+    "description": "The Iliad, the Odyssey and the Homeric Hymns in Greek, read word by word.",
+    "platforms": [],
+    "languages": ["grc"],
+    "verified": { "on": "2026-12-07", "how": "Built in this repository on the branch feat/homer-reader-2026-12-05 (packages/homer and packages/homer-ios; not on master on that day). No public web address, no TestFlight build and no App Store page is recorded for it, so the Library names it and gives no link." }
+   }
+  ]
+ },
+
+ "scripture": {
+  "about": "The head of the page: the Bibles, each a button that opens its books.",
+  "caption": "The Bible in the original languages and in four translations",
+  "head": ["biblia", "bible-spanish", "bible-hindi", "bible-german", "bible-thai"]
+ },
+
+ "entries": [
+  {
+   "id": "homer", "app": "homer",
+   "about": "The catalogue's own record of Homer. The Homer application has no recorded address, so its works are named by hand: the Iliad and the Odyssey are the catalogue's records; the Hymns are named from the application's own README (packages/homer/README.md on its branch: \"Iliad and Odyssey (24 rhapsodies each) and all 33 Homeric Hymns in the pinned Perseus Greek edition\").",
+   "record": { "from": "homer" },
+   "shelf": [
+    { "from": "homer", "works": ["wc-homer-iliad", "wc-homer-odyssey"], "status": "Original text" },
+    { "add": [ { "id": "homer-hymns", "title": "Homeric Hymns", "kind": "collection", "originalLanguage": "grc", "status": "Original text" } ] }
+   ]
+  },
+  {
+   "id": "euclid", "app": "euclid",
+   "about": "An entry for the text, under the application's name. Its date is the catalogue's own date for Euclid, said as his; its sentence is the application's description from ecosystem.json. The one work is the catalogue's record of the Elements, with the application's address alone.",
+   "record": {
+    "name": "Euclid's Elements", "kind": "work",
+    "nativeNameFromWork": { "shelf": "euclid", "work": "wc-euclid-elements" },
+    "datesFromAuthor": "euclid",
+    "basis": "floruit",
+    "introductionFromApplication": true,
+    "image": "gl-euclid",
+    "disciplines": ["mathematics"]
+   },
+   "shelf": [ { "from": "euclid", "status": "Original text", "authorFromEntity": "euclid" } ]
+  },
+  {
+   "id": "biblia", "app": "biblia",
+   "about": "One entry for the application, which holds two of the catalogue's traditions: its books are theirs, with Biblia's addresses alone. Its date is made of the two traditions' own dates, each under its language: the words named here must stand in the tradition's record as they are (the build checks it), and only as much of each is taken as a row of the timeline has room for. The year that orders it is the earlier of the two.",
+   "record": {
+    "name": "Biblia", "kind": "bible", "label": "The Bible in the original languages",
+    "datesFrom": [
+     { "entity": "masoretic-text", "as": "Hebrew", "words": "text fixed c. 7th–10th century AD" },
+     { "entity": "greek-new-testament", "as": "Greek", "words": "mid to late 1st century" }
+    ],
+    "basis": "textual-tradition",
+    "introductionFromApplication": true,
+    "image": "gl-masoretic-text",
+    "disciplines": ["sacred-scripture"]
+   },
+   "shelf": [
+    { "from": "masoretic-text", "status": "Original text" },
+    { "from": "greek-new-testament", "status": "Original text" }
+   ]
+  },
+  {
+   "id": "bible-spanish", "app": "biblia-spanish",
+   "about": "The year is the year in the edition's own title (Reina Valera 1909).",
+   "record": { "name": "Bible in Spanish", "kind": "bible", "label": "The Bible in translation", "dates": "1909", "year": 1909, "certainty": "exact", "basis": "publication", "disciplines": ["sacred-scripture"] },
+   "shelf": [ { "books": "biblia-spanish" } ]
+  },
+  {
+   "id": "bible-hindi", "app": "biblia-hindi",
+   "about": "The year is the year in the edition's own title (IRV 2019).",
+   "record": { "name": "Bible in Hindi", "kind": "bible", "label": "The Bible in translation", "dates": "2019", "year": 2019, "certainty": "exact", "basis": "publication", "disciplines": ["sacred-scripture"] },
+   "shelf": [ { "books": "biblia-hindi" } ]
+  },
+  {
+   "id": "bible-german", "app": "biblia-german",
+   "about": "The year is the year in the edition's own title (Schlachter-Bibel 1951).",
+   "record": { "name": "Bible in German", "kind": "bible", "label": "The Bible in translation", "dates": "1951", "year": 1951, "certainty": "exact", "basis": "publication", "disciplines": ["sacred-scripture"] },
+   "shelf": [ { "books": "biblia-german" } ]
+  },
+  {
+   "id": "bible-thai", "app": "biblia-thai",
+   "about": "The year is the year of the edition's own copyright line (2025).",
+   "record": { "name": "Bible in Thai", "kind": "bible", "label": "The Bible in translation", "dates": "2025", "year": 2025, "certainty": "exact", "basis": "publication", "disciplines": ["sacred-scripture"] },
+   "shelf": [ { "books": "biblia-thai" } ]
+  }
+ ]
+}

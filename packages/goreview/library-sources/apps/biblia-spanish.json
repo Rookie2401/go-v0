@@ -1,0 +1,548 @@
+{
+ "about": "Copied by scripts/great-library/import-bible-editions.mjs from the edition's own published site. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/biblia-spanish",
+  "path": "data/es/canon.json",
+  "commit": "48913242a7ba48503e27d052afae7cd2163e0231"
+ },
+ "summary": "66 books in es",
+ "route": "#/read/<id>/<chapter>",
+ "language": "es",
+ "text": {
+  "title": "Santa Biblia — Reina Valera 1909",
+  "english": "The Holy Bible in Spanish, Reina-Valera translation, 1909 revision",
+  "copyright": "Public domain",
+  "licence": "Public domain",
+  "source": "https://ebible.org/spaRV1909/"
+ },
+ "books": [
+  {
+   "id": "Gen",
+   "lang": "es",
+   "en": "Genesis",
+   "native": "Génesis",
+   "section": "Law",
+   "chapters": 50
+  },
+  {
+   "id": "Exod",
+   "lang": "es",
+   "en": "Exodus",
+   "native": "Éxodo",
+   "section": "Law",
+   "chapters": 40
+  },
+  {
+   "id": "Lev",
+   "lang": "es",
+   "en": "Leviticus",
+   "native": "Levítico",
+   "section": "Law",
+   "chapters": 27
+  },
+  {
+   "id": "Num",
+   "lang": "es",
+   "en": "Numbers",
+   "native": "Números",
+   "section": "Law",
+   "chapters": 36
+  },
+  {
+   "id": "Deut",
+   "lang": "es",
+   "en": "Deuteronomy",
+   "native": "Deuteronomio",
+   "section": "Law",
+   "chapters": 34
+  },
+  {
+   "id": "Josh",
+   "lang": "es",
+   "en": "Joshua",
+   "native": "Josué",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "Judg",
+   "lang": "es",
+   "en": "Judges",
+   "native": "Jueces",
+   "section": "History",
+   "chapters": 21
+  },
+  {
+   "id": "Ruth",
+   "lang": "es",
+   "en": "Ruth",
+   "native": "Rut",
+   "section": "History",
+   "chapters": 4
+  },
+  {
+   "id": "1Sam",
+   "lang": "es",
+   "en": "1 Samuel",
+   "native": "1 Samuel",
+   "section": "History",
+   "chapters": 31
+  },
+  {
+   "id": "2Sam",
+   "lang": "es",
+   "en": "2 Samuel",
+   "native": "2 Samuel",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "1Kgs",
+   "lang": "es",
+   "en": "1 Kings",
+   "native": "1 Reyes",
+   "section": "History",
+   "chapters": 22
+  },
+  {
+   "id": "2Kgs",
+   "lang": "es",
+   "en": "2 Kings",
+   "native": "2 Reyes",
+   "section": "History",
+   "chapters": 25
+  },
+  {
+   "id": "1Chr",
+   "lang": "es",
+   "en": "1 Chronicles",
+   "native": "1 Crónicas",
+   "section": "History",
+   "chapters": 29
+  },
+  {
+   "id": "2Chr",
+   "lang": "es",
+   "en": "2 Chronicles",
+   "native": "2 Crónicas",
+   "section": "History",
+   "chapters": 36
+  },
+  {
+   "id": "Ezra",
+   "lang": "es",
+   "en": "Ezra",
+   "native": "Esdras",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Neh",
+   "lang": "es",
+   "en": "Nehemiah",
+   "native": "Nehemías",
+   "section": "History",
+   "chapters": 13
+  },
+  {
+   "id": "Esth",
+   "lang": "es",
+   "en": "Esther",
+   "native": "Ester",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Job",
+   "lang": "es",
+   "en": "Job",
+   "native": "Job",
+   "section": "Wisdom",
+   "chapters": 42
+  },
+  {
+   "id": "Ps",
+   "lang": "es",
+   "en": "Psalms",
+   "native": "Salmos",
+   "section": "Wisdom",
+   "chapters": 150
+  },
+  {
+   "id": "Prov",
+   "lang": "es",
+   "en": "Proverbs",
+   "native": "Proverbios",
+   "section": "Wisdom",
+   "chapters": 31
+  },
+  {
+   "id": "Eccl",
+   "lang": "es",
+   "en": "Ecclesiastes",
+   "native": "Eclesiastés",
+   "section": "Wisdom",
+   "chapters": 12
+  },
+  {
+   "id": "Song",
+   "lang": "es",
+   "en": "Song of Songs",
+   "native": "Cantar de los Cantares",
+   "section": "Wisdom",
+   "chapters": 8
+  },
+  {
+   "id": "Isa",
+   "lang": "es",
+   "en": "Isaiah",
+   "native": "Isaías",
+   "section": "Prophets",
+   "chapters": 66
+  },
+  {
+   "id": "Jer",
+   "lang": "es",
+   "en": "Jeremiah",
+   "native": "Jeremías",
+   "section": "Prophets",
+   "chapters": 52
+  },
+  {
+   "id": "Lam",
+   "lang": "es",
+   "en": "Lamentations",
+   "native": "Lamentaciones",
+   "section": "Prophets",
+   "chapters": 5
+  },
+  {
+   "id": "Ezek",
+   "lang": "es",
+   "en": "Ezekiel",
+   "native": "Ezequiel",
+   "section": "Prophets",
+   "chapters": 48
+  },
+  {
+   "id": "Dan",
+   "lang": "es",
+   "en": "Daniel",
+   "native": "Daniel",
+   "section": "Prophets",
+   "chapters": 12
+  },
+  {
+   "id": "Hos",
+   "lang": "es",
+   "en": "Hosea",
+   "native": "Oseas",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Joel",
+   "lang": "es",
+   "en": "Joel",
+   "native": "Joel",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Amos",
+   "lang": "es",
+   "en": "Amos",
+   "native": "Amós",
+   "section": "Prophets",
+   "chapters": 9
+  },
+  {
+   "id": "Obad",
+   "lang": "es",
+   "en": "Obadiah",
+   "native": "Abdías",
+   "section": "Prophets",
+   "chapters": 1
+  },
+  {
+   "id": "Jonah",
+   "lang": "es",
+   "en": "Jonah",
+   "native": "Jonás",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Mic",
+   "lang": "es",
+   "en": "Micah",
+   "native": "Miqueas",
+   "section": "Prophets",
+   "chapters": 7
+  },
+  {
+   "id": "Nah",
+   "lang": "es",
+   "en": "Nahum",
+   "native": "Nahum",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hab",
+   "lang": "es",
+   "en": "Habakkuk",
+   "native": "Habacuc",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Zeph",
+   "lang": "es",
+   "en": "Zephaniah",
+   "native": "Sofonías",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hag",
+   "lang": "es",
+   "en": "Haggai",
+   "native": "Hageo",
+   "section": "Prophets",
+   "chapters": 2
+  },
+  {
+   "id": "Zech",
+   "lang": "es",
+   "en": "Zechariah",
+   "native": "Zacarías",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Mal",
+   "lang": "es",
+   "en": "Malachi",
+   "native": "Malaquías",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Matt",
+   "lang": "es",
+   "en": "Matthew",
+   "native": "San Mateo",
+   "section": "Gospels",
+   "chapters": 28
+  },
+  {
+   "id": "Mark",
+   "lang": "es",
+   "en": "Mark",
+   "native": "Marcos",
+   "section": "Gospels",
+   "chapters": 16
+  },
+  {
+   "id": "Luke",
+   "lang": "es",
+   "en": "Luke",
+   "native": "San Lucas",
+   "section": "Gospels",
+   "chapters": 24
+  },
+  {
+   "id": "John",
+   "lang": "es",
+   "en": "John",
+   "native": "Juan",
+   "section": "Gospels",
+   "chapters": 21
+  },
+  {
+   "id": "Acts",
+   "lang": "es",
+   "en": "Acts",
+   "native": "Hechos",
+   "section": "Acts",
+   "chapters": 28
+  },
+  {
+   "id": "Rom",
+   "lang": "es",
+   "en": "Romans",
+   "native": "Romanos",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "1Cor",
+   "lang": "es",
+   "en": "1 Corinthians",
+   "native": "1 Corintios",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "2Cor",
+   "lang": "es",
+   "en": "2 Corinthians",
+   "native": "2 Corintios",
+   "section": "Paul",
+   "chapters": 13
+  },
+  {
+   "id": "Gal",
+   "lang": "es",
+   "en": "Galatians",
+   "native": "Gálatas",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Eph",
+   "lang": "es",
+   "en": "Ephesians",
+   "native": "Efesios",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Phil",
+   "lang": "es",
+   "en": "Philippians",
+   "native": "Filipenses",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Col",
+   "lang": "es",
+   "en": "Colossians",
+   "native": "Colosenses",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "1Thess",
+   "lang": "es",
+   "en": "1 Thessalonians",
+   "native": "1 Tesalonicenses",
+   "section": "Paul",
+   "chapters": 5
+  },
+  {
+   "id": "2Thess",
+   "lang": "es",
+   "en": "2 Thessalonians",
+   "native": "2 Tesalonicenses",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "1Tim",
+   "lang": "es",
+   "en": "1 Timothy",
+   "native": "1 Timoteo",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "2Tim",
+   "lang": "es",
+   "en": "2 Timothy",
+   "native": "2 Timoteo",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Titus",
+   "lang": "es",
+   "en": "Titus",
+   "native": "Tito",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "Phlm",
+   "lang": "es",
+   "en": "Philemon",
+   "native": "Filemón",
+   "section": "Paul",
+   "chapters": 1
+  },
+  {
+   "id": "Heb",
+   "lang": "es",
+   "en": "Hebrews",
+   "native": "Hebreos",
+   "section": "General",
+   "chapters": 13
+  },
+  {
+   "id": "Jas",
+   "lang": "es",
+   "en": "James",
+   "native": "Santiago",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "1Pet",
+   "lang": "es",
+   "en": "1 Peter",
+   "native": "1 Pedro",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2Pet",
+   "lang": "es",
+   "en": "2 Peter",
+   "native": "2 Pedro",
+   "section": "General",
+   "chapters": 3
+  },
+  {
+   "id": "1John",
+   "lang": "es",
+   "en": "1 John",
+   "native": "1 Juan",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2John",
+   "lang": "es",
+   "en": "2 John",
+   "native": "2 Juan",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "3John",
+   "lang": "es",
+   "en": "3 John",
+   "native": "3 Juan",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Jude",
+   "lang": "es",
+   "en": "Jude",
+   "native": "Judas",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Rev",
+   "lang": "es",
+   "en": "Revelation",
+   "native": "Apocalipsis",
+   "section": "Revelation",
+   "chapters": 22
+  }
+ ]
+}

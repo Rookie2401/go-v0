@@ -1,0 +1,549 @@
+{
+ "about": "Copied by scripts/great-library/import-bible-editions.mjs from the edition's own published site. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/biblia-hindi",
+  "path": "data/hi/canon.json",
+  "commit": "a1623a0957acb10f15027337a68c0313b8af879b"
+ },
+ "summary": "66 books in hi",
+ "route": "#/read/<id>/<chapter>",
+ "language": "hi",
+ "text": {
+  "title": "इंडियन रिवाइज्ड वर्जन (IRV) हिंदी - 2019",
+  "english": "The Indian Revised Version Holy Bible in the Hindi language of India",
+  "copyright": "Copyright © 2017, 2018, 2019 Bridge Connectivity Solutions",
+  "licence": "Creative Commons Attribution Share-Alike 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://ebible.org/hin2017/"
+ },
+ "books": [
+  {
+   "id": "Gen",
+   "lang": "hi",
+   "en": "Genesis",
+   "native": "उत्पत्ति",
+   "section": "Law",
+   "chapters": 50
+  },
+  {
+   "id": "Exod",
+   "lang": "hi",
+   "en": "Exodus",
+   "native": "निर्गमन",
+   "section": "Law",
+   "chapters": 40
+  },
+  {
+   "id": "Lev",
+   "lang": "hi",
+   "en": "Leviticus",
+   "native": "लैव्यव्यवस्था",
+   "section": "Law",
+   "chapters": 27
+  },
+  {
+   "id": "Num",
+   "lang": "hi",
+   "en": "Numbers",
+   "native": "गिनती",
+   "section": "Law",
+   "chapters": 36
+  },
+  {
+   "id": "Deut",
+   "lang": "hi",
+   "en": "Deuteronomy",
+   "native": "व्यवस्थाविवरण",
+   "section": "Law",
+   "chapters": 34
+  },
+  {
+   "id": "Josh",
+   "lang": "hi",
+   "en": "Joshua",
+   "native": "यहोशू",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "Judg",
+   "lang": "hi",
+   "en": "Judges",
+   "native": "न्यायियों",
+   "section": "History",
+   "chapters": 21
+  },
+  {
+   "id": "Ruth",
+   "lang": "hi",
+   "en": "Ruth",
+   "native": "रूत",
+   "section": "History",
+   "chapters": 4
+  },
+  {
+   "id": "1Sam",
+   "lang": "hi",
+   "en": "1 Samuel",
+   "native": "शमूएल की पहली पुस्तक",
+   "section": "History",
+   "chapters": 31
+  },
+  {
+   "id": "2Sam",
+   "lang": "hi",
+   "en": "2 Samuel",
+   "native": "शमूएल की दूसरी पुस्तक",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "1Kgs",
+   "lang": "hi",
+   "en": "1 Kings",
+   "native": "राजाओं की पहली पुस्तक",
+   "section": "History",
+   "chapters": 22
+  },
+  {
+   "id": "2Kgs",
+   "lang": "hi",
+   "en": "2 Kings",
+   "native": "राजाओं की दूसरी पुस्तक",
+   "section": "History",
+   "chapters": 25
+  },
+  {
+   "id": "1Chr",
+   "lang": "hi",
+   "en": "1 Chronicles",
+   "native": "इतिहास की पहली पुस्तक",
+   "section": "History",
+   "chapters": 29
+  },
+  {
+   "id": "2Chr",
+   "lang": "hi",
+   "en": "2 Chronicles",
+   "native": "इतिहास की दूसरी पुस्तक",
+   "section": "History",
+   "chapters": 36
+  },
+  {
+   "id": "Ezra",
+   "lang": "hi",
+   "en": "Ezra",
+   "native": "एज्रा",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Neh",
+   "lang": "hi",
+   "en": "Nehemiah",
+   "native": "नहेम्याह",
+   "section": "History",
+   "chapters": 13
+  },
+  {
+   "id": "Esth",
+   "lang": "hi",
+   "en": "Esther",
+   "native": "एस्तेर",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Job",
+   "lang": "hi",
+   "en": "Job",
+   "native": "अय्यूब",
+   "section": "Wisdom",
+   "chapters": 42
+  },
+  {
+   "id": "Ps",
+   "lang": "hi",
+   "en": "Psalms",
+   "native": "भजन संहिता",
+   "section": "Wisdom",
+   "chapters": 150
+  },
+  {
+   "id": "Prov",
+   "lang": "hi",
+   "en": "Proverbs",
+   "native": "नीतिवचन",
+   "section": "Wisdom",
+   "chapters": 31
+  },
+  {
+   "id": "Eccl",
+   "lang": "hi",
+   "en": "Ecclesiastes",
+   "native": "सभोपदेशक",
+   "section": "Wisdom",
+   "chapters": 12
+  },
+  {
+   "id": "Song",
+   "lang": "hi",
+   "en": "Song of Songs",
+   "native": "श्रेष्ठगीत",
+   "section": "Wisdom",
+   "chapters": 8
+  },
+  {
+   "id": "Isa",
+   "lang": "hi",
+   "en": "Isaiah",
+   "native": "यशायाह",
+   "section": "Prophets",
+   "chapters": 66
+  },
+  {
+   "id": "Jer",
+   "lang": "hi",
+   "en": "Jeremiah",
+   "native": "यिर्मयाह",
+   "section": "Prophets",
+   "chapters": 52
+  },
+  {
+   "id": "Lam",
+   "lang": "hi",
+   "en": "Lamentations",
+   "native": "विलापगीत",
+   "section": "Prophets",
+   "chapters": 5
+  },
+  {
+   "id": "Ezek",
+   "lang": "hi",
+   "en": "Ezekiel",
+   "native": "यहेजकेल",
+   "section": "Prophets",
+   "chapters": 48
+  },
+  {
+   "id": "Dan",
+   "lang": "hi",
+   "en": "Daniel",
+   "native": "दानिय्येल",
+   "section": "Prophets",
+   "chapters": 12
+  },
+  {
+   "id": "Hos",
+   "lang": "hi",
+   "en": "Hosea",
+   "native": "होशे",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Joel",
+   "lang": "hi",
+   "en": "Joel",
+   "native": "योएल",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Amos",
+   "lang": "hi",
+   "en": "Amos",
+   "native": "आमोस",
+   "section": "Prophets",
+   "chapters": 9
+  },
+  {
+   "id": "Obad",
+   "lang": "hi",
+   "en": "Obadiah",
+   "native": "ओबद्याह",
+   "section": "Prophets",
+   "chapters": 1
+  },
+  {
+   "id": "Jonah",
+   "lang": "hi",
+   "en": "Jonah",
+   "native": "योना",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Mic",
+   "lang": "hi",
+   "en": "Micah",
+   "native": "मीका",
+   "section": "Prophets",
+   "chapters": 7
+  },
+  {
+   "id": "Nah",
+   "lang": "hi",
+   "en": "Nahum",
+   "native": "नहूम",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hab",
+   "lang": "hi",
+   "en": "Habakkuk",
+   "native": "हबक्कूक",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Zeph",
+   "lang": "hi",
+   "en": "Zephaniah",
+   "native": "सपन्याह",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hag",
+   "lang": "hi",
+   "en": "Haggai",
+   "native": "हाग्गै",
+   "section": "Prophets",
+   "chapters": 2
+  },
+  {
+   "id": "Zech",
+   "lang": "hi",
+   "en": "Zechariah",
+   "native": "जकर्याह",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Mal",
+   "lang": "hi",
+   "en": "Malachi",
+   "native": "मलाकी",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Matt",
+   "lang": "hi",
+   "en": "Matthew",
+   "native": "मत्ती रचित सुसमाचार",
+   "section": "Gospels",
+   "chapters": 28
+  },
+  {
+   "id": "Mark",
+   "lang": "hi",
+   "en": "Mark",
+   "native": "मरकुस रचित सुसमाचार",
+   "section": "Gospels",
+   "chapters": 16
+  },
+  {
+   "id": "Luke",
+   "lang": "hi",
+   "en": "Luke",
+   "native": "लूका रचित सुसमाचार",
+   "section": "Gospels",
+   "chapters": 24
+  },
+  {
+   "id": "John",
+   "lang": "hi",
+   "en": "John",
+   "native": "यूहन्ना रचित सुसमाचार",
+   "section": "Gospels",
+   "chapters": 21
+  },
+  {
+   "id": "Acts",
+   "lang": "hi",
+   "en": "Acts",
+   "native": "प्रेरितों के काम",
+   "section": "Acts",
+   "chapters": 28
+  },
+  {
+   "id": "Rom",
+   "lang": "hi",
+   "en": "Romans",
+   "native": "रोमियों के नाम पौलुस प्रेरित की पत्री",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "1Cor",
+   "lang": "hi",
+   "en": "1 Corinthians",
+   "native": "कुरिन्थियों के नाम पौलुस प्रेरित की पहली पत्री",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "2Cor",
+   "lang": "hi",
+   "en": "2 Corinthians",
+   "native": "कुरिन्थियों के नाम पौलुस प्रेरित की दूसरी पत्री",
+   "section": "Paul",
+   "chapters": 13
+  },
+  {
+   "id": "Gal",
+   "lang": "hi",
+   "en": "Galatians",
+   "native": "गलातियों के नाम पौलुस प्रेरित की पत्री",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Eph",
+   "lang": "hi",
+   "en": "Ephesians",
+   "native": "इफिसियों के नाम पौलुस प्रेरित की पत्री",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Phil",
+   "lang": "hi",
+   "en": "Philippians",
+   "native": "फिलिप्पियों के नाम पौलुस प्रेरित की पत्री",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Col",
+   "lang": "hi",
+   "en": "Colossians",
+   "native": "कुलुस्सियों के नाम पौलुस प्रेरित की पत्री",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "1Thess",
+   "lang": "hi",
+   "en": "1 Thessalonians",
+   "native": "थिस्सलुनीकियों के नाम पौलुस प्रेरित की पहली पत्री",
+   "section": "Paul",
+   "chapters": 5
+  },
+  {
+   "id": "2Thess",
+   "lang": "hi",
+   "en": "2 Thessalonians",
+   "native": "थिस्सलुनीकियों के नाम पौलुस प्रेरित की दूसरी पत्री",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "1Tim",
+   "lang": "hi",
+   "en": "1 Timothy",
+   "native": "तीमुथियुस के नाम प्रेरित पौलुस की पहली पत्री",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "2Tim",
+   "lang": "hi",
+   "en": "2 Timothy",
+   "native": "तीमुथियुस के नाम प्रेरित पौलुस की दूसरी पत्री",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Titus",
+   "lang": "hi",
+   "en": "Titus",
+   "native": "तीतुस के नाम प्रेरित पौलुस की पत्री",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "Phlm",
+   "lang": "hi",
+   "en": "Philemon",
+   "native": "फिलेमोन के नाम प्रेरित पौलुस की पत्री",
+   "section": "Paul",
+   "chapters": 1
+  },
+  {
+   "id": "Heb",
+   "lang": "hi",
+   "en": "Hebrews",
+   "native": "इब्रानियों के नाम पत्री",
+   "section": "General",
+   "chapters": 13
+  },
+  {
+   "id": "Jas",
+   "lang": "hi",
+   "en": "James",
+   "native": "याकूब की पत्री",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "1Pet",
+   "lang": "hi",
+   "en": "1 Peter",
+   "native": "पतरस की पहली पत्री",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2Pet",
+   "lang": "hi",
+   "en": "2 Peter",
+   "native": "पतरस की दूसरी पत्री",
+   "section": "General",
+   "chapters": 3
+  },
+  {
+   "id": "1John",
+   "lang": "hi",
+   "en": "1 John",
+   "native": "यूहन्ना की पहली पत्री",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2John",
+   "lang": "hi",
+   "en": "2 John",
+   "native": "यूहन्ना की दूसरी पत्री",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "3John",
+   "lang": "hi",
+   "en": "3 John",
+   "native": "यूहन्ना की तीसरी पत्री",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Jude",
+   "lang": "hi",
+   "en": "Jude",
+   "native": "यहूदा की पत्री",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Rev",
+   "lang": "hi",
+   "en": "Revelation",
+   "native": "यूहन्ना का प्रकाशितवाक्य",
+   "section": "Revelation",
+   "chapters": 22
+  }
+ ]
+}

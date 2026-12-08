@@ -1,0 +1,550 @@
+{
+ "about": "Copied by scripts/great-library/import-bible-editions.mjs from the edition's own published site. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/biblia-thai",
+  "path": "data/th/canon.json",
+  "commit": "1e884f8cdfb6c45d4b9a700d1bf5eb6857867ffc"
+ },
+ "summary": "66 books in th",
+ "route": "#/read/<id>/<chapter>",
+ "language": "th",
+ "text": {
+  "title": "Biblica® พระคริสตธรรมคัมภีร์ ฉบับไทยสามัญแบบเปิด™ (สงวนลิขสิทธิ์ © 2025 โดย Biblica, Inc.)",
+  "english": "Biblica® Open Thai Common Version™",
+  "copyright": "Copyright © 2025 by Biblica, Inc.",
+  "notice": "“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+  "licence": "Creative Commons Attribution-ShareAlike 4.0 International",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://open.bible/bibles/biblica-open-thai-common-version-2025"
+ },
+ "books": [
+  {
+   "id": "Gen",
+   "lang": "th",
+   "en": "Genesis",
+   "native": "ปฐมกาล",
+   "section": "Law",
+   "chapters": 50
+  },
+  {
+   "id": "Exod",
+   "lang": "th",
+   "en": "Exodus",
+   "native": "อพยพ",
+   "section": "Law",
+   "chapters": 40
+  },
+  {
+   "id": "Lev",
+   "lang": "th",
+   "en": "Leviticus",
+   "native": "เลวีนิติ",
+   "section": "Law",
+   "chapters": 27
+  },
+  {
+   "id": "Num",
+   "lang": "th",
+   "en": "Numbers",
+   "native": "กันดารวิถี",
+   "section": "Law",
+   "chapters": 36
+  },
+  {
+   "id": "Deut",
+   "lang": "th",
+   "en": "Deuteronomy",
+   "native": "เฉลยธรรมบัญญัติ",
+   "section": "Law",
+   "chapters": 34
+  },
+  {
+   "id": "Josh",
+   "lang": "th",
+   "en": "Joshua",
+   "native": "โยชูวา",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "Judg",
+   "lang": "th",
+   "en": "Judges",
+   "native": "ผู้​วินิจฉัย",
+   "section": "History",
+   "chapters": 21
+  },
+  {
+   "id": "Ruth",
+   "lang": "th",
+   "en": "Ruth",
+   "native": "นางรูธ",
+   "section": "History",
+   "chapters": 4
+  },
+  {
+   "id": "1Sam",
+   "lang": "th",
+   "en": "1 Samuel",
+   "native": "1 ซามูเอล",
+   "section": "History",
+   "chapters": 31
+  },
+  {
+   "id": "2Sam",
+   "lang": "th",
+   "en": "2 Samuel",
+   "native": "2 ซามูเอล",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "1Kgs",
+   "lang": "th",
+   "en": "1 Kings",
+   "native": "1 พงศ์กษัตริย์",
+   "section": "History",
+   "chapters": 22
+  },
+  {
+   "id": "2Kgs",
+   "lang": "th",
+   "en": "2 Kings",
+   "native": "2 พงศ์กษัตริย์",
+   "section": "History",
+   "chapters": 25
+  },
+  {
+   "id": "1Chr",
+   "lang": "th",
+   "en": "1 Chronicles",
+   "native": "1 พงศาวดาร",
+   "section": "History",
+   "chapters": 29
+  },
+  {
+   "id": "2Chr",
+   "lang": "th",
+   "en": "2 Chronicles",
+   "native": "2 พงศาวดาร",
+   "section": "History",
+   "chapters": 36
+  },
+  {
+   "id": "Ezra",
+   "lang": "th",
+   "en": "Ezra",
+   "native": "เอสรา",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Neh",
+   "lang": "th",
+   "en": "Nehemiah",
+   "native": "เนหะมีย์",
+   "section": "History",
+   "chapters": 13
+  },
+  {
+   "id": "Esth",
+   "lang": "th",
+   "en": "Esther",
+   "native": "เอสเธอร์",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Job",
+   "lang": "th",
+   "en": "Job",
+   "native": "โยบ",
+   "section": "Wisdom",
+   "chapters": 42
+  },
+  {
+   "id": "Ps",
+   "lang": "th",
+   "en": "Psalms",
+   "native": "สดุดี",
+   "section": "Wisdom",
+   "chapters": 150
+  },
+  {
+   "id": "Prov",
+   "lang": "th",
+   "en": "Proverbs",
+   "native": "สุภาษิต",
+   "section": "Wisdom",
+   "chapters": 31
+  },
+  {
+   "id": "Eccl",
+   "lang": "th",
+   "en": "Ecclesiastes",
+   "native": "ปัญญาจารย์",
+   "section": "Wisdom",
+   "chapters": 12
+  },
+  {
+   "id": "Song",
+   "lang": "th",
+   "en": "Song of Songs",
+   "native": "เพลงโซโลมอน",
+   "section": "Wisdom",
+   "chapters": 8
+  },
+  {
+   "id": "Isa",
+   "lang": "th",
+   "en": "Isaiah",
+   "native": "อิสยาห์",
+   "section": "Prophets",
+   "chapters": 66
+  },
+  {
+   "id": "Jer",
+   "lang": "th",
+   "en": "Jeremiah",
+   "native": "เยเรมีย์",
+   "section": "Prophets",
+   "chapters": 52
+  },
+  {
+   "id": "Lam",
+   "lang": "th",
+   "en": "Lamentations",
+   "native": "เพลงคร่ำครวญ",
+   "section": "Prophets",
+   "chapters": 5
+  },
+  {
+   "id": "Ezek",
+   "lang": "th",
+   "en": "Ezekiel",
+   "native": "เอเสเคียล",
+   "section": "Prophets",
+   "chapters": 48
+  },
+  {
+   "id": "Dan",
+   "lang": "th",
+   "en": "Daniel",
+   "native": "ดาเนียล",
+   "section": "Prophets",
+   "chapters": 12
+  },
+  {
+   "id": "Hos",
+   "lang": "th",
+   "en": "Hosea",
+   "native": "โฮเชยา",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Joel",
+   "lang": "th",
+   "en": "Joel",
+   "native": "โยเอล",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Amos",
+   "lang": "th",
+   "en": "Amos",
+   "native": "อาโมส",
+   "section": "Prophets",
+   "chapters": 9
+  },
+  {
+   "id": "Obad",
+   "lang": "th",
+   "en": "Obadiah",
+   "native": "โอบาดีห์",
+   "section": "Prophets",
+   "chapters": 1
+  },
+  {
+   "id": "Jonah",
+   "lang": "th",
+   "en": "Jonah",
+   "native": "โยนาห์",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Mic",
+   "lang": "th",
+   "en": "Micah",
+   "native": "มีคาห์",
+   "section": "Prophets",
+   "chapters": 7
+  },
+  {
+   "id": "Nah",
+   "lang": "th",
+   "en": "Nahum",
+   "native": "นาฮูม",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hab",
+   "lang": "th",
+   "en": "Habakkuk",
+   "native": "ฮาบากุก",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Zeph",
+   "lang": "th",
+   "en": "Zephaniah",
+   "native": "เศฟันยาห์",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hag",
+   "lang": "th",
+   "en": "Haggai",
+   "native": "ฮักกัย",
+   "section": "Prophets",
+   "chapters": 2
+  },
+  {
+   "id": "Zech",
+   "lang": "th",
+   "en": "Zechariah",
+   "native": "เศคาริยาห์",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Mal",
+   "lang": "th",
+   "en": "Malachi",
+   "native": "มาลาคี",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Matt",
+   "lang": "th",
+   "en": "Matthew",
+   "native": "มัทธิว",
+   "section": "Gospels",
+   "chapters": 28
+  },
+  {
+   "id": "Mark",
+   "lang": "th",
+   "en": "Mark",
+   "native": "มาระโก",
+   "section": "Gospels",
+   "chapters": 16
+  },
+  {
+   "id": "Luke",
+   "lang": "th",
+   "en": "Luke",
+   "native": "ลูกา",
+   "section": "Gospels",
+   "chapters": 24
+  },
+  {
+   "id": "John",
+   "lang": "th",
+   "en": "John",
+   "native": "ยอห์น",
+   "section": "Gospels",
+   "chapters": 21
+  },
+  {
+   "id": "Acts",
+   "lang": "th",
+   "en": "Acts",
+   "native": "กิจการของอัครทูต",
+   "section": "Acts",
+   "chapters": 28
+  },
+  {
+   "id": "Rom",
+   "lang": "th",
+   "en": "Romans",
+   "native": "โรม",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "1Cor",
+   "lang": "th",
+   "en": "1 Corinthians",
+   "native": "1 โครินธ์",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "2Cor",
+   "lang": "th",
+   "en": "2 Corinthians",
+   "native": "2 โครินธ์",
+   "section": "Paul",
+   "chapters": 13
+  },
+  {
+   "id": "Gal",
+   "lang": "th",
+   "en": "Galatians",
+   "native": "กาลาเทีย",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Eph",
+   "lang": "th",
+   "en": "Ephesians",
+   "native": "เอเฟซัส",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Phil",
+   "lang": "th",
+   "en": "Philippians",
+   "native": "ฟีลิปปี",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Col",
+   "lang": "th",
+   "en": "Colossians",
+   "native": "โคโลสี",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "1Thess",
+   "lang": "th",
+   "en": "1 Thessalonians",
+   "native": "1 เธสะโลนิกา",
+   "section": "Paul",
+   "chapters": 5
+  },
+  {
+   "id": "2Thess",
+   "lang": "th",
+   "en": "2 Thessalonians",
+   "native": "2 เธสะโลนิกา",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "1Tim",
+   "lang": "th",
+   "en": "1 Timothy",
+   "native": "1 ทิโมธี",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "2Tim",
+   "lang": "th",
+   "en": "2 Timothy",
+   "native": "2 ทิโมธี",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Titus",
+   "lang": "th",
+   "en": "Titus",
+   "native": "ทิตัส",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "Phlm",
+   "lang": "th",
+   "en": "Philemon",
+   "native": "ฟีเลโมน",
+   "section": "Paul",
+   "chapters": 1
+  },
+  {
+   "id": "Heb",
+   "lang": "th",
+   "en": "Hebrews",
+   "native": "ฮีบรู",
+   "section": "General",
+   "chapters": 13
+  },
+  {
+   "id": "Jas",
+   "lang": "th",
+   "en": "James",
+   "native": "ยากอบ",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "1Pet",
+   "lang": "th",
+   "en": "1 Peter",
+   "native": "1 เปโตร",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2Pet",
+   "lang": "th",
+   "en": "2 Peter",
+   "native": "2 เปโตร",
+   "section": "General",
+   "chapters": 3
+  },
+  {
+   "id": "1John",
+   "lang": "th",
+   "en": "1 John",
+   "native": "1 ยอห์น",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2John",
+   "lang": "th",
+   "en": "2 John",
+   "native": "2 ยอห์น",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "3John",
+   "lang": "th",
+   "en": "3 John",
+   "native": "3 ยอห์น",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Jude",
+   "lang": "th",
+   "en": "Jude",
+   "native": "ยูดา",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Rev",
+   "lang": "th",
+   "en": "Revelation",
+   "native": "วิวรณ์",
+   "section": "Revelation",
+   "chapters": 22
+  }
+ ]
+}

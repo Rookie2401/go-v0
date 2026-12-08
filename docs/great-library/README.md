@@ -11,21 +11,62 @@ GoLearn Ecclesia's timeline as the way a reader finds a work; Ecclesia stays as 
 | --- | --- |
 | Where it is | `#/library` in GoReview on the web and in the GoReview app; a tile of its own on the GoReview home |
 | Where it is not | the copy of GoReview inside the browser extension (see "Builds") |
-| What it holds | 190 entries, 1,413 works (944 readable in an application), 171 pictures, 8 applications |
+| What it shows | seven entries: the works built into their own standalone application (see "What is shown") |
+| What it keeps | the whole catalogue: 190 entries, 1,413 works (944 readable in an application), 171 pictures, 8 applications |
 | What it does not hold | any text of a work, any account, vocabulary, analyser or review schedule of its own |
 
 Other documents: [SOURCES.md](SOURCES.md) (where every record and picture came from), [LIMITATIONS.md](LIMITATIONS.md) (what is not done, and
 every place a source disagrees with a date shown), [ECCLESIA-MIGRATION.md](ECCLESIA-MIGRATION.md), [REPORT.md](REPORT.md) (the implementation
 report).
 
+## What is shown
+
+The owner, 2026-12-07: the Library shows only works that have already been built into their own standalone application, like Biblia; other
+works and applications to come are left out; what is shown is limited without deleting the underlying catalogue data. Seven entries today:
+
+| Entry | Its application | Address |
+| --- | --- | --- |
+| Biblia (the Bible in the original languages) | Biblia | https://rookie2401.github.io/biblia/ |
+| Bible in Spanish (Reina-Valera 1909) | Bible in Spanish | https://rookie2401.github.io/biblia-spanish/ |
+| Bible in Hindi (Indian Revised Version 2019) | Bible in Hindi | https://rookie2401.github.io/biblia-hindi/ |
+| Bible in German (Schlachter 1951) | Bible in German | https://rookie2401.github.io/biblia-german/ |
+| Bible in Thai (Biblica Open Thai Common Version 2025) | Bible in Thai | https://rookie2401.github.io/biblia-thai/ |
+| Euclid's Elements | Euclid's Elements | https://rookie2401.github.io/euclid-elements/ |
+| Homer (Iliad, Odyssey, Homeric Hymns) | Homer | none recorded: named, not linked |
+
+- `packages/goreview/library-sources/shown.json` is the list, written by hand, with the applications the whole catalogue does not have.
+  To show another work, its standalone application must exist first; then add its application and its entry there and run the build.
+- `scripts/great-library/build.mjs` still writes the whole catalogue (`data/gl-catalogue.json`, `data/gl-shelves.json`, unchanged by this)
+  and now also what is shown (`data/gl-shown.json`, 28 KB, and `data/gl-shown-shelves.json`, 239 KB). The application reads the second pair
+  only (`data.ts`); the first pair is kept in the repository and is in no build.
+- An entry is made of the catalogue's own records wherever it has them (Homer is the catalogue's Homer; Biblia's books are the Masoretic
+  Text's and the Greek New Testament's; the Elements is the catalogue's work). A work stands on a shown shelf only when its application
+  holds it, and every link is to that application alone: the Western Canon's and Ecclesia's addresses for the same works are not shown.
+- The books of the four translations are copied from each edition's own published site (`scripts/great-library/import-bible-editions.mjs`
+  → `library-sources/apps/biblia-<name>.json`), with the title, copyright line and licence of its text. The year shown is the year in
+  the edition's own title or copyright line.
+- An address is linked only if it answered on the day recorded (all six did on 2026-12-07; `#/read/Gen/1` opened Genesis 1 in the Spanish
+  edition and `#/read/Rev/1` Revelation 1 in the Thai). **No App Store page is recorded for any of the seven, so none is shown.**
+- **Homer has no recorded public address** (built on the branch `feat/homer-reader-2026-12-05`, not on master, with no published site and
+  no TestFlight build on that day). Its entry names the application and its works and gives no link; a work of its shelf is `held`, a
+  third state beside `readable` and `reference`. When an address exists and has answered, record it in `shown.json` and the works become
+  readable. The Homeric Hymns are named from the application's own README; nothing else about them is asserted.
+- The pictures are unchanged: all 171 are still in the build's picture index (`art-index.ts`), so the names the hosted GoReview serves them
+  under stay as they are. Four are used by what is shown (the Library's own, Homer, Euclid, the Leningrad Codex for Biblia); the four
+  translations have none and stand before the Library's own, which the page says.
+- The screen is the same screen (timeline, head, filters, an entry's page, its shelf, a work). A new kind of entry, `bible`, has its own
+  words ("About this Bible", "Back to the Bible"); an entry may carry its own small label; a work may say the language it is held in.
+
 ## How it is put together
 
 ```
 packages/goreview/library-sources/     the sources of the catalogue (copied from the applications, or reviewed by hand)
-scripts/great-library/                 import-ecclesia.mjs, import-apps.mjs, import-art.mjs, build.mjs
+scripts/great-library/                 import-ecclesia.mjs, import-apps.mjs, import-bible-editions.mjs, import-art.mjs, build.mjs
 packages/goreview/app/library/
-  data/gl-catalogue.json               the timeline (279 KB): periods, languages, applications, pictures, entities
-  data/gl-shelves.json                 every entity's works, editions and destinations (1.4 MB), fetched after the timeline
+  data/gl-shown.json                   what the application reads: the timeline of the entries shown (28 KB)
+  data/gl-shown-shelves.json           their works, editions and destinations (239 KB), fetched after the timeline
+  data/gl-catalogue.json               the whole catalogue's timeline (279 KB): kept, built and checked; in no build
+  data/gl-shelves.json                 the whole catalogue's works (1.4 MB): kept, built and checked; in no build
   art/gl-<entry>.webp                  the pictures (21.4 MB), each fetched when its entry comes into view
   model.ts                             the records: Entity, Work, Edition, Destination, Application, LibraryImage, Period
   logic.ts                             routes, filters, the words for a record (touches no page)
@@ -132,7 +173,10 @@ Automated (`npx vitest run test/goreview-app/great-library`, 46 tests, and one m
   `THIRD-PARTY-NOTICES.md`.
 - `great-library-css.test.ts`: the house rules of the accessibility audit applied to `library.css` (relative font sizes, motion only inside
   `no-preference`, the focus ring kept, every rule scoped to the Library, the page lock on the body).
-- `great-library.test.ts`: routes, filters and wording; the home tile; the route in the shell; the timeline; the whole journey to a work and
+- `great-library-shown.test.ts`: what the application reads is exactly the seven entries, each with its own application; a work is
+  linked only to that application, at an address under the one checked; no App Store page; Homer named and never linked; every book of a
+  translation from that edition's own list; the whole catalogue still beside it; and the screen as a reader meets the seven.
+- `great-library.test.ts` (driven with the whole catalogue, which is where the long shelves, councils and references are): routes, filters and wording; the home tile; the route in the shell; the timeline; the whole journey to a work and
   back with focus and state restored; addresses opened directly and addresses that cannot be shown; a reference work offers no way to read;
   the Scripture cards; no reader, form or score of the Library's own.
 - `great-library-extension.test.ts` and `extension-build.test.ts`: the stand-in, and that the built extension page carries nothing of the

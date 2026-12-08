@@ -106,6 +106,8 @@ export function nameParts(name: string): { text: string; word: boolean }[] {
 
 /** The small label over an entry's name. */
 export function kindLabel(entity: Entity, periodName: string): string {
+  if (entity.label) return entity.label;
+  if (entity.kind === 'bible') return 'Holy Scripture';
   if (entity.kind === 'event') return entity.origin === 'ecclesia' ? 'Church council' : 'Historical event';
   if (entity.kind === 'collection') return 'Textual tradition';
   if (entity.kind === 'work') return 'Historical text';
@@ -114,6 +116,7 @@ export function kindLabel(entity: Entity, periodName: string): string {
 
 export function aboutLabel(entity: Entity): string {
   if (entity.kind === 'event') return 'The council';
+  if (entity.kind === 'bible') return 'About this Bible';
   if (entity.kind === 'collection') return 'About this tradition';
   if (entity.kind === 'work') return 'About this text';
   return 'Life & work';
@@ -123,6 +126,7 @@ export function shelfLabels(entity: Entity): { open: string; back: string; over:
   if (entity.kind === 'work') return { open: 'Explore the text', back: 'Back to the text', over: 'The text' };
   if (entity.kind === 'event') return { open: 'Explore the council’s documents', back: 'Back to the council', over: 'The documents of' };
   if (entity.kind === 'collection') return { open: 'Explore the books', back: 'Back to the tradition', over: 'The books of' };
+  if (entity.kind === 'bible') return { open: 'Explore the books', back: 'Back to the Bible', over: 'The books of' };
   return { open: 'Explore the works', back: 'Back to the author', over: 'The works of' };
 }
 
@@ -131,15 +135,25 @@ const list = (items: readonly string[]): string => (items.length <= 2 ? items.jo
 export const appName = (catalogue: Catalogue, id: string): string => catalogue.applications.find((a) => a.id === id)?.name ?? id;
 export const languageName = (catalogue: Catalogue, id: string): string => catalogue.languages.find((l) => l.id === id)?.name ?? id;
 
+/** An entry whose works an application holds, with no address recorded for that application: there is nothing to read from the Library. */
+export const isHeldOnly = (entity: Entity): boolean => !entity.readable && entity.apps.length > 0;
+
+/** Said wherever an application is named and cannot be linked. */
+export const NO_ADDRESS = 'no public address is recorded for it';
+
 /** Under a name on the timeline: where its works can be read. Nothing for an entry that is a historical record only. */
 export function rowNote(entity: Entity, catalogue: Catalogue): string {
+  const own = entity.apps.length === 1 && appName(catalogue, entity.apps[0]!) === entity.name; // the entry is named for its application: not said twice
+  if (isHeldOnly(entity)) return `In its own application${own ? '' : `, ${list([...new Set(entity.apps.map((a) => appName(catalogue, a)))])}`}: ${NO_ADDRESS}`;
   if (!entity.readable) return '';
+  if (own) return 'Read in its own application';
   const names = [...new Set(entity.apps.map((a) => appName(catalogue, a).replace(/ in the original$/, '')))];
   return `Read in ${names.length > 3 ? `${names.slice(0, 2).join(', ')} and ${names.length - 2} more` : list(names)}`;
 }
 
 export function shelfSummary(entity: Entity): string {
   const works = `${entity.works} ${entity.works === 1 ? 'work' : 'works'}`;
+  if (isHeldOnly(entity)) return `${works} · held by an application of ${entity.works === 1 ? 'its' : 'their'} own; ${NO_ADDRESS}, so none can be opened from here`;
   if (!entity.readable) return `${works} · a historical record: none is held by a reading application yet`;
   if (entity.readable === entity.works) return `${works} · ${entity.works === 1 ? 'it can' : 'all can'} be read in an application`;
   return `${works} · ${entity.readable} can be read in an application`;
@@ -154,7 +168,7 @@ export function entityFacts(entity: Entity, catalogue: Catalogue): { label: stri
   const disciplines = entity.disciplines.map((d) => DISCIPLINES.find((x) => x.id === d)?.name ?? d);
   if (disciplines.length) facts.push({ label: 'Filed under', text: disciplines.join(' · ') });
   if (entity.works) facts.push({ label: 'Works', text: entity.readable ? `${entity.works} catalogued, ${entity.readable} to read` : `${entity.works} catalogued` });
-  if (entity.apps.length) facts.push({ label: 'Read in', text: list([...new Set(entity.apps.map((a) => appName(catalogue, a)))]) });
+  if (entity.apps.length) facts.push({ label: isHeldOnly(entity) ? 'Held by' : 'Read in', text: list([...new Set(entity.apps.map((a) => appName(catalogue, a)))]) });
   return facts;
 }
 
@@ -179,12 +193,13 @@ export function creditText(image: LibraryImage): string {
 
 /** The line of small facts under a work's title in a list. */
 export function workFacts(work: Work, catalogue: Catalogue, parent?: Work): string {
-  return [work.composed, languageName(catalogue, work.originalLanguage), parent ? `in ${parent.title}` : '', work.kind === 'collection' ? 'A collection' : '']
+  return [work.composed, languageName(catalogue, work.language ?? work.originalLanguage), parent ? `in ${parent.title}` : '', work.kind === 'collection' ? 'A collection' : '']
     .filter(Boolean).join(' · ');
 }
 
 /** What stands at the right of a work's row: where it is read, or that it is a record only. */
 export function workState(work: Work, catalogue: Catalogue): string {
+  if (work.availability === 'held') return `${list((work.heldBy ?? []).map((a) => appName(catalogue, a)))} · no address`;
   if (work.availability !== 'readable') return 'Historical reference';
   const names = [...new Set(work.destinations.map((d) => appName(catalogue, d.app).replace(/ in the original$/, '')))];
   return names.length > 2 ? `${names[0]} and ${names.length - 1} more` : list(names);

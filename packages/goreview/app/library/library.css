@@ -278,10 +278,10 @@ html:has(.gl) { scrollbar-gutter: stable; }
 [data-kind="work"] .gl-marker { width: calc(var(--timeline-marker-size) - 2px); border-radius: 1px; }
 .gl-row[data-kind="work"] .gl-row-marker { margin-inline-start: 1px; }
 .gl-slice[data-kind="work"] .gl-slice-marker { margin-inline-start: calc((1px - var(--timeline-marker-size)) / 2 + 1px); }
-/* A textual tradition or collection: the dot with a ring round it, a row of books, clay. */
-.gl .gl-row[data-kind="collection"] .gl-name { color: #d6b8a6; }
-.gl .gl-row[data-kind="collection"] .gl-name:is(:hover, :focus-visible) { color: #f6dccb; }
-[data-kind="collection"] .gl-marker { outline: 1px solid #a98a57; outline-offset: 2px; }
+/* A textual tradition or collection, and a Bible as one application holds it: the dot with a ring round it, a row of books, clay. */
+.gl .gl-row:is([data-kind="collection"], [data-kind="bible"]) .gl-name { color: #d6b8a6; }
+.gl .gl-row:is([data-kind="collection"], [data-kind="bible"]) .gl-name:is(:hover, :focus-visible) { color: #f6dccb; }
+:is([data-kind="collection"], [data-kind="bible"]) .gl-marker { outline: 1px solid #a98a57; outline-offset: 2px; }
 .gl-entry-arrow { align-self: center; opacity: 0; transform: translateX(-3px); }
 .gl-name:hover .gl-entry-arrow, .gl-name:focus-visible .gl-entry-arrow { opacity: 1; transform: none; }
 /* what can be opened from a row is said under the name, quietly: the applications its works are read in */

@@ -167,7 +167,7 @@ function build(root: HTMLElement, catalogue: Catalogue, view: View, initialParam
   const spine = h('div', { class: 'gl-spine' }, slice);
 
   // ── the heading and its search ──
-  const searchInput = h('input', { id: 'gl-search', type: 'search', placeholder: 'Find an author, a work, a council', 'aria-label': 'Search the Library', tabindex: -1, autocomplete: 'off' }) as HTMLInputElement;
+  const searchInput = h('input', { id: 'gl-search', type: 'search', placeholder: 'Find a work or an author', 'aria-label': 'Search the Library', tabindex: -1, autocomplete: 'off' }) as HTMLInputElement;
   const searchField = h('label', { class: 'gl-search-field', for: 'gl-search', 'aria-hidden': 'true' }, glyph(doc, 'search', 15), searchInput);
   const searchToggle = h('button', { type: 'button', class: 'gl-search-toggle', 'aria-label': 'Search the Library', 'aria-expanded': 'false', 'aria-controls': 'gl-search' },
     glyph(doc, 'search', 16), glyph(doc, 'close', 16)) as HTMLButtonElement;
@@ -199,7 +199,7 @@ function build(root: HTMLElement, catalogue: Catalogue, view: View, initialParam
   const scriptureEntities = catalogue.scripture.map((id) => byId.get(id)).filter((e): e is Entity => !!e);
   const scripture = h('section', { class: 'gl-scripture', 'aria-labelledby': 'gl-scripture-heading' },
     h('h2', { id: 'gl-scripture-heading' }, 'Holy Scripture'),
-    h('p', { class: 'gl-scripture-caption' }, `The Scriptures in ${NUMBER_WORDS[scriptureEntities.length] ?? scriptureEntities.length} traditions`),
+    h('p', { class: 'gl-scripture-caption' }, catalogue.scriptureCaption ?? `The Scriptures in ${NUMBER_WORDS[scriptureEntities.length] ?? scriptureEntities.length} traditions`),
     h('div', { class: 'gl-scripture-editions' }, ...scriptureEntities.map((entity) => {
       // (the picture at the head is credited under the cards, below)
       const card = h('button', { type: 'button', 'data-entity': entity.id },
@@ -249,7 +249,7 @@ function build(root: HTMLElement, catalogue: Catalogue, view: View, initialParam
   // ── the line: the ages and their rows ──
   const rows = new Map<string, Row>();
   const kindWord = (entity: Entity): string => (entity.kind === 'event' ? (entity.origin === 'ecclesia' ? 'a council' : 'an event')
-    : entity.kind === 'work' ? 'a text' : entity.kind === 'collection' ? 'a textual tradition' : '');
+    : entity.kind === 'work' ? 'a text' : entity.kind === 'collection' ? 'a textual tradition' : entity.kind === 'bible' ? 'a Bible' : '');
   const periods: PeriodEls[] = catalogue.periods.map((period) => {
     const mine = entities.filter((e) => e.period === period.id);
     const periodRows = mine.map((entity): Row => {
@@ -257,7 +257,7 @@ function build(root: HTMLElement, catalogue: Catalogue, view: View, initialParam
       const label = h('span', { 'data-gl-label': '' }, ...wordNodes(entity.name));
       const button = h('button', { type: 'button', class: 'gl-name', id: `gl-entry-${entity.id}`, 'aria-label': kindWord(entity) ? `${entity.name} (${kindWord(entity)})` : entity.name },
         marker,
-        entity.kind === 'event' ? glyph(doc, 'temple', 16, 'gl-kind-icon') : entity.kind === 'work' ? glyph(doc, 'scroll', 16, 'gl-kind-icon') : entity.kind === 'collection' ? glyph(doc, 'books', 16, 'gl-kind-icon') : null,
+        entity.kind === 'event' ? glyph(doc, 'temple', 16, 'gl-kind-icon') : entity.kind === 'work' ? glyph(doc, 'scroll', 16, 'gl-kind-icon') : entity.kind === 'collection' || entity.kind === 'bible' ? glyph(doc, 'books', 16, 'gl-kind-icon') : null,
         label,
         glyph(doc, 'forward', 15, 'gl-entry-arrow')) as HTMLButtonElement;
       const note = rowNote(entity, catalogue);
@@ -281,7 +281,7 @@ function build(root: HTMLElement, catalogue: Catalogue, view: View, initialParam
   });
   const anchor = h('span', { class: 'gl-chronicle-spine', 'aria-hidden': 'true' });
   const noMatches = h('p', { class: 'gl-no-matches', hidden: true }, 'Nothing on the timeline matches.');
-  const chronicle = h('section', { class: 'gl-chronicle', 'aria-label': 'The timeline: authors, texts, councils and textual traditions, in order of time' },
+  const chronicle = h('section', { class: 'gl-chronicle', 'aria-label': 'The timeline, in order of time' },
     anchor, noMatches, ...periods.map((p) => p.el));
   const overview = h('div', { class: 'gl-content' }, heading, scripture, filtersEl, chronicle);
 

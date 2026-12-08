@@ -14,15 +14,17 @@
  *   Period       a stretch of years: the caps of the timeline. Structure only.
  *
  * Nothing here is typed into the application: the records are built by scripts/great-library/build.mjs from the sources under
- * packages/goreview/library-sources/ into two data files beside this one (data/gl-catalogue.json, data/gl-shelves.json). A year is a signed
+ * packages/goreview/library-sources/ into data files beside this one. The whole catalogue is data/gl-catalogue.json and data/gl-shelves.json;
+ * the application reads the two files of what is shown (data/gl-shown.json, data/gl-shown-shelves.json): the works that have been built
+ * into their own standalone application (library-sources/shown.json). Both pairs have the shapes below. A year is a signed
  * whole number: 300 BC is -300 (there is no year 0; the catalogue never computes across it). A date a person reads is always the `dates`
  * text of the source ("c. 354–430", "anonymous homily, c. 120–160"); the number only orders the timeline and is never shown as if exact.
  */
 
 export const CATALOGUE_SCHEMA = 1;
 
-/** The marker a timeline row is drawn with. */
-export type EntityKind = 'author' | 'work' | 'event' | 'collection';
+/** The marker a timeline row is drawn with. A `bible` is the Scriptures as one standalone application holds them: in the original, or in one translation. */
+export type EntityKind = 'author' | 'work' | 'event' | 'collection' | 'bible';
 
 /** How far the date that orders an entity can be trusted, said in the record so the screen never pretends to more. */
 export type DateCertainty = 'exact' | 'approximate' | 'traditional' | 'disputed' | 'unknown';
@@ -84,6 +86,8 @@ export interface Entity {
   id: string;
   kind: EntityKind;
   name: string;
+  /** The small label over the name on the entry's page, where the record gives its own ("The Bible in translation"). */
+  label?: string;
   /** The name in its own language and script, where a source gives one. */
   nativeName?: { text: string; lang: string };
   /** The date as written by the source: shown as it is. */
@@ -109,7 +113,7 @@ export interface Entity {
   /** How many works stand on the shelf, and how many of them can be read in an application. */
   works: number;
   readable: number;
-  /** Applications in which at least one of the entity's works can be read. */
+  /** Applications that hold at least one of the entity's works (to read at an address, or, with `readable` 0, with no recorded address). */
   apps: string[];
   /** Where the record came from: 'ecclesia' or 'ecosystem'. */
   origin: 'ecclesia' | 'ecosystem';
@@ -146,7 +150,8 @@ export interface Destination {
   note?: string;
 }
 
-export type WorkAvailability = 'readable' | 'reference';
+/** `held`: a standalone application holds the work, and no public address is recorded for that application, so there is nothing to link to. */
+export type WorkAvailability = 'readable' | 'reference' | 'held';
 
 export interface Work {
   id: string;
@@ -168,10 +173,14 @@ export interface Work {
   /** The year that orders the shelf, when the source's date gives one. */
   year?: number;
   originalLanguage: string;
+  /** The language the work is held in, when that is not its original language (a book of a translated Bible). */
+  language?: string;
   genre?: string;
   description?: string;
-  /** `readable`: at least one destination exists. `reference`: a historical record only. */
+  /** `readable`: at least one destination exists. `reference`: a historical record only. `held`: see `heldBy`. */
   availability: WorkAvailability;
+  /** The applications that hold the work and have no recorded public address: named on the page, never linked. */
+  heldBy?: string[];
   /** The source's own word for what it holds ("Complete bilingual text", "Bibliography only"). */
   status: string;
   /** What is missing from the stored text, in the source's words. */
@@ -208,8 +217,10 @@ export interface Catalogue {
   images: Record<string, LibraryImage>;
   /** The picture behind the head of the timeline. */
   defaultImage: string;
-  /** The Scripture traditions shown at the head of the timeline: entity ids. */
+  /** The Scripture traditions (or, of what is shown, the Bibles) at the head of the timeline: entity ids. */
   scripture: string[];
+  /** The line under "Holy Scripture", where the record gives its own; otherwise the traditions are counted. */
+  scriptureCaption?: string;
   /** In chronological order. */
   entities: Entity[];
   counts: { entities: number; works: number; readable: number; images: number };

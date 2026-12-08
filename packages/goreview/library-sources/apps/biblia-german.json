@@ -1,0 +1,549 @@
+{
+ "about": "Copied by scripts/great-library/import-bible-editions.mjs from the edition's own published site. Do not edit by hand.",
+ "source": {
+  "repository": "Rookie2401/biblia-german",
+  "path": "data/de/canon.json",
+  "commit": "24c1cb242ba81375e3b034d57972abb54214ff37"
+ },
+ "summary": "66 books in de",
+ "route": "#/read/<id>/<chapter>",
+ "language": "de",
+ "text": {
+  "title": "Die Schlachter-Bibel 1951",
+  "english": "The Holy Bible in German, Schlachter 1951 version (translated by Franz Eugen Schlachter; revised 1951 by the Genfer Bibelgesellschaft)",
+  "copyright": "Copyright © 1951 Genfer Bibelgesellschaft (Geneva Bible Society)",
+  "licence": "Creative Commons Attribution 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://ebible.org/deu1951/"
+ },
+ "books": [
+  {
+   "id": "Gen",
+   "lang": "de",
+   "en": "Genesis",
+   "native": "Das 1. Buch Mose (Genesis)",
+   "section": "Law",
+   "chapters": 50
+  },
+  {
+   "id": "Exod",
+   "lang": "de",
+   "en": "Exodus",
+   "native": "Das 2. Buch Mose (Exodus)",
+   "section": "Law",
+   "chapters": 40
+  },
+  {
+   "id": "Lev",
+   "lang": "de",
+   "en": "Leviticus",
+   "native": "Das 3. Buch Mose (Levitikus)",
+   "section": "Law",
+   "chapters": 27
+  },
+  {
+   "id": "Num",
+   "lang": "de",
+   "en": "Numbers",
+   "native": "Das 4. Buch Mose (Numeri)",
+   "section": "Law",
+   "chapters": 36
+  },
+  {
+   "id": "Deut",
+   "lang": "de",
+   "en": "Deuteronomy",
+   "native": "Das 5. Buch Mose (Deuteronomium)",
+   "section": "Law",
+   "chapters": 34
+  },
+  {
+   "id": "Josh",
+   "lang": "de",
+   "en": "Joshua",
+   "native": "Das Buch Josua",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "Judg",
+   "lang": "de",
+   "en": "Judges",
+   "native": "Das Buch Richter",
+   "section": "History",
+   "chapters": 21
+  },
+  {
+   "id": "Ruth",
+   "lang": "de",
+   "en": "Ruth",
+   "native": "Das Buch Ruth",
+   "section": "History",
+   "chapters": 4
+  },
+  {
+   "id": "1Sam",
+   "lang": "de",
+   "en": "1 Samuel",
+   "native": "Das erste Buch Samuel",
+   "section": "History",
+   "chapters": 31
+  },
+  {
+   "id": "2Sam",
+   "lang": "de",
+   "en": "2 Samuel",
+   "native": "Das zweite Buch Samuel",
+   "section": "History",
+   "chapters": 24
+  },
+  {
+   "id": "1Kgs",
+   "lang": "de",
+   "en": "1 Kings",
+   "native": "Das erste Buch der Könige",
+   "section": "History",
+   "chapters": 22
+  },
+  {
+   "id": "2Kgs",
+   "lang": "de",
+   "en": "2 Kings",
+   "native": "Das zweite Buch der Könige",
+   "section": "History",
+   "chapters": 25
+  },
+  {
+   "id": "1Chr",
+   "lang": "de",
+   "en": "1 Chronicles",
+   "native": "Das erste Buch der Chonik",
+   "section": "History",
+   "chapters": 29
+  },
+  {
+   "id": "2Chr",
+   "lang": "de",
+   "en": "2 Chronicles",
+   "native": "Das zweite Buch der Chonik",
+   "section": "History",
+   "chapters": 36
+  },
+  {
+   "id": "Ezra",
+   "lang": "de",
+   "en": "Ezra",
+   "native": "Das Buch Esra",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Neh",
+   "lang": "de",
+   "en": "Nehemiah",
+   "native": "Das Buch Nehemia",
+   "section": "History",
+   "chapters": 13
+  },
+  {
+   "id": "Esth",
+   "lang": "de",
+   "en": "Esther",
+   "native": "Das Buch Esther",
+   "section": "History",
+   "chapters": 10
+  },
+  {
+   "id": "Job",
+   "lang": "de",
+   "en": "Job",
+   "native": "Das Buch Hiob",
+   "section": "Wisdom",
+   "chapters": 42
+  },
+  {
+   "id": "Ps",
+   "lang": "de",
+   "en": "Psalms",
+   "native": "Die Psalmen",
+   "section": "Wisdom",
+   "chapters": 150
+  },
+  {
+   "id": "Prov",
+   "lang": "de",
+   "en": "Proverbs",
+   "native": "Die Sprüche",
+   "section": "Wisdom",
+   "chapters": 31
+  },
+  {
+   "id": "Eccl",
+   "lang": "de",
+   "en": "Ecclesiastes",
+   "native": "Der Prediger",
+   "section": "Wisdom",
+   "chapters": 12
+  },
+  {
+   "id": "Song",
+   "lang": "de",
+   "en": "Song of Songs",
+   "native": "Das Hohelied Salomos",
+   "section": "Wisdom",
+   "chapters": 8
+  },
+  {
+   "id": "Isa",
+   "lang": "de",
+   "en": "Isaiah",
+   "native": "Der Prophet Jesaja",
+   "section": "Prophets",
+   "chapters": 66
+  },
+  {
+   "id": "Jer",
+   "lang": "de",
+   "en": "Jeremiah",
+   "native": "Der Prophet Jeremia",
+   "section": "Prophets",
+   "chapters": 52
+  },
+  {
+   "id": "Lam",
+   "lang": "de",
+   "en": "Lamentations",
+   "native": "Die Klagelieder",
+   "section": "Prophets",
+   "chapters": 5
+  },
+  {
+   "id": "Ezek",
+   "lang": "de",
+   "en": "Ezekiel",
+   "native": "Der Prophet Hesekiel",
+   "section": "Prophets",
+   "chapters": 48
+  },
+  {
+   "id": "Dan",
+   "lang": "de",
+   "en": "Daniel",
+   "native": "Der Prophet Daniel",
+   "section": "Prophets",
+   "chapters": 12
+  },
+  {
+   "id": "Hos",
+   "lang": "de",
+   "en": "Hosea",
+   "native": "Der Prophet Hosea",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Joel",
+   "lang": "de",
+   "en": "Joel",
+   "native": "Der Prophet Joel",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Amos",
+   "lang": "de",
+   "en": "Amos",
+   "native": "Der Prophet Amos",
+   "section": "Prophets",
+   "chapters": 9
+  },
+  {
+   "id": "Obad",
+   "lang": "de",
+   "en": "Obadiah",
+   "native": "Der Prophet Obadja",
+   "section": "Prophets",
+   "chapters": 1
+  },
+  {
+   "id": "Jonah",
+   "lang": "de",
+   "en": "Jonah",
+   "native": "Der Prophet Jona",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Mic",
+   "lang": "de",
+   "en": "Micah",
+   "native": "Der Prophet Micha",
+   "section": "Prophets",
+   "chapters": 7
+  },
+  {
+   "id": "Nah",
+   "lang": "de",
+   "en": "Nahum",
+   "native": "Der Prophet Nahum",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hab",
+   "lang": "de",
+   "en": "Habakkuk",
+   "native": "Der Prophet Habakuk",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Zeph",
+   "lang": "de",
+   "en": "Zephaniah",
+   "native": "Der Prophet Zephanja",
+   "section": "Prophets",
+   "chapters": 3
+  },
+  {
+   "id": "Hag",
+   "lang": "de",
+   "en": "Haggai",
+   "native": "Der Prophet Haggai",
+   "section": "Prophets",
+   "chapters": 2
+  },
+  {
+   "id": "Zech",
+   "lang": "de",
+   "en": "Zechariah",
+   "native": "Der Prophet Sacharja",
+   "section": "Prophets",
+   "chapters": 14
+  },
+  {
+   "id": "Mal",
+   "lang": "de",
+   "en": "Malachi",
+   "native": "Der Prophet Maleachi",
+   "section": "Prophets",
+   "chapters": 4
+  },
+  {
+   "id": "Matt",
+   "lang": "de",
+   "en": "Matthew",
+   "native": "Das Evangelium nach Matthäus",
+   "section": "Gospels",
+   "chapters": 28
+  },
+  {
+   "id": "Mark",
+   "lang": "de",
+   "en": "Mark",
+   "native": "Das Evangelium nach Markus",
+   "section": "Gospels",
+   "chapters": 16
+  },
+  {
+   "id": "Luke",
+   "lang": "de",
+   "en": "Luke",
+   "native": "Das Evangelium nach Lukas",
+   "section": "Gospels",
+   "chapters": 24
+  },
+  {
+   "id": "John",
+   "lang": "de",
+   "en": "John",
+   "native": "Das Evangelium nach Johannes",
+   "section": "Gospels",
+   "chapters": 21
+  },
+  {
+   "id": "Acts",
+   "lang": "de",
+   "en": "Acts",
+   "native": "Die Apostelgeschichte",
+   "section": "Acts",
+   "chapters": 28
+  },
+  {
+   "id": "Rom",
+   "lang": "de",
+   "en": "Romans",
+   "native": "Der Brief des Paulus an die Römer",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "1Cor",
+   "lang": "de",
+   "en": "1 Corinthians",
+   "native": "Der erste Brief des Apostels Paulus an die Korinther",
+   "section": "Paul",
+   "chapters": 16
+  },
+  {
+   "id": "2Cor",
+   "lang": "de",
+   "en": "2 Corinthians",
+   "native": "Der zweite Brief des Apostels Paulus an die Korinther",
+   "section": "Paul",
+   "chapters": 13
+  },
+  {
+   "id": "Gal",
+   "lang": "de",
+   "en": "Galatians",
+   "native": "Der Brief des Apostels Paulus an die Galater",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Eph",
+   "lang": "de",
+   "en": "Ephesians",
+   "native": "Der Brief des Apostels Paulus an die Epheser",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "Phil",
+   "lang": "de",
+   "en": "Philippians",
+   "native": "Der Brief des Apostels Paulus an die Philipper",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Col",
+   "lang": "de",
+   "en": "Colossians",
+   "native": "Der Brief des Apostels Paulus an die Kolosser",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "1Thess",
+   "lang": "de",
+   "en": "1 Thessalonians",
+   "native": "Der erste Brief des Apostels Paulus an die Thessalonicher",
+   "section": "Paul",
+   "chapters": 5
+  },
+  {
+   "id": "2Thess",
+   "lang": "de",
+   "en": "2 Thessalonians",
+   "native": "Der zweite Brief des Apostels Paulus an die Thessalonicher",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "1Tim",
+   "lang": "de",
+   "en": "1 Timothy",
+   "native": "Der erste Brief des Apostels Paulus an Timotheus",
+   "section": "Paul",
+   "chapters": 6
+  },
+  {
+   "id": "2Tim",
+   "lang": "de",
+   "en": "2 Timothy",
+   "native": "Der zweite Brief des Apostels Paulus an Timotheus",
+   "section": "Paul",
+   "chapters": 4
+  },
+  {
+   "id": "Titus",
+   "lang": "de",
+   "en": "Titus",
+   "native": "Der Brief des Apostels Paulus an Titus",
+   "section": "Paul",
+   "chapters": 3
+  },
+  {
+   "id": "Phlm",
+   "lang": "de",
+   "en": "Philemon",
+   "native": "Der Brief des Apostels Paulus an Philemon",
+   "section": "Paul",
+   "chapters": 1
+  },
+  {
+   "id": "Heb",
+   "lang": "de",
+   "en": "Hebrews",
+   "native": "Der Brief an die Hebräer",
+   "section": "General",
+   "chapters": 13
+  },
+  {
+   "id": "Jas",
+   "lang": "de",
+   "en": "James",
+   "native": "Der Brief des Jakobus",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "1Pet",
+   "lang": "de",
+   "en": "1 Peter",
+   "native": "Der erste Brief des Petrus",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2Pet",
+   "lang": "de",
+   "en": "2 Peter",
+   "native": "Der zweite Brief des Petrus",
+   "section": "General",
+   "chapters": 3
+  },
+  {
+   "id": "1John",
+   "lang": "de",
+   "en": "1 John",
+   "native": "Der erste Brief des Johannes",
+   "section": "General",
+   "chapters": 5
+  },
+  {
+   "id": "2John",
+   "lang": "de",
+   "en": "2 John",
+   "native": "Der zweite Brief des Johannes",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "3John",
+   "lang": "de",
+   "en": "3 John",
+   "native": "Der dritte Brief des Johannes",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Jude",
+   "lang": "de",
+   "en": "Jude",
+   "native": "Der Brief des Judas",
+   "section": "General",
+   "chapters": 1
+  },
+  {
+   "id": "Rev",
+   "lang": "de",
+   "en": "Revelation",
+   "native": "Das Buch der Offenbarung Jesu Christi",
+   "section": "Revelation",
+   "chapters": 22
+  }
+ ]
+}

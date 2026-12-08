@@ -1,19 +1,25 @@
 // @vitest-environment jsdom
 /**
  * The Great Library inside GoReview: its place on the home, its route in the shell, and the screen itself (the timeline, an entry's page,
- * its shelf, a work), driven the way a reader drives it. The catalogue is the real one the application ships.
+ * its shelf, a work), driven the way a reader drives it.
+ *
+ * The screen is driven here with the whole catalogue (data/gl-catalogue.json, data/gl-shelves.json): the long shelves, the councils and the
+ * historical references are what its machinery is for, and those records are kept. The application itself reads only what is shown, the
+ * works built into their own standalone application; what a reader sees of those is in great-library-shown.test.ts.
  *
  * jsdom has no layout and no Web Animations: the Library then makes every change at once (index.ts: `camera`), which is also what a reader
  * who asked for reduced motion gets. What moves, and how, is checked in a browser (docs/great-library/README.md, "Testing").
  */
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { parseHash } from '../../packages/goreview/app/app';
 import { forgetLibrary } from '../../packages/goreview/app/library/index';
 import {
   NO_FILTERS, OVERVIEW, dateText, destinationAction, destinationFacts, filterChoices, isLongDate, matches, nameParts, neighboursWithPictures,
   parentOf, routeOf, rowNote, settle, shelfSummary, viewOf, workState, imageKindNote, creditText,
 } from '../../packages/goreview/app/library/logic';
-import { loadCatalogue, loadShelves, pictureUrl } from '../../packages/goreview/app/library/data';
+import { loadCatalogue, loadShelves, pictureUrl, useRecords } from '../../packages/goreview/app/library/data';
 import type { Catalogue, Shelves } from '../../packages/goreview/app/library/model';
 import { LIBRARY_MOTTO } from '../../packages/goreview/app/library/tile';
 import { destroyRigs, flush, makeRig, type Rig } from './helpers';
@@ -21,12 +27,15 @@ import { destroyRigs, flush, makeRig, type Rig } from './helpers';
 let catalogue: Catalogue;
 let shelves: Shelves;
 beforeAll(async () => {
+  const whole = (file: string): unknown => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../packages/goreview/app/library/data', file), 'utf8'));
+  useRecords({ catalogue: whole('gl-catalogue.json') as Catalogue, shelves: whole('gl-shelves.json') as Shelves });
   catalogue = await loadCatalogue();
   shelves = await loadShelves();
   // jsdom announces these as "not implemented"; the Library only asks the window to move
   window.scrollTo = (() => undefined) as typeof window.scrollTo;
   window.scrollBy = (() => undefined) as typeof window.scrollBy;
 });
+afterAll(() => { useRecords(); });
 afterEach(() => { destroyRigs(); forgetLibrary(); });
 
 const wait = async (cond: () => boolean, what: string, tries = 600): Promise<void> => {

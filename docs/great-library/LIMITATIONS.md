@@ -2,6 +2,20 @@
 
 What the Library does not do, what was not checked, and every place a source disagrees with something shown. As of 2026-12-05.
 
+## What is shown (2026-12-07)
+
+- Only seven entries are shown (README, "What is shown"). The other 183 entries of the catalogue, and the links to GoLearn Ecclesia, Vetus,
+  the Western Canon, Слово and Lisān, are kept in the repository and are in no build.
+- Homer's application has no recorded public address, so the Library cannot open it: its three works are named and not linked.
+- Euclid's Elements is one work with one link (the application's front page), as before; its thirteen books are not listed.
+- Biblia's date on the timeline is part of each tradition's own date ("text fixed c. 7th–10th century AD" and "mid to late 1st century"),
+  as much as a row has room for; it is ordered by the earlier of the two.
+- The four translations have no picture. The names of their books in English are the edition's own list's.
+- An address of an entry that is no longer shown (`#/library/augustine`) shows the timeline. Opened cold, the address bar keeps the old
+  text; from inside the Library it is rewritten to `#/library`.
+- The pictures of the entries that are not shown are still carried by the hosted build (unused, never fetched), so that the iPhone build
+  20, which shows the whole catalogue and reads its pictures from the hosted site, keeps them.
+
 ## Not done
 
 - **The installed iPhone app was not tested.** The Library was checked in a desktop browser at desktop and phone widths. Safe areas are

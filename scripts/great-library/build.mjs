@@ -10,10 +10,14 @@
 //   entities.json        the entries Ecclesia does not have                  reviewed by hand
 //   introductions.json   introductions Ecclesia's records lack              reviewed by hand
 //   ecosystem.json       periods, languages, applications, id maps          written by hand
+//   shown.json           which entries the application shows                 written by hand
+//   apps/biblia-*.json   the book lists of Biblia's translation editions       scripts/great-library/import-bible-editions.mjs
 //
 // It writes
 //   packages/goreview/app/library/data/gl-catalogue.json   the timeline: periods, languages, applications, pictures, entities
 //   packages/goreview/app/library/data/gl-shelves.json     every entity's works, with editions and the places each can be read
+//   packages/goreview/app/library/data/gl-shown.json          the same two files for the entries shown.json names: the ones the
+//   packages/goreview/app/library/data/gl-shown-shelves.json  application reads (see "what the Library shows", below)
 // and keeps the block of THIRD-PARTY-NOTICES.md that credits the pictures.
 //
 // The rules it holds to:
@@ -293,6 +297,144 @@ for (const [id, p] of Object.entries(pictures)) {
 }
 if (!images['gl-moses']) fail('the picture behind the head of the timeline (gl-moses) is missing');
 
+// ── what the Library shows ───────────────────────────────────────────────────────────────────────────────────────────
+// The owner, 2026-12-07: only works that have been built into their own standalone application are shown, and nothing of the catalogue
+// is deleted for it. So everything above is kept and still written (gl-catalogue.json, gl-shelves.json), and shown.json names the entries
+// the application reads (gl-shown.json, gl-shown-shelves.json). An entry is made from the catalogue's own records wherever it has them;
+// a work stands on a shown shelf only when its application holds it; every link is to that application alone; an application with no
+// recorded address is named and never linked.
+const shown = read('shown.json');
+const shownApps = shown.applications.list;
+for (const a of shownApps) if (eco.applications.some((x) => x.id === a.id)) fail(`shown.json records the application "${a.id}", which ecosystem.json already has`);
+const standalone = (id) => shownApps.find((a) => a.id === id) ?? application(id);
+const shownLang = (name) => shown.languageIds[name] ?? lang(name);
+const fullEntity = (id) => entities.find((e) => e.id === id) ?? fail(`shown.json names the entry "${id}", which the catalogue does not have`);
+const fullShelf = (id) => shelves.get(id) ?? fail(`shown.json names the shelf of "${id}", which has no works`);
+const bibliaBook = new Map(apps.biblia.books.map((b) => [b.id, b]));
+const shownShelves = new Map();
+const shownEntities = [];
+if (new Set(shown.entries.map((e) => e.id)).size !== shown.entries.length || new Set(shown.entries.map((e) => e.app)).size !== shown.entries.length) fail('shown.json names an entry or an application twice');
+
+for (const entry of shown.entries) {
+  const app = standalone(entry.app);
+  if (app.url && !/^https:\/\/[^/]+\/.*\/$|^https:\/\/[^/]+\/$/.test(app.url)) fail(`the address of ${app.name} is not a secure address ending in "/": ${app.url}`);
+  const heldBy = app.url ? undefined : [app.id];
+  const works = [];
+  let edition;
+  for (const step of entry.shelf) {
+    if (step.from) {
+      if (!app.url && !step.works) fail(`"${entry.id}": ${app.name} has no address, so shown.json must name the works it holds`);
+      for (const w of fullShelf(step.from)) {
+        if (step.works && !step.works.includes(w.id)) continue;
+        const destinations = w.destinations.filter((d) => d.app === app.id);
+        if (app.url && !destinations.length) continue; // the application does not hold this work: it is not shown
+        works.push(compact({
+          id: w.id, entity: entry.id, title: w.title, titleLang: w.titleLang, originalTitle: w.originalTitle,
+          author: step.authorFromEntity ? fullEntity(step.authorFromEntity).name : w.author,
+          kind: w.kind, partOf: w.partOf, composed: w.composed, year: w.year, originalLanguage: w.originalLanguage, genre: w.genre, description: w.description,
+          availability: app.url ? 'readable' : 'held', status: step.status ?? w.status,
+          // the editions the catalogue records are those of the applications that are not shown; an application credits its own text itself
+          editions: [], destinations: app.url ? destinations : [], heldBy,
+        }));
+      }
+      for (const id of step.works ?? []) if (!works.some((w) => w.id === id)) fail(`"${entry.id}": shown.json names the work "${id}", which is not on the shelf of ${step.from}`);
+    } else if (step.add) {
+      if (app.url) fail(`"${entry.id}": a work is written by hand only for an application with no address; ${app.name} has one, so its works come from its own list`);
+      for (const w of step.add) {
+        works.push(compact({
+          id: w.id, entity: entry.id, title: w.title, kind: w.kind, originalLanguage: w.originalLanguage,
+          availability: 'held', status: w.status, editions: [], destinations: [], heldBy,
+        }));
+      }
+    } else if (step.books) {
+      if (step.books !== app.id || !app.url) fail(`"${entry.id}": the list of books is ${step.books}'s, the application is ${app.id}`);
+      edition = read(`apps/${step.books}.json`);
+      const language = shownLang(edition.language);
+      const credit = [edition.text.copyright === edition.text.licence ? undefined : edition.text.copyright, edition.text.notice].filter(Boolean).join(' · ');
+      for (const b of edition.books) {
+        // the editions are Biblia's own application over another text, with Biblia's book ids: the original language of a book is Biblia's record of it
+        const original = bibliaBook.get(b.id) ?? fail(`"${entry.id}": ${b.id} is not a book of Biblia's list, so its original language is not recorded`);
+        works.push(compact({
+          id: `${entry.id}-${b.id.toLowerCase()}`, entity: entry.id, title: b.en, originalTitle: b.native && b.native !== b.en ? { text: b.native, lang: language } : undefined,
+          kind: 'work', originalLanguage: lang(original.lang), language, genre: 'Scripture', availability: 'readable', status: 'Translation',
+          editions: [compact({
+            role: 'translation', language, title: b.native, containedIn: edition.text.title,
+            licence: edition.text.licence, licenceUrl: edition.text.licenceUrl, attribution: credit || undefined, sourceUrl: edition.text.source,
+          })],
+          destinations: [{ app: app.id, url: `${app.url}#/read/${b.id}/1`, opens: 'work', languages: [language] }],
+        }));
+      }
+    } else fail(`"${entry.id}": a step of its shelf is none of "from", "add" and "books"`);
+  }
+  if (!works.length) fail(`"${entry.id}": nothing stands on its shelf`);
+  if (new Set(works.map((w) => w.id)).size !== works.length) fail(`"${entry.id}": a work stands on its shelf twice`);
+  for (const w of works) if (w.partOf && !works.some((x) => x.id === w.partOf)) delete w.partOf;
+  for (const w of works) for (const d of w.destinations) if (d.app !== app.id || !d.url.startsWith(app.url)) fail(`"${w.id}" points outside ${app.name}: ${d.url}`);
+  shownShelves.set(entry.id, works);
+
+  const r = entry.record;
+  const base = r.from ? fullEntity(r.from) : {};
+  let dates = r.dates ?? base.dates;
+  let year = r.year ?? base.year;
+  let certainty = r.certainty ?? base.certainty;
+  if (r.datesFromAuthor) { const a = fullEntity(r.datesFromAuthor); dates = `${a.name}, ${a.dates}`; year = a.year; certainty = a.certainty; }
+  if (r.datesFrom) {
+    const parts = r.datesFrom.map((d) => fullEntity(d.entity));
+    // each part is words of that record's own date, as they stand there: nothing is reworded or computed
+    for (const [i, d] of r.datesFrom.entries()) if (!parts[i].dates.includes(d.words)) fail(`"${entry.id}": "${d.words}" is not in the date of ${d.entity} ("${parts[i].dates}")`);
+    dates = r.datesFrom.map((d) => `${d.as}: ${d.words}`).join('; ');
+    year = Math.min(...parts.map((p) => p.year));
+    certainty = parts.every((p) => p.certainty === parts[0].certainty) ? parts[0].certainty : 'approximate';
+  }
+  if (typeof dates !== 'string' || typeof year !== 'number' || !certainty) fail(`"${entry.id}": no date, year or certainty`);
+  const nativeFrom = r.nativeNameFromWork && (fullShelf(r.nativeNameFromWork.shelf).find((w) => w.id === r.nativeNameFromWork.work) ?? fail(`"${entry.id}": no work "${r.nativeNameFromWork.work}"`));
+  const nativeName = nativeFrom ? nativeFrom.originalTitle : edition ? { text: edition.text.title, lang: shownLang(edition.language) } : base.nativeName;
+  const image = r.image ?? base.image;
+  if (image && !images[image]) fail(`"${entry.id}": the picture ${image} is not a picture of the catalogue`);
+  const name = r.name ?? base.name ?? fail(`"${entry.id}": no name`);
+  const languages = most(works.flatMap((w) => (w.language ? [w.language] : w.destinations.length ? w.destinations.flatMap((d) => d.languages) : [w.originalLanguage])));
+  const titles = works.flatMap((w) => [w.title, w.originalTitle?.text ?? '']);
+  const search = [...new Set([name, nativeName?.text ?? '', dates, r.label ?? '', app.name, ...titles].flatMap((t) => [t.toLowerCase(), plain(t)]).filter(Boolean))].join(' · ');
+  shownEntities.push(compact({
+    id: entry.id, kind: r.kind ?? base.kind ?? fail(`"${entry.id}": no kind`), name, label: r.label, nativeName,
+    dates, year, certainty, basis: r.basis ?? base.basis ?? fail(`"${entry.id}": no basis for its year`),
+    introduction: r.introductionFromApplication ? app.description : edition ? `${edition.text.english}.` : base.introduction,
+    introductionSource: r.introductionFromApplication || edition ? undefined : base.introductionSource,
+    origin: 'ecosystem',
+    period: periodOf(year),
+    disciplines: r.disciplines ?? base.disciplines ?? fail(`"${entry.id}": no discipline`),
+    languages,
+    image,
+    works: works.length,
+    readable: works.filter((w) => w.availability === 'readable').length,
+    apps: [app.id],
+    search,
+  }));
+}
+{
+  const at = new Map(shownEntities.map((e, i) => [e.id, i]));
+  shownEntities.sort((a, b) => a.year - b.year || at.get(a.id) - at.get(b.id));
+  for (const id of shown.scripture.head) if (!at.has(id)) fail(`the head of the shown Library names "${id}", which is not shown`);
+}
+const shownWorks = [...shownShelves.values()].flat();
+const shownApplications = shown.entries.map((e) => standalone(e.app));
+const usedLanguages = new Set([...shownEntities.flatMap((e) => e.languages), ...shownApplications.flatMap((a) => a.languages), ...shownWorks.flatMap((w) => [w.originalLanguage, w.language ?? w.originalLanguage])]);
+const shownImages = Object.fromEntries([...new Set(['gl-moses', ...shownEntities.map((e) => e.image).filter(Boolean)])].map((id) => [id, images[id]]));
+const shownBody = {
+  periods: eco.periods,
+  languages: [...eco.languages.filter((l) => l.id !== 'other'), ...shown.languages, ...eco.languages.filter((l) => l.id === 'other')].filter((l) => usedLanguages.has(l.id)),
+  applications: shownApplications,
+  images: shownImages,
+  defaultImage: 'gl-moses',
+  scripture: shown.scripture.head,
+  scriptureCaption: shown.scripture.caption,
+  entities: shownEntities,
+  counts: { entities: shownEntities.length, works: shownWorks.length, readable: shownWorks.filter((w) => w.availability === 'readable').length, images: Object.keys(shownImages).length },
+};
+for (const id of usedLanguages) if (!shownBody.languages.some((l) => l.id === id)) fail(`the shown Library uses the language "${id}", which neither ecosystem.json nor shown.json names`);
+const shownShelfBody = Object.fromEntries([...shownShelves].sort(([a], [b]) => a.localeCompare(b)));
+const shownVersion = crypto.createHash('sha256').update(JSON.stringify(shownBody)).update(JSON.stringify(shownShelfBody)).digest('hex').slice(0, 12);
+
 // ── write ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const allWorks = new Set([...shelves.values()].flat());
 const body = {
@@ -321,6 +463,8 @@ const artIndex = [
 const files = {
   [path.join(OUT, 'gl-catalogue.json')]: JSON.stringify({ schema: SCHEMA, version, ...body }) + '\n',
   [path.join(OUT, 'gl-shelves.json')]: JSON.stringify({ schema: SCHEMA, version, shelves: shelfBody }) + '\n',
+  [path.join(OUT, 'gl-shown.json')]: JSON.stringify({ schema: SCHEMA, version: shownVersion, ...shownBody }) + '\n',
+  [path.join(OUT, 'gl-shown-shelves.json')]: JSON.stringify({ schema: SCHEMA, version: shownVersion, shelves: shownShelfBody }) + '\n',
   [path.join('packages/goreview/app/library', 'art-index.ts')]: artIndex,
 };
 
@@ -356,4 +500,5 @@ for (const [file, text] of Object.entries(files)) {
 }
 const size = (file) => `${(Buffer.byteLength(files[path.join(OUT, file)]) / 1024).toFixed(0)} KB`;
 console.log(`Great Library ${version}: ${body.counts.entities} entries, ${body.counts.works} works (${body.counts.readable} readable), ${body.counts.images} pictures; catalogue ${size('gl-catalogue.json')}, shelves ${size('gl-shelves.json')}`);
+console.log(`  shown ${shownVersion}: ${shownBody.counts.entities} entries (${shownEntities.map((e) => e.name).join(', ')}), ${shownBody.counts.works} works (${shownBody.counts.readable} with an address); ${size('gl-shown.json')} and ${size('gl-shown-shelves.json')}`);
 process.exit(stale ? 1 : 0);

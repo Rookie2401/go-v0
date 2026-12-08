@@ -6,7 +6,7 @@
 import { directionOf, h, type Child } from '../dom';
 import { glyph } from './glyphs';
 import {
-  aboutLabel, appName, clothOf, creditText, destinationAction, destinationFacts, editionLine, entityFacts, imageKindNote, kindLabel, languageName, nameParts,
+  NO_ADDRESS, aboutLabel, appName, clothOf, creditText, destinationAction, destinationFacts, editionLine, entityFacts, imageKindNote, kindLabel, languageName, nameParts,
   shelfLabels, shelfSummary, workFacts, workState,
 } from './logic';
 import type { Catalogue, Entity, LibraryImage, Work } from './model';
@@ -180,9 +180,10 @@ export function workPanel(
   on: { back(): void; showReadable(): void },
 ): Panel {
   const readable = work.availability === 'readable';
+  const held = work.availability === 'held';
   const title = h('h1', { tabindex: -1, ...(work.titleLang ? { lang: work.titleLang } : {}) }, work.title);
   const byline = [work.author ?? (entity.kind === 'author' ? entity.name : ''), work.composed].filter(Boolean).join(' · ');
-  const chips = [languageName(catalogue, work.originalLanguage), work.genre, work.status].filter((c): c is string => !!c);
+  const chips = [languageName(catalogue, work.language ?? work.originalLanguage), work.genre, work.status].filter((c): c is string => !!c);
 
   const destinations = work.destinations.map((d) => {
     const application = catalogue.applications.find((a) => a.id === d.app);
@@ -193,6 +194,16 @@ export function workPanel(
         h('div', { class: 'gl-destination-name' }, name),
         h('div', { class: 'gl-destination-facts' }, destinationFacts(d, catalogue) || application?.description || '')),
       h('a', { class: 'gl-read', href: d.url, ...OUT, 'aria-label': `${action}: ${work.title}, in ${name} (opens in a new tab)` }, action, glyph(doc, 'out', 15)));
+  });
+
+  // an application that holds the work and has no recorded address: its name and what it is, and no link
+  const holders = (work.heldBy ?? []).map((id) => {
+    const application = catalogue.applications.find((a) => a.id === id);
+    return h('div', { class: 'gl-destination', 'data-unlinked': 'true' },
+      h('div', {},
+        h('div', { class: 'gl-destination-name' }, appName(catalogue, id)),
+        application?.description ? h('div', { class: 'gl-destination-facts' }, application.description) : null,
+        h('div', { class: 'gl-destination-facts' }, `The application is built, and ${NO_ADDRESS}: the Library gives no link to it.`)));
   });
 
   const editions = work.editions.map((e) => h('div', { class: 'gl-edition' },
@@ -210,7 +221,7 @@ export function workPanel(
       glyph(doc, 'back', 16), entity.kind === 'author' ? `The works of ${entity.name}` : `Back to ${entity.name}`),
     cover(work, index, 'large', work.genre ?? 'The Great Library', work.author ?? entity.name),
     h('div', { class: 'gl-work-head' },
-      h('p', { class: 'gl-label' }, readable ? 'Available to read' : 'Historical reference'),
+      h('p', { class: 'gl-label' }, readable ? 'Available to read' : held ? 'In its own application' : 'Historical reference'),
       title,
       work.originalTitle
         ? h('p', { class: 'gl-work-original', lang: work.originalTitle.lang, dir: directionOf(work.originalTitle.lang) }, work.originalTitle.text)
@@ -223,6 +234,9 @@ export function workPanel(
         ? h('section', {},
             h('h2', { class: 'gl-section-title' }, 'Where to read it'),
             h('div', { class: 'gl-destinations' }, ...destinations))
+        : held ? h('section', {},
+            h('h2', { class: 'gl-section-title' }, 'Where it is held'),
+            h('div', { class: 'gl-destinations' }, ...holders))
         : h('section', {},
             h('p', { class: 'gl-reference-note' },
               'No GoLearn application holds this work yet. It stands in the catalogue as a historical record: what was written, by whom and when.'),

@@ -1,90 +1,77 @@
 {
-  "readers": [
+  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and the Public domain line are those recorded by PR #30 (greatLibraryCatalogue.ts); they were not re-checked against Commons here.",
+  "stops": [
     {
-      "id": "biblia",
-      "title": "Biblia in the original languages",
-      "edition": "Hebrew Bible and Greek New Testament",
-      "url": "https://rookie2401.github.io/biblia/",
-      "group": "biblia",
-      "image": "gl-moses",
-      "verifiedOn": "2026-12-08"
+      "id": "bible",
+      "dates": "First millennium BC – first century AD",
+      "title": "The Bible",
+      "original": "Βίβλος",
+      "intro": "Scripture was written over many centuries. Choose an edition to open its own reader.",
+      "image": "bible",
+      "readers": [
+        { "id": "biblia", "title": "Biblia", "edition": "Hebrew Bible and Greek New Testament, in the original languages", "lang": "en", "url": "https://rookie2401.github.io/biblia/", "verifiedOn": "2026-12-08" },
+        { "id": "biblia-es", "title": "Biblia en español", "edition": "Reina-Valera 1909", "lang": "es", "url": "https://rookie2401.github.io/biblia-spanish/", "verifiedOn": "2026-12-08" },
+        { "id": "biblia-hi", "title": "हिंदी बाइबल", "edition": "Indian Revised Version, 2019", "lang": "hi", "url": "https://rookie2401.github.io/biblia-hindi/", "verifiedOn": "2026-12-08" },
+        { "id": "biblia-de", "title": "Bibel auf Deutsch", "edition": "Schlachter 1951", "lang": "de", "url": "https://rookie2401.github.io/biblia-german/", "verifiedOn": "2026-12-08" },
+        { "id": "biblia-th", "title": "พระคัมภีร์ภาษาไทย", "edition": "Open Thai Common Version, 2025", "lang": "th", "url": "https://rookie2401.github.io/biblia-thai/", "verifiedOn": "2026-12-08" }
+      ]
     },
     {
-      "id": "biblia-es",
-      "title": "Spanish Biblia",
-      "edition": "Español",
-      "url": "https://rookie2401.github.io/biblia-spanish/",
-      "group": "biblia",
-      "image": "gl-moses",
-      "verifiedOn": "2026-12-08"
-    },
-    {
-      "id": "biblia-hi",
-      "title": "Hindi Biblia",
-      "edition": "हिंदी · Indian Revised Version (2019)",
-      "url": "https://rookie2401.github.io/biblia-hindi/",
-      "group": "biblia",
-      "image": "gl-moses",
-      "verifiedOn": "2026-12-08"
-    },
-    {
-      "id": "biblia-de",
-      "title": "German Biblia",
-      "edition": "Deutsch",
-      "url": "https://rookie2401.github.io/biblia-german/",
-      "group": "biblia",
-      "image": "gl-moses",
-      "verifiedOn": "2026-12-08"
-    },
-    {
-      "id": "biblia-th",
-      "title": "Thai Biblia",
-      "edition": "ไทย · Open Thai Common Version (2025)",
-      "url": "https://rookie2401.github.io/biblia-thai/",
-      "group": "biblia",
-      "image": "gl-moses",
-      "verifiedOn": "2026-12-08"
+      "id": "homer",
+      "dates": "Traditionally the eighth century BC",
+      "title": "Homer",
+      "original": "Ὅμηρος",
+      "intro": "The Iliad, the Odyssey and the thirty-three Homeric Hymns, in Greek.",
+      "image": "homer",
+      "readers": [
+        { "id": "homer", "title": "Homer", "edition": "Iliad, Odyssey and the Homeric Hymns, in Greek", "lang": "en", "url": "https://rookie2401.github.io/homer/", "verifiedOn": "2026-12-08" }
+      ]
     },
     {
       "id": "euclid",
+      "dates": "About 300 BC",
       "title": "Euclid’s Elements",
-      "edition": "The thirteen books in Greek",
-      "url": "https://rookie2401.github.io/euclid-elements/",
-      "group": "classics",
-      "image": "gl-euclid",
-      "verifiedOn": "2026-12-08"
+      "original": "Στοιχεῖα",
+      "intro": "The thirteen books of geometry and number, built from definitions, postulates and proofs, in Greek.",
+      "image": "euclid",
+      "readers": [
+        { "id": "euclid", "title": "Euclid’s Elements", "edition": "The thirteen books, in Greek", "lang": "en", "url": "https://rookie2401.github.io/euclid-elements/", "verifiedOn": "2026-12-08" }
+      ]
     }
   ],
   "images": {
-    "gl-moses": {
-      "id": "gl-moses",
-      "src": "gl-moses.webp",
-      "alt": "Rembrandt’s Moses holding the tablets of the Ten Commandments",
-      "credit": "Rembrandt van Rijn, Moses with the Ten Commandments (1659), public-domain image via Wikimedia Commons.",
-      "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+    "bible": {
+      "id": "bible",
+      "src": "gl-stage-bible.webp",
+      "alt": "Moses holds up the two tablets of the Ten Commandments, written in French, and looks out of a dark painting; a staff crosses his blue robe.",
+      "credit": "Philippe de Champaigne, Moses with the Ten Commandments (1648), Hermitage Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_Moses_with_the_Ten_Commandments_-_WGA04717.jpg",
       "licence": "Public domain",
-      "kind": "artwork",
-      "focus": {
-        "x": 0.5,
-        "y": 0.42
-      },
-      "width": 1203,
-      "height": 1500
+      "focus": { "desktop": "50% 22%", "mobile": "58% 30%" },
+      "width": 960,
+      "height": 1197
     },
-    "gl-euclid": {
-      "id": "gl-euclid",
-      "src": "gl-euclid.webp",
-      "alt": "Seventeenth-century painting of Euclid holding a book of geometrical figures, by Jusepe de Ribera",
-      "credit": "Jusepe de Ribera, Euclid, about 1630–1635, J. Paul Getty Museum, public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Italian_-_Euclid_-_Google_Art_Project.jpg",
+    "homer": {
+      "id": "homer",
+      "src": "gl-stage-homer.webp",
+      "alt": "An old bearded man with a thin gold band on his head sits in shadow, one hand held to his chest; Rembrandt’s portrait of the poet Homer.",
+      "credit": "Rembrandt van Rijn, Homerus (1663), Mauritshuis",
+      "source": "https://commons.wikimedia.org/wiki/File:Homerus,_Rembrandt_van_Rijn,_1663,_Mauritshuis,_The_Hague.jpg",
       "licence": "Public domain",
-      "kind": "later-portrait",
-      "focus": {
-        "x": 0.6,
-        "y": 0.25
-      },
-      "width": 947,
-      "height": 1280
+      "focus": { "desktop": "50% 38%", "mobile": "47% 40%" },
+      "width": 1360,
+      "height": 1799
+    },
+    "euclid": {
+      "id": "euclid",
+      "src": "gl-stage-euclid.webp",
+      "alt": "In Raphael’s School of Athens, a bald, bent geometer draws a figure on a slate with a pair of compasses while young students watch.",
+      "credit": "Raphael, The School of Athens (geometry group, about 1509–1511), photograph by Marie-Lan Nguyen",
+      "source": "https://commons.wikimedia.org/wiki/File:School_of_Athens_Raphael_detail_01.jpg",
+      "licence": "Public domain",
+      "focus": { "desktop": "50% 62%", "mobile": "34% 38%" },
+      "width": 1800,
+      "height": 1733
     }
   }
 }

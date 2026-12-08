@@ -28,8 +28,7 @@ describe('the Great Library stylesheet', () => {
       const off = [r.decls.transition, r.decls.animation].filter((v) => v !== undefined).every((v) => /^none( !important)?$/.test(v!)) && r.decls['scroll-behavior'] !== 'smooth';
       if (!off) expect(r.media.join(' '), r.selector).toContain('prefers-reduced-motion: no-preference');
     }
-    // what the camera's styles turn off for reduced motion, the script turns off too (index.ts: moves())
-    expect(fs.readFileSync(path.join(REPO, 'packages/goreview/app/library/readers.css'), 'utf8')).not.toMatch(/animation:|transition:|scroll-behavior:/);
+    // (the stage's own sheet, readers.css, is held to the same rule in great-library.test.ts)
   });
 
   it('keeps GoReview’s focus ring: the outline is taken away only from a heading that a script focused, or moved to another part of the same control', () => {

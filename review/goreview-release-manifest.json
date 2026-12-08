@@ -5,11 +5,11 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "985f1d7cc9726587b91d4826ce48d9b375cd12aa",
-    "tree": "3a158811a75eb1612529a31ba153391d596cdb0d",
+    "commit": "3d109a597a8fa91984e5db5a39c5082f1cac4034",
+    "tree": "859aa1c7cc8c52820d636e783696f6ba53d067ad",
     "dirty": false
   },
-  "sourceManifestSha256": "1781c8c52315de1b0924ad853125d371ffd94e04778a6208067b7fd01405d590",
+  "sourceManifestSha256": "9e3c23be5bd5e76113016e28655c88ecaf20ade4ab4468a39920356ac0e54ee3",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -1204,6 +1204,10 @@
       "sha256": "9c1dbba3391c7bafe6acd18ee49c25a001ce9edb90c098db1e2dbc377da00477"
     },
     {
+      "path": "packages/goreview/app/library/data/standalone-readers.json",
+      "sha256": "b774e01845251c81b5655491886442d9baba36d9c5828a00c6d518ece350a6c2"
+    },
+    {
       "path": "packages/goreview/app/library/frames.ts",
       "sha256": "26b329c36d3eb7dd3b644c481f7090167bac4795caab6a07d507e65ccc5bf30c"
     },
@@ -1213,7 +1217,7 @@
     },
     {
       "path": "packages/goreview/app/library/index.ts",
-      "sha256": "94a347c92f6c0c8f6868827df26ff4a027a3e7ff5b718c3ea077f080ad4feb08"
+      "sha256": "7b95b9e86ddc2df42f6628d099182c50489e1f437ff5a804955f8efffc3de5a5"
     },
     {
       "path": "packages/goreview/app/library/library.css",
@@ -1244,8 +1248,12 @@
       "sha256": "31bc0bf75ea50aac08fb84362f9c512437740450d1b8b5411eaa91885dc7f073"
     },
     {
+      "path": "packages/goreview/app/library/readers.css",
+      "sha256": "0879105c80872643ed6fd91039a0b652b7f1e1d8ee9da1cc2b81edb68af50c38"
+    },
+    {
       "path": "packages/goreview/app/library/tile.ts",
-      "sha256": "11d4c7c201f5ca43de8f134d460911ea1597341d6a0ab8032f662b5b2f9d3d9b"
+      "sha256": "03eb696202b96e517192718c73223648d976202bc45bc2c729aa0dcd16531940"
     },
     {
       "path": "packages/goreview/app/live.ts",
@@ -9001,19 +9009,9 @@
     "packages/goreview/app/languageChoices.ts",
     "packages/goreview/app/leanBuiltins.ts",
     "packages/goreview/app/legal.ts",
-    "packages/goreview/app/library/art-index.ts",
-    "packages/goreview/app/library/artwork.ts",
-    "packages/goreview/app/library/data.ts",
-    "packages/goreview/app/library/data/gl-catalogue.json",
-    "packages/goreview/app/library/data/gl-shelves.json",
-    "packages/goreview/app/library/frames.ts",
-    "packages/goreview/app/library/glyphs.ts",
+    "packages/goreview/app/library/data/standalone-readers.json",
     "packages/goreview/app/library/index.ts",
-    "packages/goreview/app/library/library.css",
-    "packages/goreview/app/library/logic.ts",
-    "packages/goreview/app/library/menu.ts",
-    "packages/goreview/app/library/model.ts",
-    "packages/goreview/app/library/panels.ts",
+    "packages/goreview/app/library/readers.css",
     "packages/goreview/app/library/tile.ts",
     "packages/goreview/app/live.ts",
     "packages/goreview/app/loading.ts",
@@ -9750,7 +9748,7 @@
     "algorithm": "FSRS-6.0",
     "sha256": "4968e995b7b7c3356cf843fc73c6f75cd5f2e1595315bde7caec9d2dd10bb287"
   },
-  "artifactManifestSha256": "adac943b4385acd7f559b3872d6e0906f09818e52c8334edf9a0d6ddd00c415b",
+  "artifactManifestSha256": "91d937b46556621529e51c93b3b98f7413df2df9586292ad6ccdf90e55fa29a3",
   "artifactFiles": [
     {
       "path": "EB-Garamond-OFL.txt",
@@ -9821,696 +9819,12 @@
       "sha256": "ba64f47d3bf8fdaa12fcdf9b4cccaeb1c267622efb51a1a729c5d81e4026a864"
     },
     {
-      "path": "assets/gl-aa-hodge-CrTIQOOp.webp",
-      "sha256": "bbbea4b129808f5fade355719cb7ad3bedcea38b9ae3bc3ad6aa0c70e8402955"
-    },
-    {
-      "path": "assets/gl-aeschylus-eTUxWGy2.webp",
-      "sha256": "5ba685e4b1c18072bc762a5cce8c2d962a1d5b4eac3c8462f3f81c39122b5dfa"
-    },
-    {
-      "path": "assets/gl-al-hariri-BnaKWW9K.webp",
-      "sha256": "4e2950f42860517150cce8d3c72ab10b0b58ac392238f44eb742eb8b3f8161a9"
-    },
-    {
-      "path": "assets/gl-al-jahiz-CJDnYTiG.webp",
-      "sha256": "44c413992785b2ae638f8e4ab76d8d45a3852f7d43458caa0bf8a8ff244bac08"
-    },
-    {
-      "path": "assets/gl-al-maarri-DzF7Py-3.webp",
-      "sha256": "ac3373bbcd0c5b4373d8b20a5777da7c08fc8e7a033ab4d0bf512b3b3ca10726"
-    },
-    {
-      "path": "assets/gl-al-mutanabbi-DcYr7Aus.webp",
-      "sha256": "696445bae1e2fcaa1d72d5ac73a8db4316a841e7d52ec573f94faa219fe9aa81"
-    },
-    {
-      "path": "assets/gl-ambrose-DiWyMBEd.webp",
-      "sha256": "208d30ea6b8dec3f80646051f4671bf4aa98b769718a983ed1244b3e6325aba4"
-    },
-    {
-      "path": "assets/gl-ames-ZjSFIbGP.webp",
-      "sha256": "79f67f996137745bfb5eadb905c851743d7cee0086a3d86c631011c4f0c56344"
-    },
-    {
-      "path": "assets/gl-anselm-mX7IdLcQ.webp",
-      "sha256": "d15aa6ecb28e4b9fcdc775d710c87961e00079aa2b389eabb4e9fef680e084fa"
-    },
-    {
-      "path": "assets/gl-apology-augsburg-confession-DzghqcyQ.webp",
-      "sha256": "d0dc28d01d79090f1240c4fb1fbf1ac83c738ffa541dc662760260fde354adf0"
-    },
-    {
-      "path": "assets/gl-apostles-creed-dM_K34wF.webp",
-      "sha256": "28214760bc3769f51dda4d6cbdc46571ebcddf01276b25072c2d8c16d05e8832"
-    },
-    {
-      "path": "assets/gl-aquinas-BwNeh5_S.webp",
-      "sha256": "d878699d9af3484527de61fbb2d84f55b91fa39acff3e957f9ce41b18249672f"
-    },
-    {
-      "path": "assets/gl-archimedes-CQ1lxSqR.webp",
-      "sha256": "5ec1ec24d87f49472287c3d27ec1644c06e991c263974fac2bbf656f05099121"
-    },
-    {
-      "path": "assets/gl-aristophanes-CybwVjW1.webp",
-      "sha256": "9f876902076c6e86707b418db59244b0639d7991def22550b1ecb2974dbff269"
-    },
-    {
-      "path": "assets/gl-aristotle-DbA3XDkO.webp",
-      "sha256": "37b6591ba34258822534f4efad73006698f7906b0582bd0373447ab9985d9190"
-    },
-    {
-      "path": "assets/gl-athanasian-creed-DmIEjnxo.webp",
-      "sha256": "0c2a6946265c7b7ed276ff2fa6575178bc04b9901af52df92d449874bebea6aa"
-    },
-    {
-      "path": "assets/gl-athanasius-Cszu6I6L.webp",
-      "sha256": "613d454acbec94d3167abb235c847715393616b6fe604045d6eba3f46de31d37"
-    },
-    {
-      "path": "assets/gl-augsburg-confession-BkQBZhx9.webp",
-      "sha256": "6af5efe18858d11ca8a5e1299a947fd09665e00b30c9a4e566e0f2d2c4484417"
-    },
-    {
-      "path": "assets/gl-augustine-C6f295Uh.webp",
-      "sha256": "ba8733b30de7cfa8d7c9ce202e1d4e2e274020389e9a6253709fa3601d8819f2"
-    },
-    {
-      "path": "assets/gl-basil-BkY68p4a.webp",
-      "sha256": "f729dca64dae4c4cb8017b1292b5b308059d59de659ff89fa4bdb1a162615aaf"
-    },
-    {
-      "path": "assets/gl-bavinck-CYG72_1v.webp",
-      "sha256": "003d1eb17ff922d52b8595a90fa3ec18a0d2eab2be0b33ce950037df48030cb9"
-    },
-    {
-      "path": "assets/gl-baxter-DWKMkml3.webp",
-      "sha256": "ac6f08219ccd0c3ce70b50b4715a52819b00f86a89ab7cccdeba57699efd5b89"
-    },
-    {
-      "path": "assets/gl-belgic-confession-Cb4WGwSj.webp",
-      "sha256": "a0e3c59559e9814d35109fadf4efa956bedfc966f3b12e3a262b7970fab32a20"
-    },
-    {
-      "path": "assets/gl-bernard-C2Mpyc5X.webp",
-      "sha256": "87211eda32a077ad40b2e046121854199ea99ec64754f3d32bfd1cdcc211f967"
-    },
-    {
-      "path": "assets/gl-beza-McW00ewz.webp",
-      "sha256": "041970945b80c3032474ff77e6d3ce0d458a41d5315480a66ba48a92020ee841"
-    },
-    {
-      "path": "assets/gl-boethius-Cn3T_Ozr.webp",
-      "sha256": "ac7eb291e9555dd100de9d5de4215ff643cdfa73bb8f8866d06f8a842af7b59e"
-    },
-    {
-      "path": "assets/gl-bonar-CyVw2BLe.webp",
-      "sha256": "addf37413bab247e8e68f6e1163053264ddc35a8be2e698b15395a7f5136791f"
-    },
-    {
-      "path": "assets/gl-bonaventure-Ch-_a8Fy.webp",
-      "sha256": "539f17e2e2826d7f48219ceb5a12a75adf4654162bc9af31e8847c7ae39921d3"
-    },
-    {
-      "path": "assets/gl-book-of-concord-CcKN1yON.webp",
-      "sha256": "2e76cc833ac02ab2f1b9a963925831bca80409b5a86ab12bc024f10520fb580f"
-    },
-    {
-      "path": "assets/gl-boston-uBN31dZJ.webp",
-      "sha256": "6e3b1d01be3d7cef4385a66f24930ef5be6dc9f533cff81f01d9de56a71710db"
-    },
-    {
-      "path": "assets/gl-boyce-nEAnuVCS.webp",
-      "sha256": "8a027ced2d6facc0c87bff9f2e31ac174b073d47f987c38f27b4cb837d03e1a8"
-    },
-    {
-      "path": "assets/gl-brainerd-B9J8khFC.webp",
-      "sha256": "a334cac8e5acd7729ecd6d3ca1da8a52dbb8c853cfdbcb649125229202c23b99"
-    },
-    {
-      "path": "assets/gl-brakel-Dyp1uWEL.webp",
-      "sha256": "be794cd548ee3dcab834ce0132b09a257ef9d15a13c9cbe2484d03ed84037d26"
-    },
-    {
-      "path": "assets/gl-brooks-ZwEuMSgR.webp",
-      "sha256": "8a0b3b048aa3424f9b42ad8afb90b1071df2c111f92339e86f8ea28fcd5ce37e"
-    },
-    {
-      "path": "assets/gl-bucer-DGy_w9cM.webp",
-      "sha256": "01577fc30e0a7867814649e696098969b1b106851b15d8036a0f2eb825885f03"
-    },
-    {
-      "path": "assets/gl-bullinger-CO8nZhNY.webp",
-      "sha256": "30029c58001c11068bb531649c82bbfcad7098ca000a220b1c3d97cc9d8adcd7"
-    },
-    {
-      "path": "assets/gl-bunyan-DTFblr6d.webp",
-      "sha256": "ed74c766f5fb2cc9e082b633afb01ff571b8c85325ceab1c1afbaa3a3a9f1aeb"
-    },
-    {
-      "path": "assets/gl-burroughs-JuW8kkym.webp",
-      "sha256": "81d4bacf2f3d9ca1c75ebda35eba31b9d19323b3fdfbc10c8e017552e5998ddd"
-    },
-    {
-      "path": "assets/gl-calvin-QTJ_lch4.webp",
-      "sha256": "035728c38b1373e78878551c6cfc6788725fe4c7e25f29440b638f9fc3f138ec"
-    },
-    {
-      "path": "assets/gl-canons-of-dort-Dwa4BpdU.webp",
-      "sha256": "7cec004d103bd30299b9b81b6a503c623e50d116149b3958460102f7f6312df2"
-    },
-    {
-      "path": "assets/gl-carey-CCJCa5YG.webp",
-      "sha256": "29247996e1df348936372fd868a588f8cbd203189749d61ea911958433865b42"
-    },
-    {
-      "path": "assets/gl-cassian-DTtT7-xI.webp",
-      "sha256": "4bed9a89ebcfc93726788f2bb4cad4c9072f9a23e6ebd055fca2d4339b2af6de"
-    },
-    {
-      "path": "assets/gl-catalogue-BV8wae8z.js",
-      "sha256": "76a79f231a64ed2d03ada358f42a4c86079faf4a905a5d3088b3483ee98559ac"
-    },
-    {
-      "path": "assets/gl-charles-hodge-BDOUTUfq.webp",
-      "sha256": "22a87488d272bb923e57f889d80a886860ad3bc92a9e1e5203033d247efbd8b4"
-    },
-    {
-      "path": "assets/gl-charles-wesley-DUenc7kL.webp",
-      "sha256": "4860f19284aae5576a5fb4673a95392353ab998d7968d298b84eb072e126f67d"
-    },
-    {
-      "path": "assets/gl-charnock-BJiR63VP.webp",
-      "sha256": "0cbcda9094a6f8f957857dffe3912173a18524fd36668073d99f45ae5f098fa1"
-    },
-    {
-      "path": "assets/gl-chemnitz-DqQzWwxZ.webp",
-      "sha256": "c8f83fa2ffc0e715f20af13be83b5e313120615b691b1fe63e8913e2984e68ec"
-    },
-    {
-      "path": "assets/gl-chrysostom-DPFQwmDy.webp",
-      "sha256": "91e13818de40e0aa64f309003c2a2cc4d5f52ea1a8d70879ee0fdaace770daa4"
-    },
-    {
-      "path": "assets/gl-cicero-1jkuSiIF.webp",
-      "sha256": "ce4e9b40673b9d6489f13581966ebe7d34c64934d23a383bd3ea70077a1f6e12"
-    },
-    {
-      "path": "assets/gl-clement-1BUCQrXl.webp",
-      "sha256": "f8664761618287060c7e87f767f5b289c33f597b0f44a1a9e195c850d667644b"
-    },
-    {
-      "path": "assets/gl-clement-alexandria-COZD4b6U.webp",
-      "sha256": "bc363f9e6a138d9f8cb619e056005d27a37a597a3ece842fe52f3a7588d4adf9"
-    },
-    {
-      "path": "assets/gl-council-chalcedon-BYncW8gc.webp",
-      "sha256": "7742a24a22ec6e9e71f4d7470d9986a4544c7d2ee7aa511004025c71558ef3fd"
-    },
-    {
-      "path": "assets/gl-council-constantinople-i-htDJTFuA.webp",
-      "sha256": "cb24c09e58bdd44ab58a154576bb0bec79b56c1288ecc225305a4805f544ffaa"
-    },
-    {
-      "path": "assets/gl-council-constantinople-ii-Cgawy9D7.webp",
-      "sha256": "3fe6fafca5b664d04f0a772e989752c27e2197367d994faddc8b1ff2b63d42f2"
-    },
-    {
-      "path": "assets/gl-council-constantinople-iii-Bu9jdd82.webp",
-      "sha256": "61203ce8487cba093a23fc51b7c0c00d1b1c08bca42d576b3bee9f760825311d"
-    },
-    {
-      "path": "assets/gl-council-ephesus-CwOh8zFe.webp",
-      "sha256": "cc13f502cf1f9471326ccfaea565ca59e175b550222ad80853b6847c1c52af0e"
-    },
-    {
-      "path": "assets/gl-council-lateran-iv-Fyz4p57H.webp",
-      "sha256": "4b0adff939886c562813acc3acada0d5d862af664f35129e1b60f30503fc7f74"
-    },
-    {
-      "path": "assets/gl-council-nicaea-i-Rdi3CRK2.webp",
-      "sha256": "fac35f17b42fbe7a22230fb99993ae6b2393b3b6604ef0023078862a762f4fc3"
-    },
-    {
-      "path": "assets/gl-council-nicaea-ii-C06d9ksF.webp",
-      "sha256": "835d134944a38b73045207eeca2715eb5e253a417f6adb48c5684a8a5a74ecaf"
-    },
-    {
-      "path": "assets/gl-council-trent-Di1NsUru.webp",
-      "sha256": "f09e163abef7c2fb453aa7a2a3d62e19ae731a7b5fb13dd7bf7e9a8f8a5a4aaa"
-    },
-    {
-      "path": "assets/gl-cowper-BQof7ZrF.webp",
-      "sha256": "f2692edd2bb1dbb0d046a99ebf50749ecc613432b7279ed6c6f96dbff0dc9e01"
-    },
-    {
-      "path": "assets/gl-cranmer-CnGGTiUX.webp",
-      "sha256": "ac7649c4c3daa4e34a95398c081acbd6e5e6f2d04c9904bb2dc7bb8999039508"
-    },
-    {
-      "path": "assets/gl-cyprian-CaPkfPhC.webp",
-      "sha256": "336a5722ab9c33fe60b84d51e678d96a39f7b9e54720446048f89229d410b65f"
-    },
-    {
-      "path": "assets/gl-cyril-alexandria-CkmlLMDN.webp",
-      "sha256": "89d8e81f8f9c24530cee924d68fc436d88e4f7a526037284ab86ca7f3379e1de"
-    },
-    {
-      "path": "assets/gl-cyril-jerusalem-BvK3P74S.webp",
-      "sha256": "22b53eb214e2e543184cc1293f715a9cb713e9711c2b3f9be0a8e83010814583"
-    },
-    {
-      "path": "assets/gl-dagg-CPcGqWkL.webp",
-      "sha256": "e12aa2d364ab73b52eec0f98c26e5280544f9cfed795161eebc5bb089a52ad67"
-    },
-    {
-      "path": "assets/gl-dante-CfL5graq.webp",
-      "sha256": "f84c18cc7e977a37115e227e08b216e410f981ffd5487cb59e70361f23baf389"
-    },
-    {
-      "path": "assets/gl-didache-g0MVafTn.webp",
-      "sha256": "ebd141033889a104d3926605fba4ddbb17b213e7408c18df63975b1a493bb9cc"
-    },
-    {
-      "path": "assets/gl-doddridge-jZGEVqMA.webp",
-      "sha256": "7d3714585ba1dcf6be615d57215221fcb4207ea45b8b91bbbac8646010eca279"
-    },
-    {
-      "path": "assets/gl-dostoevsky-v3aJmWVt.webp",
-      "sha256": "fa775561a332e29415ae4fb82de9544c329099025e4d4f9383aa648aa749b444"
-    },
-    {
-      "path": "assets/gl-edwards-DglPDiaC.webp",
-      "sha256": "145829a3d9052248c160ac55fcb8b78b2d36f793ae373fdfe343432c036585a7"
-    },
-    {
-      "path": "assets/gl-ephrem-itxfxrIN.webp",
-      "sha256": "0b7fb6b97ac0bb0aea4f14229622e62b6aeea6afb9b71f79554c906b23ada566"
-    },
-    {
       "path": "assets/gl-euclid-6Vd9sTqG.webp",
       "sha256": "c6675775706d0399d27c317eea9cba6e699a45373b67df565cae30211fb136ac"
     },
     {
-      "path": "assets/gl-euripides-r_GRh19e.webp",
-      "sha256": "fcdec850f8a310cdcce4499b4a1d38fd63ae39862cac297a2e47b38bea813063"
-    },
-    {
-      "path": "assets/gl-eusebius-Cil6zYyg.webp",
-      "sha256": "34d69019218465d811a36553287ff8fc8adc15df86efb0c5f8146077ca2a2ee6"
-    },
-    {
-      "path": "assets/gl-finney-BUxftTus.webp",
-      "sha256": "ae7bca175b9313e2bfca700a3b4fc6e6da83970b7f41b0238c8fd191f65d5511"
-    },
-    {
-      "path": "assets/gl-first-london-baptist-confession-DqFi_G_j.webp",
-      "sha256": "d8a2175f78abe23f0e8273be994ab7830d1231681c2ae2e029bb3221b329686b"
-    },
-    {
-      "path": "assets/gl-first-maccabees-4EuIpB4K.webp",
-      "sha256": "67eeece1437ff3fcd672549043953f520361049eeca1cef0d79d6744e9ccd5ef"
-    },
-    {
-      "path": "assets/gl-flavel-CgS-3Dzj.webp",
-      "sha256": "32cbf01a16805a9fa86257083235fc7e6a21b1730abe07647f3b7f69a778a86e"
-    },
-    {
-      "path": "assets/gl-fuller-BUwamQCw.webp",
-      "sha256": "7a93b0f06f43463a26296c09c5d7751024a537bb76ae633d8ee66b72b6f4599b"
-    },
-    {
-      "path": "assets/gl-gerhard-Bwrwzqge.webp",
-      "sha256": "8a8f204acc78e79df69b097e8d1654a34b35623b0afd9a6ec777b9ce71434aff"
-    },
-    {
-      "path": "assets/gl-gill-BP7A2WBz.webp",
-      "sha256": "3c362ca7da06c764df447c30a13f5a2a1eb4a0223a860f7b7a371d4c6ffbd8bf"
-    },
-    {
-      "path": "assets/gl-goodwin-CFFIsll1.webp",
-      "sha256": "9277a1479f8eb8a993770ce0535d822b7011b03ad5c38fd945c48cd0deb8513c"
-    },
-    {
-      "path": "assets/gl-greek-new-testament-BcP5-0-C.webp",
-      "sha256": "57faa05637155acfcc55793a0f4b4e213af795dbdb3e158c2327a4a88d8aac93"
-    },
-    {
-      "path": "assets/gl-gregory-great-CXI0nZ2E.webp",
-      "sha256": "8c13211ccc043536cc3c630d2ce83799cade734d18455a5e15a68ec6a0ca4d2f"
-    },
-    {
-      "path": "assets/gl-gregory-nazianzus-CIFR3Iw4.webp",
-      "sha256": "f9792623209e21647e6f0008b0ebbf9478e2c4a0aeafc0411d6bdbb0ae3d1fa2"
-    },
-    {
-      "path": "assets/gl-gregory-nyssa-CmNpgzSk.webp",
-      "sha256": "bfcda9aa4f7c7c45df9921399105ccff223dfe5610f2ade664a2b72390d8a883"
-    },
-    {
-      "path": "assets/gl-heidelberg-catechism-DSTvdKrz.webp",
-      "sha256": "63ecff97b48db6aab2f7c185b674c63042fb81ac72bb00cabed8d3718c1c1db1"
-    },
-    {
-      "path": "assets/gl-henry-D0C71Xim.webp",
-      "sha256": "72ec8ab1e9df9715fc0ad2c0f2c37119b1099ad94e139b689bc45529f4ddcab8"
-    },
-    {
-      "path": "assets/gl-herodotus-Ckzq9cnv.webp",
-      "sha256": "cf82764b6d77d582fbd45c12c3fe12c6ee0fb1863a5de4ee6a23c8e594b634ad"
-    },
-    {
-      "path": "assets/gl-hesiod-DHgQ14Ke.webp",
-      "sha256": "37e07f11ebfd6e1d480429405a787b0ce3ebc10aeaef3115c15a2522a804e44c"
-    },
-    {
-      "path": "assets/gl-hilary-Dh3eQoUd.webp",
-      "sha256": "442d8c468e49ad60efe8307a8273d2f4b57e4eef290765ee066569f1073cd22e"
-    },
-    {
-      "path": "assets/gl-homer-CT5BSnZ7.webp",
-      "sha256": "5e8293631e1d81443bd5f4021ca5562087a538c66b7606be5d5c3457dad84699"
-    },
-    {
-      "path": "assets/gl-hooker-Z2XKt2Jg.webp",
-      "sha256": "af251ecf78717747fba86ab04a6f45331c3dc3f48e790654ecd768332fbda130"
-    },
-    {
-      "path": "assets/gl-hubmaier-BU75KfIT.webp",
-      "sha256": "51374be0be2ce52cdf12a38ff571c4a07dd9853cd71d5fcfd76d630716e75c6b"
-    },
-    {
-      "path": "assets/gl-ibn-al-muqaffa-BFlu7yFu.webp",
-      "sha256": "9a5c669eb79bc0508878f2a7c358e5d163e29aa3f963e2a705a84d2461ea5a11"
-    },
-    {
-      "path": "assets/gl-ibn-khaldun-GckX_yN9.webp",
-      "sha256": "6e706cef4148d4626d45107ed6527a25dd786f6f7744a54aa8684b36e58afa88"
-    },
-    {
-      "path": "assets/gl-ibn-malik-HEWL03CX.webp",
-      "sha256": "229f172856d2fa6923c8cae3816141ea42c1d76e590fae5f1167e54cdd13604f"
-    },
-    {
-      "path": "assets/gl-ignatius-NXEj8x9s.webp",
-      "sha256": "c625d0245e989d52d83c15c1b48a67ce92a41e30b5eb9ffd74a862dbf7733bd9"
-    },
-    {
-      "path": "assets/gl-irenaeus-IPWYacwD.webp",
-      "sha256": "5381c5d2d4a2c73c7035fff8f51dcad1049aff47ea6f6e1f2b2fb78292c597ac"
-    },
-    {
-      "path": "assets/gl-isaac-newton-CBJ6OFVi.webp",
-      "sha256": "dd91f1e7234f679d9dc459dc37028aa34936722ae25174245fc05f96a1fe5366"
-    },
-    {
-      "path": "assets/gl-jerome-DTm7ehsJ.webp",
-      "sha256": "cf9c676b795698435baac5b22d3d22ccff053edb8b922a0b95710f4474deb6d3"
-    },
-    {
-      "path": "assets/gl-john-damascus-CgSR2WAF.webp",
-      "sha256": "62481de619b04296ac664cd25a5a5f3b9eb1ca6d634cbbbd64f0f4cec70c8897"
-    },
-    {
-      "path": "assets/gl-john-wesley-T90_5b7S.webp",
-      "sha256": "815d029979bc123262d79aa705d21a876b2044462a278d80277e1a2f9b880fd8"
-    },
-    {
-      "path": "assets/gl-josephus-onhiprUV.webp",
-      "sha256": "a29aa14f41acad003b3929526253aee22987c73656c66b38c87092ce6f498380"
-    },
-    {
-      "path": "assets/gl-julius-caesar-CYeuk4I1.webp",
-      "sha256": "e5d6359c5eba3f79bc239a13d7a96a0a7d3b7399d5b7df74527a4a1d2ca0aa32"
-    },
-    {
-      "path": "assets/gl-justin-D2EMAG4X.webp",
-      "sha256": "ab51eaffe18e76a3904a8e07e45f1b46a95af4e675feeb36d058ba07cccb9451"
-    },
-    {
-      "path": "assets/gl-kempis-_i5s0fi2.webp",
-      "sha256": "933d30108130b50742f4c75c4d7f370e4a6f2b463f28341ade7381399c1152e7"
-    },
-    {
-      "path": "assets/gl-knox-DwPwuT0S.webp",
-      "sha256": "44ca5111aefd25a8b23e45dee893bdf8140a1af56b3e4c34373fffd37b560154"
-    },
-    {
-      "path": "assets/gl-kuyper-BOB1iP3n.webp",
-      "sha256": "b2121a270b3077b68d5e30b50f3130508a30970874fa954e8ba435b6b433c1ed"
-    },
-    {
-      "path": "assets/gl-leo-Cr7UJtZP.webp",
-      "sha256": "65ea784c15ca219eb97f91815b8ba8afc08d1b0ac982919214f35b08d7303374"
-    },
-    {
-      "path": "assets/gl-luther-Bptg7xN9.webp",
-      "sha256": "a7289b289b13c72820982654e2660c537d91f4b647d57503e817d455628234b5"
-    },
-    {
-      "path": "assets/gl-manton-Cek0r52T.webp",
-      "sha256": "fa20edb60cd1e4edfe356a9bc9164855a7897cab21d0b11b1499be8863650d8d"
-    },
-    {
-      "path": "assets/gl-marcus-aurelius-DIp-vl2b.webp",
-      "sha256": "38d4e849ec2298031393f81e47ad6082868e6bc419483306184bfe0f023a735a"
-    },
-    {
-      "path": "assets/gl-martyrdom-polycarp-DSGlKgB5.webp",
-      "sha256": "a7e49e1ddc0b50ff51034a07d46f52cedc29115356def889b7e6a05b468bba48"
-    },
-    {
-      "path": "assets/gl-masoretic-text-BoYGPWL4.webp",
-      "sha256": "e4febeb8b32c7a83ab0d88069da2cf2f4b434f0115290f5845ba8b0dd72bca50"
-    },
-    {
-      "path": "assets/gl-mastricht-DKKidK_A.webp",
-      "sha256": "252ba3bd6a247c6a6a2dccbef6b2e6ab3aea137ef8de582de456f383a75f34b8"
-    },
-    {
-      "path": "assets/gl-maximus-D-SLYVTl.webp",
-      "sha256": "928a719478d4b303cec63a014fbafdf7666838dccccc2c5a8fbc60b60a92b203"
-    },
-    {
-      "path": "assets/gl-melanchthon-BuQECwQU.webp",
-      "sha256": "ad154ff10901826f7504595c79e761f8df26dd5c4e39911a10f1d273b5a52472"
-    },
-    {
-      "path": "assets/gl-menno-simons-Cp6Gfoit.webp",
-      "sha256": "7beb64c7e9dea087fabfe4df41d53b39a98a3564969890f494c9ec5017feb90c"
-    },
-    {
-      "path": "assets/gl-moody-BdMbkZsQ.webp",
-      "sha256": "42b28cbe2e5d39cfc7db73b659f0335251b0c0f85978da35f56e3a7d93fcfe73"
-    },
-    {
       "path": "assets/gl-moses-CrSC9FwP.webp",
       "sha256": "ff9b27e2e539e5b4b086347f19912214734a7aa8a0efe741747a3df2abcfe8fa"
-    },
-    {
-      "path": "assets/gl-murray-DAMzmVYI.webp",
-      "sha256": "dfb867fb299256eab1aa518dd24ee0a009ce8e4df0a870f47925514409167765"
-    },
-    {
-      "path": "assets/gl-newton-DaPq_zdK.webp",
-      "sha256": "6597b0c8f8ce795036df05e3d97e91958388b3502633a0d21059cc5da23fb320"
-    },
-    {
-      "path": "assets/gl-origen-YuiSqoe9.webp",
-      "sha256": "542f02c127673db9b963b6641da92ab1eb3f352eb2fabfbadfd662b75f657bc7"
-    },
-    {
-      "path": "assets/gl-owen-qJ6RBYSV.webp",
-      "sha256": "3ff8ee45021b53efb64c07590166254100b911808c851ecdb0d36ca5e32cfd4a"
-    },
-    {
-      "path": "assets/gl-papias-DwlgvAZN.webp",
-      "sha256": "267f055614d7fe4f8bb3601e5e31db88be1723c6c5d1bcc4125f53cdd347963d"
-    },
-    {
-      "path": "assets/gl-perkins-DtSiTkxL.webp",
-      "sha256": "5604593cfb3d15833ea9b2e2d937209743b4bf9573d7dfce32539bca2590a24d"
-    },
-    {
-      "path": "assets/gl-plato-Biy42cG1.webp",
-      "sha256": "eacae11f7bf03e552086a4baa8dcc2166f256eb52c1afd00d79fd4514d35dc69"
-    },
-    {
-      "path": "assets/gl-plutarch-F19-cXVB.webp",
-      "sha256": "ef13de7b69a097352ae77ed5375866d68118ad4a543888f41e8ecb998b0f7e8e"
-    },
-    {
-      "path": "assets/gl-polybius-D7AYRoMA.webp",
-      "sha256": "3acb92c7952debef9b6e8660c9f79c8ea5d6eabf9dc9a77fa27759f265677282"
-    },
-    {
-      "path": "assets/gl-polycarp-BKZRw3sJ.webp",
-      "sha256": "eb3783c06e3c9c48b681c30b876a4fcd6882df804708da10b3f090d66b1024f9"
-    },
-    {
-      "path": "assets/gl-porphyry-BgSUi3jH.webp",
-      "sha256": "45b8cf84f128ac648756ca0797446d491ca2e5bae7541a023d955e66293f2552"
-    },
-    {
-      "path": "assets/gl-ptolemy-BarjPbkU.webp",
-      "sha256": "f9f3982425ca42da526145e15ff2cd991a118cccf2a9f1971f2e57853cb838c6"
-    },
-    {
-      "path": "assets/gl-quran-D14LOTPM.webp",
-      "sha256": "1504cbe08dd43927b0bc92d6214e5f01b86b124331e83e7265a8258e78b1e0e0"
-    },
-    {
-      "path": "assets/gl-rutherford-DfIU7uHZ.webp",
-      "sha256": "810d4e3b3709bed767bc9c3e33a5e3929b96cbe3563a7cf57bf7b90565be9b6c"
-    },
-    {
-      "path": "assets/gl-ryle-DaFO86An.webp",
-      "sha256": "f30610f1c45e0a9d8a99d4d649ef7a8be43a54b85052de4b5a49830eef7d90e6"
-    },
-    {
-      "path": "assets/gl-savoy-declaration-Bl5i5nHo.webp",
-      "sha256": "da213a42966d37bb8ea28d299d636b7cc578929af3f3ed23a487cc970152b00d"
-    },
-    {
-      "path": "assets/gl-schleitheim-confession-DnVUh4Eo.webp",
-      "sha256": "045b541402891fdae35528bf8a6888544a4652a8716fb1da0f98b82a651a2a71"
-    },
-    {
-      "path": "assets/gl-second-clement-gI6TUnwS.webp",
-      "sha256": "7ca96af9c32d6c8551f9875335be4bfed4894bad5790c869cf3098f0679be4a8"
-    },
-    {
-      "path": "assets/gl-second-maccabees-J7dVWGQe.webp",
-      "sha256": "3fffea86ec6df574a2018f8ad42d628976d33b958f33321b226643370d267ccd"
-    },
-    {
-      "path": "assets/gl-septuagint-tradition-DO0jWi8M.webp",
-      "sha256": "9d3a4afd2c97314d48a03f61a24e1d4ea29a663c09a4dea95af6f9351200a7f6"
-    },
-    {
-      "path": "assets/gl-shakespeare-hoil-Ans.webp",
-      "sha256": "407191de0d30b7dad6d1513894253337b13ce2fa0c36d9702ae6d2a03f6e2d9a"
-    },
-    {
-      "path": "assets/gl-shedd-BuwbqpFS.webp",
-      "sha256": "f4c598633df38f95086788083602c2513591aaaa4b756b15987f4536db606557"
-    },
-    {
-      "path": "assets/gl-shelves-O73eSqb_.js",
-      "sha256": "e5e241895e66bb4133b6069a71608b7d87db4039268a0f00a724fd0c13690430"
-    },
-    {
-      "path": "assets/gl-sibbes-BiMTj8_X.webp",
-      "sha256": "aef4c45808c04d5c13bb590147291307a8ecd0d509b196b10233f6782f96cf29"
-    },
-    {
-      "path": "assets/gl-simpson-fk4x1Csh.webp",
-      "sha256": "9c2b187d3f43077721c248905312266e6ebae139ca151a7f3f2e213867d17274"
-    },
-    {
-      "path": "assets/gl-sophocles-gWCq9gmk.webp",
-      "sha256": "ad5f68e9b531b1c25029f73739d4b3ad2699cdfaafbb6bd8dc5b048fa03404c0"
-    },
-    {
-      "path": "assets/gl-spurgeon-DBS84MJ-.webp",
-      "sha256": "1b5fdd57ebfaed6544f7a4ca086eedf83d6513df3a8f8a21826e4c3ad7327fa8"
-    },
-    {
-      "path": "assets/gl-strong-Cbf5VCMV.webp",
-      "sha256": "a4e1a75e29e13667795329dbcf115756d6dbda7985dbb418bf77a70ce582f252"
-    },
-    {
-      "path": "assets/gl-targums-CU2PTtET.webp",
-      "sha256": "2a9ed53711dbb95cc20592154637eb1bcdd6b7661d90873a299564f210ce652e"
-    },
-    {
-      "path": "assets/gl-tertullian-CnRRCpfO.webp",
-      "sha256": "e3286f4b3f03e6e8c18f4f7eab15bf08d618505d55eb582a18ec9597ca2014e7"
-    },
-    {
-      "path": "assets/gl-thousand-and-one-nights-D1N35IQk.webp",
-      "sha256": "320914d2b0477b5783df67534814da0ded404882076852e6a06a3dff820d9c63"
-    },
-    {
-      "path": "assets/gl-thucydides-DMM-v8FB.webp",
-      "sha256": "5a7ac9024f054280f7a6924c261edd55cfcbbf3dba0799e48c60d13cdf1bd7f6"
-    },
-    {
-      "path": "assets/gl-tolstoy-rZxl8W6J.webp",
-      "sha256": "c5556eb0f906ff33c89b52c0be5adb92d2a6ee197e528f6244c37b0bf66909a3"
-    },
-    {
-      "path": "assets/gl-toplady-Bihk4TAi.webp",
-      "sha256": "f2be5864c40d13909d6c953a0e8d81c6568699d61009536a1cb9e5355d57e2f5"
-    },
-    {
-      "path": "assets/gl-torrey-PCYUh35z.webp",
-      "sha256": "5ef5524267c21ed2dd8d7e891e3619a0a11ab45797ecf7f2aa967e6aaa018341"
-    },
-    {
-      "path": "assets/gl-turretin-BwkZzHzB.webp",
-      "sha256": "6aa021b1f464a3a6fc7a60cfe2640845bc7ca750249ba57f7ea40d39bc9d60e9"
-    },
-    {
-      "path": "assets/gl-tyndale-BswqhvfQ.webp",
-      "sha256": "2443cbcac5d5f1eba11428a534a8438ff43ba59e2a17ca515908521313ed2c38"
-    },
-    {
-      "path": "assets/gl-ursinus-BpwP5bp5.webp",
-      "sha256": "322f3acda6856aa1c4c00e4d08069d7db0d6d79873eff2ae4e253942223473b8"
-    },
-    {
-      "path": "assets/gl-vermigli-DOaqdju0.webp",
-      "sha256": "f88d1b359f07e1ca3344fb5a56ea557fe81da2572f9a4d3559a1fba69602d572"
-    },
-    {
-      "path": "assets/gl-virgil-DZEsvUS8.webp",
-      "sha256": "4b17ae9d33ebd8591210aadba04a3f6c9895895393c1ec34b6c1d4775584f761"
-    },
-    {
-      "path": "assets/gl-vulgate-tradition-jCw369nN.webp",
-      "sha256": "9e1b0e257f120099bc001d4b62b88128abd13e2739843a4cbb000ef05bc735f8"
-    },
-    {
-      "path": "assets/gl-warfield-DMXVkN-v.webp",
-      "sha256": "167f33064d333d2ea30dd23002e7a1f57cce16d2fb33b6e152d6eefe168f0dca"
-    },
-    {
-      "path": "assets/gl-watson-sDkRgHbk.webp",
-      "sha256": "8e24ca772bd9cca7aa273d48427b7498f8d2d57320efab454da671e1745a4fd8"
-    },
-    {
-      "path": "assets/gl-watts-q_3ztNX9.webp",
-      "sha256": "f06c6109b8ffc9a1c705ea922737d29710d5c8d8a026437385ff0599037c3414"
-    },
-    {
-      "path": "assets/gl-westminster-confession-BAosm2U_.webp",
-      "sha256": "387eaca4685e2304fc5a8692b5a1ca7b7d2f260855574f6d629d1fbfc4b74922"
-    },
-    {
-      "path": "assets/gl-westminster-larger-catechism-3fAKDjvH.webp",
-      "sha256": "383650e2a5be784f637b0f575a7ec71c36d31a897e22bfd5c0731abf21d03020"
-    },
-    {
-      "path": "assets/gl-westminster-shorter-catechism-CYHgZnWZ.webp",
-      "sha256": "e26a24ad2169d1bc698037d95f265e36ce475b26747a213305007e5523de6567"
-    },
-    {
-      "path": "assets/gl-whitefield-DQ_FAWZU.webp",
-      "sha256": "89a24e51e1813d2e6a6956e3638c90fc95ef2b8bc25c322ec8d8ccfa0a7e91ca"
-    },
-    {
-      "path": "assets/gl-witsius-X5jr3R-l.webp",
-      "sha256": "7d40f8e87e48e010a6bb2fbe4d9a9cab8a6b94d8f90136d4764944181f35307e"
-    },
-    {
-      "path": "assets/gl-xenophon-BptJqLGt.webp",
-      "sha256": "a64965fc8e97d3a280a87f68e43252f887f87366735b31e1a4e11e61d43fd6b2"
-    },
-    {
-      "path": "assets/gl-zwingli-BblZZFJx.webp",
-      "sha256": "7383157e3f7f94efc994972f25711726f6e91e942cad519323abe236e9bcd8c2"
     },
     {
       "path": "assets/go-globe-frame-D8kaNpyf.png",
@@ -10541,16 +9855,16 @@
       "sha256": "d1940ad0216fb0cf1d4a01b60892734106d2e4ae35e21cfb695a57f04936a60d"
     },
     {
-      "path": "assets/index-Bzm5piO7.js",
-      "sha256": "636da5879d8d184286ef3604d1182dc2db739cdc1570ac9461e3544f2c370885"
+      "path": "assets/index-C0i16Myn.js",
+      "sha256": "251c29b7d1d2e6f79838bd93a9ff6745cf2bcca7e87b3c77f5f08547fe117d49"
     },
     {
       "path": "assets/jerusalem-YWyJNBCG.webp",
       "sha256": "36c704fc57e2be69ac10118ef36f476414184c11e2613fa998fd54f6205bf02c"
     },
     {
-      "path": "assets/ko-DEEDM7L3.js",
-      "sha256": "7a6342d8bd9a95287a6b91dc7f22d394e08a45ce6709f939d97f2272f25730b8"
+      "path": "assets/ko-DdsLkczx.js",
+      "sha256": "65913da6f32fa8e6fd6339a6bd75485844f230e75fb4681f7cd6a725363a5b39"
     },
     {
       "path": "assets/la-CwaQG1iI.js",
@@ -10561,8 +9875,8 @@
       "sha256": "3c89569476ea4d404faff5a14440b0cb581fdd7a07e475ecf81bfbda6794ba47"
     },
     {
-      "path": "assets/lang-ar-C2-DQmQJ.js",
-      "sha256": "27b98efb72b6f208f4ad2e75144bd18515133ad6675eefee6ebda3cd90dc4e50"
+      "path": "assets/lang-ar-CUkRsQw6.js",
+      "sha256": "7ac7f831ba2e01acb7a9d33b844757bf95f692cb62143dfe5214182f2bfa1e3b"
     },
     {
       "path": "assets/lang-arabic-DskV609w.js",
@@ -10573,20 +9887,20 @@
       "sha256": "c7324768bd26c74911f4d583d18cc3d0f62fcbbc14da15668ef4b4cb855bb868"
     },
     {
-      "path": "assets/lang-de-D7ystWEv.js",
-      "sha256": "fb0e73f7f3fc1af50792555d13eb290b114f8435a3a5f88189613eb77543a08c"
+      "path": "assets/lang-de-Cj3cfmW2.js",
+      "sha256": "6de1ea0a1dd41542f33d718fafafda6aa250610673237b38587ee310d419642e"
     },
     {
-      "path": "assets/lang-el-BudqqHQF.js",
-      "sha256": "3c4023856ba9ec0cdc77d0d8d5c3418f1e67ab0881dc0480d220103470441bd0"
+      "path": "assets/lang-el-D1XCXWNs.js",
+      "sha256": "dacb99a0a9b60f318faf2015cc189982f4c9812f9938ecf61b4d8baa7593fa4b"
     },
     {
-      "path": "assets/lang-es-DMnaMT00.js",
-      "sha256": "94d2a770fad820bc9411fb535f8726c5a33b0862174e29b0a561869eec432e25"
+      "path": "assets/lang-es-Cg42hjuS.js",
+      "sha256": "b245adab981db7334b17a6c3c6ac8ed87cf1151b1b6f3d73b653b059263c9f25"
     },
     {
-      "path": "assets/lang-fr-C12D6UTI.js",
-      "sha256": "b7e7408095db1c940f01d5fe445e687202f2ebc524093c071e316d44dd2452a4"
+      "path": "assets/lang-fr-1CSULjAH.js",
+      "sha256": "fa2bf1dac62d67708b5f35bae7589e5b7e4518fb5964447891627b798ffb4535"
     },
     {
       "path": "assets/lang-french-CIGjcOcX.js",
@@ -10597,8 +9911,8 @@
       "sha256": "cacf110d70dd5bd5150466097d9412286d6cc2dbbbb96f617ea9a5754af36c82"
     },
     {
-      "path": "assets/lang-he-BuMDwdca.js",
-      "sha256": "3e7e1b02e2621d3d59d3fb0e2b3255ed042702cdc0123a9e13d9ea96cc729635"
+      "path": "assets/lang-he-B12R4IM8.js",
+      "sha256": "f4188607cbed0dc1f311acaa792c43fd436bd41a4e5b10c9959d43132d2472c9"
     },
     {
       "path": "assets/lang-hebrew-Bsnip4qd.js",
@@ -10609,24 +9923,24 @@
       "sha256": "fa0a59464851c6d94c25e39cd9a1706bede329c8f8b6d856911a5a63912048a0"
     },
     {
-      "path": "assets/lang-hi-t4LiDSv0.js",
-      "sha256": "8802eace5f81b44933061e2891e5374169d8064aa38b82ca076a2a8e54c4c779"
+      "path": "assets/lang-hi-kN2qOV61.js",
+      "sha256": "6d5389c427cf5b872d824f201865411a8f43a20af091172c97566b42b3d89de4"
     },
     {
       "path": "assets/lang-hindi-DyM6_O99.js",
       "sha256": "1c7e6f34552d45229be3030177ba78df56300e64ccadf5f6e454c34b24b54548"
     },
     {
-      "path": "assets/lang-ko-B1tMG19A.js",
-      "sha256": "3ee920ff6114e715b5a1d4fc574235280720f029a8b35f6b43a1770f7d27d164"
+      "path": "assets/lang-ko-DWUTYylq.js",
+      "sha256": "362b67a83549e58469eb53d8797c1167c8d90852fb2bbb2df062f6bc5ab1b86d"
     },
     {
       "path": "assets/lang-korean-C85yTfln.js",
       "sha256": "a124dd65e4bf88d023a69e582510a6e612a2d4bba7a2c479795d625ef50e3055"
     },
     {
-      "path": "assets/lang-la-Bg83cSRu.js",
-      "sha256": "a670232224185b4657e2cdee7b964b640a203d1ba92b2168811e3273f3c92761"
+      "path": "assets/lang-la-DKyweABu.js",
+      "sha256": "17fec0bde64817a7a6b9db90e464bb526b945a58bf4eb6f74db1c8bfea767d19"
     },
     {
       "path": "assets/lang-latin-BIDFCMcr.js",
@@ -10645,24 +9959,24 @@
       "sha256": "8ad39fe26f99b8746c6f6c847dc570015912211c130a986d9126f9db25d08d26"
     },
     {
-      "path": "assets/lang-nb-3ohtQMYz.js",
-      "sha256": "b9f778353ccd5ee0eee54b2d6ab1639a61235db1ebd68d9ff62cf2908878cc09"
+      "path": "assets/lang-nb-aU91UbMo.js",
+      "sha256": "0d8b26296eef259e745bb0aa273b50221e8b4fa5b7c1e862e10b69eee6931aac"
     },
     {
-      "path": "assets/lang-nn-CXOK7UsQ.js",
-      "sha256": "3f02efb4fc6fc4dd0dd1fafa5b20422748568296396cae4569f764f3a21675cb"
+      "path": "assets/lang-nn-dM5sYquB.js",
+      "sha256": "5a36b04b52fd6d81db06760a79fb00580b25d2c98c80abd47349c0810c7471f8"
     },
     {
-      "path": "assets/lang-norwegian-qYN3sjlS.js",
-      "sha256": "2241ebaf423ac4d97a202e97862ad5c6f3ee56f4fe70bdd571f63ba6cd0ddf53"
+      "path": "assets/lang-norwegian-DvHBS05E.js",
+      "sha256": "a3cae27250254e418c417a038c2260a2944b0a13cb69e650ffb9d686117af72e"
     },
     {
-      "path": "assets/lang-ru-CFlMcgEx.js",
-      "sha256": "f3c218fb9e663b441f6586d9a8adbe7b78432b2e9e81e5db8efa07b29d2b4e54"
+      "path": "assets/lang-ru-Cy8nUqKm.js",
+      "sha256": "f758ba2a29aa5b470f157cf030c3c4d8797bd95cf520c7c451004d508808faa4"
     },
     {
-      "path": "assets/lang-sq-DiSopsoh.js",
-      "sha256": "1e0e8593fe576aba1f525c2415078e71ade61da519e4f3fbd93f5748d008c939"
+      "path": "assets/lang-sq-gFw2TBx1.js",
+      "sha256": "670f12b5ddb1765a545420151b0cff49e58d12ffe36d2980466194bfaef0246d"
     },
     {
       "path": "assets/lang-th-PKk-XJpB.js",
@@ -10673,12 +9987,12 @@
       "sha256": "56a6f2a93f2a6677a715110c74adb6220e068ef34cd5c5e7d13072c9b9e84484"
     },
     {
-      "path": "assets/languageChoices-ExxFLpjk.js",
-      "sha256": "06cdc0b18454e2835a24a3ff0d09a288c5fd29dc426b2a48929f08aaca832360"
+      "path": "assets/languageChoices-_zmmQWQ3.js",
+      "sha256": "b0f916f7406447a2b3c731bc85791fa961ad1caa3ad1379d8620d86fd6a55b53"
     },
     {
-      "path": "assets/library-BmN89iyX.js",
-      "sha256": "18344634a04003bb54ef24a575a59a921dc88c4430509a7a6e8482731aada670"
+      "path": "assets/library-BtqSQmWn.js",
+      "sha256": "490d632beda73893b646ef9bc3691f7e1a250e513373fce043641669ca852c70"
     },
     {
       "path": "assets/moscow-CML-W2YG.webp",
@@ -10745,16 +10059,16 @@
       "sha256": "aeca1c4f40e20e9177c12ccc4deb1b7c2f36bb7b12ee25fd846c85b228a540a5"
     },
     {
-      "path": "assets/style-BfQpQ2F8.css",
-      "sha256": "edaf83fa623f85aea1b956189099d4c3fabf460a09a28ff8e756b0363cb3efbb"
+      "path": "assets/style-DbccZUUp.css",
+      "sha256": "54f480e03f864fd4c829ff37440f5fd37523ecaeda826464501e3b3f9c003f46"
     },
     {
       "path": "assets/syntax-CGmPxLTF.js",
       "sha256": "80fa8b92d9c1653a1a67c61db2bc76d90a4008a8368a2a9b7eae8aa043fc4cea"
     },
     {
-      "path": "assets/th-Db4IsJhZ.js",
-      "sha256": "b1bdad14b1fd3f7eb840ffa7929a6df9030fceeec782694b630253a33be261cb"
+      "path": "assets/th-B4jISht0.js",
+      "sha256": "ee329f758ff03b507f4ba75ea7fe70e376bab5a2767f6384f4a94d43c66d02b9"
     },
     {
       "path": "assets/valle-de-angeles-BxOTzEvC.webp",
@@ -10794,7 +10108,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "fcf9fe8c50f178db49935062db2a74df37a10a0656274c4bcb62e72cf7dea13b"
+      "sha256": "916ad66b2b131a1bb0bc9e731c437ef1907006f3867d10bcd29967cd5f7991e4"
     },
     {
       "path": "lexicon/ar/standard/621.json.gz",
@@ -14438,7 +13752,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "f2dec89d30a0d229b8dcbb5b7a3044e9400d9f145a496c16e942341ac2eee2de"
+      "sha256": "3eb2f7c227a618e02f39d44889e9380d43b5b13adf44e02a550c1078f145ac81"
     }
   ]
 }

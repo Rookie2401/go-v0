@@ -1,0 +1,1 @@
+import{t as e}from"./lang-norwegian-DvHBS05E.js";var t=e(`nb`);export{t as nbAdapter};

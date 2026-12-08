@@ -1,0 +1,1 @@
+import{t as e}from"./arc-BU2lp7lK.js";export{e as adapter};

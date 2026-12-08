@@ -1,0 +1,1 @@
+import{t as e}from"./hi-BJgMX_t5.js";export{e as adapter};

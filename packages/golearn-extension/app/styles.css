@@ -453,3 +453,7 @@ button.track-row:disabled { cursor: default; color: var(--ink-soft); }
 .screen[data-route="languages"] .lang-row :is(.btn, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .screen[data-route="languages"] .foot-links { text-align: center; }
 .screen[data-route="languages"] ~ * #done-reading, body:has(.screen[data-route="languages"]) #done-reading { border-color: var(--rule-strong); border-radius: 999px; }
+
+/* Sibling destinations on the hosted GoLearn home; the extension keeps its existing bar. */
+.product-destinations { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: 1rem; }
+.product-destinations a[aria-current] { font-weight: 700; }

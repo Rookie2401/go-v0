@@ -116,7 +116,8 @@ describe('the Library stage stylesheet and script', () => {
     expect(motion.length).toBeGreaterThan(0);
     for (const r of motion) {
       expect(r.media.join(' '), r.selector).toContain('prefers-reduced-motion: no-preference');
-      expect(r.decls.transition ?? '', r.selector).toMatch(/^opacity /);
+      // the pictures only fade; the small touches of the old look (a link's colour, the lit dot) change colour, background or glow, never position
+      expect(r.decls.transition ?? '', r.selector).toMatch(/^(opacity|color|background) /);
       expect(r.decls.animation).toBeUndefined();
     }
     expect(css).not.toMatch(/transition:[^;]*(transform|all|top|left|height)/);

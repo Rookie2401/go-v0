@@ -136,7 +136,23 @@ manifest (from `edition.site`), its stylesheet, and `data/la/` (35 books, `canon
 Only this build carries the Latin analyser and its word list: `main.ts` installs them behind the build constant `__BIBLIA_LATIN__`
 (`src/latin.ts`, `src/adapters.ts`), so Biblia's own bundle and the translation editions' contain none of it.
 
-BUILD_SIZES
+Sizes of `dist-standalone-augustinus`, built 2026-12-08: 10,373,637 bytes in 68 files.
+
+| part | bytes | |
+|---|---|---|
+| `data/la/` | 2,771,807 | 35 books, `canon.json`, `SOURCES.json`; fetched a book at a time and kept once read |
+| `assets/index-*.js` | 3,953,566 (1,158 kB gzipped) | the app, as in every edition (Biblia's own is 3,951,839) |
+| `assets/latin-*.js` | 361,483 (106 kB gzipped) | the Latin analyser with its seed word list |
+| `assets/lexicon-full-data-*.js`, `lexicon-ls-data-*.js`, `priors-data-*.js`, `lexicon-names-data-*.js` | 3,051,850 (987 kB gzipped) | the full Latin word list, loaded before the reader starts |
+| `assets/index-*.css`, `edition-augustinus.css` | 39,247 + 1,865 | Biblia's stylesheet, unchanged, and the edition's |
+| fonts, icons, the rest | about 194,000 | Biblia's |
+
+Everything outside `data/` is the shell, which the service worker precaches at install: about 7.6 MB (about 2.4 MB gzipped), against about 4.2 MB
+for a translation edition. The difference is the Latin analyser and word list, which a learner reading offline needs.
+
+Biblia's own build and the Spanish edition's, built before and after this work: every file identical except the app script (3,943,223 →
+3,951,839 bytes: the author-edition code and this edition's descriptor, as each translation edition's descriptor is in every bundle) and the
+hashes that follow from it; the stylesheet is byte-identical; neither contains any Latin analyser or word-list chunk.
 
 ## Measured on the corpus, 2026-12-08 (`npm run biblia:measure-augustinus`)
 

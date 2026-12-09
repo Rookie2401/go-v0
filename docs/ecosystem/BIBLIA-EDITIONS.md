@@ -11,6 +11,9 @@ Biblia remains the same as is"). The Hindi edition has its own document (BIBLIA-
 | `de` | Die Schlachter-Bibel 1951 — eBible.org `deu1951` | CC BY 4.0, © 1951 Genfer Bibelgesellschaft | rookie2401.github.io/biblia-german (Rookie2401/biblia-german) |
 | `es` | Santa Biblia, Reina-Valera 1909 — eBible.org `spaRV1909` | public domain | rookie2401.github.io/biblia-spanish (Rookie2401/biblia-spanish) |
 
+A fifth edition, of another kind, was added on 2026-12-08: the author edition `augustinus` (Augustine's Confessiones and De civitate Dei in Latin,
+read from the owner's corpus, not from USFM). It has its own document, BIBLIA-AUGUSTINUS.md; nothing in this one changed for it.
+
 Albanian ("Bibla e Shenjtë", ALB) is on hold by the owner's decision (2026-11-21): the text the aggregators label public domain (Bible Gateway,
 CrossWire `Alb`, the Unbound Bible) names no translator, publisher or year, and may be the Albanian Bible Society's copyrighted 1994 text, which
 Wikipedia says is "misleadingly labelled as public domain"; it is not on eBible.org. It waits for a confirmed rights holder.

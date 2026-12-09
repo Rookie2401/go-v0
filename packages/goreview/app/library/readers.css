@@ -6,7 +6,8 @@
    veil gradients, changing with a 720ms ease-in-out fade.
    - the stage is sticky with a fixed height (svh, vh before it) and every picture is absolutely placed in it: loading moves nothing;
    - the picture in focus is chosen by index.ts (IntersectionObserver and focus), never by a scroll handler;
-   - every transition is inside prefers-reduced-motion: no-preference, so with reduced motion the picture simply changes. */
+   - every transition is inside prefers-reduced-motion: no-preference, so with reduced motion the picture simply changes;
+   - a stop's link, its shelf and the rows of books on it are Ecclesia's own (author → "Explore his works" → the works, one row each). */
 .screen[data-route^="library"] { max-width: none; padding: 0; overflow-wrap: normal; }
 .screen[data-route^="library"] > .body { padding: 0; }
 
@@ -39,7 +40,7 @@
 .gl-art {
   position: absolute; inset: 0 calc(-1 * var(--art-pan)) 0 0; width: calc(100% + var(--art-pan)); max-width: none; height: 100%; object-fit: cover; object-position: var(--pos-m); opacity: 0; z-index: 0;
   filter: saturate(.69) contrast(.86) brightness(.9);
-  /* the box is wider than the screen on the right by the amount the picture shifts with the editions (--art-pan), so no edge is ever shown */
+  /* the box is wider than the screen on the right by the amount the picture shifts with a shelf (--art-pan), so no edge is ever shown */
   -webkit-mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
   mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
 }
@@ -88,19 +89,19 @@
 .gl-panel h2 { color: #f6ead5; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.02; overflow-wrap: anywhere; }
 .gl-original { margin-top: .5rem; color: #c1ae91; font: italic 1.15rem/1.35 var(--serif); }
 .gl-intro { margin: .9rem 0 1.2rem; max-width: 39ch; color: #e2d4be; font: clamp(1rem, 1.36vw, 1.3rem)/1.6 var(--serif); }
-.gl-readers { list-style: none; margin: 0; padding: 0; }
-.gl-reader, .gl-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: center; min-height: 2.75rem; padding: .7rem 0 .75rem; box-sizing: border-box;
-  color: var(--gl-ivory); text-decoration: none; border-top: 1px solid rgb(183 148 93 / .5); }
-.gl-readers li:last-child :is(.gl-reader, .gl-item) { border-bottom: 1px solid rgb(183 148 93 / .5); }
-:is(.gl-reader, .gl-item):hover .gl-reader-title, :is(.gl-reader, .gl-item):focus-visible .gl-reader-title { color: #ffe6b6; }
-:is(.gl-reader, .gl-item):focus-visible { outline: 3px solid #e0b780; outline-offset: 2px; }
-.gl-reader-title { color: #eee4d3; font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.15 var(--serif); overflow-wrap: anywhere; }
-.gl-reader-edition { grid-column: 1; color: #bdb09e; font: 400 1rem/1.35 var(--gl-sans); overflow-wrap: anywhere; }
-.gl-reader-go { grid-column: 2; grid-row: 1 / span 2; color: #e2c495; font-size: 1.4rem; }
+/* the one link of a stop, and the way back from a shelf: Ecclesia's gallery link (its library.module.css .galleryLink) */
+.gl-explore { margin: 0; }
+.gl-link { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 2.75rem; margin: 0; padding: 2px 0; border: 0; border-radius: 0; background: none;
+  color: #e2c495; font: 600 1.18rem/1.18 var(--serif); text-align: start; cursor: pointer; text-shadow: inherit; }
+.gl-link:hover:not(:disabled) { background: none; color: #ffe6b6; }
+.gl-link:focus-visible { outline: 3px solid #e0b780; outline-offset: 3px; color: #ffe6b6; }
+.gl-link svg { flex: none; fill: none; stroke: currentColor; }
+.gl-explore .gl-link:hover svg { transform: translateX(4px); }
 .gl-credit { margin: 1.2rem 0 0; color: #c4b298; font: italic .875rem/1.5 var(--serif); overflow-wrap: anywhere; }
 .gl-source { user-select: all; text-decoration: underline; text-decoration-color: #c4b29855; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: no-preference) {
-  .gl-reader-title { transition: color .2s; }
+  .gl-link, .gl-list-state { transition: color .22s ease; }
+  .gl-link svg { transition: transform .22s ease; }
   .gl-panel::before { transition: background .2s, box-shadow .2s; }
 }
 
@@ -112,26 +113,48 @@
 }
 @media (max-width: 30rem) { .gl-date { font-size: .95rem; } }
 
-/* ── the editions panel: Biblia slides in from the right, as the earlier timeline's shelf did (library.css .gl-track, .gl-shelf) ── */
+/* ── the shelf: a stop's books, off to the right. The camera moves one screen across, the picture a little way with it, as from an author to
+   his works in Ecclesia (its library.module.css: .galleryTrack, .galleryShelf, --camera-slide-time .88s, --art-pan) ── */
 .gl-frame { overflow-x: clip; }
-.gl-flow[data-panel="editions"] { transform: translateX(-100%); }
-.gl[data-panel="editions"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
+.gl-flow[data-panel="shelf"] { transform: translateX(-100%); }
+.gl[data-panel="shelf"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
 .gl-side { position: absolute; top: 0; bottom: 0; left: 100%; width: 100%; pointer-events: none; }
 .gl-side-in { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
-  padding: clamp(4.5rem, 12vh, 7.5rem) max(1rem, env(safe-area-inset-right, 0px)) calc(4rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); }
-.gl-side-in > * { width: var(--span); margin-inline: auto; box-sizing: border-box; }
-.gl-back { display: inline-flex; align-items: center; gap: 10px; min-height: 2.75rem; margin: 0 auto .9rem; padding: 2px 0; border: 0; border-radius: 0; background: none;
-  color: #e2c495; font: 600 1.18rem/1.18 var(--serif); cursor: pointer; text-shadow: inherit; }
-.gl-side-in > .gl-back { display: flex; width: var(--span); }
-.gl-back:hover:not(:disabled) { background: none; color: #ffe6b6; }
-.gl-back:focus-visible { outline: 3px solid #e0b780; outline-offset: 3px; }
-.gl-back svg { flex: none; fill: none; stroke: currentColor; }
-.gl-works .gl-date { text-align: start; padding: 0; }
-.gl-works h2 { margin: .35rem 0 .2rem; font-size: clamp(2.3rem, 5vw, 4.4rem); color: #f6ead5; line-height: 1; }
-.gl-item { width: 100%; margin: 0; border: 0; border-top: 1px solid rgb(183 148 93 / .5); border-radius: 0; background: none; text-align: start; font: inherit; color: var(--gl-ivory); cursor: pointer; text-shadow: inherit; }
-.gl-item:hover:not(:disabled) { background: none; }
+  scrollbar-width: thin; scrollbar-color: #9c805b60 transparent; }
+.gl-shelf { box-sizing: border-box; width: min(100%, 76.875rem); margin: 0 auto;
+  padding: clamp(3.1rem, 10vh, 7.5rem) max(clamp(1.375rem, 5vw, 4.875rem), env(safe-area-inset-right, 0px)) calc(5.25rem + env(safe-area-inset-bottom, 0px)) max(clamp(1.375rem, 5vw, 4.875rem), env(safe-area-inset-left, 0px)); }
+.gl-shelf[hidden] { display: none; }
+.gl-back { margin-bottom: .95rem; }
+.gl-label { color: #d7b986; font: 600 .7rem/1.4 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
+.gl-shelf h2 { margin: .45rem 0 1.9rem; color: #f6ead5; font-size: clamp(2.56rem, 5.5vw, 4.875rem); line-height: .91; letter-spacing: -.035em; overflow-wrap: anywhere; }
+/* the heading takes focus by script when the shelf opens (as Ecclesia's does): it is not a control, so it draws no ring */
+.gl-shelf h2:focus { outline: 0; }
+
+/* the books, one row each, as Ecclesia lists an author's works (.list, .listRow, .listInfo, .listTitle, .quietButton) */
+.gl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #4a3c2e; }
+.gl-list-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 15px; min-height: 2.75rem; padding: 12px; box-sizing: border-box;
+  border-bottom: 1px solid #40352a; color: var(--gl-ivory); text-decoration: none; }
+.gl-list-row:hover, .gl-list-row:focus-visible { background: #f1e8d70a; }
+.gl-list-row:focus-visible { outline: 3px solid #e0b780; outline-offset: -3px; }
+.gl-list-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gl-list-title { color: #eadcc5; font: 1.12rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.gl-list-facts { color: #a69a89; font: .8rem/1.35 var(--gl-sans); overflow-wrap: anywhere; }
+.gl-list-state { display: inline-flex; align-items: center; gap: 5px; color: #c0aa82; font: .8rem/1.35 var(--gl-sans); white-space: nowrap; }
+.gl-list-state svg { flex: none; fill: none; stroke: currentColor; }
+.gl-list-row:hover .gl-list-state, .gl-list-row:focus-visible .gl-list-state { color: #f1d59f; }
+
+/* a book as Ecclesia binds it, at the size it has in a list (.cover.coverCompact): cloth, two hairlines, the title */
+.gl-cover { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 52px; height: 76px; padding: 7px; overflow: hidden;
+  text-align: center; color: #dfc99e; text-shadow: none;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .4), transparent 12%, rgb(255 255 255 / .06) 17%, transparent 25%),
+    linear-gradient(120deg, color-mix(in srgb, var(--cover), #130f0b 24%), var(--cover) 50%, color-mix(in srgb, var(--cover), #100c08 35%));
+  border: 1px solid rgb(210 175 112 / .35);
+  box-shadow: 3px 7px 11px #110d0bb8, inset 0 0 0 4px rgb(8 5 2 / .12), inset 0 0 0 5px rgb(205 174 115 / .16); }
+.gl-cover::before, .gl-cover::after { content: ''; position: absolute; left: 9px; right: 9px; height: 1px; background: rgb(222 192 135 / .52); }
+.gl-cover::before { top: 11px; }
+.gl-cover::after { bottom: 10px; }
+.gl-cover-title { max-width: 100%; font: 500 .5625rem/1.05 var(--serif); text-shadow: 0 1px 2px #21160e; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
   .gl-flow { transition: transform var(--camera-slide) var(--camera-ease); }
 }
-/* the heading takes focus by script when the panel opens (as the old screens' headings did): it is not a control, so it draws no ring */
-.gl-works h2:focus { outline: 0; }

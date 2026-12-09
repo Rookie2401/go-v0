@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/publish-web.yml
       - packages/goreview/**
+      - docs/legal/PRIVACY-POLICY.md
+      - scripts/legal-page.mjs
       - packages/language-packs/src/packs/el.ts
       - src/adapters/greek/**
       - src/core/english-verb.ts
@@ -36,6 +38,7 @@ jobs:
           sparse-checkout: |
             app
             review
+            privacy
 
       - name: Check out pinned Biblia indexes
         uses: actions/checkout@v4
@@ -86,6 +89,10 @@ jobs:
           GOLEARN_APP_DICT: ''
         run: npx vite build -c packages/golearn-extension/app/vite.config.ts --mode web
 
+      # The Privacy Policy as one plain page of its own (privacy/): the same text the two apps show, from docs/legal/PRIVACY-POLICY.md.
+      - name: Build the Privacy Policy page
+        run: node source/scripts/legal-page.mjs published/privacy
+
       - name: Publish both while retaining hosted dictionaries
         shell: bash
         run: |
@@ -94,7 +101,7 @@ jobs:
           cp -a source/packages/golearn-extension/dist-web/. published/app/
           git -C published config user.name 'github-actions[bot]'
           git -C published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C published add -- review app
+          git -C published add -- review app privacy
           if ! git -C published diff --cached --quiet; then
             git -C published commit -m "Publish GoReview and GoLearn from ${GITHUB_SHA}"
             git -C published push origin HEAD:gh-pages

@@ -1,6 +1,6 @@
 /**
- * #/privacy and #/terms — the Privacy Policy and the Terms of use, the drafts in docs/legal (each marked “not in force” in its own first
- * lines), rendered as plain text. Reachable without an account, from the sign-in page, from Settings and from each other.
+ * #/privacy and #/terms — the Privacy Policy (in force since 2026-12-08) and the Terms of use (still a draft, marked “not in force” in its own
+ * first lines), the texts in docs/legal rendered as plain text. Reachable without an account, from the sign-in page, from Settings and from each other.
  */
 import type { AppContext } from '../context';
 import { h } from '../dom';
@@ -9,7 +9,7 @@ import type { View } from './view';
 
 export function renderPrivacy(el: HTMLElement, _ctx: AppContext, _view: View): void {
   el.append(
-    h('section', { class: 'card legal', id: 'privacy-policy', 'aria-label': 'Privacy Policy (draft)' }, renderMarkdown(PRIVACY_POLICY_MD, 2)),
+    h('section', { class: 'card legal', id: 'privacy-policy', 'aria-label': 'Privacy Policy' }, renderMarkdown(PRIVACY_POLICY_MD, 2)),
     h('p', { class: 'muted' }, h('a', { href: '#/terms', id: 'link-terms' }, 'Read the Terms of use')));
 }
 

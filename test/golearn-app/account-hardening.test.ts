@@ -51,7 +51,7 @@ describe('sign-up', () => {
     await flush(30);
     const rows = Object.entries(await rig.area.get(null)).filter(([k]) => k.startsWith('golearn:event:')).map(([, v]) => v as { kind: string; payload: { scope?: string; version?: string } });
     const consent = rows.find((r) => r.kind === 'ConsentGiven' && r.payload.scope === 'terms-and-privacy');
-    expect(consent?.payload.version).toMatch(/^draft-/);
+    expect(consent?.payload.version).toBe('privacy-2026-12-08+terms-draft-2026-10-17');
   });
 
   it('says honestly when the service could not send the email', async () => {
@@ -524,11 +524,13 @@ describe('the legal pages', () => {
     expect(rig.q<HTMLAnchorElement>('#terms-text a[href="#/privacy"]')).toBeTruthy();
   });
 
-  it('#/privacy shows the Privacy Policy draft below the switches', async () => {
+  it('#/privacy shows the Privacy Policy, in force, below the switches', async () => {
     const rig = await makeRig({ fetch: account().fetch });
     await rig.go('privacy');
     const policy = rig.q('#privacy-policy');
-    expect(policy.textContent).toContain('not in force');
+    expect(policy.textContent).not.toMatch(/DRAFT|not in force/);
+    expect(policy.getAttribute('aria-label')).toBe('Privacy Policy');
+    expect(policy.textContent).toContain('In force from 8 December 2026');
     expect(policy.textContent).toContain('What the sync service keeps');
     expect(policy.textContent).toContain('CC BY-SA 4.0');
     expect(policy.textContent).toContain('14-day grace period');

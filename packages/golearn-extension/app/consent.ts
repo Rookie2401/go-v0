@@ -55,9 +55,9 @@ export async function setRemoteSpeechConsent(ctx: AppContext, on: boolean, langu
   return { ok: true, settings, recorded: r !== 'failed' };
 }
 
-/** Which texts the learner accepted at sign-up. The documents are drafts for now; the version names them. */
+/** Which texts the learner accepted at sign-up; the version names them. The Privacy Policy is in force (2026-12-08); the Terms are still a draft. */
 export const TERMS_SCOPE = 'terms-and-privacy';
-export const TERMS_VERSION = 'draft-2026-10-17';
+export const TERMS_VERSION = 'privacy-2026-12-08+terms-draft-2026-10-17';
 
 /**
  * Creating an account records that the learner accepted the Terms and the Privacy Policy as a ConsentGiven event (scope

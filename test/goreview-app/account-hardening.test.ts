@@ -268,7 +268,7 @@ describe('deleting the account', () => {
 });
 
 describe('the legal pages', () => {
-  it('#/terms and #/privacy open without an account on the hosted copy and show the drafts, marked as not in force', async () => {
+  it('#/terms and #/privacy open without an account on the hosted copy: the Terms draft, marked as not in force, and the Privacy Policy in force', async () => {
     const rig = await makeRig({ fetch: new FakeAccountService().fetch });
     expect(rig.app.current()).toBe('signin');
     await rig.go('terms');
@@ -280,7 +280,9 @@ describe('the legal pages', () => {
     expect(rig.app.current()).toBe('privacy');
     expect(rig.q('h1').textContent).toBe('Privacy Policy');
     const policy = rig.q('#privacy-policy');
-    expect(policy.textContent).toContain('not in force');
+    expect(policy.textContent).not.toMatch(/DRAFT|not in force/);
+    expect(policy.getAttribute('aria-label')).toBe('Privacy Policy');
+    expect(policy.textContent).toContain('In force from 8 December 2026');
     expect(policy.textContent).toContain('What the sync service keeps');
     expect(policy.textContent).toContain('CC BY-SA 4.0');
     expect(policy.textContent).toContain('14-day grace period');

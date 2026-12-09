@@ -74,7 +74,7 @@ async function flushOnce(ctx: AppContext): Promise<void> {
       at: waiting.at,
       producer: { app: 'gopractice-review', version: ctx.deps.appVersion, deviceId: id.deviceId, surface: 'signin' },
       kind: 'ConsentGiven', subject: {},
-      payload: { consent: 'terms-and-privacy', scope: 'terms-and-privacy', documents: ['terms', 'privacy-policy'], version: 'draft-2026-10-17' },
+      payload: { consent: 'terms-and-privacy', scope: 'terms-and-privacy', documents: ['terms', 'privacy-policy'], version: 'privacy-2026-12-08+terms-draft-2026-10-17' },
       dedupeKey: `terms-and-privacy:given:${eventId}`,
     }]);
     if (!r.refused.length) await ctx.deps.area.remove(TERMS_PENDING_KEY);

@@ -100,7 +100,7 @@ export async function render(el: HTMLElement, ctx: AppContext, view: View): Prom
   const banner = h('div', { id: 'deletion-slot' });
   page.append(banner, form, ...(about ? [about] : []), forgotBlock(ctx, email), h('p', { class: 'signin-footnote', id: 'email-links-note' }, 'Links in confirmation and password-reset emails open GoLearn setup. ',
     links.setup ? h('a', { href: links.setup, id: 'link-setup-email' }, 'Open GoLearn setup') : null),
-  h('p', { class: 'signin-footnote', id: 'legal-links' }, h('a', { href: '#/terms', id: 'link-terms' }, 'Terms'), ' · ', h('a', { href: '#/privacy', id: 'link-privacy-policy' }, 'Privacy Policy'), ' (drafts) · ', h('a', { href: '#/help', id: 'link-help' }, 'Help')));
+  h('p', { class: 'signin-footnote', id: 'legal-links' }, h('a', { href: '#/terms', id: 'link-terms' }, 'Terms'), ' (draft) · ', h('a', { href: '#/privacy', id: 'link-privacy-policy' }, 'Privacy Policy'), ' · ', h('a', { href: '#/help', id: 'link-help' }, 'Help')));
   const repaintBanner = mountDeletionBanner(banner, ctx, view);
 
   form.addEventListener('submit', (ev) => {

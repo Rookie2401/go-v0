@@ -1,5 +1,5 @@
 /**
- * The legal drafts (docs/legal/PRIVACY-POLICY.md and TERMS.md) rendered into the page. They are bundled as text at build time and
+ * The legal texts (docs/legal/PRIVACY-POLICY.md, in force, and TERMS.md, still a draft) rendered into the page. They are bundled as text at build time and
  * turned into DOM by this small, safe Markdown reader (headings, paragraphs, lists, block quotes, bold, italic, code and links);
  * everything reaches the DOM through text nodes, never as markup, and a link is kept only when it is http(s), mailto or a #/ route.
  */

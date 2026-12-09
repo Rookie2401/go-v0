@@ -1,15 +1,15 @@
 /**
- * The two legal drafts as pages: the Privacy Policy is a section at the foot of #/privacy (`policySection`), and #/terms shows the
- * Terms of Use. Both texts are the drafts in docs/legal, marked “not in force” in their own first lines.
+ * The two legal texts as pages: the Privacy Policy is a section at the foot of #/privacy (`policySection`), and #/terms shows the
+ * Terms of Use. Both are the texts in docs/legal: the Privacy Policy is in force (2026-12-08); the Terms are still a draft, marked “not in force” in their own first lines.
  */
 import type { AppContext } from '../context';
 import { h } from '../dom';
 import { PRIVACY_POLICY_MD, TERMS_MD_TEXT, renderMarkdown } from '../legal';
 import type { View } from './view';
 
-/** The Privacy Policy draft as a section for the Privacy screen. */
+/** The Privacy Policy as a section for the Privacy screen. */
 export function policySection(): HTMLElement {
-  return h('section', { class: 'card legal', id: 'privacy-policy', 'aria-label': 'Privacy Policy (draft)' }, renderMarkdown(PRIVACY_POLICY_MD, 2));
+  return h('section', { class: 'card legal', id: 'privacy-policy', 'aria-label': 'Privacy Policy' }, renderMarkdown(PRIVACY_POLICY_MD, 2));
 }
 
 export function render(el: HTMLElement, _ctx: AppContext, _view: View): void {

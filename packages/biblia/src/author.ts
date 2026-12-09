@@ -6,7 +6,7 @@
  * How a work becomes Biblia's books (docs/ecosystem/BIBLIA-AUGUSTINUS.md):
  *   - a Biblia "book" is one liber of a work; a Biblia "chapter" is its caput, so `#/read/Civ01/7` is De civitate Dei 1.7;
  *   - the reading unit (a "verse" in Biblia's code) is the SENTENCE, cut from each section's text by the language's own sentence segmenter
- *     and numbered 1..n within the chapter. That number is the reader's (place-keeping, `?v=`, one exposure event per unit); it is not a
+ *     (and, where the work says so, cut again at every full stop: `cutAtFullStops`) and numbered 1..n within the chapter. That number is the reader's (place-keeping, `?v=`, one exposure event per unit); it is not a
  *     citation and is never shown. What the edition itself numbers (the sections of the Confessiones) is kept as the unit's label `s`, on the
  *     first sentence of each section; a new section begins a paragraph (`p`);
  *   - a chapter's printed heading (the capitulum of De civitate Dei) is the edition's text: it stands before the chapter's first unit as its
@@ -57,6 +57,8 @@ export interface AuthorWork {
   licenceUrl: string;
   /** the corpus's own statement of what it changed in the source (its work.json `modifications`, word for word: the build checks) */
   changes: string;
+  /** how this work's sentences are cut beyond the analyser's own segmenter (`SentenceCut`); absent: the segmenter alone */
+  sentenceCut?: SentenceCut;
 }
 
 /** The label the reader puts above a book's preface, and the word it puts before a chapter number (canon.ts numerals). */
@@ -71,6 +73,63 @@ export const authorPartId = (work: AuthorWork, part: number): string => `${work.
 
 export interface SentenceSpan { start: number; end: number }
 export type Segmenter = (text: string) => SentenceSpan[];
+
+/**
+ * How a work of an author edition cuts its sentences beyond the analyser's own segmenter (the work's `sentenceCut`; absent: the segmenter
+ * alone). It is a choice per work because it follows from how a printed edition writes its sentences, and two editions differ.
+ * 'full-stop': every sentence the segmenter gives is cut again at a sentence-final mark followed by a space and a letter of EITHER case.
+ * The reason is the print: Knöll's Confessiones begin a sentence in lower case after a full stop ("… non est numerus. et laudare te uult
+ * homo …"), and the Latin segmenter, written for texts that capitalise, takes a full stop before a lower-case word for an abbreviation's
+ * and does not end the sentence there, so its "sentences" ran to several hundred words. The cut is made here, in the edition's converter,
+ * not in the analyser: every other reader of Latin keeps the segmenter as it is.
+ * Hoffmann's De civitate Dei capitalises the beginning of a sentence, so there the segmenter is right as it stands; a full stop before a
+ * lower-case word in that text is nearly always a comma misread by the OCR or a word broken at a line end (measured 2026-12-08: about 13 of
+ * 15 sampled cuts would be false), and the work does not take this cut.
+ */
+export type SentenceCut = 'full-stop';
+
+/** What may close a sentence after its final mark and stays with it: closing quotation marks and brackets. */
+const CLOSERS = new Set(['"', "'", '»', '”', '’', ')', ']', '›']);
+/** A Roman numeral as the editions print one, in capitals (XVII, LIX): a full stop after it numbers something, it does not end a sentence. */
+const ROMAN_CAPITALS = /^M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+
+/**
+ * The 'full-stop' cut over a segmenter. Inside each sentence the segmenter gives, a new sentence begins after a run of . ? ! (with the
+ * closing quotation marks or brackets that follow it) when white space and then a letter follow. Not cut:
+ *   - after a single letter and a full stop (an initial; a stray letter of the OCR, "s."),
+ *   - after a Roman numeral in capitals or a digit and a full stop ("XVII.", "3."),
+ *   - inside editorial supplement marks (⟨ … ⟩), when the edition has them.
+ * Nothing is taken out or added: the spans only become shorter, and `sectionUnits` still joins them back and compares.
+ */
+export function cutAtFullStops(segment: Segmenter, marks?: readonly [open: string, close: string]): Segmenter {
+  const heldBack = (before: string): boolean => {
+    const word = /([\p{L}\p{N}]+)$/u.exec(before)?.[1] ?? '';
+    return word !== '' && (/\p{N}$/u.test(word) || [...word].length === 1 || ROMAN_CAPITALS.test(word));
+  };
+  const insideMarks = (text: string, at: number): boolean => !!marks && text.lastIndexOf(marks[0], at) > text.lastIndexOf(marks[1], at);
+  return (text) => segment(text).flatMap((s) => {
+    const out: SentenceSpan[] = [];
+    let from = s.start;
+    let i = s.start;
+    while (i < s.end) {
+      if (!'.?!'.includes(text[i])) { i++; continue; }
+      let j = i;
+      while (j < s.end && '.?!'.includes(text[j])) j++;
+      let k = j;
+      while (k < s.end && CLOSERS.has(text[k])) k++;
+      let n = k;
+      while (n < s.end && /\s/u.test(text[n])) n++;
+      const fullStopAlone = j - i === 1 && text[i] === '.';
+      if (n > k && n < s.end && /\p{L}/u.test(text[n]) && !insideMarks(text, i) && !(fullStopAlone && heldBack(text.slice(from, i)))) {
+        out.push({ start: from, end: k });
+        from = n;
+      }
+      i = k;
+    }
+    out.push({ start: from, end: s.end });
+    return out;
+  });
+}
 
 /**
  * The sentences of one section, exactly as the corpus has them. The segmenter decides where a sentence ends; this function only checks it
@@ -154,6 +213,10 @@ export function buildAuthorBook(work: AuthorWork, lang: AuthorLang, book: Corpus
   return { book: authorBookId(work, book.book), chapters };
 }
 
+/** The segmenter a work's sentences are cut with: the language's own, and over it the work's own cut when it names one (`sentenceCut`). */
+export const workSegmenter = (work: AuthorWork, segment: Segmenter, marks?: readonly [open: string, close: string]): Segmenter =>
+  work.sentenceCut === 'full-stop' ? cutAtFullStops(segment, marks) : segment;
+
 export interface AuthorInput { work: CorpusWork; books: CorpusBook[] }
 export interface AuthorText { canon: CanonRow<AuthorLang>[]; books: TextBook[]; perWork: Array<{ id: string; books: number; chapters: number; sections: number; units: number }> }
 
@@ -162,7 +225,7 @@ export interface AuthorText { canon: CanonRow<AuthorLang>[]; books: TextBook[]; 
  * its `work.json` names another source, revision, licence or statement of changes than the edition shows on its Sources page, when a book is
  * missing (unless `excerpt`: the tests' fixture holds only the opening of each work), or when a book does not convert.
  */
-export function buildAuthorText(works: readonly AuthorWork[], lang: AuthorLang, input: ReadonlyMap<string, AuthorInput>, segment: Segmenter, opts: { excerpt?: boolean } = {}): AuthorText {
+export function buildAuthorText(works: readonly AuthorWork[], lang: AuthorLang, input: ReadonlyMap<string, AuthorInput>, segment: Segmenter, opts: { excerpt?: boolean; supplementMarks?: readonly [open: string, close: string] } = {}): AuthorText {
   const canon: CanonRow<AuthorLang>[] = [];
   const books: TextBook[] = [];
   const perWork: AuthorText['perWork'] = [];
@@ -183,7 +246,7 @@ export function buildAuthorText(works: readonly AuthorWork[], lang: AuthorLang, 
       for (let n = from; n <= to; n++) {
         const file = byNumber.get(n);
         if (!file) { if (opts.excerpt) continue; throw new Error(`${work.title}: book ${n} is missing from the corpus`); }
-        const book = buildAuthorBook(work, lang, file, segment);
+        const book = buildAuthorBook(work, lang, file, workSegmenter(work, segment, opts.supplementMarks));
         books.push(book);
         canon.push({
           id: book.book, lang, en: `${work.english}, Book ${n}`, native: `${work.title} · ${BOOK_WORD[lang].one} ${romanNumeral(n)}`, section: authorPartId(work, part),

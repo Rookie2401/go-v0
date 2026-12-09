@@ -54,7 +54,7 @@ const SERVICE_OVERRIDE_KEY = 'biblia:serviceUrl';
 
 async function standalone(): Promise<{ recorder: AccountRecorder; account: AccountService } | { recorder: Recorder; account?: undefined }> {
   const config = await loadConfig((input, init) => globalThis.fetch(input, init));
-  if (!config.serviceUrl) return { recorder: noRecorder('This copy of Biblia names no Repository service in its config.json, so it is a reader only and nothing is kept.') };
+  if (!config.serviceUrl) return { recorder: noRecorder(`This copy of ${appName} names no Repository service in its config.json, so it is a reader only and nothing is kept.`) };
   const serviceUrl = config.serviceUrl.replace(/\/+$/, '');
   try { storage?.removeItem(SERVICE_OVERRIDE_KEY); } catch { /* no storage: nothing was kept */ }
   const account = createAccountService({ serviceUrl, ...(storage ? { storage } : {}), fetch: (input, init) => globalThis.fetch(input, init) });
@@ -66,17 +66,17 @@ async function standalone(): Promise<{ recorder: AccountRecorder; account: Accou
     subscribeSession: (listener) => account.subscribe(listener),
     onAppended: (events) => account.emitAppended(events),
     onAuthExpired: () => account.expire(),
+    // an author edition's own name in what the learner is told; Biblia and the translation editions keep "Biblia"
+    ...(edition.wording ? { appName } : {}),
   });
   return { recorder, account };
 }
 
 const started = (async () => {
-  // an author edition in Latin: its analyser and full word list, a chunk of that build alone, installed before the app reads anything
-  const notices: string[] = [];
-  if (__BIBLIA_LATIN__) {
-    const note = await (await import('./src/latin')).installLatin();
-    if (note) notices.push(note);
-  }
+  // an author edition in Latin: its analyser, a chunk of that build alone, is installed before the app reads anything; the analyser's full
+  // word list (3 MB) is NOT waited for: it loads while the library and the text are already shown, and taps wait for it (app.ts analyserReady)
+  let analyserReady: Promise<string | undefined> | undefined;
+  if (__BIBLIA_LATIN__) analyserReady = (await import('./src/latin')).installLatin();
   const mobile = createMobileRuntime(window);
   const app = await inApp();
   // The standalone marker wins wherever the GoReview app's session is not present: the hosted web edition, and (2026-10-24) Biblia's own
@@ -86,15 +86,15 @@ const started = (async () => {
     const session = own.account!.session();
     return session ? { serviceUrl: own.account!.serviceUrl, token: session.token, learnerId: session.learnerId } : undefined;
   } : undefined);
-  const recorder = own ? own.recorder : app ? makeRecorder(undefined, app) : mobile.native
-    ? { ...makeRecorder(undefined), reason: 'Sign in to GoReview (the app this page belongs to) to record what you read; until then Biblia is a reader only.' }
-    : makeRecorder();
+  const recorder = own ? own.recorder : app ? makeRecorder(undefined, app, appName) : mobile.native
+    ? { ...makeRecorder(undefined, undefined, appName), reason: `Sign in to GoReview (the app this page belongs to) to record what you read; until then ${appName} is a reader only.` }
+    : makeRecorder(undefined, undefined, appName);
   // Sync feedback lives with the standalone account.
-  const syncStatus = own?.account ? createSyncStatus({ doc: document, account: own.account, recorder: own.recorder }) : undefined;
+  const syncStatus = own?.account ? createSyncStatus({ doc: document, account: own.account, recorder: own.recorder, ...(edition.wording ? { appName } : {}) }) : undefined;
   const running = await createBibliaApp({
     win: window, doc: document,
     edition,
-    ...(notices.length ? { notices } : {}),
+    ...(analyserReady ? { analyserReady } : {}),
     source: fetchJsonWith((input, init) => globalThis.fetch(input, init), './'),
     recorder,
     ...(speechAccount ? { createPronouncer: (consent: () => boolean, consentOwner: () => string | undefined) => createBibliaPronouncer({

@@ -31,6 +31,9 @@ export const AUGUSTINUS_WORKS: readonly AuthorWork[] = [
     licence: LICENCE,
     licenceUrl: LICENCE_URL,
     changes: CORPUS_CHANGES,
+    // Knöll prints lower case after a full stop ("… non est numerus. et laudare te uult homo …"), where the Latin segmenter does not end a
+    // sentence: this work is cut at every full stop too (owner, 2026-12-08; author.ts cutAtFullStops)
+    sentenceCut: 'full-stop',
   },
   {
     id: 'de-civitate-dei',

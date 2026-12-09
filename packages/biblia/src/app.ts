@@ -55,8 +55,12 @@ export interface BibliaDeps {
   storage?: Storage;
   /** Which Biblia: the original languages (the default), a translation edition or an author edition (edition.ts). The build chooses it. */
   edition?: Edition;
-  /** Notices the page shows with its own (an author edition whose full word list could not be loaded says so). */
-  notices?: string[];
+  /**
+   * An edition whose analyser's full word list arrives after the page (Latin: latin.ts): settles when the list has loaded, with a notice for
+   * the page when it could not be. The library and the text are shown at once; until this settles no word is looked up (a tap waits for it)
+   * and no knowledge level is asked for, so nothing is named from the analyser's seed list alone. Absent: nothing to wait for.
+   */
+  analyserReady?: Promise<string | undefined>;
   /** Where "GoReview" at the top leads when Biblia is a page of the GoReview app (the iPhone edition); absent elsewhere. */
   backUrl?: string;
   now(): Date;
@@ -189,7 +193,15 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
 
   let route = '';
   const account = deps.account;
-  const baseNotices: string[] = [...analyserNotes, ...indexes.notes, ...(deps.notices ?? [])];
+  const baseNotices: string[] = [...analyserNotes, ...indexes.notes];
+  // the word list that arrives after the page (deps.analyserReady): while it is on its way, taps and level marks wait
+  let listPending = !!deps.analyserReady;
+  const listReady: Promise<void> | undefined = deps.analyserReady?.then((note) => note, (e: unknown) => `The word list could not be loaded (${e instanceof Error ? e.message : String(e)}).`).then((note) => {
+    listPending = false;
+    if (!note) return;
+    baseNotices.push(note);
+    if (route === 'library') void render(); else showNotice(note);
+  });
   /** Where lookups and marks go, per mode (read live: the standalone edition changes mode when the learner signs in or out). */
   function recordingNotice(): string {
     const mode = deps.recorder.mode;
@@ -571,6 +583,14 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     if (!hasAnalyser(ref.lang)) { showNotice(`The GoLearn parser does not list ${LANGUAGE_NAME[ref.lang]} on this build; nothing can be looked up.`); return; }
     clearSelection();
     selectedButton = button; button.classList.add('sel');
+    if (listPending && listReady) {
+      // the word list is still arriving: the tap waits for it rather than read the word from the seed list alone (and record it so)
+      const waiting = `Loading the ${LANGUAGE_NAME[ref.lang]} word list…`;
+      showNotice(waiting);
+      await listReady;
+      if (noticeEl?.textContent === waiting) noticeEl.setAttribute('hidden', '');
+      if (selectedButton !== button || !button.isConnected) return; // another word was tapped meanwhile, or the page was left
+    }
     const direction = ref.lang === 'he' || ref.lang === 'arc' ? 'rtl' : 'ltr';
     let model: CardModel;
     try {
@@ -958,7 +978,16 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       if (target) { target.classList.add('is-place-target'); try { target.scrollIntoView({ block: 'center' }); } catch { /* jsdom has no layout */ } }
       stopWatch = watchPlace(win, view.querySelectorAll('.verse[data-v]'), 'data-v', (unit) => places.save(bookId, ch, unit), { skipInitial: !!target });
     }
-    if (levels) { const sites = sitesOfView.get(view); if (id === 'read' && sites) void levels.setChapter(route, sites); else void levels.setChapter(undefined, []); }
+    if (levels) {
+      const sites = sitesOfView.get(view);
+      if (id === 'read' && sites && listPending && listReady) {
+        // the levels are asked for by unit id, and the unit ids need the whole word list: asked once it has arrived, if this chapter is still shown
+        void levels.setChapter(undefined, []);
+        const at = route;
+        void listReady.then(() => { if (route === at && root.contains(view)) void levels.setChapter(at, sites); });
+      } else if (id === 'read' && sites) void levels.setChapter(route, sites);
+      else void levels.setChapter(undefined, []);
+    }
   }
   const onHash = (): void => { if ((win.location.hash || '#/') !== renderedHash) void render(); };
   win.addEventListener('hashchange', onHash);

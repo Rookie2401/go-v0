@@ -16,6 +16,8 @@ export interface SyncStatusOptions {
   account: SyncStatusAccount;
   recorder: SyncStatusRecorder;
   now?: () => number;
+  /** The reader's name in the notice (an author edition's own name); Biblia's when absent. */
+  appName?: string;
 }
 
 export interface SyncStatusView {
@@ -33,6 +35,7 @@ const countText = (count: number): string => `${count} pending ${count === 1 ? '
 export function createSyncStatus(options: SyncStatusOptions): SyncStatusView {
   const { doc, account, recorder } = options;
   const now = options.now ?? Date.now;
+  const appName = options.appName ?? 'Biblia';
   const element = doc.createElement('aside');
   element.className = 'sync-status';
   element.setAttribute('role', 'status');
@@ -77,12 +80,12 @@ export function createSyncStatus(options: SyncStatusOptions): SyncStatusView {
     if (expired) {
       text = visiblePending > 0
         ? `Your sign-in expired. ${countText(visiblePending)} are safe on this device; sign in again to sync them.`
-        : 'Your sign-in expired. Sign in again to sync your Biblia activity.';
+        : `Your sign-in expired. Sign in again to sync your ${appName} activity.`;
       showSignIn = true;
     } else if (!signedIn) {
       text = '';
     } else if (latest.retrying) {
-      text = pending > 0 ? `Sending ${countText(pending)}…` : 'Syncing your Biblia activity…';
+      text = pending > 0 ? `Sending ${countText(pending)}…` : `Syncing your ${appName} activity…`;
       showAction = pending > 0;
     } else if (pending > 0) {
       if (latest.retryAt !== undefined) {

@@ -49,5 +49,5 @@ export function readAuthorCorpus(author: AuthorCorpus, dir: string): Map<string,
 
 /** The edition's text as Biblia reads it, from the corpus on disk (`excerpt`: the tests' fixture, which holds only the opening of each work). */
 export function loadAuthorText(author: AuthorCorpus, dir: string, opts: { excerpt?: boolean } = {}): AuthorText {
-  return buildAuthorText(author.works, author.lang, readAuthorCorpus(author, dir), SEGMENTERS[author.lang], opts);
+  return buildAuthorText(author.works, author.lang, readAuthorCorpus(author, dir), SEGMENTERS[author.lang], { ...opts, ...(author.supplementMarks ? { supplementMarks: author.supplementMarks } : {}) });
 }

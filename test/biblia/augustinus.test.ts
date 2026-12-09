@@ -14,13 +14,15 @@ import path from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createBibliaApp, type BibliaApp } from '../../packages/biblia/src/app';
 import { AUGUSTINUS_EDITION, AUTHOR_EDITIONS, BUILT_EDITIONS, ORIGINAL_EDITION, SPANISH_EDITION, TRANSLATION_EDITIONS, editionOf, namespacedStorage } from '../../packages/biblia/src/edition';
-import { PREFACE_LABEL, buildAuthorBook, buildAuthorText, rejoinUnits, sectionUnits, withoutMarks, type AuthorInput, type CorpusBook, type Segmenter } from '../../packages/biblia/src/author';
+import { PREFACE_LABEL, buildAuthorBook, buildAuthorText, cutAtFullStops, rejoinUnits, sectionUnits, withoutMarks, workSegmenter, type AuthorInput, type CorpusBook, type Segmenter } from '../../packages/biblia/src/author';
 import { SEGMENTERS, corpusDir, loadAuthorText, readAuthorCorpus } from '../../packages/biblia/author-files';
 import { installLatin } from '../../packages/biblia/src/latin';
 import { adapterFor } from '../../packages/biblia/src/adapters';
 import { numeral, parseCanon, romanNumeral } from '../../packages/biblia/src/canon';
 import type { DataSource } from '../../packages/biblia/src/data';
-import type { Recorder } from '../../packages/biblia/src/repo';
+import { SIGNED_OUT_REASON, accountRecorder, makeRecorder, signedOutReason, type Recorder } from '../../packages/biblia/src/repo';
+import { createEventQueue } from '../../packages/biblia/src/queue';
+import { createSyncStatus } from '../../packages/biblia/src/syncStatus';
 import { SAMPLE_VERSE } from '../../packages/biblia/src/sample';
 import { formUnitId, unitIdsOfSite } from '../../packages/biblia/src/levels';
 import { adapter as extensionLatin } from '../../packages/golearn-extension/src/analysers/la';
@@ -94,12 +96,53 @@ describe('the corpus as Biblia reads it (the fixture)', () => {
     expect(canon.book('Civ01')!.lang).toBe('la');
   });
 
-  it('the unit is the sentence, cut by the Latin analyser’s own segmenter and numbered 1..n within the chapter', () => {
+  it('the unit is the sentence, numbered 1..n within the chapter: cut by the Latin analyser’s own segmenter, and in the Confessiones at every full stop too', () => {
     expect(SEGMENTERS.la).toBe(laAdapter.segmentSentences);
     for (const b of fx.books) for (const c of b.chapters) expect(c.verses.map((v) => v.n)).toEqual(c.verses.map((_, i) => i + 1));
+    // the choice is the work's: Knöll's Confessiones print lower case after a full stop; Hoffmann's De civitate Dei capitalises
+    expect(author.works.map((w) => [w.id, w.sentenceCut])).toEqual([['confessiones', 'full-stop'], ['de-civitate-dei', undefined]]);
     const section = rawBook('confessiones').chapters[0].sections[0].text;
-    expect(conf.chapters[0].verses.map((v) => v.t)).toEqual(laAdapter.segmentSentences(section).map((s) => s.text));
-    expect(conf.chapters[0].verses.length).toBeGreaterThan(1);
+    const seg = laAdapter.segmentSentences;
+    const cut = cutAtFullStops(seg, author.supplementMarks);
+    expect(workSegmenter(author.works[1], seg, author.supplementMarks)).toBe(seg);
+    const units = conf.chapters[0].verses.map((v) => v.t);
+    expect(units).toEqual(cut(section).map((s) => section.slice(s.start, s.end)));
+    // the segmenter alone gives 5 "sentences" for Confessiones 1.1.1, the first of 96 words; the edition's cut gives the printed ones
+    expect(seg(section)).toHaveLength(5);
+    expect(units).toHaveLength(13);
+    expect(units.slice(0, 3)).toEqual([
+      'Magnus es, domine, et laudabilis ualde: magna uirtus tua et sapientiae tuae non est numerus.',
+      'et laudare te uult homo, aliqua portio creaturae tuae, et homo circumferens mortalitatem suam, circumferens testimonium peccati sui et testimonium, quia superbis resistis: et tamen laudare te uult homo, aliqua portio creaturae tuae.',
+      'tu excitas, ut laudare te delectet, quia fecisti nos ad te et inquietum est cor nostrum, donec requiescat in te.',
+    ]);
+    expect(units[0]).toBe(SAMPLE_VERSE.la);
+    // De civitate Dei is cut by the segmenter alone
+    for (const c of rawBook('de-civitate-dei').chapters.slice(1)) {
+      const t = c.sections[0].text;
+      const built = civ.chapters[Number(c.n) - 1].verses.slice(c.n === '1' ? civ.chapters[0].verses.findIndex((v) => v.h === 'Caput I') : 0);
+      // (a stretch without a letter stays with the sentence before it, so the units are at most the segmenter's spans)
+      expect(built.length).toBeLessThanOrEqual(seg(t).length);
+      expect(rejoinUnits(built)).toBe(t);
+    }
+  });
+
+  it('the full-stop cut: a new sentence after . ? ! and a space before a letter of either case; closing marks stay; initials, numerals and supplements are not cut', () => {
+    const seg = laAdapter.segmentSentences;
+    const cut = cutAtFullStops(seg, ['⟨', '⟩']);
+    const parts = (t: string): string[] => cut(t).map((x) => t.slice(x.start, x.end));
+    expect(parts('non est numerus. et laudare te uult homo. Tu excitas.')).toEqual(['non est numerus.', 'et laudare te uult homo.', 'Tu excitas.']);
+    // what closes the sentence stays with it
+    expect(parts("dixit: 'tolle, lege.' et abiit. (sic est.) nam uidi.")).toEqual(["dixit: 'tolle, lege.'", 'et abiit.', '(sic est.)', 'nam uidi.']);
+    // a single letter before the stop (an initial, a stray letter of the OCR), a Roman numeral in capitals, a digit: no cut
+    expect(parts('gaudebant s. o nimium errorem')).toEqual(['gaudebant s. o nimium errorem']);
+    expect(parts('libro XVII. et sequenti, cap. 3. et alibi')).toEqual(['libro XVII. et sequenti, cap. 3. et alibi']);
+    // a word that only looks like a numeral in lower case is a word: "di." and "dici." end a sentence
+    expect(parts('quos uocant di. et illi dici. ita est')).toEqual(['quos uocant di.', 'et illi dici.', 'ita est']);
+    // not inside supplement marks; no cut where no space follows or no letter
+    expect(parts('ille ⟨dixit. et⟩ abiit')).toEqual(['ille ⟨dixit. et⟩ abiit']);
+    expect(parts('a.b et 3.14 sunt')).toEqual(['a.b et 3.14 sunt']);
+    // every cut gives the text back
+    for (const t of ['non est numerus. et laudare te uult homo. Tu excitas.', "dixit: 'tolle, lege.' et abiit. (sic est.) nam uidi."]) expect(rejoinUnits(sectionUnits(t, cut, 'x'))).toBe(t);
   });
 
   it('the sentences of every section join back into the corpus text, character for character', () => {
@@ -534,10 +577,116 @@ describe('the Augustine edition of the app', () => {
     expect(t).not.toMatch(/Biblia|\bverses?\b|Bible|SBLGNT|Masoretic/i);
   });
 
+  it('the page is shown before the word list has arrived; a tap made meanwhile waits for it, and nothing is recorded from the seed list alone', async () => {
+    const rec = fakeRecorder();
+    let arrived: (note: string | undefined) => void = () => undefined;
+    const analyserReady = new Promise<string | undefined>((r) => { arrived = r; });
+    app = await createBibliaApp({ win: window, doc: document, edition: AUGUSTINUS_EDITION, source, recorder: rec, analyserReady, now: () => new Date('2026-12-08T12:00:00Z') });
+    // the library and the chapter are there at once
+    expect(app.route).toBe('library');
+    await app.go('#/read/Conf01/1');
+    const words = [...document.querySelectorAll<HTMLButtonElement>('.reader .prose button.word')];
+    expect(words.slice(0, 3).map((b) => b.textContent)).toEqual(['Magnus', 'es', 'domine']);
+    words[4].click(); // laudabilis: a word only the full list holds
+    await settle();
+    expect(app.cardRoot()).toBeUndefined();
+    expect(rec.events).toEqual([]);
+    expect(words[4].classList.contains('sel')).toBe(true);
+    expect(text('.reader .notice[role="status"]')).toBe('Loading the Latin word list…');
+    arrived(undefined);
+    await settle();
+    expect(app.cardRoot()!.textContent).toContain('praiseworthy');
+    expect(rec.events.map((x) => x.kind)).toEqual(['SelectionLookedUp', 'EncounterRecorded']);
+    expect(rec.events[0].subject?.itemIds).toEqual(['lemma:la:laudabilis:ADJ']);
+    expect(document.querySelector('.reader .notice[role="status"]')!.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('a word list that could not be loaded is said on the page, and the tap then goes on with what there is', async () => {
+    const rec = fakeRecorder();
+    let arrived: (note: string | undefined) => void = () => undefined;
+    const analyserReady = new Promise<string | undefined>((r) => { arrived = r; });
+    app = await createBibliaApp({ win: window, doc: document, edition: AUGUSTINUS_EDITION, source, recorder: rec, analyserReady, now: () => new Date('2026-12-08T12:00:00Z') });
+    await app.go('#/read/Conf01/1');
+    document.querySelector<HTMLButtonElement>('.reader .prose button.word')!.click();
+    await settle();
+    expect(rec.events).toEqual([]);
+    arrived('The full Latin word list could not be loaded (offline): only the commonest words are read, and the others show no meaning.');
+    await settle();
+    expect(text('.reader .notice[role="status"]')).toMatch(/full Latin word list could not be loaded/);
+    expect(app.cardRoot()).toBeDefined();
+    expect(rec.events[0].kind).toBe('SelectionLookedUp');
+    await app.go('#/');
+    expect(text('.home__about')).toMatch(/full Latin word list could not be loaded/);
+  });
+
   it('refuses to start without the Latin analyser rather than showing a text no word of which can be read', async () => {
     // (the analyser is installed in this file; an edition whose language has none is the case main.ts can never reach)
     const noLatin = { ...AUGUSTINUS_EDITION, langs: ['xx' as 'la'] };
     await expect(createBibliaApp({ win: window, doc: document, edition: noLatin, source, recorder: fakeRecorder(), now: () => new Date() })).rejects.toThrow(/analyser is not part of this build/);
+  });
+});
+
+describe('what the recorder and the sync notice tell the learner names this reader here and Biblia everywhere else', () => {
+  it('the signed-out and no-recorder messages', () => {
+    expect(SIGNED_OUT_REASON).toBe('Sign in to record what you read; until you do, Biblia is a reader only.');
+    expect(signedOutReason()).toBe(SIGNED_OUT_REASON);
+    expect(signedOutReason('Augustinus')).toBe('Sign in to record what you read; until you do, Augustinus is a reader only.');
+    const base = { session: () => undefined, queue: createEventQueue(undefined) };
+    const biblia = accountRecorder(base);
+    const augustinus = accountRecorder({ ...base, appName: 'Augustinus' });
+    expect([biblia.mode, biblia.reason]).toEqual(['none', SIGNED_OUT_REASON]);
+    expect(augustinus.reason).toBe('Sign in to record what you read; until you do, Augustinus is a reader only.');
+    biblia.destroy(); augustinus.destroy();
+    // a page that is not an extension page: a reader only, in its own name
+    expect(makeRecorder(undefined).reason).toBe('Open Biblia from the GoLearn extension to record what you read: here it is a reader only, and nothing is kept.');
+    expect(makeRecorder(undefined, undefined, 'Augustinus').reason).toBe('Open Augustinus from the GoLearn extension to record what you read: here it is a reader only, and nothing is kept.');
+  });
+
+  it('a signed-out learner is told so on the page in the reader’s name', async () => {
+    const restore = stubLayout();
+    setBody('<div id="app"></div>');
+    window.location.hash = '';
+    const recorder = accountRecorder({ session: () => undefined, queue: createEventQueue(undefined), appName: AUGUSTINUS_EDITION.wording!.app });
+    const app = await createBibliaApp({ win: window, doc: document, edition: AUGUSTINUS_EDITION, source, recorder, now: () => new Date('2026-12-08T12:00:00Z') });
+    try {
+      expect(text('.home__about')).toContain('until you do, Augustinus is a reader only.');
+      await app.go('#/read/Conf01/1');
+      expect(document.querySelector('.reader')!.textContent).toContain('until you do, Augustinus is a reader only.');
+      expect(document.body.textContent).not.toMatch(/Biblia/);
+    } finally { app.destroy(); restore(); }
+  });
+
+  it('the sync notice', () => {
+    const account = { state: () => ({ signedIn: false, expired: true }), subscribe: () => () => undefined };
+    const recorder = { status: () => ({ pending: 0, retrying: false }), subscribeStatus: (l: (s: { pending: number; retrying: boolean }) => void) => { l({ pending: 0, retrying: false }); return () => undefined; }, flush: async () => undefined };
+    const biblia = createSyncStatus({ doc: document, account, recorder });
+    const augustinus = createSyncStatus({ doc: document, account, recorder, appName: 'Augustinus' });
+    expect(biblia.element.textContent).toContain('Sign in again to sync your Biblia activity.');
+    expect(augustinus.element.textContent).toContain('Sign in again to sync your Augustinus activity.');
+    expect(augustinus.element.textContent).not.toContain('Biblia');
+    biblia.destroy(); augustinus.destroy();
+  });
+});
+
+describe('the edition’s stylesheet', () => {
+  const css = fs.readFileSync(path.join(root, 'packages', 'biblia', 'editions', 'augustinus', 'edition-augustinus.css'), 'utf8');
+  const shared = fs.readFileSync(path.join(root, 'packages', 'biblia', 'styles.css'), 'utf8');
+
+  it('shows the print’s own letters: the face’s Latin localised forms (locl), which draw every u as v, are off wherever Latin stands', () => {
+    const rule = /([^{}]+)\{([^{}]*'locl' 0[^{}]*)\}/.exec(css);
+    expect(rule).not.toBeNull();
+    const selectors = rule![1].replace(/\/\*[\s\S]*?\*\//g, '').split(',').map((x) => x.trim());
+    // by language (the reading text and everything in it, the header line, the Settings sample) and by class (the library's native names, the masthead line)
+    for (const sel of [':lang(la)', '.la', "[lang='la']", "[lang='la'] *"]) expect(selectors).toContain(sel);
+    expect(rule![2]).toMatch(/font-feature-settings:\s*'kern' 1, 'liga' 1, 'locl' 0;/);
+    // the word buttons reset every property (.reader .word { all: unset }): they are named too, above that rule's weight
+    expect(selectors).toContain(".reader .prose[lang='la'] .word");
+    // Biblia's own stylesheet is not where this is done: it has no Latin rule and no locl
+    expect(shared).not.toMatch(/locl|lang='la'|\.la\b/);
+  });
+
+  it('keeps the edition’s line breaks (the lines of verse it quotes) in the reading text', () => {
+    expect(css).toMatch(/\.reader \.prose\[lang='la'\] \{[^}]*white-space: pre-line;/);
   });
 });
 
@@ -582,6 +731,8 @@ describe.skipIf(!hasCorpus)('the whole corpus (present on this machine)', () => 
     const { books, canon, perWork } = whole!;
     expect(books.map((b) => b.book)).toEqual([...Array.from({ length: 13 }, (_, i) => `Conf${String(i + 1).padStart(2, '0')}`), ...Array.from({ length: 22 }, (_, i) => `Civ${String(i + 1).padStart(2, '0')}`)]);
     expect(perWork.map((w) => [w.id, w.books, w.sections])).toEqual([['confessiones', 13, 453], ['de-civitate-dei', 22, 666]]);
+    // the unit numbers are places a learner keeps and sources of recorded events: once published they must not move (measured 2026-12-08)
+    expect(perWork.map((w) => w.units)).toEqual([3485, 10133]);
     // 666 corpus chapters of De civitate Dei are 662 capita and four prefaces
     expect(books.filter((b) => b.book.startsWith('Civ')).reduce((n, b) => n + b.chapters.length, 0)).toBe(662);
     expect(books.filter((b) => b.chapters[0].verses[0].h === PREFACE_LABEL).map((b) => b.book)).toEqual(['Civ01', 'Civ05', 'Civ06', 'Civ07']);

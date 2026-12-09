@@ -102,18 +102,23 @@ export function apiRecorder(api: RepositoryApi, learner: () => Promise<{ learner
   };
 }
 
-/** The recorder for this page: the extension's on-device Repository when the page is an extension page, else none. */
-export function makeRecorder(send = extensionSend(), app?: { api: RepositoryApi; learnerId: string; deviceId: string }): Recorder {
+/**
+ * The recorder for this page: the extension's on-device Repository when the page is an extension page, else none. `appName` is the reader's
+ * name in what the learner is told (an author edition's own name; Biblia's when it is not given).
+ */
+export function makeRecorder(send = extensionSend(), app?: { api: RepositoryApi; learnerId: string; deviceId: string }, appName = 'Biblia'): Recorder {
   // inside the GoReview iPhone app: the account session the app keeps in Keychain, against the app's Repository address
   if (app) return apiRecorder(app.api, async () => ({ learnerId: app.learnerId, deviceId: app.deviceId }), 'app');
-  if (!send) return noRecorder('Open Biblia from the GoLearn extension to record what you read: here it is a reader only, and nothing is kept.');
+  if (!send) return noRecorder(`Open ${appName} from the GoLearn extension to record what you read: here it is a reader only, and nothing is kept.`);
   const local = connectLocalRepository(send, MSG_LOCAL_REPO);
   return apiRecorder(local.api, () => local.identity());
 }
 
 // ───────────────────────────── the standalone web edition: signed in to the Repository service ─────────────────────────────
 
-export const SIGNED_OUT_REASON = 'Sign in to record what you read; until you do, Biblia is a reader only.';
+/** What a signed-out learner is told, in the reader's name (Biblia's unless an edition gives its own). */
+export const signedOutReason = (appName = 'Biblia'): string => `Sign in to record what you read; until you do, ${appName} is a reader only.`;
+export const SIGNED_OUT_REASON = signedOutReason();
 const ENROLMENTS_KEY = 'biblia:enrolments';
 const BATCH = 100;
 export const UPLOAD_RETRY_BASE_MS = 5_000;
@@ -149,6 +154,8 @@ export interface AccountRecorderOptions {
   onAppended?(events: GoEvent[]): void;
   /** The service said 401: the session is no longer valid (the events stay queued). */
   onAuthExpired?(): void;
+  /** The reader's name in what the learner is told (an author edition's own name); Biblia's when absent. */
+  appName?: string;
 }
 export interface AccountRecorderStatus { pending: number; lastSuccessAt?: number; lastError?: string; retryAt?: number; retrying: boolean }
 export type AccountRecorder = Recorder & { flush(): Promise<FlushResult>; pending(): number; status(): AccountRecorderStatus; subscribeStatus(listener: (status: AccountRecorderStatus) => void): () => void; destroy(): void };
@@ -162,6 +169,7 @@ export type AccountRecorder = Recorder & { flush(): Promise<FlushResult>; pendin
  */
 export function accountRecorder(o: AccountRecorderOptions): AccountRecorder {
   const memo = enrolmentMemo(o.storage);
+  const signedOut = signedOutReason(o.appName);
   const inner = new WeakMap<RepositoryApi, Recorder>();
   const innerFor = (s: NonNullable<ReturnType<AccountRecorderOptions['session']>>): Recorder => {
     let r = inner.get(s.api);
@@ -296,14 +304,14 @@ export function accountRecorder(o: AccountRecorderOptions): AccountRecorder {
 
   return {
     get mode() { return o.session() ? 'account' : 'none'; },
-    get reason() { return o.session() ? undefined : SIGNED_OUT_REASON; },
+    get reason() { return o.session() ? undefined : signedOut; },
     async identity(lang, varietyId) {
       const s = o.session();
       return s ? innerFor(s).identity(lang, varietyId) : undefined;
     },
     async record(events) {
       const s = o.session();
-      if (!s) return { ok: false, message: SIGNED_OUT_REASON };
+      if (!s) return { ok: false, message: signedOut };
       const { dropped } = o.queue.push(events);
       notifyStatus();
       const notes: string[] = [];

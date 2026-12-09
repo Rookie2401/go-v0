@@ -171,8 +171,10 @@ confidence 0.44, under the floor, so the word is credited by its form only), dei
 prophetica 22, iudaei 21, lateque 20, iohannes 19, theologian 19, iudaeos 17, mundi 16, necessaria 16, creaturae 15, iniuste 15, inpletum 15,
 superferebatur 15, naturae 14, diutius 13, qualicumque 13, qualiscumque 13, u 13, veneris 13, animi 12, phalech 12, prophetico 12,
 quantacumque 12, quantalibet 12, quisnam 12, agar 11, argiuorum 11, carnis 11, haec 11, hebraei 11, praedicta 11, recta 11, secundum 11,
-adsumsit 10, alypius 10. ("s", "u" and "theologian" are OCR debris of the source; several of the others are ambiguous forms lowered by their
-neighbours, names, or the print's spelling.)
+adsumsit 10, alypius 10. The list was not gone through word by word. It holds single letters (the one "s" looked at, "gaudebant!s o nimium" in
+De civitate Dei 1.3, is debris of the OCR), names (porphyrius, iohannes, phalech, agar, alypius), forms in the print's spelling (inpletum,
+adsumsit, argiuorum), and common forms that have a reading on the card but whose best reading falls under the floor where they stand (dei,
+mundi, haec, secundum).
 
 The print's spelling:
 

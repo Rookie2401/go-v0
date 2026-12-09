@@ -1,6 +1,6 @@
 # Privacy Policy
 
-In force from 8 December 2026. This policy covers GoLearn (the browser extension and its setup app), GoReview (the review and writing app: on the web, inside the extension and on iPhone), and the sync service they use if you create an account.
+In force from 8 December 2026. Last updated 9 December 2026. This policy covers GoLearn (the browser extension and its setup app), GoReview (the review and writing app: on the web, inside the extension and on iPhone), and the sync service they use if you create an account.
 
 ## The short version
 
@@ -60,7 +60,7 @@ The text of the pages or books you read, the sentences around your lookups, the 
 Nothing is shared for advertising or sold. The service depends on a few providers that necessarily handle data on our behalf:
 
 - **Hosting provider.** The sync service and everything it keeps about you are held on Render, on a server in Oregon, United States. Render's network runs through Cloudflare, so traffic to the service passes through Cloudflare's network as well.
-- **Backup storage.** Encrypted backups of the service's data are kept with a cloud storage provider. They cannot be read without a key that only the operator holds.
+- **Backup storage.** Backups of the service's data are kept on the service's own storage at Render, beside the data. No other provider holds them.
 - **App hosting.** The web apps are served from GitHub Pages, and the iPhone app is delivered by Apple. Each sees the network address of the device fetching the app. Apple may pass on crash reports, and any feedback you choose to send, so that the app can be fixed.
 - **Dictionary hosting.** Dictionary files and word tables are served from Hugging Face, which sees the network address of the device and which file was asked for. A file holds many words, so a request does not name the word you looked up.
 - **Email provider.** Confirmation and password-reset emails are sent through an email delivery provider, which sees your address and the email.
@@ -82,7 +82,7 @@ The sync service runs on Render, in Oregon, United States, and is reached at go-
 - **Sessions** expire after 30 days, or sooner if you end them; an ended session's record is removed 30 days later.
 - **Security events** are kept for up to 400 days.
 - **Deletion.** When you delete your account there is a **14-day grace period** during which nothing is removed and you can cancel by signing in; after that the account and everything the service holds about you are erased.
-- **Backups.** Erased data can remain in encrypted backups for up to 30 days after that, and is then gone.
+- **Backups.** Erased data can remain in backups for up to 30 days after that, and is then gone.
 - **Technical logs** are kept by the hosting provider for a short period set by its own retention, and are not copied elsewhere.
 
 ## Your rights

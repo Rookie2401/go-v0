@@ -3,6 +3,12 @@
  * No face of its own: Latin is set in EB Garamond, the face Biblia already ships for Latin script (fonts/EB-Garamond-OFL.txt). */
 :root { --latin-font-size: 22px; }
 .la { font-family: var(--serif); direction: ltr; unicode-bidi: isolate; }
+/* The print's own letters. EB Garamond carries localised forms for Latin (OpenType `locl`) that a browser applies to anything marked
+ * lang="la": every u is then DRAWN as v ("Magnvs es, domine, et lavdabilis valde", "Capvt I") although the text itself says u. That would
+ * change the wording the reader sees, which this edition never does, so the feature is off wherever Latin stands: the reading text and its
+ * word buttons, the chapter headings, the reader's labels, the library's native names, the masthead line, the header line, the Settings
+ * sample. (The GoLearn card turns `locl` off for the same face in its own stylesheet.) Kerning and ligatures stay as Biblia sets them. */
+:lang(la), .la, [lang='la'], [lang='la'] *, .reader .prose[lang='la'] .word { font-feature-settings: 'kern' 1, 'liga' 1, 'locl' 0; font-variant-alternates: normal; }
 /* the masthead line above the heading, as the German and Spanish editions set theirs */
 .home__title .la { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.95em; margin-bottom: 0.25em; }
 /* Latin is set as Biblia sets Greek, German and Spanish: EB Garamond, justified, hyphenated by the language of the page.

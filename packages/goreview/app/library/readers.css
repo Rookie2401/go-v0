@@ -1,5 +1,5 @@
 /* The Great Library: Ecclesia's Library timeline (its components/library.module.css .greatLibrary … .galleryShelf and
-   library-timeline-controls.module.css), carried over value for value, over the seven standalone readers in three stops.
+   library-timeline-controls.module.css), carried over value for value, over the standalone readers in five stops.
    - Ecclesia's faces: Cormorant Garamond for names, dates and titles, Source Serif 4 for the ages and the prose, Inter for the small labels
      (fonts/ecclesia/, declared in styles.css). Text is sized in rem: Ecclesia's pixels over 16.
    - The timeline: one 1px line down the middle (#b7945d9e), each age a cap on the line (a bar above and below, the age between them, sticky
@@ -10,7 +10,8 @@
      (.88s), the picture travelling --art-pan with it.
    - The picture behind the page is GoReview's: one sticky stage, every picture absolutely placed in it (loading moves nothing), chosen by
      index.ts (IntersectionObserver, focus, the pointer), never by a scroll handler, each painting brought to the same quiet level.
-   - Every transition is inside prefers-reduced-motion: no-preference, so with reduced motion every step is at once. */
+   - The camera moves only under prefers-reduced-motion: no-preference. With reduced motion nothing travels or grows; the pictures, the
+     timeline and the pages still fade into one another (opacity only), so no change is a hard cut. */
 .screen[data-route^="library"] { max-width: none; padding: 0; overflow-wrap: normal; }
 .screen[data-route^="library"] > .body { padding: 0; }
 
@@ -62,6 +63,8 @@
 /* each painting is brought to the same quiet level: Rembrandt's Homer is far darker than the other two, the fresco a little */
 .gl-art[data-art="homer"] { filter: saturate(.78) contrast(.92) brightness(1.55); }
 .gl-art[data-art="euclid"] { filter: saturate(.72) contrast(.9) brightness(1.05); }
+/* the bust of Herodotus is pale marble photographed against grey, far lighter than any of the paintings: brought down so the text over it reads */
+.gl-art[data-art="herodotus"] { filter: saturate(.6) contrast(.9) brightness(.5); }
 .gl-art.is-current { opacity: 1; z-index: 1; }
 .gl[data-panel="shelf"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
 /* Ecclesia's veil (.greatVeil): darker at the edges, the picture breathing in the middle */
@@ -75,11 +78,7 @@
 .gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transform: scale(2.45); opacity: 0; pointer-events: none; }
 
 .gl-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
-.gl-destinations { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(.9rem, 4vw, 1.6rem); }
-.gl-destinations a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c8ad7b; font: 500 clamp(.9375rem, 3.9vw, 1.0625rem)/1.15 var(--gl-book); text-decoration: none; }
-.gl-destinations a:hover { color: #f0d59c; }
-.gl-destinations a[aria-current] { color: #f0e5d2; }
-.gl-head h1 { margin-top: 1.4rem; color: #f0e5d2; text-align: center; font: 500 clamp(2.625rem, 5vw, 3.75rem)/1 var(--gl-display); letter-spacing: -.025em; }
+.gl-head h1 { margin-top: .6rem; color: #f0e5d2; text-align: center; font: 500 clamp(2.625rem, 5vw, 3.75rem)/1 var(--gl-display); letter-spacing: -.025em; }
 
 .gl-chronicle {
   --date-w: 154px;
@@ -221,6 +220,9 @@ body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflo
 .gl-list-state { display: inline-flex; align-items: center; gap: 5px; color: #c0aa82; font: .75rem/1.35 var(--gl-sans); white-space: nowrap; }
 .gl-list-state svg { flex: none; fill: none; stroke: currentColor; }
 .gl-list-row:hover .gl-list-state, .gl-list-row:focus-visible .gl-list-state { color: #f1d59f; }
+/* a reader that is built but has no public address yet (Herodotus): named, not a link; it does not answer the pointer and says so quietly */
+.gl-list-row--held:hover { background: none; }
+.gl-list-row--held .gl-list-state, .gl-list-row--held:hover .gl-list-state { color: #a69a89; font-style: italic; }
 
 /* a book as Ecclesia binds it, at the size it has in a list (.cover.coverCompact): cloth, two hairlines, the title */
 .gl-cover { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 52px; height: 76px; padding: 7px; overflow: hidden;
@@ -277,11 +279,11 @@ body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflo
   .gl-head h1 { font-size: 2.375rem; }
 }
 
-/* ── motion: Ecclesia's camera, and only when the reader has not asked for less; without it every step is at once ── */
+/* ── motion: Ecclesia's camera, only when the reader has not asked for less; with less, the fades below and nothing that travels ── */
 @media (prefers-reduced-motion: no-preference) {
   /* the incoming picture fades in over the outgoing one, which is taken away only once it is covered */
-  .gl-art { transition: opacity 0s linear .8s, transform var(--camera-slide) var(--camera-ease); }
-  .gl-art.is-current { transition: opacity 720ms ease-in-out, transform var(--camera-slide) var(--camera-ease); }
+  .gl-art { transition: opacity 0s linear 1.25s, transform var(--camera-slide) var(--camera-ease); }
+  .gl-art.is-current { transition: opacity 1.2s ease-in-out, transform var(--camera-slide) var(--camera-ease); }
   /* zooming in, the timeline grows and then fades; zooming back out, the rows appear as the line reaches them */
   .gl-flow { transition: transform var(--camera-zoom) var(--camera-ease), opacity .45s ease .5s; }
   .gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transition-delay: 0s, .4s; }
@@ -304,4 +306,22 @@ body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflo
   .gl-marker { transition: background .2s, box-shadow .2s, opacity .18s; }
   .gl-menu { transition: opacity .15s ease, transform .17s ease, visibility 0s linear .17s; }
   .gl-menu[data-open="true"] { transition-delay: 0s; }
+}
+
+/* ── reduced motion: nothing travels, grows or slides, but nothing cuts either: every change is a fade (opacity only) ── */
+@media (prefers-reduced-motion: reduce) {
+  .gl[data-panel]:not([data-panel="timeline"]) .gl-flow, .gl[data-panel="shelf"] .gl-art { transform: none; }
+  /* the incoming picture fades in over the outgoing one, which is taken away once it is covered */
+  .gl-art { transition: opacity 0s linear 1.25s; }
+  .gl-art.is-current { transition: opacity 1.2s ease-in-out; }
+  /* the timeline fades out as a stop's page fades in, and back */
+  .gl-flow { transition: opacity .45s ease; }
+  .gl-gallery { transition: opacity .45s ease, visibility 0s linear .45s; }
+  .gl[data-panel]:not([data-panel="timeline"]) .gl-gallery { transition: opacity .45s ease, visibility 0s; }
+  .gl-rail { transition: opacity .45s ease; }
+  /* a stop's page and its shelf fade into one another where the camera would slide */
+  .gl[data-panel="shelf"] .gl-panel-profile, .gl[data-panel="profile"] .gl-panel-shelf { opacity: 0; }
+  .gl-panel { transition: opacity .45s ease; }
+  /* an address opened directly is drawn where it stands */
+  .gl[data-instant] :is(.gl-flow, .gl-gallery, .gl-rail, .gl-panel, .gl-art) { transition-duration: 0s; transition-delay: 0s; }
 }

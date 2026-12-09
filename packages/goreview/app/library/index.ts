@@ -12,7 +12,8 @@
  *
  * Every step has its own address: #/library (the timeline), #/library/<shelf> (a stop's page), #/library/<shelf>/works (its shelf). Back is
  * one step at a time: the shelf's own link, the docked date on a stop's page, Escape, the left arrow, a sideways swipe, or the browser's Back.
- * All motion is CSS transitions inside prefers-reduced-motion: no-preference (readers.css); without it every step is at once.
+ * All motion is CSS transitions (readers.css): the camera only under prefers-reduced-motion: no-preference; with reduced motion every step
+ * is a fade, opacity only, and nothing travels.
  */
 import { h } from '../dom';
 import { glyph } from './glyphs';
@@ -25,7 +26,9 @@ import './readers.css';
 const pictures: Record<string, string> = {
   bible: new URL('./stage/gl-stage-bible.webp', import.meta.url).href,
   homer: new URL('./stage/gl-stage-homer.webp', import.meta.url).href,
+  herodotus: new URL('./stage/gl-stage-herodotus.webp', import.meta.url).href,
   euclid: new URL('./stage/gl-stage-euclid.webp', import.meta.url).href,
+  augustine: new URL('./stage/gl-stage-augustine.webp', import.meta.url).href,
 };
 /** The cloth of the small covers, in turn: Ecclesia's own seven (accentColors in its components/library.tsx). */
 const CLOTH = ['#704c3a', '#34473a', '#6d3f3d', '#344958', '#745b37', '#454239', '#523a4b'];
@@ -34,7 +37,8 @@ const PIN_DROP = 8 + 9 / 2;
 export function forgetLibrary(): void { /* No account or navigation state belongs to this catalogue. */ }
 
 type Stop = (typeof catalogue.stops)[number];
-type Reader = Stop['readers'][number];
+/** A row of a shelf: a reader, or a work inside one. Without `url` its reader has no public address yet (Herodotus): it is named, not linked, and `held` says why. */
+interface Reader { id: string; title: string; edition: string; lang: string; url?: string; held?: string }
 /** Where the Library stands, besides the timeline: a stop's own page, or its shelf. */
 interface Place { stop: Stop; panel: 'profile' | 'shelf' }
 
@@ -47,7 +51,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   const doc = host.ownerDocument;
   const win = doc.defaultView ?? window;
   const stops = catalogue.stops;
-  /** What stands on a stop's shelf: its works where it names them (Homer's three, all inside the one Homer reader), otherwise its readers. */
+  /** What stands on a stop's shelf: its works where it names them (Homer's three, Augustine's two, each inside its one reader), otherwise its readers. */
   const booksOf = (stop: Stop): readonly Reader[] => ('works' in stop ? stop.works : undefined) ?? stop.readers;
   const imageOf = (stop: Stop) => catalogue.images[stop.image as keyof typeof catalogue.images];
   const isText = (stop: Stop): boolean => stop.shelf.kind === 'text';
@@ -98,10 +102,6 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   }
 
   const head = h('header', { class: 'gl-head', 'data-stop': stops[0]!.id },
-    h('nav', { class: 'gl-destinations', 'aria-label': 'Go destinations' },
-      h('a', { href: 'https://rookie2401.github.io/go-v0/app/' }, 'GoLearn'),
-      h('a', { href: '#/review' }, 'GoReview'),
-      h('a', { href: '#/library', 'aria-current': 'page' }, 'The Great Library')),
     h('h1', {}, 'The Great Library'));
   const flow = h('div', { class: 'gl-flow' }, head, chronicle);
 
@@ -137,15 +137,20 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
 
   // ── the shelves: one for each stop, one screen to the right of its page; only the open one is shown ──
   let bound = 0;
-  const book = (reader: Reader): HTMLElement => h('li', {},
-    h('a', { class: 'gl-list-row', href: reader.url, 'data-reader': reader.id },
+  const book = (reader: Reader): HTMLElement => {
+    const parts = [
       // the cover repeats the title beside it, so it is kept from assistive technology
       h('span', { class: 'gl-cover', style: `--cover: ${CLOTH[bound++ % CLOTH.length]}`, 'aria-hidden': 'true' },
         h('span', { class: 'gl-cover-title', lang: reader.lang }, reader.title)),
       h('span', { class: 'gl-list-info' },
         h('span', { class: 'gl-list-title', lang: reader.lang }, reader.title),
         h('span', { class: 'gl-list-facts' }, reader.edition)),
-      h('span', { class: 'gl-list-state' }, 'Read', glyph(doc, 'forward', 14))));
+    ];
+    // a reader with a public address is one link, the whole row; one without is named and says why it cannot be opened: nothing to press
+    return h('li', {}, reader.url
+      ? h('a', { class: 'gl-list-row', href: reader.url, 'data-reader': reader.id }, ...parts, h('span', { class: 'gl-list-state' }, 'Read', glyph(doc, 'forward', 14)))
+      : h('div', { class: 'gl-list-row gl-list-row--held', 'data-reader': reader.id }, ...parts, h('span', { class: 'gl-list-state' }, reader.held ?? 'Not yet published')));
+  };
   const shelves = new Map<string, { el: HTMLElement; title: HTMLElement }>();
   const shelfSide = h('div', { class: 'gl-panel gl-panel-shelf' });
   for (const stop of stops) {
@@ -192,12 +197,31 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   measureBar();
 
   if (typeof IntersectionObserver === 'function') {
-    // the row that crosses the middle band of the screen is the one in focus; it fires on a change, never per frame
+    // the row that crosses the middle band of the screen is the one in focus; while the heading is still in the top half of the screen
+    // (the top of the page), the first stop is. Both fire on a change, never per frame.
+    const middle: string[] = [];
+    let atTop = true;
+    const choose = (): void => {
+      if (here) return;
+      const id = atTop ? stops[0]!.id : middle[middle.length - 1];
+      if (id) focusOn(id);
+    };
     const watcher = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting && !here) focusOn((e.target as HTMLElement).dataset.stop!);
+      for (const e of entries) {
+        const id = (e.target as HTMLElement).dataset.stop!;
+        const at = middle.indexOf(id);
+        if (at >= 0) middle.splice(at, 1);
+        if (e.isIntersecting) middle.push(id);
+      }
+      choose();
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    for (const el of [head, ...[...rows.values()].map((r) => r.li)]) watcher.observe(el);
-    view.onDispose(() => watcher.disconnect());
+    for (const r of rows.values()) watcher.observe(r.li);
+    const top = new IntersectionObserver((entries) => {
+      for (const e of entries) atTop = e.isIntersecting;
+      choose();
+    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+    top.observe(head);
+    view.onDispose(() => { watcher.disconnect(); top.disconnect(); });
   }
 
   const reduced = (): boolean => (typeof win.matchMedia === 'function' ? win.matchMedia('(prefers-reduced-motion: reduce)').matches : true);

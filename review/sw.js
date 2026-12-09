@@ -24,7 +24,7 @@
  */
 'use strict';
 
-var BUILD_ID = '50a5cd12fc50';
+var BUILD_ID = '258222fe7895';
 var PRECACHE = [
   "./",
   "./EB-Garamond-OFL.txt",
@@ -43,6 +43,20 @@ var PRECACHE = [
   "./assets/fonts/eb-garamond-latin-400-italic.woff2",
   "./assets/fonts/eb-garamond-latin-400.woff2",
   "./assets/fonts/eb-garamond-latin-600.woff2",
+  "./assets/fonts/ecclesia/cormorantgaramond-OFL.txt",
+  "./assets/fonts/ecclesia/cormorantgaramond-latin-ext-italic.woff2",
+  "./assets/fonts/ecclesia/cormorantgaramond-latin-ext-normal.woff2",
+  "./assets/fonts/ecclesia/cormorantgaramond-latin-italic.woff2",
+  "./assets/fonts/ecclesia/cormorantgaramond-latin-normal.woff2",
+  "./assets/fonts/ecclesia/inter-OFL.txt",
+  "./assets/fonts/ecclesia/inter-latin-normal.woff2",
+  "./assets/fonts/ecclesia/sourceserif4-OFL.txt",
+  "./assets/fonts/ecclesia/sourceserif4-greek-italic.woff2",
+  "./assets/fonts/ecclesia/sourceserif4-greek-normal.woff2",
+  "./assets/fonts/ecclesia/sourceserif4-latin-ext-italic.woff2",
+  "./assets/fonts/ecclesia/sourceserif4-latin-ext-normal.woff2",
+  "./assets/fonts/ecclesia/sourceserif4-latin-italic.woff2",
+  "./assets/fonts/ecclesia/sourceserif4-latin-normal.woff2",
   "./assets/fr-bMcXCsxG.js",
   "./assets/gl-moses-CrSC9FwP.webp",
   "./assets/go-globe-frame-D8kaNpyf.png",
@@ -52,12 +66,12 @@ var PRECACHE = [
   "./assets/he-CDT9jrOs.js",
   "./assets/hebrew-script-CnsZhqS-.js",
   "./assets/hi-DahJF875.js",
-  "./assets/index-Lhi4umUz.js",
+  "./assets/index-BIP_helm.js",
   "./assets/jerusalem-YWyJNBCG.webp",
-  "./assets/ko-D4vBPSZS.js",
+  "./assets/ko-Cs7dhL5S.js",
   "./assets/la-CwaQG1iI.js",
-  "./assets/languageChoices-BOLNRgU6.js",
-  "./assets/library-YpwdEFej.js",
+  "./assets/languageChoices-CDHcFIHf.js",
+  "./assets/library-Cd7E2KJ1.js",
   "./assets/moscow-CML-W2YG.webp",
   "./assets/nb-DD4vZ02j.js",
   "./assets/nn-BFIvrq7f.js",
@@ -74,9 +88,9 @@ var PRECACHE = [
   "./assets/shared-f3Tn5VdE.js",
   "./assets/sq-BV_-FP7T.js",
   "./assets/src-BhmRQ92X.js",
-  "./assets/style-Cv8xcIq7.css",
+  "./assets/style-DUdLC_ib.css",
   "./assets/syntax-CGmPxLTF.js",
-  "./assets/th-2nzGPD35.js",
+  "./assets/th-BW3jPLoM.js",
   "./assets/valle-de-angeles-BxOTzEvC.webp",
   "./assets/varanasi-D-p-TlCF.webp",
   "./config.json",
@@ -95,7 +109,7 @@ var LANG_CHUNKS = {
     "./assets/lang-albanian-BE5vTq3L.js"
   ],
   "ar": [
-    "./assets/lang-ar--nz7alu8.js"
+    "./assets/lang-ar-99CZvRsQ.js"
   ],
   "arabic": [
     "./assets/lang-arabic-DskV609w.js"
@@ -104,42 +118,42 @@ var LANG_CHUNKS = {
     "./assets/lang-aramaic-B5WkUau3.js"
   ],
   "de": [
-    "./assets/lang-de-BsfxcYJA.js"
+    "./assets/lang-de-Bcl-7zAN.js"
   ],
   "el": [
-    "./assets/lang-el-BDaf-9fV.js"
+    "./assets/lang-el-CdyGr3b5.js"
   ],
   "es": [
-    "./assets/lang-es-CJ9OanDu.js"
+    "./assets/lang-es-BIKyU6M2.js"
   ],
   "fr": [
-    "./assets/lang-fr-oseW4dNi.js"
+    "./assets/lang-fr-BsgGGWAd.js"
   ],
   "french": [
     "./assets/lang-french-CIGjcOcX.js",
     "./assets/lang-french-LVX0gXcx.js"
   ],
   "he": [
-    "./assets/lang-he-BmwEfX1k.js"
+    "./assets/lang-he-CCmW1rDL.js"
   ],
   "hebrew": [
     "./assets/lang-hebrew-Bsnip4qd.js",
     "./assets/lang-hebrew-apRjTzMX.js"
   ],
   "hi": [
-    "./assets/lang-hi-BsDkVWpT.js"
+    "./assets/lang-hi-DDBiTZTm.js"
   ],
   "hindi": [
     "./assets/lang-hindi-DyM6_O99.js"
   ],
   "ko": [
-    "./assets/lang-ko-BpWZr0sH.js"
+    "./assets/lang-ko-DORoW3SJ.js"
   ],
   "korean": [
     "./assets/lang-korean-C85yTfln.js"
   ],
   "la": [
-    "./assets/lang-la-DMBpF30U.js"
+    "./assets/lang-la-Bsa2cF3b.js"
   ],
   "latin": [
     "./assets/lang-latin-BIDFCMcr.js",
@@ -148,19 +162,19 @@ var LANG_CHUNKS = {
     "./assets/lang-latin-DuUtURpr.js"
   ],
   "nb": [
-    "./assets/lang-nb-po_MjCV5.js"
+    "./assets/lang-nb-C5B4XkY7.js"
   ],
   "nn": [
-    "./assets/lang-nn-CzOIseyt.js"
+    "./assets/lang-nn-B35ftbcC.js"
   ],
   "norwegian": [
-    "./assets/lang-norwegian-CN09VByl.js"
+    "./assets/lang-norwegian-CkyGo6Fj.js"
   ],
   "ru": [
-    "./assets/lang-ru-C91NHYOx.js"
+    "./assets/lang-ru-DoVcPZ-V.js"
   ],
   "sq": [
-    "./assets/lang-sq-dqXC55EX.js"
+    "./assets/lang-sq-BXXCrq4u.js"
   ],
   "th": [
     "./assets/lang-th-PKk-XJpB.js"

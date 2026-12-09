@@ -5,15 +5,15 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "eba5f473679c79f4341fa21910a632d172fcac5e",
-    "tree": "2763f0d90331f0f08f643e76a69c652147b96a03",
+    "commit": "5b2b2dfebf1f116463e376558b818cdb8797f5e4",
+    "tree": "c9fda2d316876849733032c9a35fd794465653ba",
     "dirty": false
   },
-  "sourceManifestSha256": "19699c423e639f5bfb1446f270c23b271a13671289b425eb16209b6432e0dcc9",
+  "sourceManifestSha256": "42f6c98a155d0a348ff78254c997f0f80eb98f564c7f277bbf2bda3ec18415b5",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "d0ce5eccc33a6e13724a18df828d488387501e8ac193bfd9b925347f14afb74a"
+      "sha256": "d2f58ef21a99690bb8ee622cf009e3bd9e5d88a0aa81aaad952ecbe46f603c07"
     },
     {
       "path": "docs/legal/PRIVACY-POLICY.md",
@@ -1209,7 +1209,7 @@
     },
     {
       "path": "packages/goreview/app/library/data/standalone-readers.json",
-      "sha256": "961bf43220e6dfc7690e35761f6d9c819df03a01c658223e86c603c6e59f8264"
+      "sha256": "501ce0f298af8b350441682347d7fdfff1298bbaec062315e9fc26d8d8c7f365"
     },
     {
       "path": "packages/goreview/app/library/frames.ts",
@@ -1221,7 +1221,7 @@
     },
     {
       "path": "packages/goreview/app/library/index.ts",
-      "sha256": "48f8af7558935b838b01358d69866c667a01b47ac0702ed2d2ffde41c62a09fe"
+      "sha256": "3e46e1d0437886b4a75fcd5fb7308633a5493485bcf169a71adfc2d16962ad56"
     },
     {
       "path": "packages/goreview/app/library/library.css",
@@ -1253,7 +1253,11 @@
     },
     {
       "path": "packages/goreview/app/library/readers.css",
-      "sha256": "6ff5dc0fd0f0ee26171a865cd7845f7b9c67a9bb7b9773f2b5bead61d57b3839"
+      "sha256": "6cce91f8da4a5b0b3e7c168e995e0bf19573434dbf31d9c913e86fe3add0da5f"
+    },
+    {
+      "path": "packages/goreview/app/library/stage/gl-stage-augustine.webp",
+      "sha256": "ba8733b30de7cfa8d7c9ce202e1d4e2e274020389e9a6253709fa3601d8819f2"
     },
     {
       "path": "packages/goreview/app/library/stage/gl-stage-bible.webp",
@@ -1262,6 +1266,10 @@
     {
       "path": "packages/goreview/app/library/stage/gl-stage-euclid.webp",
       "sha256": "217fc3855cb82a43aedd54ac1df2acafc10a951bf5b73a4ad53f161f5e92e0da"
+    },
+    {
+      "path": "packages/goreview/app/library/stage/gl-stage-herodotus.webp",
+      "sha256": "cf82764b6d77d582fbd45c12c3fe12c6ee0fb1863a5de4ee6a23c8e594b634ad"
     },
     {
       "path": "packages/goreview/app/library/stage/gl-stage-homer.webp",
@@ -1585,7 +1593,7 @@
     },
     {
       "path": "packages/goreview/app/styles.css",
-      "sha256": "6efb5e3a826e2708c60e16e656924635ba8b5b8e9acea8a5dc99870ed15ffa8a"
+      "sha256": "b6ae5f1f724bb183ea85711554dd7c95cd5a4795a34a077e9d5b5b792bd8e9d5"
     },
     {
       "path": "packages/goreview/app/tellEngine.ts",
@@ -1597,7 +1605,7 @@
     },
     {
       "path": "packages/goreview/app/vite.config.ts",
-      "sha256": "9d4d83353182a956d6f3da2d53bc853d5a1e69d32445478f7e6e1195fff625bf"
+      "sha256": "24285063db49c8c37f20b922bf74ecf24b60a5b8cd81f4125b15252c273a9cdc"
     },
     {
       "path": "packages/goreview/app/workspace.ts",
@@ -2690,6 +2698,62 @@
     {
       "path": "packages/shared-fonts/eb-garamond-latin-600.woff2",
       "sha256": "6a195b7e4f518d53813581f415d7956e02049dd2762b4b9a3af80d56b4257e28"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/cormorantgaramond-OFL.txt",
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/cormorantgaramond-latin-ext-italic.woff2",
+      "sha256": "cd5bf126b2c84ab41b254a6a9a1ffb5c326a0f9f82c22fb4704daa31c9aaa415"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/cormorantgaramond-latin-ext-normal.woff2",
+      "sha256": "cfa9a397d86f66c5c51775a2500a712d5f632a04f0c5eca6930dfaf612d4566d"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/cormorantgaramond-latin-italic.woff2",
+      "sha256": "6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/cormorantgaramond-latin-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/inter-OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/inter-latin-normal.woff2",
+      "sha256": "d53ba74b75bb21078310d98663056d6458a11c71bb8031d3b0a09e509579d3d5"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-OFL.txt",
+      "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-greek-italic.woff2",
+      "sha256": "faf378c4d30f3c6b0e0f70df1d1981d29c984753ecf9ce149c7bb2ef27cd56b7"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-greek-normal.woff2",
+      "sha256": "54c4728aa0fd97d59b89b6d89b230065794b4c088c55efe71abc9ce882cfa853"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-latin-ext-italic.woff2",
+      "sha256": "14e38c2d6a4ea6effcddde38f0262c03af252cbf82dbc68037f2d6c9112f2097"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-latin-ext-normal.woff2",
+      "sha256": "d10ccbbd0dc4ebae2938958dc1f622a53460fe297e9c958564742dd684309c3f"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-latin-italic.woff2",
+      "sha256": "b4f56ddc9873487f1c9a3ad5bbce31982fe89b951f57e4604f62b4c8a540fb19"
+    },
+    {
+      "path": "packages/shared-fonts/ecclesia/sourceserif4-latin-normal.woff2",
+      "sha256": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a"
     },
     {
       "path": "public/lexicon/ar/standard/621.json.gz",
@@ -6333,7 +6397,7 @@
     },
     {
       "path": "scripts/goreview-release.mjs",
-      "sha256": "2d26e22f7d4c954286876f2652ebb7c1a6b49bc7d21b8dce35980426c17c9607"
+      "sha256": "f9a059c10489c02fe6487615223fef00680d2faad34bd24807c9df39916abcea"
     },
     {
       "path": "scripts/vite.config.ts",
@@ -8058,6 +8122,20 @@
     "packages/shared-fonts/eb-garamond-latin-400-italic.woff2",
     "packages/shared-fonts/eb-garamond-latin-400.woff2",
     "packages/shared-fonts/eb-garamond-latin-600.woff2",
+    "packages/shared-fonts/ecclesia/cormorantgaramond-OFL.txt",
+    "packages/shared-fonts/ecclesia/cormorantgaramond-latin-ext-italic.woff2",
+    "packages/shared-fonts/ecclesia/cormorantgaramond-latin-ext-normal.woff2",
+    "packages/shared-fonts/ecclesia/cormorantgaramond-latin-italic.woff2",
+    "packages/shared-fonts/ecclesia/cormorantgaramond-latin-normal.woff2",
+    "packages/shared-fonts/ecclesia/inter-OFL.txt",
+    "packages/shared-fonts/ecclesia/inter-latin-normal.woff2",
+    "packages/shared-fonts/ecclesia/sourceserif4-OFL.txt",
+    "packages/shared-fonts/ecclesia/sourceserif4-greek-italic.woff2",
+    "packages/shared-fonts/ecclesia/sourceserif4-greek-normal.woff2",
+    "packages/shared-fonts/ecclesia/sourceserif4-latin-ext-italic.woff2",
+    "packages/shared-fonts/ecclesia/sourceserif4-latin-ext-normal.woff2",
+    "packages/shared-fonts/ecclesia/sourceserif4-latin-italic.woff2",
+    "packages/shared-fonts/ecclesia/sourceserif4-latin-normal.woff2",
     "public/lexicon/ar/standard/621.json.gz",
     "public/lexicon/ar/standard/627-624.json.gz",
     "public/lexicon/ar/standard/627-626.json.gz",
@@ -9026,8 +9104,11 @@
     "packages/goreview/app/leanBuiltins.ts",
     "packages/goreview/app/legal.ts",
     "packages/goreview/app/library/data/standalone-readers.json",
+    "packages/goreview/app/library/frames.ts",
     "packages/goreview/app/library/glyphs.ts",
     "packages/goreview/app/library/index.ts",
+    "packages/goreview/app/library/logic.ts",
+    "packages/goreview/app/library/menu.ts",
     "packages/goreview/app/library/readers.css",
     "packages/goreview/app/library/tile.ts",
     "packages/goreview/app/live.ts",
@@ -9765,7 +9846,7 @@
     "algorithm": "FSRS-6.0",
     "sha256": "4968e995b7b7c3356cf843fc73c6f75cd5f2e1595315bde7caec9d2dd10bb287"
   },
-  "artifactManifestSha256": "077f48568fc2be488df86681f20e98c4d190755b80669df78a5d219c14f1a2fa",
+  "artifactManifestSha256": "c818101e8e393c18c763845a08992324ffab38d8bce4da3d484c4bb98568e9b8",
   "artifactFiles": [
     {
       "path": "EB-Garamond-OFL.txt",
@@ -9773,7 +9854,7 @@
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "d0ce5eccc33a6e13724a18df828d488387501e8ac193bfd9b925347f14afb74a"
+      "sha256": "d2f58ef21a99690bb8ee622cf009e3bd9e5d88a0aa81aaad952ecbe46f603c07"
     },
     {
       "path": "assets/ar-B1Iqjo3L.js",
@@ -9832,6 +9913,62 @@
       "sha256": "6a195b7e4f518d53813581f415d7956e02049dd2762b4b9a3af80d56b4257e28"
     },
     {
+      "path": "assets/fonts/ecclesia/cormorantgaramond-OFL.txt",
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+    },
+    {
+      "path": "assets/fonts/ecclesia/cormorantgaramond-latin-ext-italic.woff2",
+      "sha256": "cd5bf126b2c84ab41b254a6a9a1ffb5c326a0f9f82c22fb4704daa31c9aaa415"
+    },
+    {
+      "path": "assets/fonts/ecclesia/cormorantgaramond-latin-ext-normal.woff2",
+      "sha256": "cfa9a397d86f66c5c51775a2500a712d5f632a04f0c5eca6930dfaf612d4566d"
+    },
+    {
+      "path": "assets/fonts/ecclesia/cormorantgaramond-latin-italic.woff2",
+      "sha256": "6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55"
+    },
+    {
+      "path": "assets/fonts/ecclesia/cormorantgaramond-latin-normal.woff2",
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "path": "assets/fonts/ecclesia/inter-OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "assets/fonts/ecclesia/inter-latin-normal.woff2",
+      "sha256": "d53ba74b75bb21078310d98663056d6458a11c71bb8031d3b0a09e509579d3d5"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-OFL.txt",
+      "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-greek-italic.woff2",
+      "sha256": "faf378c4d30f3c6b0e0f70df1d1981d29c984753ecf9ce149c7bb2ef27cd56b7"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-greek-normal.woff2",
+      "sha256": "54c4728aa0fd97d59b89b6d89b230065794b4c088c55efe71abc9ce882cfa853"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-latin-ext-italic.woff2",
+      "sha256": "14e38c2d6a4ea6effcddde38f0262c03af252cbf82dbc68037f2d6c9112f2097"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-latin-ext-normal.woff2",
+      "sha256": "d10ccbbd0dc4ebae2938958dc1f622a53460fe297e9c958564742dd684309c3f"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-latin-italic.woff2",
+      "sha256": "b4f56ddc9873487f1c9a3ad5bbce31982fe89b951f57e4604f62b4c8a540fb19"
+    },
+    {
+      "path": "assets/fonts/ecclesia/sourceserif4-latin-normal.woff2",
+      "sha256": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a"
+    },
+    {
       "path": "assets/fr-bMcXCsxG.js",
       "sha256": "ba64f47d3bf8fdaa12fcdf9b4cccaeb1c267622efb51a1a729c5d81e4026a864"
     },
@@ -9840,12 +9977,20 @@
       "sha256": "ff9b27e2e539e5b4b086347f19912214734a7aa8a0efe741747a3df2abcfe8fa"
     },
     {
+      "path": "assets/gl-stage-augustine-C6f295Uh.webp",
+      "sha256": "ba8733b30de7cfa8d7c9ce202e1d4e2e274020389e9a6253709fa3601d8819f2"
+    },
+    {
       "path": "assets/gl-stage-bible-Dp4oUThW.webp",
       "sha256": "e66e360e87715270fad5de8a2a6051e33089359047bd8323d37d51a308008dd5"
     },
     {
       "path": "assets/gl-stage-euclid-lhy5GL0k.webp",
       "sha256": "217fc3855cb82a43aedd54ac1df2acafc10a951bf5b73a4ad53f161f5e92e0da"
+    },
+    {
+      "path": "assets/gl-stage-herodotus-Ckzq9cnv.webp",
+      "sha256": "cf82764b6d77d582fbd45c12c3fe12c6ee0fb1863a5de4ee6a23c8e594b634ad"
     },
     {
       "path": "assets/gl-stage-homer-pWKK8RDR.webp",
@@ -9880,16 +10025,16 @@
       "sha256": "d1940ad0216fb0cf1d4a01b60892734106d2e4ae35e21cfb695a57f04936a60d"
     },
     {
-      "path": "assets/index-Lhi4umUz.js",
-      "sha256": "efc7c9965e6fa58d03a92c898f78f5688d684caf6d9047aa7113402a90e1dc2e"
+      "path": "assets/index-BIP_helm.js",
+      "sha256": "3c3fc8aea5afc58da51e630f9c65fe1c453311a133caee39780c4e272626cf23"
     },
     {
       "path": "assets/jerusalem-YWyJNBCG.webp",
       "sha256": "36c704fc57e2be69ac10118ef36f476414184c11e2613fa998fd54f6205bf02c"
     },
     {
-      "path": "assets/ko-D4vBPSZS.js",
-      "sha256": "c46e416ac200b9542f2addb89e4ec05484ae0459e273a5f4f8fe1201a1df4ce9"
+      "path": "assets/ko-Cs7dhL5S.js",
+      "sha256": "232e521578a1f2e5ad9ca3e04800cc9d1ecd00c58d5d9d259f9de95abf09c0f0"
     },
     {
       "path": "assets/la-CwaQG1iI.js",
@@ -9900,8 +10045,8 @@
       "sha256": "3c89569476ea4d404faff5a14440b0cb581fdd7a07e475ecf81bfbda6794ba47"
     },
     {
-      "path": "assets/lang-ar--nz7alu8.js",
-      "sha256": "d99dc33965597367ac1f97bd6b95f2c1d137a93a0ff9b1946acc1dafbe27320b"
+      "path": "assets/lang-ar-99CZvRsQ.js",
+      "sha256": "85c7995057ea374ee5af437f6113d37748dab7b6e32e0f92fa7d9316494590be"
     },
     {
       "path": "assets/lang-arabic-DskV609w.js",
@@ -9912,20 +10057,20 @@
       "sha256": "c7324768bd26c74911f4d583d18cc3d0f62fcbbc14da15668ef4b4cb855bb868"
     },
     {
-      "path": "assets/lang-de-BsfxcYJA.js",
-      "sha256": "5cb345fd297769cab55c9dcd97bf15f9064daf65d0aee4b4e5c7f63237afcf15"
+      "path": "assets/lang-de-Bcl-7zAN.js",
+      "sha256": "1528cb65732332c394c4930a28cf316a6b0a8211f4562d486541a54a098202bb"
     },
     {
-      "path": "assets/lang-el-BDaf-9fV.js",
-      "sha256": "cdedb60ff6854886788cfa403a7fc8208cf030a5e01f80a82bc2a0214fce835e"
+      "path": "assets/lang-el-CdyGr3b5.js",
+      "sha256": "062c91632d0ac6d5e8a1de12f40be30350c817ee3ee0e6637c0e0755291a9436"
     },
     {
-      "path": "assets/lang-es-CJ9OanDu.js",
-      "sha256": "68faa299109432dd1ea59a7f684c7c1ec42b632d66a7804d1b827bba42ff31ee"
+      "path": "assets/lang-es-BIKyU6M2.js",
+      "sha256": "34412e3b35a4e8865520c43670c5387ad7d0220ca44e88e9349ae43ff94f950a"
     },
     {
-      "path": "assets/lang-fr-oseW4dNi.js",
-      "sha256": "8996cb5ec16af93ea0eb441ab239561994c7b5f7d67258a8ff342e30b616a040"
+      "path": "assets/lang-fr-BsgGGWAd.js",
+      "sha256": "8023fa5ada1c943abcb97aac93297f84b9094f1add1e8142810a3f9f822a1310"
     },
     {
       "path": "assets/lang-french-CIGjcOcX.js",
@@ -9936,8 +10081,8 @@
       "sha256": "cacf110d70dd5bd5150466097d9412286d6cc2dbbbb96f617ea9a5754af36c82"
     },
     {
-      "path": "assets/lang-he-BmwEfX1k.js",
-      "sha256": "687d99fe184f59ee8215db2f18b961278acc2580cf1e4e8471db0ee2ce45d7b3"
+      "path": "assets/lang-he-CCmW1rDL.js",
+      "sha256": "56685ed38572904ad029aee3f70c2f3df589e9bf8f608569297ddcbc92315fbe"
     },
     {
       "path": "assets/lang-hebrew-Bsnip4qd.js",
@@ -9948,24 +10093,24 @@
       "sha256": "fa0a59464851c6d94c25e39cd9a1706bede329c8f8b6d856911a5a63912048a0"
     },
     {
-      "path": "assets/lang-hi-BsDkVWpT.js",
-      "sha256": "886638d401e8431b8a78ef3e784e5484eb60d7cf11f8114d3b5277b7701b8079"
+      "path": "assets/lang-hi-DDBiTZTm.js",
+      "sha256": "720d0647ebac29621e7ac04712fc7750bd5c734aa293b7478ed61b9e562cf449"
     },
     {
       "path": "assets/lang-hindi-DyM6_O99.js",
       "sha256": "1c7e6f34552d45229be3030177ba78df56300e64ccadf5f6e454c34b24b54548"
     },
     {
-      "path": "assets/lang-ko-BpWZr0sH.js",
-      "sha256": "c952c6b064c79b80aed370b8be5edffc611b4df8ea061eec81473588d1a3abf3"
+      "path": "assets/lang-ko-DORoW3SJ.js",
+      "sha256": "cf123617f9582995a4bd7db0d7b272590430cd555996b499bbf2ee61c8e0b3cb"
     },
     {
       "path": "assets/lang-korean-C85yTfln.js",
       "sha256": "a124dd65e4bf88d023a69e582510a6e612a2d4bba7a2c479795d625ef50e3055"
     },
     {
-      "path": "assets/lang-la-DMBpF30U.js",
-      "sha256": "8350b2f93289b4825c567fad9f537b33067e73435ae94c063b73ee406fef3914"
+      "path": "assets/lang-la-Bsa2cF3b.js",
+      "sha256": "73e5fdfbdcfb40c77e15a468af5f9c83bbc5cc2799e8fc2fa21d3852ef07fc9f"
     },
     {
       "path": "assets/lang-latin-BIDFCMcr.js",
@@ -9984,24 +10129,24 @@
       "sha256": "8ad39fe26f99b8746c6f6c847dc570015912211c130a986d9126f9db25d08d26"
     },
     {
-      "path": "assets/lang-nb-po_MjCV5.js",
-      "sha256": "7e1c3de4ccf9ea015b4d112be023498902f884294c66ec4a93e25288e1bf4c24"
+      "path": "assets/lang-nb-C5B4XkY7.js",
+      "sha256": "d6ad9c0abac8946c7bfb73fc63b97b9af6f8ff918f81ebbd444887277a4121a3"
     },
     {
-      "path": "assets/lang-nn-CzOIseyt.js",
-      "sha256": "f934446e2f8bbc8140c4f6cc22267478bc5970225d5868d4461a5aa5da3ca03e"
+      "path": "assets/lang-nn-B35ftbcC.js",
+      "sha256": "acded4894fa8dc75ccf24208a1a99cbaecbb4a63de953bb9404304f14bafeb0a"
     },
     {
-      "path": "assets/lang-norwegian-CN09VByl.js",
-      "sha256": "a8256bf792ffa2887bd537ea1fb9cb22c543b1f88871b08c3735c33081c67c9e"
+      "path": "assets/lang-norwegian-CkyGo6Fj.js",
+      "sha256": "72d225967b656cc632d4a92d9b2b8510efa7dd9fcd342d3c9b7fbe71cd612d02"
     },
     {
-      "path": "assets/lang-ru-C91NHYOx.js",
-      "sha256": "be586999f273e126e83e7a16e7cad7b220f07d730b6c0b4156f575ed74bca4b7"
+      "path": "assets/lang-ru-DoVcPZ-V.js",
+      "sha256": "5c306b27289413083af5a0bd822df21edc7468aa87aa5536f12775bfa4c34806"
     },
     {
-      "path": "assets/lang-sq-dqXC55EX.js",
-      "sha256": "c4215704b146594fa69135612b771f8b98ed81ff4fc8f680a7bf93c5b6e171ad"
+      "path": "assets/lang-sq-BXXCrq4u.js",
+      "sha256": "04112fa3b97437927d5e16be1f673a5b6ef30ea6d4188ab8d608aba978650a04"
     },
     {
       "path": "assets/lang-th-PKk-XJpB.js",
@@ -10012,12 +10157,12 @@
       "sha256": "56a6f2a93f2a6677a715110c74adb6220e068ef34cd5c5e7d13072c9b9e84484"
     },
     {
-      "path": "assets/languageChoices-BOLNRgU6.js",
-      "sha256": "2549e0cf5324b6eff580bca1b481e726d47af9f1c6537d61d8adb87a7ce99a3b"
+      "path": "assets/languageChoices-CDHcFIHf.js",
+      "sha256": "6308e300b1ba88f079553ed8d0f7d5e6912894cf58b7638befe8ac9ecae5ec86"
     },
     {
-      "path": "assets/library-YpwdEFej.js",
-      "sha256": "bd73d09a7b4981b7821106e4a48495277017fcb971e1429d5dd23f928a331e32"
+      "path": "assets/library-Cd7E2KJ1.js",
+      "sha256": "5e1c116cea267965d23f5a874ee2bb49cb4d854c0375cc3318268700c6be82fd"
     },
     {
       "path": "assets/moscow-CML-W2YG.webp",
@@ -10084,16 +10229,16 @@
       "sha256": "aeca1c4f40e20e9177c12ccc4deb1b7c2f36bb7b12ee25fd846c85b228a540a5"
     },
     {
-      "path": "assets/style-Cv8xcIq7.css",
-      "sha256": "a5bf76f3560de1695695147c562706f90aa8ea402bdf289bb80ab75277e4ce56"
+      "path": "assets/style-DUdLC_ib.css",
+      "sha256": "2c92b30c5af2a71d0d2cbcd5b137a5d74ee1991c7fac3d55e702470b07ab96f1"
     },
     {
       "path": "assets/syntax-CGmPxLTF.js",
       "sha256": "80fa8b92d9c1653a1a67c61db2bc76d90a4008a8368a2a9b7eae8aa043fc4cea"
     },
     {
-      "path": "assets/th-2nzGPD35.js",
-      "sha256": "ad070c08ad9fd09080fccad6dff05a6558faf94f20309328f691dc5e376e9726"
+      "path": "assets/th-BW3jPLoM.js",
+      "sha256": "2c8d3f24ee1b93bf69cdc13a73b1bafdb949e992f33b524744c1de81b15da219"
     },
     {
       "path": "assets/valle-de-angeles-BxOTzEvC.webp",
@@ -10133,7 +10278,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "79352128adea8cf8eb25243f55f095939e4ee4488568d66fbf35318185984990"
+      "sha256": "aaf937fde1380f12ceb75c5bdbf5f20cfbd86d9dc58c9d81ca7d58d380426f10"
     },
     {
       "path": "lexicon/ar/standard/621.json.gz",
@@ -13777,7 +13922,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "bcfa3d0fdfdeb95e6c35630f309ebef8e538733d2b20eb5b8f3bf5eebf568da4"
+      "sha256": "626e420cfee4d7182366185314a3c019965329c207cab6b4f647a2bad68b2ae3"
     }
   ]
 }

@@ -78,4 +78,18 @@ Bible 1951 (CC BY 4.0) and the Reina-Valera 1909 (public domain), read by the ge
 too) and described in `src/edition.ts`. `npm run biblia:dev-<id>` / `biblia:build-standalone-<id>` with id th, de or es. Test:
 `test/biblia/editions.test.ts`.
 
+Augustine edition (2026-12-08; docs/ecosystem/BIBLIA-AUGUSTINUS.md): the first AUTHOR edition, an author's works in the language they were
+written in: the Confessiones and De civitate Dei in Latin (CSEL 33 and 40, CC BY-SA 4.0), the same app with the Latin analyser GoLearn uses,
+recorded under the learner's Latin enrolment. Its text is not in this repository: the build reads the owner's corpus from the folder
+`BIBLIA_AUGUSTINUS_CORPUS` names (default `../augustinus/corpus` beside the repository) and stops when it is missing. `src/author.ts` turns a
+corpus book into Biblia's (a book = one liber, a chapter = its caput, the unit = the sentence, never shown as a number), `src/augustinus.ts`
+holds the works and their attribution, `src/edition.ts` the edition (`augustinus`; storage `augustinus/`, caches `augustinus-*`). Only this
+build carries the Latin analyser and its word list (`src/adapters.ts`, `src/latin.ts`). Test: `test/biblia/augustinus.test.ts`.
+
+```
+npm run biblia:dev-augustinus                                                               # development server (port 5199)
+BIBLIA_SERVICE_URL=https://go-v0.onrender.com npm run biblia:build-standalone-augustinus    # packages/biblia/dist-standalone-augustinus
+npm run biblia:measure-augustinus                                                           # analyser coverage and sentence lengths over the corpus
+```
+
 Tests: `npx vitest run test/biblia`.

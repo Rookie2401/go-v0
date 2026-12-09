@@ -572,7 +572,7 @@ describe.skipIf(!hasCorpus)('the whole corpus (present on this machine)', () => 
   });
 
   it('only De civitate Dei 1.7 carries supplement marks, in one sentence; the Confessiones number every section, De civitate Dei none', () => {
-    const marked = whole!.books.flatMap((b) => b.chapters.flatMap((c) => c.verses.filter((v) => /[⟨⟩]/.test(`${v.t}${v.d ?? ''}`)).map((v) => `${b.book}.${c.n}`)));
+    const marked = whole!.books.flatMap((b) => b.chapters.flatMap((c) => c.verses.filter((v) => /[⟨⟩]/.test(`${v.t}${v.d ?? ''}`)).map(() => `${b.book}.${c.n}`)));
     expect(marked).toEqual(['Civ01.7']);
     const numbered = (prefix: string): number => whole!.books.filter((b) => b.book.startsWith(prefix)).reduce((n, b) => n + b.chapters.reduce((m, c) => m + c.verses.filter((v) => v.s !== undefined).length, 0), 0);
     expect(numbered('Conf')).toBe(453);

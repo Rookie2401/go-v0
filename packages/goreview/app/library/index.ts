@@ -3,10 +3,13 @@
  * One gold line runs down the middle of the page; each age is a cap on the line, with a menu that jumps between the ages; each stop is one
  * row, its date to the left of the line, a dot on the line and its name to the right (a scroll beside the name of a text). Behind the page
  * stands one picture at a time, in one sticky stage: the stop whose row crosses the middle of the screen (an IntersectionObserver, no
- * scroll handler), the row under the pointer or with focus, and on a stop's own page that stop's.
+ * scroll handler), the row under the pointer or with focus, and on a stop's own page that stop's. One picture fades over the one before at a
+ * time: a picture chosen meanwhile waits its turn, and none fades in before it has loaded.
  *
  * Choosing a name zooms into it, as on Ecclesia: the timeline grows towards the row and fades, the name flies word by word to the head of
- * the stop's own page, and the line docks at the left with the date and dot beside the name. That page gives the stop's age, what it is,
+ * the stop's own page, and the line docks at the left with the date and dot beside the name. Back to the timeline is the same flight in
+ * reverse: the name, dot and line fly home while the timeline shrinks back around them, and the timeline's picture holds until the reader
+ * scrolls. A tap during that flight turns it round (the same name) or waits for the landing (another). That page gives the stop's age, what it is,
  * its introduction, one link ("Explore his works", "Explore the text", "Explore Biblia") and the picture's credit. The link moves the camera
  * one screen to the right, to the stop's shelf: its books, one row each, each row a link to the reader.
  *
@@ -34,6 +37,11 @@ const pictures: Record<string, string> = {
 const CLOTH = ['#704c3a', '#34473a', '#6d3f3d', '#344958', '#745b37', '#454239', '#523a4b'];
 /** Where a stop's dot sits below the top of its date, and half the dot (readers.css --marker-top, --dot): the docked pin is placed by them. */
 const PIN_DROP = 8 + 9 / 2;
+/** readers.css: the camera's zoom (--camera-zoom) and one picture's fade over the one before (--art-fade). */
+const ZOOM_MS = 980;
+const ART_FADE_MS = 900;
+/** Opening a stop, its picture waits until the timeline starts to fade (readers.css: .gl-flow's opacity, delayed .4s), so the two change together. */
+const ART_WITH_ZOOM_MS = 300;
 export function forgetLibrary(): void { /* No account or navigation state belongs to this catalogue. */ }
 
 type Stop = (typeof catalogue.stops)[number];
@@ -170,18 +178,73 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   const gallery = h('div', { class: 'gl-gallery', inert: true }, track);
   const root = h('div', { class: 'gl', 'data-active': stops[0]!.id, 'data-panel': 'timeline' }, h('div', { class: 'gl-frame' }, stage, flow, gallery));
 
-  const focusOn = (id: string): void => {
-    if (root.getAttribute('data-active') === id && arts.get(id)?.classList.contains('is-current')) return;
-    root.setAttribute('data-active', id);
-    for (const [key, img] of arts) {
-      const on = key === id;
-      img.classList.toggle('is-current', on);
-      if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
-    }
+  // ── the picture: one in front and the one it covers behind it, never more (Ecclesia's TimelineArtwork) ──
+  // A new picture fades in over the old only once it has loaded, and only once the fade before it has finished: the latest one wanted
+  // follows, and those passed over in between are never shown. The old one is taken away only when it is covered. A picture that fails
+  // to load leaves the old one in place. `is-current` and data-active say at once which stop the picture belongs to; data-layer is what
+  // shows.
+  let front = stops[0]!.id;
+  let behind: string | undefined;
+  let chosen = front;
+  let fading = false;
+  let fadeTimer = 0;
+  const layer = (id: string, state?: 'front' | 'back'): void => {
+    const img = arts.get(id)!;
+    if (state) img.setAttribute('data-layer', state); else img.removeAttribute('data-layer');
   };
-  focusOn(stops[0]!.id);
+  const loaded = (img: HTMLImageElement): Promise<void> => {
+    if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+    img.loading = 'eager';
+    return typeof img.decode === 'function' ? img.decode() : Promise.resolve();
+  };
+  const fadeTo = (delayMs: number): void => {
+    const id = chosen;
+    if (id === front) return;
+    const img = arts.get(id) as HTMLImageElement;
+    fading = true;
+    loaded(img).then(() => {
+      if (!view.alive()) return;
+      if (behind) layer(behind);
+      layer(front, 'back');
+      behind = front; front = id;
+      img.style.transitionDelay = delayMs ? `${delayMs}ms` : '';
+      layer(id, 'front');
+      fadeTimer = win.setTimeout(() => {
+        if (behind) layer(behind);
+        behind = undefined; fading = false; img.style.transitionDelay = '';
+        if (chosen !== front) fadeTo(0);
+      }, delayMs + ART_FADE_MS + 40);
+    }, () => { fading = false; chosen = front; });
+  };
+  /** `delayMs` holds the fade back (opening a stop); `instant` puts the picture in place at once (an address opened directly). */
+  const showPicture = (id: string, delayMs = 0, instant = false): void => {
+    chosen = id;
+    if (instant) {
+      win.clearTimeout(fadeTimer); fading = false; behind = undefined; front = id;
+      for (const key of arts.keys()) layer(key, key === id ? 'front' : undefined);
+      return;
+    }
+    if (!fading) fadeTo(delayMs);
+  };
+  const focusOn = (id: string, delayMs = 0, instant = false): void => {
+    if (root.getAttribute('data-active') !== id || !arts.get(id)!.classList.contains('is-current')) {
+      root.setAttribute('data-active', id);
+      for (const [key, img] of arts) {
+        const on = key === id;
+        img.classList.toggle('is-current', on);
+        if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+      }
+    }
+    showPicture(id, delayMs, instant);
+  };
+  focusOn(stops[0]!.id, 0, true);
+  view.onDispose(() => win.clearTimeout(fadeTimer));
   root.setAttribute('data-ready', '');
   let here: Place | undefined;
+  /** A stop's name on its way home to its row (zooming back out), and a stop chosen meanwhile, opened when it lands. */
+  let returning: { stop: Stop; timer: number; queued?: Place } | undefined;
+  /** Back on the timeline, the picture stays the stop's that was open until the reader scrolls (as on Ecclesia). */
+  let holding = false;
   for (const [id, row] of rows) {
     row.li.addEventListener('focusin', () => focusOn(id));
     // a pointer that rests on a name brings its picture, as on Ecclesia; a finger does not (it scrolls)
@@ -201,10 +264,17 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     // (the top of the page), the first stop is. Both fire on a change, never per frame.
     const middle: string[] = [];
     let atTop = true;
+    // nothing is chosen while a stop is open or the camera is on its way back: the zooming rows sweep through the middle band
     const choose = (): void => {
-      if (here) return;
+      if (here || returning || holding) return;
       const id = atTop ? stops[0]!.id : middle[middle.length - 1];
       if (id) focusOn(id);
+    };
+    // back on the timeline, the picture stays the stop's until the rows move under the reader's own scroll (a change reported once the
+    // camera is home and settled), then follows them again
+    const changed = (): void => {
+      if (holding && !returning && !here && performance.now() - heldAt > 250) holding = false;
+      choose();
     };
     const watcher = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -213,12 +283,12 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
         if (at >= 0) middle.splice(at, 1);
         if (e.isIntersecting) middle.push(id);
       }
-      choose();
+      changed();
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
     for (const r of rows.values()) watcher.observe(r.li);
     const top = new IntersectionObserver((entries) => {
       for (const e of entries) atTop = e.isIntersecting;
-      choose();
+      changed();
     }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
     top.observe(head);
     view.onDispose(() => { watcher.disconnect(); top.disconnect(); });
@@ -248,35 +318,144 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
 
   // ── the camera ──
   let savedY = 0;
+  let heldAt = 0;
   const same = (a?: Place, b?: Place): boolean => a?.stop === b?.stop && a?.panel === b?.panel;
-  const apply = (next: Place | undefined, instant: boolean): void => {
+  const matrix = (el: HTMLElement): number[] | undefined => {
+    const m = win.getComputedStyle(el).transform.match(/^matrix\(([^)]+)\)$/);
+    return m ? m[1]!.split(',').map(Number) : undefined;
+  };
+  /** Where `probe` stands as `el`'s own layout puts it, without the transform `el` has now. That transform is kept, held in place with no
+   *  transition, so whatever moves next starts from where it is drawn (a journey reversed half way does not jump). */
+  const unmoved = (el: HTMLElement, probe: HTMLElement = el): DOMRect => {
+    const now = win.getComputedStyle(el).transform;
+    el.style.transition = 'none';
+    el.style.transform = 'none';
+    const rect = probe.getBoundingClientRect();
+    el.style.transform = now && now !== 'none' ? now : '';
+    return rect;
+  };
+  /** Where a point drawn inside the zoomed timeline stands when the timeline is not zoomed. */
+  const flowHome = (): ((x: number, y: number) => { x: number; y: number }) => {
+    const m = matrix(flow);
+    if (!m) return (x, y) => ({ x, y });
+    const [a = 1, , , d = 1, e = 0, f = 0] = m;
+    const [ox = 0, oy = 0] = win.getComputedStyle(flow).transformOrigin.split(' ').map((v) => parseFloat(v) || 0);
+    const frame = (flow.offsetParent as HTMLElement | null)?.getBoundingClientRect();
+    const bx = (frame?.left ?? 0) + flow.offsetLeft, by = (frame?.top ?? 0) + flow.offsetTop;
+    return (x, y) => ({ x: bx + ox + (x - bx - ox - e) / a, y: by + oy + (y - by - oy - f) / d });
+  };
+  /** The timeline's zoom (readers.css --zoom-x/-y/-s), as on Ecclesia: it grows by as much as the name grows and travels as far as the
+   *  name travels, about the name's first letter, so the rows keep pace with the name instead of growing away from it. */
+  const pose = (origin: { x: number; y: number }, target: { x: number; y: number }, growth: number): void => {
+    const frame = (flow.offsetParent as HTMLElement | null)?.getBoundingClientRect();
+    const bx = (frame?.left ?? 0) + flow.offsetLeft, by = (frame?.top ?? 0) + flow.offsetTop;
+    flow.style.transformOrigin = `${(origin.x - bx).toFixed(1)}px ${(origin.y - by).toFixed(1)}px`;
+    flow.style.setProperty('--zoom-x', `${(target.x - origin.x).toFixed(1)}px`);
+    flow.style.setProperty('--zoom-y', `${(target.y - origin.y).toFixed(1)}px`);
+    flow.style.setProperty('--zoom-s', growth > 0 && Number.isFinite(growth) ? growth.toFixed(4) : '2.45');
+  };
+  const moversOf = (p: Profile): HTMLElement[] => [...p.title.querySelectorAll<HTMLElement>('.gl-word'), p.pin, p.line];
+
+  /** Zooming back out: the stop's page stays while its name, its date and dot and its line fly home to the row, the timeline shrinking
+   *  back around them in step; the rest of the page fades first. The page goes only once the name has landed (`land`). */
+  const flyHome = (stop: Stop): void => {
+    win.scrollTo(0, savedY);
+    const p = profiles.get(stop.id)!;
+    const r = rows.get(stop.id)!;
+    const words = [...p.title.querySelectorAll<HTMLElement>('.gl-word')];
+    const dot = p.pin.querySelector<HTMLElement>('.gl-marker')!;
+    // where the page's pieces would stand with the scene back at rest (a shelf sliding back counts as arrived)
+    const trackX = matrix(track)?.[4] ?? 0;
+    const laid = words.map((w) => unmoved(w));
+    const pinAt = unmoved(p.pin, dot);
+    const lineAt = unmoved(p.line);
+    const home = flowHome();
+    const rowWords = [...r.label.querySelectorAll<HTMLElement>('.gl-word')].map((w) => { const b = w.getBoundingClientRect(); return home(b.left, b.top); });
+    const m = r.marker.getBoundingClientRect();
+    const markerAt = home(m.left, m.top);
+    const spineX = home(spine.getBoundingClientRect().left, 0).x;
+    const rowSize = parseFloat(win.getComputedStyle(r.name).fontSize) || 1;
+    const titleSize = parseFloat(win.getComputedStyle(p.title).fontSize) || 1;
+    // a timeline already faded from sight is set to zoom out from this row (an address opened directly has never zoomed)
+    if ((parseFloat(win.getComputedStyle(flow).opacity) || 0) < .02 && laid[0] && rowWords[0]) {
+      flow.style.transition = 'none';
+      pose(rowWords[0], { x: laid[0].left - trackX, y: laid[0].top }, titleSize / rowSize);
+    }
+    void root.offsetWidth;
+    flow.style.transition = '';
+    for (const el of moversOf(p)) el.style.transition = '';
+    root.setAttribute('data-returning', '');
+    const s = (rowSize / titleSize).toFixed(4);
+    words.forEach((w, i) => {
+      const to = rowWords[i], at = laid[i];
+      if (to && at) w.style.transform = `translate(${(to.x - (at.left - trackX)).toFixed(1)}px, ${(to.y - at.top).toFixed(1)}px) scale(${s})`;
+    });
+    p.pin.style.transform = `translate(${(markerAt.x - (pinAt.left - trackX)).toFixed(1)}px, ${(markerAt.y - pinAt.top).toFixed(1)}px)`;
+    p.line.style.transform = `translateX(${(spineX - (lineAt.left - trackX)).toFixed(1)}px)`;
+    returning = { stop, timer: win.setTimeout(land, ZOOM_MS + 40) };
+  };
+  /** The name is home: the row takes it back in the same frame as the page goes, and a stop chosen meanwhile opens. */
+  function land(): void {
+    const was = returning;
+    if (!was) return;
+    returning = undefined;
+    const movers = moversOf(profiles.get(was.stop.id)!);
+    gallery.style.transition = 'none';
+    root.removeAttribute('data-returning');
+    rows.get(was.stop.id)!.li.removeAttribute('data-selected');
+    for (const el of movers) { el.style.transition = 'none'; el.style.transform = ''; }
+    void root.offsetWidth;
+    gallery.style.transition = '';
+    for (const el of movers) el.style.transition = '';
+    holding = true; heldAt = performance.now();
+    if (was.queued) apply(was.queued, false);
+    else rows.get(was.stop.id)!.name.focus({ preventScroll: true });
+  }
+  view.onDispose(() => { if (returning) win.clearTimeout(returning.timer); });
+
+  function apply(next: Place | undefined, instant: boolean): void {
+    // on the way home: the same stop chosen again turns the journey round where it is; another waits until the name has landed
+    let reversing = false;
+    if (returning) {
+      if (!next) { returning.queued = undefined; return; }
+      if (next.stop !== returning.stop) { returning.queued = next; return; }
+      win.clearTimeout(returning.timer);
+      const movers = moversOf(profiles.get(returning.stop.id)!);
+      for (const el of movers) unmoved(el);
+      void root.offsetWidth;
+      root.removeAttribute('data-returning');
+      returning = undefined;
+      for (const el of movers) { el.style.transition = ''; el.style.transform = ''; }
+      reversing = true;
+    }
     const before = here;
     if (same(before, next)) return;
     // zooming in from the timeline: where the name, its dot and the line stand before anything moves
-    const row = !before && next && !instant && !reduced() ? rows.get(next.stop.id) : undefined;
+    const row = !before && next && !instant && !reversing && !reduced() ? rows.get(next.stop.id) : undefined;
     const from = row ? {
       words: [...row.label.querySelectorAll('.gl-word')].map((w) => w.getBoundingClientRect()),
       size: parseFloat(win.getComputedStyle(row.name).fontSize) || 0,
       marker: row.marker.getBoundingClientRect(),
       lineX: spine.getBoundingClientRect().left,
     } : undefined;
-    if (row && from) {
-      // the timeline grows towards the dot of the chosen row
-      const box = flow.getBoundingClientRect();
-      flow.style.transformOrigin = `${Math.round(from.marker.left - box.left)}px ${Math.round(from.marker.top - box.top)}px`;
-      root.setAttribute('data-entering', '');
-    }
-    if (!before && next) savedY = win.scrollY;
+    // the timeline holds still at rest until the zoom's starting places are drawn (readers.css: .gl[data-entering] .gl-flow)
+    if (from) root.setAttribute('data-entering', '');
+    if (!before && next && !reversing) savedY = win.scrollY;
     here = next;
     const panel = next?.panel ?? 'timeline';
     root.toggleAttribute('data-instant', instant);
     if (next) {
-      focusOn(next.stop.id);
+      // opening a stop, its picture comes in as the timeline fades, not before
+      focusOn(next.stop.id, from ? ART_WITH_ZOOM_MS : 0, instant);
+      holding = false;
       for (const [id, p] of profiles) { p.el.hidden = id !== next.stop.id; p.slice.hidden = id !== next.stop.id; }
       for (const [id, s] of shelves) s.el.hidden = id !== next.stop.id;
     }
+    const flight = !!before && !next && !instant && !reduced();
+    if (flight) flyHome(before!.stop);
     root.setAttribute('data-panel', panel);
-    for (const [id, r] of rows) r.li.toggleAttribute('data-selected', id === next?.stop.id);
+    // the chosen row gives its name to the page; zooming out, it takes the name back only when the name lands
+    for (const [id, r] of rows) r.li.toggleAttribute('data-selected', id === (next ?? (flight ? before : undefined))?.stop.id);
     flow.toggleAttribute('inert', !!next);
     gallery.toggleAttribute('inert', !next);
     profileSide.toggleAttribute('inert', panel !== 'profile');
@@ -284,18 +463,21 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     for (const [id, p] of profiles) p.explore.setAttribute('aria-expanded', String(panel === 'shelf' && id === next?.stop.id));
     const profile = next ? profiles.get(next.stop.id)! : undefined;
     if (profile) {
-      if (panel === 'profile' && !(before && before.stop === next!.stop)) profileSide.scrollTop = 0;
+      if (panel === 'profile' && !(before && before.stop === next!.stop) && !reversing) profileSide.scrollTop = 0;
       if (panel === 'shelf' && !(before && before.stop === next!.stop)) shelfSide.scrollTop = 0;
       placePin(profile);
     }
     if (profile && from) {
       // each word of the name starts where it stood in its row, at the row's size; the pin and the line start on the timeline
       const scale = from.size / (parseFloat(win.getComputedStyle(profile.title).fontSize) || 1);
-      profile.title.querySelectorAll<HTMLElement>('.gl-word').forEach((word, i) => {
+      const titleWords = [...profile.title.querySelectorAll<HTMLElement>('.gl-word')];
+      const first = titleWords[0]?.getBoundingClientRect();
+      if (first && from.words[0]) pose({ x: from.words[0].left, y: from.words[0].top }, { x: first.left, y: first.top }, 1 / scale);
+      titleWords.forEach((word, i) => {
         const at = from.words[i];
         if (!at) return;
         const to = word.getBoundingClientRect();
-        word.style.transform = `translate(${Math.round(at.left - to.left)}px, ${Math.round(at.top - to.top)}px) scale(${scale.toFixed(4)})`;
+        word.style.transform = `translate(${(at.left - to.left).toFixed(1)}px, ${(at.top - to.top).toFixed(1)}px) scale(${scale.toFixed(4)})`;
       });
       const dot = profile.pin.querySelector('.gl-marker')!.getBoundingClientRect();
       profile.pin.style.transform = `translate(${Math.round(from.marker.left - dot.left)}px, ${Math.round(from.marker.top - dot.top)}px)`;
@@ -303,17 +485,22 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       // the starting places are drawn once, then everything travels to where it belongs
       void root.offsetWidth;
       root.removeAttribute('data-entering');
-      profile.title.querySelectorAll<HTMLElement>('.gl-word').forEach((word) => { word.style.transform = ''; });
+      titleWords.forEach((word) => { word.style.transform = ''; });
       profile.pin.style.transform = '';
       profile.line.style.transform = '';
     }
-    // where focus goes: the heading of what has come into view, or, coming back, the control that led away from it
+    // where focus goes: the heading of what has come into view, or, coming back, the control that led away from it (zooming out, once
+    // the name has landed: a hidden row cannot take focus)
     if (next?.panel === 'profile') {
       if (before?.panel === 'shelf' && before.stop === next.stop) profile!.explore.focus({ preventScroll: true });
       else profile!.title.focus({ preventScroll: true });
     } else if (next?.panel === 'shelf') shelves.get(next.stop.id)!.title.focus({ preventScroll: true });
-    else if (before) { win.scrollTo(0, savedY); rows.get(before.stop.id)!.name.focus({ preventScroll: true }); }
-  };
+    else if (before && !flight) {
+      win.scrollTo(0, savedY);
+      holding = true; heldAt = performance.now();
+      rows.get(before.stop.id)!.name.focus({ preventScroll: true });
+    }
+  }
 
   // ── the addresses: a click goes forward in the browser's history, a step back goes back in it where it can ──
   const addressOf = (place?: Place): string => (place ? `#/library/${place.stop.shelf.id}${place.panel === 'shelf' ? '/works' : ''}` : '#/library');

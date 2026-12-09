@@ -9,7 +9,7 @@ import data from '../../packages/goreview/app/library/data/standalone-readers.js
 import { fontSizes, parseCss } from '../audit/a11y.support';
 import { destroyRigs, makeRig } from './helpers';
 window.scrollTo = (() => undefined) as typeof window.scrollTo;
-afterEach(() => { destroyRigs(); document.body.replaceChildren(); vi.unstubAllGlobals(); });
+afterEach(() => { destroyRigs(); document.body.replaceChildren(); vi.unstubAllGlobals(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 const REPO = path.resolve(__dirname, '../..');
 const css = fs.readFileSync(path.join(REPO, 'packages/goreview/app/library/readers.css'), 'utf8');
@@ -445,6 +445,124 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     }
     // the docked pin is placed beside the name
     expect(host.querySelector<HTMLElement>('.gl-slice[data-stop="homer"]')!.style.getPropertyValue('--pin-top')).toMatch(/^-?\d+px$/);
+    // the timeline zooms with the name, as on Ecclesia: as large as the name grows and as far as it travels
+    expect(flow.style.getPropertyValue('--zoom-s')).toMatch(/^\d+(\.\d+)?$/);
+    expect(flow.style.getPropertyValue('--zoom-x')).toMatch(/px$/);
+    expect(flow.style.getPropertyValue('--zoom-y')).toMatch(/px$/);
+  });
+
+  const motionAllowed = (): void => { vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} })); };
+  const escape = (): void => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); };
+  const settle = async (): Promise<void> => { for (let i = 0; i < 4; i++) await Promise.resolve(); };
+  const watch = (): { middle: (stop: string, on: boolean) => void; top: (on: boolean) => void } => {
+    const watchers: { margin: string; fire: (target: Element, on: boolean) => void }[] = [];
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(cb: (e: { target: Element; isIntersecting: boolean }[]) => void, o: { rootMargin: string }) {
+        watchers.push({ margin: o.rootMargin, fire: (target, on) => cb([{ target, isIntersecting: on }]) });
+      }
+      observe() {} disconnect() {}
+    });
+    return {
+      middle: (stop, on) => watchers.find((w) => w.margin === '-45% 0px -45% 0px')!.fire(document.querySelector(`.gl-row[data-stop="${stop}"]`)!, on),
+      top: (on) => watchers.find((w) => w.margin === '0px 0px -50% 0px')!.fire(document.querySelector('.gl-head')!, on),
+    };
+  };
+
+  it('zooms back out as Ecclesia does: the page stays while the name, its date and dot and the line fly home, and the row takes the name back as the page goes', () => {
+    vi.useFakeTimers();
+    motionAllowed();
+    const host = mount();
+    nameOf(host, 'homer').click();
+    vi.advanceTimersByTime(1500);
+    escape();
+    const row = host.querySelector<HTMLElement>('.gl-row[data-stop="homer"]')!;
+    const page = profileOf(host, 'homer');
+    const slice = host.querySelector<HTMLElement>('.gl-slice[data-stop="homer"]')!;
+    // on the way: the timeline is back underneath, the page is kept (data-returning), its row still gives up its name
+    expect(panel(host)).toBe('timeline');
+    expect(root(host).hasAttribute('data-returning')).toBe(true);
+    expect(row.hasAttribute('data-selected')).toBe(true);
+    for (const word of page.querySelectorAll<HTMLElement>('.gl-word')) expect(word.style.transform).toMatch(/^translate\(-?[\d.]+px, -?[\d.]+px\) scale\([\d.]+\)$/);
+    expect(slice.querySelector<HTMLElement>('.gl-pin')!.style.transform).toMatch(/^translate\(/);
+    expect(slice.querySelector<HTMLElement>('.gl-dock-line')!.style.transform).toMatch(/^translateX\(/);
+    expect(document.activeElement).not.toBe(nameOf(host, 'homer'));
+    // landed: the row has its name back, the page's pieces are at rest again, and focus returns to the name
+    vi.advanceTimersByTime(1020);
+    expect(root(host).hasAttribute('data-returning')).toBe(false);
+    expect(row.hasAttribute('data-selected')).toBe(false);
+    for (const el of [...page.querySelectorAll<HTMLElement>('.gl-word'), slice.querySelector<HTMLElement>('.gl-pin')!, slice.querySelector<HTMLElement>('.gl-dock-line')!]) expect(el.style.transform).toBe('');
+    expect(document.activeElement).toBe(nameOf(host, 'homer'));
+  });
+
+  it('turns round where it is when the same name is chosen again on the way home, and opens another name only once the first has landed', () => {
+    vi.useFakeTimers();
+    motionAllowed();
+    const host = mount();
+    nameOf(host, 'homer').click();
+    vi.advanceTimersByTime(1500);
+    escape();
+    expect(root(host).hasAttribute('data-returning')).toBe(true);
+    nameOf(host, 'homer').click();
+    expect(root(host).hasAttribute('data-returning')).toBe(false);
+    expect(panel(host)).toBe('profile');
+    for (const word of profileOf(host, 'homer').querySelectorAll<HTMLElement>('.gl-word')) expect(word.style.transform).toBe('');
+    vi.advanceTimersByTime(1500);
+    escape();
+    nameOf(host, 'euclid').click();
+    expect(panel(host)).toBe('timeline');
+    expect(root(host).hasAttribute('data-returning')).toBe(true);
+    vi.advanceTimersByTime(1020);
+    expect(panel(host)).toBe('profile');
+    expect(shown(host, '.gl-profile')).toEqual(['euclid']);
+  });
+
+  it('keeps the open stop’s picture while the camera moves and after it is home, until the reader scrolls the rows on', () => {
+    vi.useFakeTimers();
+    let now = 1000;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    motionAllowed();
+    const io = watch();
+    const host = mount();
+    io.top(false);
+    io.middle('bible', true);
+    nameOf(host, 'euclid').click();
+    expect(root(host).dataset.active).toBe('euclid');
+    vi.advanceTimersByTime(1500);
+    escape();
+    // the shrinking rows sweep through the middle of the screen: nothing changes
+    io.middle('bible', false);
+    io.middle('homer', true);
+    expect(root(host).dataset.active).toBe('euclid');
+    vi.advanceTimersByTime(1020);
+    io.middle('herodotus', true);
+    expect(root(host).dataset.active).toBe('euclid');
+    // the reader scrolls: the row in the middle brings its picture again
+    now += 300;
+    io.middle('homer', false);
+    expect(root(host).dataset.active).toBe('herodotus');
+  });
+
+  it('lays at most two pictures: the new one fades in over the one it covers once loaded; the latest wanted follows when that fade is done, and those passed over are never shown', async () => {
+    vi.useFakeTimers();
+    const host = mount();
+    const arts = [...host.querySelectorAll<HTMLElement>('.gl-art')];
+    const layers = (): string[] => arts.flatMap((a, i) => (a.dataset.layer ? [`${STOPS[i]}:${a.dataset.layer}`] : []));
+    const focus = (shelf: string): void => { nameOf(host, shelf).dispatchEvent(new FocusEvent('focusin', { bubbles: true })); };
+    expect(layers()).toEqual(['bible:front']);
+    focus('homer');
+    await settle();
+    expect(layers()).toEqual(['bible:back', 'homer:front']);
+    focus('herodotus');
+    focus('euclid');
+    await settle();
+    // which stop is in view is said at once; what shows waits for the fade under way
+    expect(root(host).dataset.active).toBe('euclid');
+    expect(layers()).toEqual(['bible:back', 'homer:front']);
+    vi.advanceTimersByTime(940);
+    await settle();
+    expect(layers()).toEqual(['homer:back', 'euclid:front']);
+    vi.advanceTimersByTime(940);
+    expect(layers()).toEqual(['euclid:front']);
   });
 });
 
@@ -453,7 +571,15 @@ describe('the Library stylesheet and script', () => {
   it('uses no scroll handler or scroll-jacking: the picture comes from an IntersectionObserver, focus and the pointer', () => {
     expect(source).not.toMatch(/addEventListener\('scroll'|onscroll|requestAnimationFrame|scrollIntoView|scroll-?jack/);
     expect(source).toMatch(/new IntersectionObserver/);
-    expect(source).not.toMatch(/\.animate\(|setTimeout|transitionend/);
+    expect(source).not.toMatch(/\.animate\(|transitionend/);
+    // the motion is all CSS transitions; two timers only wait for them to end, by their own lengths: a picture's fade and the zoom
+    expect([...source.matchAll(/setTimeout\(/g)]).toHaveLength(2);
+    expect(source).toMatch(/\}, delayMs \+ ART_FADE_MS \+ 40\);/);
+    expect(source).toMatch(/setTimeout\(land, ZOOM_MS \+ 40\)/);
+    expect(source).toMatch(/const ZOOM_MS = 980;/);
+    expect(css).toMatch(/--camera-zoom: \.98s;/);
+    expect(source).toMatch(/const ART_FADE_MS = 900;/);
+    expect(css).toMatch(/--art-fade: \.9s;/);
     expect(css).not.toMatch(/scroll-snap|[^r]scroll-behavior/);
     // the swipe only reads where a touch began and ended: it never takes the scroll away from the page
     expect([...source.matchAll(/addEventListener\('touch\w+'[\s\S]*?\}, \{ passive: true \}\)/g)]).toHaveLength(3);
@@ -469,7 +595,7 @@ describe('the Library stylesheet and script', () => {
       for (const part of (r.decls.transition ?? '').split(',')) expect(part.trim(), r.selector).toMatch(/^(opacity|visibility) /);
       if (r.decls['transition-duration']) expect(r.decls['transition-duration']).toBe('0s');
     }
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*\.gl-art\.is-current \{ transition: opacity 1\.2s ease-in-out; \}/);
+    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*\.gl-art\[data-layer="front"\] \{ transition: opacity var\(--art-fade\) ease-in-out; \}/);
     for (const r of motion.filter((m) => !reduced.includes(m))) {
       expect(r.media.join(' '), r.selector).toContain('prefers-reduced-motion: no-preference');
       // the camera moves by transform, the pictures and pages fade; the small touches change colour, background or glow, never the layout
@@ -483,12 +609,14 @@ describe('the Library stylesheet and script', () => {
     expect(css).toMatch(/--camera-slide: \.88s;/);
     expect(css).toMatch(/--art-pan: clamp\(56px, 17vw, 230px\);/);
     const of = (selector: string, prop: string): string[] => rules.filter((r) => r.selector === selector && !r.media.join(' ').includes('reduce)')).map((r) => r.decls[prop]!).filter(Boolean);
-    // the pictures cross-fade slowly, the outgoing one leaving only once it is covered
-    expect(of('.gl-art.is-current', 'transition')).toEqual(['opacity 1.2s ease-in-out, transform var(--camera-slide) var(--camera-ease)']);
+    // the picture in front fades in over the one behind it; the one behind has no fade of its own (it goes once covered)
+    expect(of('.gl-art[data-layer="front"]', 'transition')).toEqual(['opacity var(--art-fade) ease-in-out, transform var(--camera-slide) var(--camera-ease)']);
+    expect(of('.gl-art', 'transition')).toEqual(['transform var(--camera-slide) var(--camera-ease)']);
     expect(of('.gl-track', 'transition')).toEqual(['transform var(--camera-slide) var(--camera-ease)']);
     expect(of('.gl[data-panel="shelf"] .gl-track', 'transform')).toEqual(['translateX(-50%)']);
     expect(of('.gl-flow', 'transition')).toEqual(['transform var(--camera-zoom) var(--camera-ease), opacity .45s ease .5s']);
-    expect(of('.gl[data-panel]:not([data-panel="timeline"]) .gl-flow', 'transform')).toEqual(['scale(2.45)']);
+    // the timeline zooms as far and as large as the chosen name goes (Ecclesia's --zoom-pan-x/-y and --zoom-scale; 2.45 before any name is chosen)
+    expect(of('.gl[data-panel]:not([data-panel="timeline"]) .gl-flow', 'transform')).toEqual(['translate(var(--zoom-x, 0px), var(--zoom-y, 0px)) scale(var(--zoom-s, 2.45))']);
     expect(css).toMatch(/\.gl\[data-panel="shelf"\] \.gl-art \{ transform: translateX\(calc\(-1 \* var\(--art-pan\)\)\)/);
   });
   it('draws the timeline with Ecclesia’s measures on a phone: the line in the middle, the date 125px wide, rows 155px apart, the docked line at 118px', () => {

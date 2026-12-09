@@ -5,11 +5,14 @@
    - The timeline: one 1px line down the middle (#b7945d9e), each age a cap on the line (a bar above and below, the age between them, sticky
      under the shell's bar), each stop a row: the date right-aligned to the left of the line in gold, a 9px ringed dot on the line, the name
      to the right; a text (the Bible, Euclid's Elements) has a scroll before its name, a small square dot and Ecclesia's green.
-   - A stop's page: the timeline zooms out of sight towards the row (scale 2.45, .98s), the name flies to the head of the page, the line docks
-     at the left with the date and dot beside the name; the copy comes in from the right after .3s. The shelf is one screen further right
-     (.88s), the picture travelling --art-pan with it.
+   - A stop's page: the timeline grows towards the row as much as the name grows (.98s; index.ts poses --zoom-x, --zoom-y, --zoom-s), so the
+     rows stay with the name as it flies to the head of the page; the line docks at the left with the date and dot beside the name; the copy
+     comes in from the right after .3s. Back, the reverse: the page's copy fades, the name, dot and line fly home as the timeline shrinks back
+     around them, and the page is taken away only once the name has landed on its row (data-returning). The shelf is one screen further
+     right (.88s), the picture travelling --art-pan with it.
    - The picture behind the page is GoReview's: one sticky stage, every picture absolutely placed in it (loading moves nothing), chosen by
-     index.ts (IntersectionObserver, focus, the pointer), never by a scroll handler, each painting brought to the same quiet level.
+     index.ts (IntersectionObserver, focus, the pointer), never by a scroll handler, each painting brought to the same quiet level. At most
+     two are laid at once (data-layer front over back), the next one waits for the fade before it, and none fades in before it has loaded.
    - The camera moves only under prefers-reduced-motion: no-preference. With reduced motion nothing travels or grows; the pictures, the
      timeline and the pages still fade into one another (opacity only), so no change is a hard cut. */
 .screen[data-route^="library"] { max-width: none; padding: 0; overflow-wrap: normal; }
@@ -27,6 +30,8 @@
   --camera-ease: cubic-bezier(.4, 0, .2, 1);
   --camera-zoom: .98s;
   --camera-slide: .88s;
+  /* one picture fading in over the one before it (index.ts ART_FADE_MS) */
+  --art-fade: .9s;
   --art-pan: clamp(56px, 17vw, 230px);
   /* Ecclesia's measures of the line, its rows and its docked rail */
   --rail-w: clamp(204px, 25.4vw, 360px);
@@ -42,6 +47,8 @@
   background: var(--gl-ground);
   font-family: var(--gl-display);
   text-shadow: 0 1px 8px rgb(20 16 12 / .7);
+  /* no grey or blue flash over a name as it is tapped, as on GoReview's other controls (styles.css): the zoom is the answer to the tap */
+  -webkit-tap-highlight-color: transparent;
 }
 .gl :where(h1), .gl :where(h2) { margin: 0; text-align: start; text-transform: none; letter-spacing: -.02em; font-weight: 500; text-decoration: none; }
 .gl h1::after { content: none; }
@@ -65,17 +72,20 @@
 .gl-art[data-art="euclid"] { filter: saturate(.72) contrast(.9) brightness(1.05); }
 /* the bust of Herodotus is pale marble photographed against grey, far lighter than any of the paintings: brought down so the text over it reads */
 .gl-art[data-art="herodotus"] { filter: saturate(.6) contrast(.9) brightness(.5); }
-.gl-art.is-current { opacity: 1; z-index: 1; }
+/* index.ts lays at most two pictures: the one in front, fading in, over the one it covers (data-layer) */
+.gl-art[data-layer="back"] { opacity: 1; z-index: 1; }
+.gl-art[data-layer="front"] { opacity: 1; z-index: 2; }
 .gl[data-panel="shelf"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
 /* Ecclesia's veil (.greatVeil): darker at the edges, the picture breathing in the middle */
-.gl-scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+.gl-scrim { position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background: linear-gradient(90deg, rgb(28 25 21 / .78), rgb(28 25 21 / .55) 46%, rgb(28 25 21 / .72)),
     linear-gradient(180deg, rgb(28 25 21 / .8), transparent 29%, transparent 69%, rgb(28 25 21 / .85)); }
 
 /* ── the timeline ── */
 .gl-flow { position: relative; z-index: 3; box-sizing: border-box; width: min(1340px, 100%); margin: 0 auto;
   padding: 43px max(clamp(23px, 5.2vw, 76px), env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) max(clamp(23px, 5.2vw, 76px), env(safe-area-inset-left, 0px)); }
-.gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transform: scale(2.45); opacity: 0; pointer-events: none; }
+/* the zoom follows the chosen name: as far and as large as the name goes (index.ts pose: --zoom-x, --zoom-y, --zoom-s, about its first letter) */
+.gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transform: translate(var(--zoom-x, 0px), var(--zoom-y, 0px)) scale(var(--zoom-s, 2.45)); opacity: 0; pointer-events: none; }
 
 .gl-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
 .gl-head h1 { margin-top: .6rem; color: #f0e5d2; text-align: center; font: 500 clamp(2.625rem, 5vw, 3.75rem)/1 var(--gl-display); letter-spacing: -.025em; }
@@ -164,6 +174,8 @@
 .gl[data-panel]:not([data-panel="timeline"]) .gl-rail { opacity: 1; }
 /* while a stop's page or shelf is open the page behind it stands still (Ecclesia locks the root; here the body, so the shell's bar stays) */
 body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflow-y: hidden; }
+/* and while the name flies home, so the row it lands on holds still */
+body:has(.gl[data-returning]) { overflow-y: hidden; }
 .gl-panel { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c805b60 transparent; }
 .gl-panel-profile { padding-inline-start: var(--rail-w); }
 
@@ -281,9 +293,9 @@ body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflo
 
 /* ── motion: Ecclesia's camera, only when the reader has not asked for less; with less, the fades below and nothing that travels ── */
 @media (prefers-reduced-motion: no-preference) {
-  /* the incoming picture fades in over the outgoing one, which is taken away only once it is covered */
-  .gl-art { transition: opacity 0s linear 1.25s, transform var(--camera-slide) var(--camera-ease); }
-  .gl-art.is-current { transition: opacity 1.2s ease-in-out, transform var(--camera-slide) var(--camera-ease); }
+  /* the picture in front fades in over the one behind; the one behind is taken away at once, once it is covered (index.ts) */
+  .gl-art { transition: transform var(--camera-slide) var(--camera-ease); }
+  .gl-art[data-layer="front"] { transition: opacity var(--art-fade) ease-in-out, transform var(--camera-slide) var(--camera-ease); }
   /* zooming in, the timeline grows and then fades; zooming back out, the rows appear as the line reaches them */
   .gl-flow { transition: transform var(--camera-zoom) var(--camera-ease), opacity .45s ease .5s; }
   .gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transition-delay: 0s, .4s; }
@@ -293,11 +305,20 @@ body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflo
   .gl[data-panel]:not([data-panel="timeline"]) .gl-rail { transition-delay: .34s; }
   .gl-track { transition: transform var(--camera-slide) var(--camera-ease); }
   /* the name, the date and dot, and the line travel from the timeline to the page */
-  .gl-profile .gl-word, .gl-pin, .gl-dock-line { transition: transform var(--camera-zoom) var(--camera-ease); }
+  .gl-profile .gl-word, .gl-pin { transition: transform var(--camera-zoom) var(--camera-ease); }
+  .gl-dock-line { transition: transform var(--camera-zoom) var(--camera-ease), opacity .3s ease; }
   /* the rest of the page comes in from the right once the camera has arrived */
   .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { transition: opacity .6s var(--camera-ease) .3s, transform .6s var(--camera-ease) .3s; }
   .gl[data-entering] .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { opacity: 0; transform: translateX(44px); transition: opacity 0s, transform 0s; }
   .gl[data-entering] :is(.gl-profile .gl-word, .gl-pin, .gl-dock-line) { transition: transform 0s; }
+  .gl[data-entering][data-panel] .gl-flow { transform: none; opacity: 1; transition: opacity 0s, transform 0s; }
+  /* zooming back out (index.ts flyHome): the page stays while the name, the date and dot and the line fly home in step with the
+     timeline; the rest of the page fades first, the docked line hands over to the timeline's as the rows come back; the row is hidden
+     until its name lands, and the page goes in the same frame (index.ts land) */
+  .gl[data-returning] .gl-gallery { opacity: 1; visibility: visible; transition: opacity 0s, visibility 0s; }
+  .gl[data-returning] .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { opacity: 0; transform: none; transition: opacity .4s ease; }
+  .gl[data-returning] .gl-dock-line { opacity: 0; transition: transform var(--camera-zoom) var(--camera-ease), opacity .45s ease .5s; }
+  .gl[data-returning] .gl-row[data-selected] { opacity: 0; }
   /* an address opened directly is drawn where it stands, without the journey */
   .gl[data-instant] :is(.gl-flow, .gl-gallery, .gl-rail, .gl-track, .gl-art) { transition-duration: 0s; transition-delay: 0s; }
   .gl .gl-name, .gl-link, .gl-list-state, .gl .gl-era-trigger { transition: color .2s ease; }
@@ -311,9 +332,8 @@ body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflo
 /* ── reduced motion: nothing travels, grows or slides, but nothing cuts either: every change is a fade (opacity only) ── */
 @media (prefers-reduced-motion: reduce) {
   .gl[data-panel]:not([data-panel="timeline"]) .gl-flow, .gl[data-panel="shelf"] .gl-art { transform: none; }
-  /* the incoming picture fades in over the outgoing one, which is taken away once it is covered */
-  .gl-art { transition: opacity 0s linear 1.25s; }
-  .gl-art.is-current { transition: opacity 1.2s ease-in-out; }
+  /* the picture in front fades in over the one behind (index.ts) */
+  .gl-art[data-layer="front"] { transition: opacity var(--art-fade) ease-in-out; }
   /* the timeline fades out as a stop's page fades in, and back */
   .gl-flow { transition: opacity .45s ease; }
   .gl-gallery { transition: opacity .45s ease, visibility 0s linear .45s; }

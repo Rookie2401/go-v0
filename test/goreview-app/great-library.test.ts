@@ -68,7 +68,7 @@ describe('the illustrated Library timeline', () => {
     expect(data.stops.flatMap((s) => s.readers).map((r) => r.url)).toEqual(SEVEN);
     // only Homer names works, and each is an address of Homer's own reader
     expect(data.stops.filter((s) => 'works' in s).map((s) => s.id)).toEqual(['homer']);
-    expect(data.stops.flatMap((s) => 'works' in s ? s.works : []).map((w) => w.url)).toEqual(HOMER_WORKS);
+    expect(data.stops.flatMap((s) => ('works' in s ? s.works : undefined) ?? []).map((w) => w.url)).toEqual(HOMER_WORKS);
   });
 
   it('shows every picture’s credit, source and licence on the screen and gives it real alt text and reserved space', () => {

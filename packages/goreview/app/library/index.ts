@@ -29,7 +29,7 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
   type Stop = (typeof stops)[number];
   type Reader = Stop['readers'][number];
   /** What stands on a stop's shelf: its works where it names them (Homer's three, all inside the one Homer reader), otherwise its readers. */
-  const booksOf = (stop: Stop): readonly Reader[] => 'works' in stop ? stop.works : stop.readers;
+  const booksOf = (stop: Stop): readonly Reader[] => ('works' in stop ? stop.works : undefined) ?? stop.readers;
   const stage = h('div', { class: 'gl-stage', role: 'group', 'aria-label': 'Artwork for the stop in view' });
   const arts = new Map<string, HTMLElement>();
   stops.forEach((stop, i) => {

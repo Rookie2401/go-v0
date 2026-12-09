@@ -1,13 +1,16 @@
-/* The Great Library: the look of the illustrated timeline that was here before pull request #33 (library.css, itself Ecclesia's Great Library),
-   over the current structure: three stops on one centred line, one picture at a time behind the page.
-   Values reused from library.css (the picture is a little brighter, brightness .9, and the veil lighter than there so the pictures read): ground #1c1915, ivory #f1e8d7, gold #b7945d; titles in the serif at weight 500 with -.02em; dates gold, bold,
-   right-aligned beside a 1px line with a small ringed dot (#a98a57, 9px, lit #cfa968 for the stop in focus); italic quiet notes; hairline
-   rules instead of boxes; the picture desaturated and dimmed (saturate .69, contrast .86, brightness .78), vignetted by a radial mask and the
-   veil gradients, changing with a 720ms ease-in-out fade.
-   - the stage is sticky with a fixed height (svh, vh before it) and every picture is absolutely placed in it: loading moves nothing;
-   - the picture in focus is chosen by index.ts (IntersectionObserver and focus), never by a scroll handler;
-   - every transition is inside prefers-reduced-motion: no-preference, so with reduced motion the picture simply changes;
-   - a stop's link, its shelf and the rows of books on it are Ecclesia's own (author → "Explore his works" → the works, one row each). */
+/* The Great Library: Ecclesia's Library timeline (its components/library.module.css .greatLibrary … .galleryShelf and
+   library-timeline-controls.module.css), carried over value for value, over the seven standalone readers in three stops.
+   - Ecclesia's faces: Cormorant Garamond for names, dates and titles, Source Serif 4 for the ages and the prose, Inter for the small labels
+     (fonts/ecclesia/, declared in styles.css). Text is sized in rem: Ecclesia's pixels over 16.
+   - The timeline: one 1px line down the middle (#b7945d9e), each age a cap on the line (a bar above and below, the age between them, sticky
+     under the shell's bar), each stop a row: the date right-aligned to the left of the line in gold, a 9px ringed dot on the line, the name
+     to the right; a text (the Bible, Euclid's Elements) has a scroll before its name, a small square dot and Ecclesia's green.
+   - A stop's page: the timeline zooms out of sight towards the row (scale 2.45, .98s), the name flies to the head of the page, the line docks
+     at the left with the date and dot beside the name; the copy comes in from the right after .3s. The shelf is one screen further right
+     (.88s), the picture travelling --art-pan with it.
+   - The picture behind the page is GoReview's: one sticky stage, every picture absolutely placed in it (loading moves nothing), chosen by
+     index.ts (IntersectionObserver, focus, the pointer), never by a scroll handler, each painting brought to the same quiet level.
+   - Every transition is inside prefers-reduced-motion: no-preference, so with reduced motion every step is at once. */
 .screen[data-route^="library"] { max-width: none; padding: 0; overflow-wrap: normal; }
 .screen[data-route^="library"] > .body { padding: 0; }
 
@@ -15,27 +18,39 @@
   --gl-ground: #1c1915;
   --gl-ivory: #f1e8d7;
   --gl-gold: #b7945d;
+  --gl-line: #b7945d9e;
+  --gl-display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --gl-book: 'Source Serif 4', Georgia, serif;
   --gl-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --date-w: clamp(5.8rem, 24vw, 10rem);
-  --gutter: clamp(.8rem, 3vw, 1.5rem);
-  --span: min(48rem, calc(100% - 2rem));
-  --dot: 9px;
+  /* Ecclesia's camera */
   --camera-ease: cubic-bezier(.4, 0, .2, 1);
+  --camera-zoom: .98s;
   --camera-slide: .88s;
   --art-pan: clamp(56px, 17vw, 230px);
+  /* Ecclesia's measures of the line, its rows and its docked rail */
+  --rail-w: clamp(204px, 25.4vw, 360px);
+  --dock-x: clamp(156px, 12.6vw, 170px);
+  --rail-gap: 10px;
+  --name-gutter: 24px;
+  --date-gap: calc(10px + var(--rail-gap));
+  --label-gap: 12px;
+  --marker-top: 8px;
+  /* an odd size, so a dot sits with the one-pixel line exactly through its middle */
+  --dot: 9px;
   color: var(--gl-ivory);
   background: var(--gl-ground);
-  font-family: var(--serif);
+  font-family: var(--gl-display);
   text-shadow: 0 1px 8px rgb(20 16 12 / .7);
 }
 .gl :where(h1), .gl :where(h2) { margin: 0; text-align: start; text-transform: none; letter-spacing: -.02em; font-weight: 500; text-decoration: none; }
 .gl h1::after { content: none; }
 .gl :where(p) { margin: 0; max-width: none; overflow-wrap: normal; }
+.gl :where(ol), .gl :where(ul) { list-style: none; margin: 0; padding: 0; }
 .gl ::selection { color: #1e1813; background: #dbc18e; }
-.gl-frame { display: grid; position: relative; isolation: isolate; }
-.gl-stage, .gl-flow { grid-area: 1 / 1; min-width: 0; }
+.gl-frame { display: grid; position: relative; isolation: isolate; overflow: clip; }
+.gl-stage, .gl-flow, .gl-gallery { grid-area: 1 / 1; min-width: 0; }
 
-/* the picture behind the page */
+/* ── the picture behind the page ── */
 .gl-stage { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; overflow: hidden; background: var(--gl-ground); }
 .gl-art {
   position: absolute; inset: 0 calc(-1 * var(--art-pan)) 0 0; width: calc(100% + var(--art-pan)); max-width: none; height: 100%; object-fit: cover; object-position: var(--pos-m); opacity: 0; z-index: 0;
@@ -48,98 +63,162 @@
 .gl-art[data-art="homer"] { filter: saturate(.78) contrast(.92) brightness(1.55); }
 .gl-art[data-art="euclid"] { filter: saturate(.72) contrast(.9) brightness(1.05); }
 .gl-art.is-current { opacity: 1; z-index: 1; }
+.gl[data-panel="shelf"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
+/* Ecclesia's veil (.greatVeil): darker at the edges, the picture breathing in the middle */
 .gl-scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, rgb(28 25 21 / .92), rgb(28 25 21 / .66) 24%, rgb(28 25 21 / .3) 52%, rgb(28 25 21 / .54) 78%, rgb(28 25 21 / .83)),
-    linear-gradient(180deg, rgb(28 25 21 / .9), transparent 24%, transparent 77%, rgb(28 25 21 / .9)); }
-@media (prefers-reduced-motion: no-preference) {
-  /* the incoming picture fades in over the outgoing one, which is taken away only once it is covered */
-  .gl-art { transition: opacity 0s linear .8s, transform var(--camera-slide) var(--camera-ease); }
-  .gl-art.is-current { transition: opacity 720ms ease-in-out, transform var(--camera-slide) var(--camera-ease); }
-}
+  background: linear-gradient(90deg, rgb(28 25 21 / .78), rgb(28 25 21 / .55) 46%, rgb(28 25 21 / .72)),
+    linear-gradient(180deg, rgb(28 25 21 / .8), transparent 29%, transparent 69%, rgb(28 25 21 / .85)); }
 
-.gl-flow { position: relative; z-index: 3; min-width: 0; }
+/* ── the timeline ── */
+.gl-flow { position: relative; z-index: 3; box-sizing: border-box; width: min(1340px, 100%); margin: 0 auto;
+  padding: 43px max(clamp(23px, 5.2vw, 76px), env(safe-area-inset-right, 0px)) calc(64px + env(safe-area-inset-bottom, 0px)) max(clamp(23px, 5.2vw, 76px), env(safe-area-inset-left, 0px)); }
+.gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transform: scale(2.45); opacity: 0; pointer-events: none; }
 
-/* the heading */
-.gl-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .8rem; min-height: 46vh; min-height: 46svh;
-  padding: 1rem max(1.25rem, env(safe-area-inset-right, 0px)) 2.5rem max(1.25rem, env(safe-area-inset-left, 0px)); }
-.gl-destinations { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6rem; margin-bottom: auto; }
-.gl-destinations a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c8ad7b; font: 500 1.05rem/1.15 var(--serif); text-decoration: none; }
+.gl-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
+.gl-destinations { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(.9rem, 4vw, 1.6rem); }
+.gl-destinations a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #c8ad7b; font: 500 clamp(.9375rem, 3.9vw, 1.0625rem)/1.15 var(--gl-book); text-decoration: none; }
 .gl-destinations a:hover { color: #f0d59c; }
 .gl-destinations a[aria-current] { color: #f0e5d2; }
-.gl-head h1 { margin-top: 1.6rem; color: #f0e5d2; text-align: center; font-size: clamp(2.4rem, 4.6vw, 3.45rem); line-height: 1; }
-.gl-head p { color: #c1ae91; font: italic 1.1rem/1.5 var(--serif); text-align: center; }
+.gl-head h1 { margin-top: 1.4rem; color: #f0e5d2; text-align: center; font: 500 clamp(2.625rem, 5vw, 3.75rem)/1 var(--gl-display); letter-spacing: -.025em; }
 
-/* the line, and the stops on it */
-.gl-stops { list-style: none; margin: 0; padding: 0; position: relative; }
-.gl-stops::before { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(183 148 93 / .7);
-  left: calc(50% - var(--span) / 2 + var(--date-w) + var(--gutter)); }
-.gl-stop { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; box-sizing: border-box; padding: 3rem 0 calc(3rem + env(safe-area-inset-bottom, 0px)); }
-.gl-panel { position: relative; width: var(--span); margin-inline: auto; display: grid; grid-template-columns: var(--date-w) minmax(0, 1fr); column-gap: calc(var(--gutter) * 2 + 1px); align-items: start; }
-.gl-panel > * { grid-column: 2; min-width: 0; }
-.gl-panel > .gl-date { grid-column: 1; grid-row: 1 / span 6; }
-.gl-panel > h2 { grid-row: 1; }
-.gl-panel::before { content: ''; position: absolute; box-sizing: border-box; width: var(--dot); height: var(--dot); border-radius: 50%; border: 1px solid #a98a57; background: #211d18;
-  top: .85rem; left: calc(var(--date-w) + var(--gutter) - (var(--dot) - 1px) / 2); }
-/* the stop in focus: its dot is lit, nothing moves */
-.gl[data-active="bible"] [data-stop="bible"] .gl-panel::before,
-.gl[data-active="homer"] [data-stop="homer"] .gl-panel::before,
-.gl[data-active="euclid"] [data-stop="euclid"] .gl-panel::before { background: #cfa968; box-shadow: 0 0 0 5px rgb(183 145 82 / .14); }
+.gl-chronicle {
+  --date-w: 154px;
+  --row-h: clamp(158px, 23vh, 220px);
+  --row-inset: 40px;
+  --marker-offset: calc(var(--row-inset) + var(--marker-top) + var(--dot) / 2);
+  --rail-offset: 50%;
+  --cap-h: 42px;
+  --era-bar: 221px;
+  --era-shade: rgb(28 25 21 / .985);
+  position: relative; max-width: 1160px; margin: 0 auto; isolation: isolate;
+}
+/* the line begins at the lower bar of the first age's cap and ends on the last dot */
+.gl-chronicle-spine { position: absolute; inset-block: var(--cap-h) calc(var(--row-h) - var(--marker-offset)); inset-inline-start: var(--rail-offset); width: 1px; background: var(--gl-line); pointer-events: none; }
+.gl-era { position: relative; display: grid; grid-template-columns: calc(50% - var(--date-w) - var(--rail-gap)) minmax(0, 1fr); }
+/* the age is the cap of the line: it stays at the top while its rows pass, until the next age pushes it away */
+.gl-cap { position: sticky; top: var(--gl-nav, 0px); z-index: 3; grid-column: 1 / -1; grid-row: 1; align-self: start; height: var(--cap-h); isolation: isolate; }
+.gl-cap:has([aria-expanded="true"]) { z-index: 4; }
+.gl-cap > .gl-era-control { width: min(260px, calc(100vw - 40px)); height: 100%; margin-inline-start: var(--rail-offset); transform: translateX(-50%); }
+/* one bar above the age and one beneath it, drawn like the line; between them the line never runs through the words */
+.gl-cap > .gl-era-control::before { content: ''; position: absolute; z-index: -1; inset-block: 0; left: calc(50% - (var(--era-bar) - 1px) / 2); box-sizing: border-box; width: var(--era-bar);
+  border-block: 1px solid var(--gl-line); background: var(--era-shade); pointer-events: none; }
+.gl-era-rows { grid-column: 2; grid-row: 1; min-width: 0; padding-top: 58px; }
 
-.gl-date { color: #d3b676; font: 600 1.15rem/1.25 var(--serif); letter-spacing: .012em; font-variant-numeric: lining-nums; text-align: end; padding-top: .45rem; }
-.gl-panel h2 { color: #f6ead5; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.02; overflow-wrap: anywhere; }
-.gl-original { margin-top: .5rem; color: #c1ae91; font: italic 1.15rem/1.35 var(--serif); }
-.gl-intro { margin: .9rem 0 1.2rem; max-width: 39ch; color: #e2d4be; font: clamp(1rem, 1.36vw, 1.3rem)/1.6 var(--serif); }
-/* the one link of a stop, and the way back from a shelf: Ecclesia's gallery link (its library.module.css .galleryLink) */
-.gl-explore { margin: 0; }
+/* the age's menu (Ecclesia's TimelineEraMenu, menu.ts) */
+.gl-era-control { position: relative; z-index: 4; display: grid; align-items: center; width: 100%; }
+.gl .gl-era-trigger { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 7px; width: 100%; min-height: 2.625rem; margin: 0; padding: 8px 0 9px;
+  color: #c8ad7b; text-align: center; border: 0; border-radius: 0; background: transparent; font: 500 1.0625rem/1.15 var(--gl-book); letter-spacing: .005em; cursor: pointer; text-shadow: none; }
+.gl .gl-era-trigger:hover, .gl .gl-era-trigger[aria-expanded="true"] { color: #f0d59c; background: transparent; }
+.gl-era-trigger > span { grid-column: 2; white-space: nowrap; }
+.gl-chevron { grid-column: 3; justify-self: start; opacity: .62; fill: none; stroke: currentColor; }
+.gl-era-trigger[aria-expanded="true"] .gl-chevron { transform: rotate(180deg); opacity: 1; }
+.gl-menu { position: absolute; z-index: 40; top: calc(100% + 7px); left: 0; display: grid; box-sizing: border-box; width: 100%; max-height: min(310px, calc(100dvh - 76px)); overflow-y: auto;
+  overscroll-behavior: contain; opacity: 0; transform: translateY(-4px) scale(.99); transform-origin: top left; visibility: hidden; pointer-events: none; padding: 5px 0;
+  background: linear-gradient(180deg, #211b16f5, #1a1612f7); box-shadow: inset 0 1px #78613d70, inset 0 -1px #78613d70; }
+.gl-menu[data-open="true"] { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; }
+.gl-menu[data-placement="above"] { top: auto; bottom: calc(100% + 7px); transform-origin: bottom left; }
+.gl .gl-menu button { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 6px; width: 100%; min-height: 2.75rem; margin: 0; padding: 5px 0;
+  color: #c7b99f; text-align: center; border: 0; border-radius: 0; background: transparent; font: .9375rem/1.25 var(--gl-book); cursor: pointer; text-shadow: none; }
+.gl .gl-menu button:hover, .gl .gl-menu button:focus-visible, .gl .gl-menu button[aria-current="true"] { color: #f1d7a3; background: transparent; }
+.gl .gl-menu button:focus-visible { outline-offset: -3px; }
+.gl-menu button > span { grid-column: 2; }
+.gl-menu button svg { grid-column: 3; justify-self: start; color: #c7a76b; fill: none; stroke: currentColor; }
+
+/* a row: the date, the dot on the line, the name */
+.gl-row { position: relative; display: grid; grid-template-columns: var(--date-w) minmax(0, 1fr); column-gap: var(--rail-gap); box-sizing: border-box; height: var(--row-h); padding: var(--row-inset) 0; }
+.gl-date { color: #d3b676; font: 600 1.375rem/1.15 var(--gl-display); letter-spacing: .012em; font-variant-numeric: lining-nums; text-align: right; padding-top: 2px; }
+/* a date that needs a sentence ("Traditionally the eighth century BC") is a note, set quieter so it keeps to its row */
+.gl-date[data-long="true"] { color: #c0a66f; font-weight: 500; font-size: 1rem; line-height: 1.25; padding-top: 5px; }
+.gl-row > .gl-date { padding-inline-end: 10px; }
+.gl-row-body { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding-inline-start: var(--name-gutter); }
+/* the name is the row's one control; its touch area reaches 10px above and below the line of type without moving it */
+.gl .gl-name { position: relative; display: flex; align-self: flex-start; align-items: baseline; flex-wrap: wrap; gap: var(--label-gap); max-width: 100%; min-height: 0; margin: -10px 0; padding: 10px 0;
+  color: #eee4d3; text-align: left; border: 0; border-radius: 0; background: none; font: 400 clamp(1.375rem, 2.4vw, 1.875rem)/1.1 var(--gl-display); letter-spacing: 0; cursor: pointer; text-shadow: inherit; }
+.gl .gl-name:hover { background: none; }
+.gl .gl-name:hover, .gl .gl-name:focus-visible { color: #d8b878; }
+.gl-name svg { fill: none; stroke: currentColor; }
+.gl-marker { display: block; box-sizing: border-box; width: var(--dot); height: var(--dot); border: 1px solid #a98a57; border-radius: 50%; background: #211d18; }
+.gl-name > .gl-marker { position: absolute; z-index: 1; top: calc(10px + var(--marker-top)); inset-inline-start: calc(-1 * var(--name-gutter) - (var(--dot) - 1px) / 2); }
+:is(.gl-name, .gl-slice):is(:hover, :focus-visible) .gl-marker { background: #e3bd78; box-shadow: 0 0 0 5px rgb(183 145 82 / .14); }
+/* a text that stands on the timeline in its own right: a scroll, a small page for its mark, its own colour */
+.gl-row[data-text="true"] .gl-name { color: #b7c4a2; flex-wrap: nowrap; }
+.gl-row[data-text="true"] .gl-name:hover, .gl-row[data-text="true"] .gl-name:focus-visible { color: #e2eec9; }
+.gl [data-text="true"] .gl-marker { width: calc(var(--dot) - 2px); border-radius: 1px; }
+.gl-row[data-text="true"] .gl-name > .gl-marker { margin-inline-start: 1px; }
+.gl-kind { flex: none; align-self: flex-start; margin-top: calc((1.1em - 16px) / 2 + 2px); }
+.gl-name-label { min-width: 0; }
+.gl-word { display: inline-block; max-width: 100%; transform-origin: top left; }
+.gl-entry-arrow { flex: none; align-self: center; opacity: 0; transform: translateX(-3px); }
+.gl-name:is(:hover, :focus-visible) .gl-entry-arrow { opacity: 1; transform: none; }
+/* inside a stop: the dots of the timeline go with it, and the chosen row gives its name to the page */
+.gl[data-panel]:not([data-panel="timeline"]) .gl-name > .gl-marker { opacity: 0; }
+.gl[data-panel]:not([data-panel="timeline"]) .gl-row[data-selected] { visibility: hidden; }
+
+/* ── a stop's page and its shelf: one scene two screens wide, under the shell's bar ── */
+.gl-gallery { position: sticky; top: var(--gl-nav, 0px); z-index: 4; align-self: start; height: calc(100vh - var(--gl-nav, 0px)); height: calc(100svh - var(--gl-nav, 0px)); overflow: clip;
+  opacity: 0; visibility: hidden; pointer-events: none; touch-action: pan-y pinch-zoom; }
+.gl[data-panel]:not([data-panel="timeline"]) .gl-gallery { opacity: 1; visibility: visible; pointer-events: auto; }
+.gl-track { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 200%; height: 100%; }
+.gl[data-panel="shelf"] .gl-track { transform: translateX(-50%); }
+/* the rail behind the docked line */
+.gl-rail { position: absolute; inset-block: 0; left: 0; width: var(--rail-w); pointer-events: none; background: linear-gradient(90deg, #1b1714e8, #1b17149e 72%, transparent); opacity: 0; }
+.gl[data-panel]:not([data-panel="timeline"]) .gl-rail { opacity: 1; }
+/* while a stop's page or shelf is open the page behind it stands still (Ecclesia locks the root; here the body, so the shell's bar stays) */
+body:has(.gl[data-panel="profile"]), body:has(.gl[data-panel="shelf"]) { overflow-y: hidden; }
+.gl-panel { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9c805b60 transparent; }
+.gl-panel-profile { padding-inline-start: var(--rail-w); }
+
+/* the docked line, with the stop's date and dot beside the first line of its name: one control back to the timeline */
+.gl .gl-slice { position: absolute; z-index: 1; inset-block: 0; left: 0; width: var(--rail-w); min-height: 0; margin: 0; padding: 0; color: inherit; text-align: left; border: 0; border-radius: 0; background: transparent;
+  cursor: pointer; touch-action: pan-y pinch-zoom; text-shadow: inherit; }
+.gl .gl-slice:hover { background: transparent; }
+.gl-slice[hidden] { display: none; }
+.gl-dock-line { position: absolute; top: 24px; bottom: 24px; left: var(--dock-x); width: 1px; background: var(--gl-line); }
+.gl-pin { position: absolute; left: 0; top: var(--pin-top, 40%); display: grid; grid-template-columns: var(--dock-x) 0; align-items: start; }
+.gl-pin > .gl-date { grid-area: 1 / 1; justify-self: end; max-width: calc(var(--dock-x) - 4px); padding-inline-end: var(--date-gap); }
+.gl-pin > .gl-marker { grid-area: 1 / 2; justify-self: start; margin-inline-start: calc((1px - var(--dot)) / 2); margin-top: var(--marker-top); }
+.gl-slice[data-text="true"] .gl-pin > .gl-marker { margin-inline-start: calc((1px - var(--dot)) / 2 + 1px); }
+.gl-slice:focus-visible .gl-pin > .gl-date { text-decoration: underline; text-underline-offset: 4px; }
+
+.gl-profile { box-sizing: border-box; display: grid; min-height: 100%; max-width: 1290px; margin: 0 auto;
+  padding: clamp(36px, 6vw, 90px) clamp(25px, 5vw, 92px) calc(clamp(36px, 6vw, 90px) + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .92fr); column-gap: clamp(22px, 5vw, 92px); row-gap: 20px; align-content: center; align-items: center; }
+.gl-profile[hidden] { display: none; }
+.gl-profile h2 { margin: 7px 0 10px; color: #f6ead5; font: 500 clamp(2.875rem, 6.1vw, 6.125rem)/.91 var(--gl-display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+/* a heading takes focus by script when its page or shelf opens (as Ecclesia's does): it is not a control, so it draws no ring */
+.gl-shelf h2:focus, .gl-profile h2:focus { outline: 0; }
+.gl-original { color: #c1ae91; font: italic 1.15rem/1.35 var(--gl-display); }
+.gl-label { color: #d7b986; font: 600 .625rem/1.4 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
+.gl-profile-description { max-width: 39ch; }
+.gl-intro { margin-top: 10px; color: #e2d4be; font: clamp(.9375rem, 1.42vw, 1.3125rem)/1.64 var(--gl-book); }
+.gl-explore { grid-column: 2; }
+.gl-profile > .gl-credit { grid-column: 1 / -1; align-self: end; margin-top: 10px; width: fit-content; }
+.gl-credit { color: #c4b298; font: italic .6875rem/1.5 var(--gl-book); overflow-wrap: anywhere; }
+.gl-source { user-select: all; text-decoration: underline; text-decoration-color: #c4b29855; text-underline-offset: .2em; }
+
+/* the one link of a stop's page, and the way back from a shelf: Ecclesia's gallery link (.galleryLink) */
 .gl-link { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 2.75rem; margin: 0; padding: 2px 0; border: 0; border-radius: 0; background: none;
-  color: #e2c495; font: 600 1.18rem/1.18 var(--serif); text-align: start; cursor: pointer; text-shadow: inherit; }
+  color: #e2c495; font: 600 1.1875rem/1.18 var(--gl-display); text-align: start; cursor: pointer; text-shadow: inherit; }
 .gl-link:hover:not(:disabled) { background: none; color: #ffe6b6; }
 .gl-link:focus-visible { outline: 3px solid #e0b780; outline-offset: 3px; color: #ffe6b6; }
 .gl-link svg { flex: none; fill: none; stroke: currentColor; }
 .gl-explore .gl-link:hover svg { transform: translateX(4px); }
-.gl-credit { margin: 1.2rem 0 0; color: #c4b298; font: italic .875rem/1.5 var(--serif); overflow-wrap: anywhere; }
-.gl-source { user-select: all; text-decoration: underline; text-decoration-color: #c4b29855; text-underline-offset: .2em; }
-@media (prefers-reduced-motion: no-preference) {
-  .gl-link, .gl-list-state { transition: color .22s ease; }
-  .gl-link svg { transition: transform .22s ease; }
-  .gl-panel::before { transition: background .2s, box-shadow .2s; }
-}
 
-@media (min-width: 56rem) {
-  .gl-art { object-position: var(--pos-d); }
-  .gl-scrim { background: linear-gradient(90deg, rgb(28 25 21 / .92), rgb(28 25 21 / .66) 24%, rgb(28 25 21 / .3) 52%, rgb(28 25 21 / .54) 78%, rgb(28 25 21 / .83)),
-    linear-gradient(180deg, rgb(28 25 21 / .9), transparent 24%, transparent 77%, rgb(28 25 21 / .9)); }
-  .gl-date { font-size: 1.3rem; }
-}
-@media (max-width: 30rem) { .gl-date { font-size: .95rem; } }
-
-/* ── the shelf: a stop's books, off to the right. The camera moves one screen across, the picture a little way with it, as from an author to
-   his works in Ecclesia (its library.module.css: .galleryTrack, .galleryShelf, --camera-slide-time .88s, --art-pan) ── */
-.gl-frame { overflow-x: clip; }
-.gl-flow[data-panel="shelf"] { transform: translateX(-100%); }
-.gl[data-panel="shelf"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
-.gl-side { position: absolute; top: 0; bottom: 0; left: 100%; width: 100%; pointer-events: none; }
-.gl-side-in { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
-  scrollbar-width: thin; scrollbar-color: #9c805b60 transparent; }
+/* ── the shelf: a stop's books, one row each, as Ecclesia lists an author's works (.galleryShelf, .list, .listRow, .listInfo, .quietButton) ── */
 .gl-shelf { box-sizing: border-box; width: min(100%, 76.875rem); margin: 0 auto;
-  padding: clamp(3.1rem, 10vh, 7.5rem) max(clamp(1.375rem, 5vw, 4.875rem), env(safe-area-inset-right, 0px)) calc(5.25rem + env(safe-area-inset-bottom, 0px)) max(clamp(1.375rem, 5vw, 4.875rem), env(safe-area-inset-left, 0px)); }
+  padding: clamp(50px, 10vh, 120px) max(clamp(22px, 5vw, 78px), env(safe-area-inset-right, 0px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(clamp(22px, 5vw, 78px), env(safe-area-inset-left, 0px)); }
 .gl-shelf[hidden] { display: none; }
-.gl-back { margin-bottom: .95rem; }
-.gl-label { color: #d7b986; font: 600 .7rem/1.4 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
-.gl-shelf h2 { margin: .45rem 0 1.9rem; color: #f6ead5; font-size: clamp(2.56rem, 5.5vw, 4.875rem); line-height: .91; letter-spacing: -.035em; overflow-wrap: anywhere; }
-/* the heading takes focus by script when the shelf opens (as Ecclesia's does): it is not a control, so it draws no ring */
-.gl-shelf h2:focus { outline: 0; }
-
-/* the books, one row each, as Ecclesia lists an author's works (.list, .listRow, .listInfo, .listTitle, .quietButton) */
-.gl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #4a3c2e; }
+.gl-back { margin-bottom: 15px; }
+.gl-shelf h2 { margin: 7px 0 30px; color: #f6ead5; font: 500 clamp(2.5625rem, 5.5vw, 4.875rem)/.91 var(--gl-display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.gl-list { border-top: 1px solid #4a3c2e; }
 .gl-list-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 15px; min-height: 2.75rem; padding: 12px; box-sizing: border-box;
   border-bottom: 1px solid #40352a; color: var(--gl-ivory); text-decoration: none; }
 .gl-list-row:hover, .gl-list-row:focus-visible { background: #f1e8d70a; }
 .gl-list-row:focus-visible { outline: 3px solid #e0b780; outline-offset: -3px; }
 .gl-list-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.gl-list-title { color: #eadcc5; font: 1.12rem/1.2 var(--serif); overflow-wrap: anywhere; }
-.gl-list-facts { color: #a69a89; font: .8rem/1.35 var(--gl-sans); overflow-wrap: anywhere; }
-.gl-list-state { display: inline-flex; align-items: center; gap: 5px; color: #c0aa82; font: .8rem/1.35 var(--gl-sans); white-space: nowrap; }
+.gl-list-title { color: #eadcc5; font: 1.12rem/1.2 var(--gl-display); overflow-wrap: anywhere; }
+.gl-list-facts { color: #a69a89; font: .75rem/1.35 var(--gl-sans); overflow-wrap: anywhere; }
+.gl-list-state { display: inline-flex; align-items: center; gap: 5px; color: #c0aa82; font: .75rem/1.35 var(--gl-sans); white-space: nowrap; }
 .gl-list-state svg { flex: none; fill: none; stroke: currentColor; }
 .gl-list-row:hover .gl-list-state, .gl-list-row:focus-visible .gl-list-state { color: #f1d59f; }
 
@@ -154,7 +233,75 @@
 .gl-cover::before, .gl-cover::after { content: ''; position: absolute; left: 9px; right: 9px; height: 1px; background: rgb(222 192 135 / .52); }
 .gl-cover::before { top: 11px; }
 .gl-cover::after { bottom: 10px; }
-.gl-cover-title { max-width: 100%; font: 500 .5625rem/1.05 var(--serif); text-shadow: 0 1px 2px #21160e; overflow-wrap: anywhere; }
+.gl-cover-title { max-width: 100%; font: 500 .5625rem/1.05 var(--gl-display); text-shadow: 0 1px 2px #21160e; overflow-wrap: anywhere; }
+
+/* ── widths: Ecclesia's own steps (1160px, 720px, 560px, 380px) ── */
+@media (min-width: 72.5rem) {
+  .gl-profile { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; column-gap: clamp(27px, 3.1vw, 58px); }
+  .gl-profile h2 { font-size: clamp(3.25rem, 5.4vw, 5.9375rem); }
+  .gl-explore { grid-column: 3; }
+}
+@media (min-width: 45.0625rem) {
+  .gl-art { object-position: var(--pos-d); }
+  .gl-scrim { background: linear-gradient(90deg, rgb(28 25 21 / .95), rgb(28 25 21 / .72) 24%, rgb(28 25 21 / .39) 52%, rgb(28 25 21 / .54) 78%, rgb(28 25 21 / .83)),
+    linear-gradient(180deg, rgb(28 25 21 / .9), transparent 24%, transparent 77%, rgb(28 25 21 / .9)); }
+}
+@media (max-width: 45rem) {
+  .gl { --rail-gap: 4px; --name-gutter: 14px; --label-gap: 7px; }
+  .gl-flow { padding: 29px max(20px, env(safe-area-inset-right, 0px)) calc(45px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+  .gl-head { margin-bottom: 20px; }
+  .gl-head h1 { font-size: 2.625rem; }
+  .gl-chronicle { --date-w: 132px; --row-h: 155px; --row-inset: 29px; --era-bar: 201px; }
+  .gl-cap > .gl-era-control { width: min(230px, calc(100vw - 32px)); }
+  .gl .gl-era-trigger { font-size: 1rem; }
+  .gl .gl-menu button { font-size: .875rem; }
+  .gl-date { font-size: 1.1875rem; }
+  .gl-date[data-long="true"] { font-size: .90625rem; }
+  .gl .gl-name { font-size: 1.4375rem; }
+  .gl-profile { grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: 23px; }
+  .gl-explore, .gl-profile > .gl-credit { grid-column: 1; }
+}
+@media (max-width: 35rem) {
+  .gl { --rail-w: clamp(145px, 42vw, 174px); --dock-x: 118px; --name-gutter: 12px; }
+  .gl-chronicle { --date-w: 125px; --era-bar: 181px; }
+  .gl-cap > .gl-era-control { width: min(206px, calc(100vw - 24px)); }
+  .gl-menu { max-height: min(270px, calc(100dvh - 76px)); }
+  .gl-date { font-size: 1.0625rem; }
+  .gl-date[data-long="true"] { font-size: .84375rem; }
+  .gl .gl-name { font-size: 1.3125rem; }
+  .gl-profile { padding: 27px 18px calc(27px + env(safe-area-inset-bottom, 0px)); }
+  .gl-profile h2 { font-size: clamp(2.3125rem, 9.5vw, 3.4375rem); }
+  .gl-shelf { padding: 22px max(15px, env(safe-area-inset-right, 0px)) calc(60px + env(safe-area-inset-bottom, 0px)) max(15px, env(safe-area-inset-left, 0px)); }
+}
+@media (max-width: 23.75rem) {
+  .gl-head h1 { font-size: 2.375rem; }
+}
+
+/* ── motion: Ecclesia's camera, and only when the reader has not asked for less; without it every step is at once ── */
 @media (prefers-reduced-motion: no-preference) {
-  .gl-flow { transition: transform var(--camera-slide) var(--camera-ease); }
+  /* the incoming picture fades in over the outgoing one, which is taken away only once it is covered */
+  .gl-art { transition: opacity 0s linear .8s, transform var(--camera-slide) var(--camera-ease); }
+  .gl-art.is-current { transition: opacity 720ms ease-in-out, transform var(--camera-slide) var(--camera-ease); }
+  /* zooming in, the timeline grows and then fades; zooming back out, the rows appear as the line reaches them */
+  .gl-flow { transition: transform var(--camera-zoom) var(--camera-ease), opacity .45s ease .5s; }
+  .gl[data-panel]:not([data-panel="timeline"]) .gl-flow { transition-delay: 0s, .4s; }
+  .gl-gallery { transition: opacity .49s ease, visibility 0s linear .49s; }
+  .gl[data-panel]:not([data-panel="timeline"]) .gl-gallery { transition: opacity 0s, visibility 0s; }
+  .gl-rail { transition: opacity .49s ease; }
+  .gl[data-panel]:not([data-panel="timeline"]) .gl-rail { transition-delay: .34s; }
+  .gl-track { transition: transform var(--camera-slide) var(--camera-ease); }
+  /* the name, the date and dot, and the line travel from the timeline to the page */
+  .gl-profile .gl-word, .gl-pin, .gl-dock-line { transition: transform var(--camera-zoom) var(--camera-ease); }
+  /* the rest of the page comes in from the right once the camera has arrived */
+  .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { transition: opacity .6s var(--camera-ease) .3s, transform .6s var(--camera-ease) .3s; }
+  .gl[data-entering] .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { opacity: 0; transform: translateX(44px); transition: opacity 0s, transform 0s; }
+  .gl[data-entering] :is(.gl-profile .gl-word, .gl-pin, .gl-dock-line) { transition: transform 0s; }
+  /* an address opened directly is drawn where it stands, without the journey */
+  .gl[data-instant] :is(.gl-flow, .gl-gallery, .gl-rail, .gl-track, .gl-art) { transition-duration: 0s; transition-delay: 0s; }
+  .gl .gl-name, .gl-link, .gl-list-state, .gl .gl-era-trigger { transition: color .2s ease; }
+  .gl-entry-arrow { transition: opacity .24s ease, transform .24s ease; }
+  .gl-link svg, .gl-chevron { transition: transform .22s ease; }
+  .gl-marker { transition: background .2s, box-shadow .2s, opacity .18s; }
+  .gl-menu { transition: opacity .15s ease, transform .17s ease, visibility 0s linear .17s; }
+  .gl-menu[data-open="true"] { transition-delay: 0s; }
 }

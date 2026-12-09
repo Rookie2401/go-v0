@@ -407,7 +407,20 @@ describe.each(DISTS)('$id', (dist) => {
     const sheets = files.filter((f) => /\.css$/i.test(f));
     const named = sheets.flatMap((c) => [...fs.readFileSync(path.join(abs(dist.dir), c), 'utf8').matchAll(/url\(\s*['"]?(\.\/fonts\/[^'")]+\.woff2)['"]?\s*\)/g)].map((m) => path.posix.join(path.posix.dirname(c), m[1])));
     // the extension dist carries two stylesheets that name them (the setup app's and GoReview's page under practice/), each beside its own fonts/ copy
-    expect([...new Set(named.map((f) => path.posix.basename(f)))].sort(), 'the stylesheets name the three EB Garamond files').toHaveLength(3);
+    const ebNamed = named.filter((f) => !f.includes('/fonts/ecclesia/'));
+    expect([...new Set(ebNamed.map((f) => path.posix.basename(f)))].sort(), 'the stylesheets name the three EB Garamond files').toHaveLength(3);
+    // GoReview's stylesheet also names Ecclesia's faces (Cormorant Garamond, Source Serif 4, Inter; SIL OFL 1.1) in fonts/ecclesia/,
+    // each family's licence text beside its files
+    const families: Record<string, RegExp> = { cormorantgaramond: /Copyright 2015 the Cormorant Project Authors/, sourceserif4: /Copyright 2014 The Source Serif 4 Project Authors/, inter: /Copyright 2020 The Inter Project Authors/ };
+    for (const f of named.filter((n) => n.includes('/fonts/ecclesia/'))) {
+      const family = Object.keys(families).find((k) => path.posix.basename(f).startsWith(`${k}-`));
+      expect(family, `${f} is one of Ecclesia's three families`).toBeTruthy();
+      const ofl = path.posix.join(path.posix.dirname(f), `${family}-OFL.txt`);
+      expect(files, `${ofl} beside ${f}`).toContain(ofl);
+      const text = fs.readFileSync(path.join(abs(dist.dir), ofl), 'utf8');
+      expect(text).toMatch(/SIL Open Font License, Version 1\.1/);
+      expect(text).toMatch(families[family!]);
+    }
     const shipped = files.filter((f) => FONT_EXT.test(f));
     expect(shipped.filter((f) => !named.includes(f)), 'a font file nothing names').toEqual([]);
     expect(named.filter((f) => !shipped.includes(f)), 'a named font file that is missing').toEqual([]);

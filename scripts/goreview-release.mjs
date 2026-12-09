@@ -244,6 +244,8 @@ function staticSourceInputs(artifactList) {
     if (dict && dict[2] !== 'frequency.json') inputs.push(`public/dict/${dict[1]}/${dict[2]}`);
     const font = file.match(/^assets\/fonts\/([^/]+)$/);
     if (font) inputs.push(`packages/shared-fonts/${font[1]}`);
+    const ecclesiaFont = file.match(/^assets\/fonts\/ecclesia\/([^/]+)$/);
+    if (ecclesiaFont) inputs.push(`packages/shared-fonts/ecclesia/${ecclesiaFont[1]}`);
     if (file === 'EB-Garamond-OFL.txt') inputs.push('packages/shared-fonts/EB-Garamond-OFL.txt');
     if (file === 'THIRD-PARTY-NOTICES.md') inputs.push('THIRD-PARTY-NOTICES.md');
     const bibleData = file.match(/^biblia\/(data|lexicon)\/(.+)$/);

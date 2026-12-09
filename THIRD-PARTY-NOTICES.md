@@ -207,6 +207,14 @@ Build tooling (Vite, esbuild, TypeScript, Vitest, jsdom and their dependencies) 
   (kept in `packages/shared-fonts/`; copied into the builds as `fonts/` beside the stylesheet: `assets/fonts/` in the GoPractice and hosted
   setup builds, `app/fonts/` in the extension). Used unmodified, as web fonts, for GoPractice, the GoLearn setup page and the action popup;
   the lookup card names it first in its serif stack but cannot load it. The fonts are not sold by themselves.
+- **Cormorant Garamond**, **Source Serif 4** and **Inter** (the Great Library timeline in Ecclesia's look, 2026-12-09) — each under the SIL Open Font License, Version 1.1.
+  Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant); Copyright 2014 The Source Serif 4 Project Authors
+  (https://github.com/adobe-fonts/source-serif); Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter).
+  Licence texts: `cormorantgaramond-OFL.txt`, `sourceserif4-OFL.txt`, `inter-OFL.txt`, beside the files in `fonts/ecclesia/`.
+  Source: the same woff2 subsets Ecclesia ships (its `public/fonts/`, from the Google Fonts releases): Cormorant Garamond latin and latin-ext
+  (normal, italic), Source Serif 4 latin, latin-ext and greek (normal, italic), Inter latin (normal); variable weights 400–700.
+  Kept in `packages/shared-fonts/ecclesia/`; copied into the GoReview builds as `assets/fonts/ecclesia/` (and `fonts/ecclesia/` beside GoReview's
+  stylesheet in the extension's practice page). Used unmodified, as web fonts. The fonts are not sold by themselves.
 
 ## Photography
 

@@ -57,6 +57,14 @@ function copyFonts(fontsOut: string, licenceOut: string): void {
   for (const f of fs.readdirSync(fontsSource)) if (f.endsWith('.woff2')) fs.copyFileSync(path.join(fontsSource, f), path.join(fontsOut, f));
   const licence = path.join(fontsSource, 'EB-Garamond-OFL.txt');
   if (fs.existsSync(licence)) { fs.copyFileSync(licence, path.join(fontsOut, 'EB-Garamond-OFL.txt')); fs.copyFileSync(licence, licenceOut); }
+  // Ecclesia's three faces (Cormorant Garamond, Source Serif 4, Inter; SIL OFL 1.1), kept in their own folder so the extension's
+  // root-level copy of shared-fonts does not pick them up: fonts/ecclesia/ beside the stylesheet, each licence beside its files.
+  const ecclesia = path.join(fontsSource, 'ecclesia');
+  if (fs.existsSync(ecclesia)) {
+    const out = path.join(fontsOut, 'ecclesia');
+    fs.mkdirSync(out, { recursive: true });
+    for (const f of fs.readdirSync(ecclesia)) if (f.endsWith('.woff2') || f.endsWith('-OFL.txt')) fs.copyFileSync(path.join(ecclesia, f), path.join(out, f));
+  }
 }
 
 /** Hebrew's Bible and modern tables are loaded by the runtime's sharded lexicon reader. */
@@ -235,8 +243,9 @@ function devFonts(): Plugin {
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/fonts', (req, res, next) => {
-        const name = path.basename((req.url ?? '').split('?')[0]);
-        const file = path.join(fontsSource, name);
+        const url = (req.url ?? '').split('?')[0];
+        const name = path.basename(url);
+        const file = url.startsWith('/ecclesia/') ? path.join(fontsSource, 'ecclesia', name) : path.join(fontsSource, name);
         if (!name.endsWith('.woff2') || !fs.existsSync(file)) return next();
         res.setHeader('Content-Type', 'font/woff2');
         res.end(fs.readFileSync(file));

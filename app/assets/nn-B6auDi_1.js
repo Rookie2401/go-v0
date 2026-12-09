@@ -1,0 +1,1 @@
+import{t as e}from"./engine-DJlrI4Oy.js";var t=e(`nn`);export{t as adapter};

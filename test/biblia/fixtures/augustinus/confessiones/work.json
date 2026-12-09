@@ -1,0 +1,35 @@
+{
+  "id": "confessiones",
+  "title": "Confessiones",
+  "author": "Aurelius Augustinus",
+  "language": "la",
+  "refScheme": [
+    "book",
+    "chapter",
+    "section"
+  ],
+  "edition": {
+    "editor": "Pius Knöll",
+    "series": "Corpus scriptorum ecclesiasticorum Latinorum",
+    "volume": "33",
+    "year": "1896",
+    "publisher": "F. Tempsky; G. Freytag (Prague, Vienna, Leipzig)"
+  },
+  "source": {
+    "repo": "OpenGreekAndLatin/csel-dev",
+    "commit": "2813e3a52b4206df0324299e5110e5bd0d95cee4",
+    "file": "data/stoa0040/stoa001/stoa0040.stoa001.opp-lat1.xml",
+    "sha256": "733d179607989d38524875d65788644aab32114dd76bbd5c0a143ea14911f07c",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "modifications": "Adapted from the source TEI: critical apparatus, footnotes, page and line furniture removed; lines rejoined; a small number of OCR errors corrected against a second witness (every change is logged in CORRECTIONS.json and FURNITURE-REMOVED.json). Wording and orthography otherwise follow the printed edition.",
+  "books": [
+    {
+      "n": 1,
+      "title": "LIBER PRIMVS.",
+      "file": "book-01.json"
+    }
+  ],
+  "excerpt": "Fixture for tests: book 1 only, chapters 1, 2 (every section of those chapters, word for word as in the corpus). The book counts and checksum of the corpus do not apply to this excerpt and are left out."
+}

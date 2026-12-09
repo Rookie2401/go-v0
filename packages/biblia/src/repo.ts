@@ -12,14 +12,15 @@ import type { RepositoryApi } from '../../repository-service/src/api';
 import type { BibliaLang } from './canon';
 import type { OriginalLanguage } from './data';
 import { ARC_VERSION } from '../../../src/adapters/aramaic/meta';
+import { LA_ANALYZER_VERSION } from '../../../src/adapters/latin/version';
 import { QUEUE_CAP, type EventQueue } from './queue';
 
 const MSG_LOCAL_REPO = 'golearn:local-repo';
 export const READER_ID = 'biblia';
 export const APP_VERSION = '0.1.0';
 type RepositoryLanguage = BibliaLang | OriginalLanguage;
-const PACK_VERSION: Record<RepositoryLanguage, string> = { he: '1', arc: ARC_VERSION, el: '1', hi: '1', th: '1', de: '1', es: '1' };
-const SCRIPT: Record<RepositoryLanguage, string> = { he: 'Hebr', arc: 'Hebr', el: 'Grek', hi: 'Deva', th: 'Thai', de: 'Latn', es: 'Latn' };
+const PACK_VERSION: Record<RepositoryLanguage, string> = { he: '1', arc: ARC_VERSION, el: '1', hi: '1', th: '1', de: '1', es: '1', la: LA_ANALYZER_VERSION };
+const SCRIPT: Record<RepositoryLanguage, string> = { he: 'Hebr', arc: 'Hebr', el: 'Grek', hi: 'Deva', th: 'Thai', de: 'Latn', es: 'Latn', la: 'Latn' };
 
 export interface Identity { learnerId: string; enrolmentId: string; deviceId: string }
 /** `ok` = the events are safe (sent, or kept in the offline queue: then `queued`); `message` is for the learner either way (a refusal, a full queue, the offline note). */
@@ -68,7 +69,7 @@ export function apiRecorder(api: RepositoryApi, learner: () => Promise<{ learner
         const live = list.data.enrolments.filter((e) => e.languageId === lang && !e.endedAt);
         const exact = live.find((e) => e.varietyId === varietyId) ?? live[0];
         if (exact) return exact;
-        // a translation edition (Hindi, Thai, German, Spanish) passes no variety (''): the enrolment is made without one, as GoLearn makes it for a web page
+        // a translation edition (Hindi, Thai, German, Spanish) and an author edition (Latin) pass no variety (''): the enrolment is made without one, as GoLearn makes it for a web page
         const made = await api.enrol({ languageId: lang, ...(varietyId ? { varietyId } : {}), scriptId: SCRIPT[lang], packId: `pack:${lang}`, packVersion: PACK_VERSION[lang], goals: [] });
         return made.ok ? made.data.enrolment : undefined;
       })();

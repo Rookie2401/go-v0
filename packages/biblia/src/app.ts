@@ -8,6 +8,10 @@
  * in it, with no variety (as GoLearn records a page), so its unit ids are GoLearn's and GoReview takes them in like any other lookup. Every lookup and mark is
  * a Repository event through the Recorder (repo.ts) when one exists. A tap in a verse also records, once per verse per session, one
  * `EncounterRecorded` (surface 'biblia-reading') for the unit ids of the verse's other words, so the Repository learns what was read without a tap.
+ *
+ * An author edition (edition.ts: Augustine in Latin) reads the same way as a translation edition. Its "verse" is a sentence whose number is the
+ * reader's own and is never shown (the edition's section number is shown where it has one); a chapter's printed heading stands above it as a
+ * Psalm title does; and the words of the pages come from the edition (`wording`) where Biblia's speak of a Bible.
  */
 import { createCardUI, type CardUI } from '../../golearn-extension/src/popup/card';
 import type { CardView, EnrichmentView } from '../../golearn-extension/src/popup/view';
@@ -22,15 +26,13 @@ import type { PopupAnchor } from '../../golearn-extension/src/contract/readerAda
 import type { KnowledgeLevel } from '../../repository-contract/src/knowledge-levels';
 import { heAdapter } from '../../../src/adapters/he';
 import { elAdapter } from '../../../src/adapters/el';
-import { hiAdapter } from '../../../src/adapters/hi';
-import { thAdapter } from '../../../src/adapters/th';
-import { deAdapter } from '../../../src/adapters/de';
-import { esAdapter } from '../../../src/adapters/es';
 import { arcAdapter } from '../../../src/adapters/arc';
 import { consonantal } from '../../../src/adapters/hebrew/text';
-import { Canon, isTranslationLang, numeral, parseCanon, type BibliaLang, type BookInfo } from './canon';
+import { Canon, isTextLang, numeral, parseCanon, type BibliaLang, type BookInfo } from './canon';
+import { adapterFor, hasAdapter } from './adapters';
+import { PREFACE_LABEL, withoutMarks } from './author';
 import { Texts, greekVerseText, installFullIndexes, languageOfHeToken, verseIsAramaic, type AnyBook, type DataSource, type GrVerse, type HeVerse, type IndexLoad, type OriginalLanguage, type TextVerse } from './data';
-import { CHAPTER_WORD, LANGUAGE_NAME, ORIGINAL_EDITION, type Edition } from './edition';
+import { CHAPTER_WORD, LANGUAGE_NAME, ORIGINAL_EDITION, type Edition, type EditionText } from './edition';
 import { APP_VERSION, READER_ID, type Identity, type Recorder } from './repo';
 import { renderAccountScreen, renderLegalScreen, type AccountService } from './account';
 import { SAMPLE_VERSE } from './sample';
@@ -51,8 +53,10 @@ export interface BibliaDeps {
   /** With the account: the live sync notice (src/syncStatus.ts), shown in the Settings page's Account card and nowhere else (2026-10-27: it used to be a bar above every page). */
   syncStatus?: HTMLElement;
   storage?: Storage;
-  /** Which Biblia: the original languages (the default) or a translation edition (edition.ts). The build chooses it. */
+  /** Which Biblia: the original languages (the default), a translation edition or an author edition (edition.ts). The build chooses it. */
   edition?: Edition;
+  /** Notices the page shows with its own (an author edition whose full word list could not be loaded says so). */
+  notices?: string[];
   /** Where "GoReview" at the top leads when Biblia is a page of the GoReview app (the iPhone edition); absent elsewhere. */
   backUrl?: string;
   now(): Date;
@@ -60,7 +64,6 @@ export interface BibliaDeps {
 
 export type HebrewDisplay = 'full' | 'niqqud' | 'consonants';
 const POETRY = new Set(['Ps', 'Prov', 'Job', 'Lam', 'Song']);
-const ADAPTERS: Record<BibliaLang | 'arc', LanguageAdapter> = { he: heAdapter, arc: arcAdapter, el: elAdapter, hi: hiAdapter, th: thAdapter, de: deAdapter, es: esAdapter };
 /** Which levels of the library tree are open (a JSON list of ids), remembered on the device; the two testaments are open until the learner closes them. The original edition's key; another edition keeps its own (`<prefix>home-open`). */
 export const HOME_OPEN_KEY = 'biblia:home-open';
 export type Theme = 'auto' | 'light' | 'dark';
@@ -98,8 +101,13 @@ export interface BibliaApp {
 export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   const { doc, win } = deps;
   const edition = deps.edition ?? ORIGINAL_EDITION;
-  /** a translation edition's text and language; undefined on Biblia itself */
-  const tr = edition.translation;
+  /** a translation or author edition's text and language; undefined on Biblia itself */
+  const tr: EditionText | undefined = edition.translation ?? edition.author;
+  /** an author edition's corpus (Augustine): its units are sentences, its numbers the edition's own; undefined on Biblia and the translation editions */
+  const au = edition.author;
+  /** the words of the pages: Biblia's own unless the edition brings its own (an author edition) */
+  const appName = edition.wording?.app ?? 'Biblia';
+  const [unitOne, unitMany] = edition.wording?.unit ?? ['verse', 'verses'];
   /** its reading size: the setting's name (hindiSize, thaiSize …), the slider's id and the custom property (--hindi-font-size …) */
   const trName = tr ? tr.languageName.toLowerCase() : '';
   const sizePref = `${trName}Size`;
@@ -129,7 +137,9 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   // the analysers: registered with the parser when the parser's language table knows them (the extension's LANGUAGE_META)
   const analyserNotes: string[] = [];
   for (const lang of edition.langs) {
-    const adapter = ADAPTERS[lang];
+    // an analyser that belongs to one edition's build alone (Latin: adapters.ts) is installed by that build before the app starts
+    if (!hasAdapter(lang)) throw new Error(`The ${LANGUAGE_NAME[lang]} analyser is not part of this build, so its text cannot be read.`);
+    const adapter = adapterFor(lang);
     if (hasAnalyser(lang)) continue;
     if (languageMeta(lang)) registerAnalyser(lang, adapter);
     else analyserNotes.push(`The GoLearn parser does not list ${LANGUAGE_NAME[lang]} yet, so ${LANGUAGE_NAME[lang]} words cannot be looked up on this build.`);
@@ -179,7 +189,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
 
   let route = '';
   const account = deps.account;
-  const baseNotices: string[] = [...analyserNotes, ...indexes.notes];
+  const baseNotices: string[] = [...analyserNotes, ...indexes.notes, ...(deps.notices ?? [])];
   /** Where lookups and marks go, per mode (read live: the standalone edition changes mode when the learner signs in or out). */
   function recordingNotice(): string {
     const mode = deps.recorder.mode;
@@ -232,7 +242,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   function homeBar(): HTMLElement {
     return h('header', { class: 'topbar' },
       deps.backUrl ? h('a', { href: deps.backUrl, class: 'textlink back' }, '← GoReview') : null,
-      h('a', { href: '#/', class: 'topbar__title', 'aria-label': 'Biblia, the library' }, 'Biblia'),
+      h('a', { href: '#/', class: 'topbar__title', 'aria-label': `${appName}, the library` }, appName),
       h('div', { class: 'topbar__spacer' }), ...barIcons());
   }
   /** The bar of every other page: the back chevron, the title in tracked capitals, the icons. */
@@ -257,6 +267,10 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     return new Set(edition.tree.map((t) => t.id));
   };
   const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+  /** A place as the library names it: the chapter and its verse. An author edition's unit number is the reader's own, never a citation: the chapter alone. */
+  const placeLabel = (p: { id: string; ch: number; v?: string }): string => `${canon.refLabel(p.id, p.ch)}${p.v && !au ? `:${p.v}` : ''}`;
+  /** A chapter in the text's own words: the book's name and the numeral; an author edition names the chapter too ("… · Caput VII"). */
+  const nativeChapter = (b: BookInfo, ch: number): string => au ? `${b.native} · ${CHAPTER_WORD[b.lang]} ${numeral(b.lang, ch)}` : `${b.native} ${numeral(b.lang, ch)}`;
 
   /** The tree, as the Biblia app drew it: testament → division → book → chapters, each level a button head with a chevron over a height-animated collapsible. */
   function renderLibrary(): HTMLElement {
@@ -289,7 +303,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
           const chapters = h('div', { class: 'entrylist', role: 'list', 'aria-label': `${b.en} chapters` });
           const p = places.get(b.id);
           if (p) {
-            const ref = `${canon.refLabel(b.id, p.ch)}${p.v ? `:${p.v}` : ''}`;
+            const ref = placeLabel(p);
             chapters.append(h('a', { href: placeHref(p), role: 'listitem', class: 'entry entry--resume', 'aria-label': `Resume ${ref}` },
               h('span', { class: 'entry__num' }, 'Resume'),
               h('span', { class: 'entry__preview' }, ref)));
@@ -297,10 +311,10 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
           b.verses.forEach((count, i) => {
             const ch = i + 1;
             const at = p?.ch === ch;
-            chapters.append(h('a', { href: `#/read/${b.id}/${ch}`, role: 'listitem', class: `entry entry--chapter${at ? ' entry--at' : ''}`, 'aria-label': `${b.en} ${ch}, ${plural(count, 'verse', 'verses')}` },
+            chapters.append(h('a', { href: `#/read/${b.id}/${ch}`, role: 'listitem', class: `entry entry--chapter${at ? ' entry--at' : ''}`, 'aria-label': `${canon.refLabel(b.id, ch)}, ${plural(count, unitOne, unitMany)}` },
               h('span', { class: 'entry__num' }, `Chapter ${ch}`),
               h('span', { class: `entry__native ${b.lang}`, lang: b.lang, dir: 'auto' }, `${CHAPTER_WORD[b.lang]} ${numeral(b.lang, ch)}`),
-              h('span', { class: 'entry__preview' }, `${plural(count, 'verse', 'verses')}${at ? ' · reading' : ''}`)));
+              h('span', { class: 'entry__preview' }, `${plural(count, unitOne, unitMany)}${at ? ' · reading' : ''}`)));
           });
           return group(b.id, 3, b.en, b.native, b.lang, p ? `at ${p.ch}` : `${b.verses.length} ch`, [chapters], last?.id === b.id);
         });
@@ -313,13 +327,13 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     const resume = last && lastBook
       ? h('a', { class: 'home__continue', href: placeHref(last) },
         h('span', { class: 'home__continue-label' }, 'Continue reading'),
-        h('div', { class: 'home__continue-ref' }, `${canon.refLabel(last.id, last.ch)}${last.v ? `:${last.v}` : ''}`),
-        h('div', { class: 'home__continue-sub', lang: lastBook.lang, dir: 'auto' }, `${lastBook.native} ${numeral(lastBook.lang, last.ch)}`))
+        h('div', { class: 'home__continue-ref' }, placeLabel(last)),
+        h('div', { class: 'home__continue-sub', lang: lastBook.lang, dir: 'auto' }, nativeChapter(lastBook, last.ch)))
       : null;
     const page = h('div', { class: 'page home route-fade' },
       h('h1', { class: 'home__title' },
         ...edition.masthead.map((m) => h('span', { class: m.lang === 'el' ? 'gr' : m.lang, lang: m.lang }, m.text)),
-        'Biblia Sacra'),
+        edition.wording?.heading ?? 'Biblia Sacra'),
       h('p', { class: 'home__subtitle' }, edition.subtitle),
       h('div', { class: 'home__rule' }),
       accountLine(), resume, nav,
@@ -339,7 +353,20 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   }
 
   function sourcesNote(): HTMLElement {
-    if (tr) {
+    if (au) {
+      // the credit the licence asks for under every chapter (each work's edition, the digital source, the licence), and what the text is
+      const licences = [...new Map(au.works.map((w) => [w.licenceUrl, w.licence])).entries()];
+      const sources = [...new Map(au.works.map((w) => [w.source.url, w.source.repo])).entries()];
+      return h('div', { class: 'sources' },
+        `Text: ${au.author}, ${au.works.map((w) => `${w.title} (${w.editionShort})`).join(' and ')}, from the digital editions of ${au.publisher} (`,
+        ...sources.flatMap(([url, repo], i) => [i ? ', ' : '', h('a', { href: url, target: '_blank', rel: 'noopener' }, repo)]), '), ',
+        ...licences.flatMap(([url, name], i) => [i ? ', ' : '', h('a', { href: url, target: '_blank', rel: 'noopener license' }, name)]), '. ',
+        'Corrected OCR of the printed volumes: errors remain. The division into sentences is the reader’s, not the edition’s. ',
+        `Every word is read by the Go analyser for ${au.languageName}; nothing here has been reviewed by ${au.reviewer}. `,
+        h('a', { href: '#/sources' }, 'Sources and limits'));
+    }
+    if (edition.translation) {
+      const tr = edition.translation;
       const a = tr.attribution;
       return h('div', { class: 'sources' },
         `Text: ${a.title}, ${a.copyright}${a.licenceUrl ? ', ' : '. '}`,
@@ -359,7 +386,11 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   // ── reader ──
   interface WordRef { lang: BibliaLang | 'arc'; book: string; ch: number; v: number; sentence: string; start: number; end: number; surface: string; varietyId: string; gold?: { lemmaId: string; code: string; source: string };
     /** 'title': a word of the superscription that stands before verse v (a Psalm title), not of the verse itself */
-    part?: 'title' }
+    part?: 'title';
+    /** what the page prints for the word when that is more than the word the analyser reads (an author edition's supplement marks: "⟨ill⟩e" for "ille") */
+    shown?: string;
+    /** the citation the card names for the word when it is not chapter:verse (an author edition: "Confessions 1.1.1") */
+    cite?: string }
 
   /** A Hebrew verse as the learner chose to see it: with everything, without the accents, or as consonants alone. The reader and the sample in Settings share it. */
   const shownHebrew = (t: string): string => hebrewDisplay === 'full' ? t : hebrewDisplay === 'niqqud' ? t.replace(/[֑-ֽֿ֯׀ׅׄ]/g, '') : consonantal(t).replace(/־/g, ' ');
@@ -424,9 +455,16 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     return el;
   }
 
-  /** The words of a translation's line as buttons (the edition's spacing and punctuation kept between them), cut by the language's analyser. */
-  function editionWords(el: HTMLElement, info: BookInfo, ch: number, v: number, text: string, sites: LevelSite[], part?: 'title'): void {
+  /**
+   * The words of a translation's line as buttons (the edition's spacing and punctuation kept between them), cut by the language's analyser.
+   * An author edition's supplement marks inside a word ("⟨ill⟩e") are printed as the corpus has them and taken out only for the analyser,
+   * which reads the word whole ("ille"); every other edition's text is read as it stands.
+   */
+  function editionWords(el: HTMLElement, info: BookInfo, ch: number, v: number, text: string, sites: LevelSite[], part?: 'title', cite?: string): void {
     const lang = info.lang;
+    const marks = au?.supplementMarks && (text.includes(au.supplementMarks[0]) || text.includes(au.supplementMarks[1])) ? withoutMarks(text, au.supplementMarks) : undefined;
+    /** what the analyser reads: the text itself, or the text without the supplement marks */
+    const read = marks ? marks.clean : text;
     // A word button is an atomic box to the browser, which may break a line on either side of it: a line could begin with the comma after a
     // word or end with the quotation mark before one. So a word and the punctuation touching it are kept together (span.wg, no break inside);
     // lines break only where the text has a space (or, in Thai, the zero-width space between words).
@@ -448,32 +486,47 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       if (last + 1 < s.length) group.push(doc.createTextNode(s.slice(last + 1)));
     };
     let at = 0;
-    for (const t of ADAPTERS[lang].tokenize(text)) {
+    for (const t of adapterFor(lang).tokenize(read)) {
       if (!t.isWord) continue; // what lies between the words is kept as the text has it
-      between(text.slice(at, t.start));
-      group.push(wordButton({ lang, book: info.id, ch, v, sentence: text, start: t.start, end: t.end, surface: text.slice(t.start, t.end), varietyId: '', ...(part ? { part } : {}) }, sites));
-      at = t.end;
+      // where the word stands in the printed text: the same stretch, or, with supplement marks, the stretch with the marks that touch it
+      const [from, to] = marks ? marks.shown(t.start, t.end) : [t.start, t.end];
+      between(text.slice(at, from));
+      const surface = read.slice(t.start, t.end);
+      const shown = text.slice(from, to);
+      group.push(wordButton({ lang, book: info.id, ch, v, sentence: read, start: t.start, end: t.end, surface, varietyId: '', ...(part ? { part } : {}), ...(shown !== surface ? { shown } : {}), ...(cite ? { cite } : {}) }, sites));
+      at = to;
     }
     between(text.slice(at));
     flush();
   }
 
-  /** A translation's verse: its superscription first when it has one (a Psalm title, a letter of Psalm 119), then the verse with its number. */
-  function renderEditionVerse(info: BookInfo, ch: number, v: TextVerse, sites: LevelSite[]): HTMLElement[] {
+  /** The number the edition itself prints at a unit of an author edition (a section of the Confessiones), in the numerals the learner chose. */
+  const editionNumberText = (lang: BibliaLang, label: string, mode: VerseNumberMode): string =>
+    /^\d{1,4}$/.test(label) ? verseNumberText(lang, Number(label), mode) : mode === 'hidden' ? '' : label;
+
+  /**
+   * A translation's verse: its superscription first when it has one (a Psalm title, a letter of Psalm 119), then the verse with its number.
+   * An author edition's unit is a sentence: the reader's own label first when it has one ("Praefatio": not the edition's text, not tappable),
+   * then the chapter's printed heading as the superscription, then the sentence. Its number `n` is the reader's and is not shown: the
+   * edition's own number (`s`, a section of the Confessiones) is shown where the unit has one, and nothing where it has none.
+   */
+  function renderEditionVerse(info: BookInfo, ch: number, v: TextVerse, sites: LevelSite[], cite?: string): HTMLElement[] {
     const out: HTMLElement[] = [];
+    if (au && v.h) out.push(h('span', { class: 'reader-label', 'data-label': v.h, title: `A label of ${appName}, not of the edition` }, v.h));
     if (v.d) {
       const title = h('span', { class: 'verse superscription', 'data-v': String(v.n), 'data-part': 'title' });
-      editionWords(title, info, ch, v.n, v.d, sites, 'title');
+      editionWords(title, info, ch, v.n, v.d, sites, 'title', cite);
       out.push(title);
     }
-    const el = h('span', { class: 'verse', 'data-v': String(v.n) }, h('span', { class: 'vn' }, verseNumberText(info.lang, v.n, verseNumberMode)));
-    editionWords(el, info, ch, v.n, v.t, sites);
+    const number = au ? (v.s !== undefined ? h('span', { class: 'vn' }, editionNumberText(info.lang, v.s, verseNumberMode)) : null) : h('span', { class: 'vn' }, verseNumberText(info.lang, v.n, verseNumberMode));
+    const el = h('span', { class: 'verse', 'data-v': String(v.n) }, number);
+    editionWords(el, info, ch, v.n, v.t, sites, undefined, cite);
     out.push(el);
     return out;
   }
 
   function wordButton(ref: WordRef, sites: LevelSite[]): HTMLElement {
-    const b = h('button', { type: 'button', class: 'word', lang: ref.lang }, ref.surface);
+    const b = h('button', { type: 'button', class: 'word', lang: ref.lang }, ref.shown ?? ref.surface);
     b.addEventListener('click', () => { void lookup(ref, b); });
     // every word's site is kept (it is cheap), levels or not: a tap needs its verse's other words for the exposure event
     const site: LevelSite = { el: b, lang: ref.lang, sentence: ref.sentence, start: ref.start, end: ref.end, surface: ref.surface, varietyId: ref.varietyId, ...(ref.gold ? { gold: { lemmaId: ref.gold.lemmaId, code: ref.gold.code } } : {}) };
@@ -510,7 +563,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     return {
       state: 'ready', paradigm, selected: selectedCellKeys(adapter, paradigm, hint.features, model.surface),
       structure: structureOf(undefined, adapter, model.lemma ?? model.surface.trim(), model.pos, model.surface, hint.features, { languageId: lang }),
-      noDictionary: 'Biblia does not carry full dictionary entries, so no further senses or word history are listed here. The meanings above come from the lexicon data of the analyser, named under "view sources".',
+      noDictionary: `${appName} does not carry full dictionary entries, so no further senses or word history are listed here. The meanings above come from the lexicon data of the analyser, named under "view sources".`,
     };
   }
 
@@ -555,11 +608,11 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     });
     card.show(model, anchor, {
       view: {
-        languageName: `${LANGUAGE_NAME[ref.lang]} · ${canon.refLabel(ref.book, ref.ch)}:${ref.v}`,
+        languageName: `${LANGUAGE_NAME[ref.lang]} · ${ref.cite ?? `${canon.refLabel(ref.book, ref.ch)}:${ref.v}`}`,
         ...(profileNow() ?? {}),
         // "view sources": the analyser's own sources for this language (the Open Scriptures morphology, MorphGNT, the Wiktionary tables, the rules)
-        sources: Object.values(ADAPTERS[ref.lang].sources ?? {}).map((s) => ({ label: s.label, ...(s.licence ? { licence: s.licence } : {}) })),
-        enrichment: localEnrichment(ADAPTERS[ref.lang], ref.lang, model),
+        sources: Object.values(adapterFor(ref.lang).sources ?? {}).map((s) => ({ label: s.label, ...(s.licence ? { licence: s.licence } : {}) })),
+        enrichment: localEnrichment(adapterFor(ref.lang), ref.lang, model),
       },
       actions: {
         onLayer: (layer) => { if (ictx) void deps.recorder.record([buildAssistanceEvent({ ...ictx, now: deps.now() }, layer as ExpandedLayer)]).then((r2) => { if (!r2.ok) showNotice(`Could not record this: ${r2.message ?? 'unknown reason'}.`); }); },
@@ -594,7 +647,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
   async function renderReader(bookId: string, ch: number, v?: string): Promise<HTMLElement> {
     const info = canon.book(bookId);
     if (!info || !canon.validRef(bookId, ch)) {
-      return h('div', {}, plainBar('Biblia'), h('div', { class: 'screen' }, h('h1', {}, 'Not found'),
+      return h('div', {}, plainBar(appName), h('div', { class: 'screen' }, h('h1', {}, 'Not found'),
         h('div', { class: 'notice err' }, info ? `${info.en} has ${info.verses.length} chapters; there is no chapter ${ch}.` : `No book called “${bookId}”.`),
         h('p', {}, info ? h('a', { class: 'btn', href: `#/read/${info.id}/1` }, `${info.en} 1`) : null, info ? ' ' : null, h('a', { class: 'btn', href: '#/' }, 'Library'))));
     }
@@ -602,7 +655,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     places.save(bookId, ch, v);
     let book: AnyBook;
     try { book = await texts.loadBook(info.lang, bookId); } catch (e) {
-      return h('div', {}, plainBar(canon.refLabel(bookId, ch)), h('div', { class: 'screen' }, h('div', { class: 'notice err' }, `The text could not be loaded (${e instanceof Error ? e.message : String(e)}). Run npm run biblia:import to copy the texts from the Biblia app.`)));
+      return h('div', {}, plainBar(canon.refLabel(bookId, ch)), h('div', { class: 'screen' }, h('div', { class: 'notice err' }, `The text could not be loaded (${e instanceof Error ? e.message : String(e)}).${au ? '' : ' Run npm run biblia:import to copy the texts from the Biblia app.'}`)));
     }
     const chapter = book.chapters[ch - 1];
     const prev = canon.adjacent(bookId, ch, -1);
@@ -627,11 +680,22 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
         if (r.failed.length) chapterNotes.push(`${r.failed.length} of the Modern Hebrew shards this chapter needs could not be loaded (${r.failed[0][1]}); the Variants tab shows less for those words.`);
       }
       for (const v of verses) { if (verseIsAramaic(v, info.id, ch)) aramaicVerses++; prose.append(renderHebrewVerse(info, ch, v, sites), doc.createTextNode(' ')); if (v.pe) prose.append(h('span', { class: 'para-break', 'aria-hidden': 'true' })); }
-    } else if (isTranslationLang(book.lang)) {
+    } else if (isTextLang(book.lang)) {
       // the edition's paragraphs as Biblia shows the Masoretic ones: a break before the verse that begins one
+      // an author edition: what the card cites for a word is the edition's own reference (book.chapter, with the section where the edition
+      // numbers one, or the preface), never the reader's sentence number
+      let section: string | undefined;
+      let preface = false;
       for (const v of (chapter as { verses: TextVerse[] }).verses) {
         if (v.p) prose.append(h('span', { class: 'para-break', 'aria-hidden': 'true' }));
-        prose.append(...renderEditionVerse(info, ch, v, sites), doc.createTextNode(' '));
+        // a line the edition begins anew (a line of verse it quotes): the stylesheet keeps the break (white-space: pre-line)
+        if (au && v.l) prose.append(doc.createTextNode('\n'));
+        if (au) {
+          if (v.h !== undefined) { preface = v.h === PREFACE_LABEL; section = undefined; }
+          if (v.s !== undefined) section = v.s;
+        }
+        const cite = au ? (preface && info.cite !== undefined ? `${info.cite}pr` : `${canon.refLabel(bookId, ch)}${section !== undefined ? `.${section}` : ''}`) : undefined;
+        prose.append(...renderEditionVerse(info, ch, v, sites, cite), doc.createTextNode(' '));
       }
     } else {
       const verses = (chapter as { verses: GrVerse[] }).verses;
@@ -657,7 +721,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
         iconLink('#/', 'Library', 'back'),
         h('div', { class: 'reader__headbtn' },
           h('span', { class: 'reader__crumb' }, `${info.en} · ${ch} / ${chapters}`),
-          h('span', { class: `reader__chapter${info.lang === 'he' ? '' : ' reader__chapter--ltr'}`, lang: info.lang, dir: info.lang === 'he' ? 'rtl' : 'ltr' }, `${info.native} ${numeral(info.lang, ch)}`)),
+          h('span', { class: `reader__chapter${info.lang === 'he' ? '' : ' reader__chapter--ltr'}`, lang: info.lang, dir: info.lang === 'he' ? 'rtl' : 'ltr' }, nativeChapter(info, ch))),
         h('div', { class: 'topbar__spacer' }),
         iconLink('#/settings', 'Reading settings', 'type')),
       h('div', { class: 'reader__progress' }, h('span', { style: `width:${((ch / chapters) * 100).toFixed(2)}%` })));
@@ -737,9 +801,10 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       sliderRow(slider('set-line-height', 'Line spacing', 1.4, 2.6, 0.05, lineHeight, (n) => n.toFixed(2), (n) => { lineHeight = n; setPref('lineHeight', String(n)); applyPrefs(); })),
       row(labelled('Theme', pills<Theme>('Theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], theme, (v) => { theme = v; setPref('theme', v); applyPrefs(); }))));
 
-    const verses = group('settings-verses', tr ? 'Verses' : 'Hebrew and verses',
+    const numbersLabel = edition.wording?.numbers ?? 'Verse numbers';
+    const verses = group('settings-verses', edition.wording?.numbersGroup ?? (tr ? 'Verses' : 'Hebrew and verses'),
       tr ? null : row(labelled('Hebrew marks', pills<HebrewDisplay>('Hebrew marks', [['full', 'All'], ['niqqud', 'Vowels'], ['consonants', 'None']], hebrewDisplay, (d) => { hebrewDisplay = d; setPref('hebrewDisplay', d); paintSample(); }))),
-      row(labelled('Verse numbers', pills<VerseNumberMode>('Verse numbers', [...(edition.nativeNumeralsLabel ? [['native', edition.nativeNumeralsLabel] as const] : []), ['decimal', '1, 2, 3'], ['hidden', 'None']], verseNumberMode, (mode) => { verseNumberMode = mode; setPref('verseNumbers', mode); applyPrefs(); paintSample(); }))));
+      row(labelled(numbersLabel, pills<VerseNumberMode>(numbersLabel, [...(edition.nativeNumeralsLabel ? [['native', edition.nativeNumeralsLabel] as const] : []), ['decimal', '1, 2, 3'], ['hidden', 'None']], verseNumberMode, (mode) => { verseNumberMode = mode; setPref('verseNumbers', mode); applyPrefs(); paintSample(); }))));
 
     // the marks of how well a word is known exist only with an account and only while signed in: the switch is shown only then
     const marks = account?.state().signedIn
@@ -748,7 +813,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
 
     const about = h('a', { class: 'settings-about', id: 'settings-about', href: '#/about' },
       h('span', { class: 'settings-about__copy' },
-        h('span', { class: 'settings-about__title' }, 'About Biblia'),
+        h('span', { class: 'settings-about__title' }, `About ${appName}`),
         h('span', { class: 'settings-about__subtitle' }, 'Offline reading, sources and licences')),
       h('span', { class: 'settings-about__arrow' }, icon('chevronRight')));
 
@@ -760,7 +825,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       void render();
     });
 
-    return h('div', { class: 'settings' }, plainBar('Biblia', 'settings'),
+    return h('div', { class: 'settings' }, plainBar(appName, 'settings'),
       h('div', { class: 'screen' }, h('h1', {}, 'Settings'), sample, text, verses, marks, about, h('p', { class: 'settings-reset' }, reset)));
   }
 
@@ -774,7 +839,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
       para(installed
         ? 'This installed edition keeps the app itself after your first visit. Each chapter, lexicon file, and dictionary shard is available offline after you open it once. Chapters you have not opened yet need a connection.'
         : 'This edition loads each chapter from the connection where it was opened. It is not installed for offline use.'),
-      para(`Also kept on this device by this page: your place (the verse you last read in each book), which parts of the library are open, and your settings${account ? `, and the sign-in${waiting ? `, with ${waiting} lookup${waiting === 1 ? '' : 's'} and mark${waiting === 1 ? '' : 's'} not yet sent` : ''}` : ''}.`, 'muted'));
+      para(`Also kept on this device by this page: your place (the ${unitOne} you last read in each book), which parts of the library are open, and your settings${account ? `, and the sign-in${waiting ? `, with ${waiting} lookup${waiting === 1 ? '' : 's'} and mark${waiting === 1 ? '' : 's'} not yet sent` : ''}` : ''}.`, 'muted'));
     const sources = section('about-sources', 'Sources and licences', sourcesNote(),
       para(tr ? `Type: ${tr.typeNote}` : 'Type: EB Garamond (Latin and Greek) and Frank Ruhl Libre (Hebrew), under the SIL Open Font License 1.1, copied with their licences.', 'muted'),
       h('p', { class: 'muted' },
@@ -785,11 +850,31 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     // the sources note above already leads to "Sources and limits"; the foot holds the legal pages, which exist only with an account
     const links = account ? h('nav', { class: 'settings-links', 'aria-label': 'Legal pages' },
       h('a', { href: '#/terms/about' }, 'Terms'), ' · ', h('a', { href: '#/privacy/about' }, 'Privacy')) : null;
-    return h('div', { class: 'settings about' }, plainBar('Biblia', undefined, '#/settings'),
+    return h('div', { class: 'settings about' }, plainBar(appName, undefined, '#/settings'),
       h('div', { class: 'screen' }, h('h1', {}, 'About'), offline, sources, links));
   }
   function renderSources(): HTMLElement {
-    if (tr) {
+    if (au) {
+      // an author edition: per work the edition, the digital source with its revision, the licence and the changes; then what the text is, plainly
+      const ln = au.languageName;
+      return h('div', {}, plainBar(appName), h('div', { class: 'screen' }, h('h1', {}, 'Sources and limits'),
+        kickerCard('sources-list', 'Text and analysis',
+          h('ul', {},
+            ...au.works.map((w) => h('li', { 'data-work': w.id }, `${w.title} — ${w.english}. ${w.edition}. Digital source: `,
+              h('a', { href: w.source.url, target: '_blank', rel: 'noopener' }, w.source.repo), ` (${au.publisher}), ${w.source.file}, commit ${w.source.commit}. Licence: `,
+              h('a', { href: w.licenceUrl, target: '_blank', rel: 'noopener license' }, w.licence), `. Changes: ${w.changes}`)),
+            h('li', { id: 'sources-reader-changes' }, `${au.readerChanges} ${appName}’s text files are shared under the same licence.`),
+            h('li', {}, `Every word is read by the Go analyser for ${ln} (adapter-${au.lang}), the same one GoLearn uses on ${ln} web pages, with its word list and rules; lookups and marks go to your ${ln} enrolment, where GoReview finds them.`))),
+        kickerCard('sources-limits', 'Limits',
+          h('ul', { id: 'sources-facts' }, ...au.facts.map((f) => h('li', {}, f))),
+          languageMeta(au.lang)?.experimental ? para(languageMeta(au.lang)!.experimental!) : null,
+          para('A word the analyser does not know shows no meaning. No dictionary panel, no search and no vocabulary list (GoReview shows the vocabulary).')),
+        kickerCard('sources-type', 'Type',
+          para(au.typeNote, 'muted')),
+        h('p', {}, h('a', { class: 'btn', href: '#/' }, 'Library'))));
+    }
+    if (edition.translation) {
+      const tr = edition.translation;
       const a = tr.attribution;
       const ln = tr.languageName;
       return h('div', {}, plainBar('Biblia'), h('div', { class: 'screen' }, h('h1', {}, 'Sources and limits'),
@@ -842,7 +927,7 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     if (id === 'read' && m?.[2]) {
       route = `read/${m[2]}/${m[3] ?? '1'}`;
       // a book not read yet this session has to be fetched: past a moment's wait the open book turns its pages where the chapter will be
-      const waiting = win.setTimeout(() => { root.replaceChildren(h('div', {}, plainBar('Biblia'), bookMark(doc, 'Loading the text…'))); }, LOADING_AFTER_MS);
+      const waiting = win.setTimeout(() => { root.replaceChildren(h('div', {}, plainBar(appName), bookMark(doc, 'Loading the text…'))); }, LOADING_AFTER_MS);
       const bookId = decodeURIComponent(m[2]), ch = Number(m[3] ?? '1');
       // `?v=<n>` after the chapter: the verse to open at, when the chapter has it
       const vq = /[?&]v=(\d{1,4})(?:&|$)/.exec(hash)?.[1];
@@ -857,12 +942,12 @@ export async function createBibliaApp(deps: BibliaDeps): Promise<BibliaApp> {
     else if (id === 'settings') { route = 'settings'; view = renderSettings(); }
     else if (id === 'about') { route = 'about'; view = renderAbout(); }
     else if (id === 'sources') { route = 'sources'; view = renderSources(); }
-    else if (id === 'account' && account) { route = 'account'; view = renderAccountScreen({ doc, account, topbar: plainBar('Biblia', 'account'), done: () => { void api.go('#/'); }, syncStatus: deps.syncStatus }); }
+    else if (id === 'account' && account) { route = 'account'; view = renderAccountScreen({ doc, account, topbar: plainBar(appName, 'account'), done: () => { void api.go('#/'); }, syncStatus: deps.syncStatus, ...(edition.wording ? { app: { name: appName } } : {}) }); }
     else if ((id === 'privacy' || id === 'terms') && account) {
       route = id;
       // where the page was opened from decides the way back: About (under Settings), or the account
       const from = m?.[2] === 'about' || m?.[2] === 'settings' ? 'about' : 'account';
-      view = renderLegalScreen({ doc, which: id, from, topbar: plainBar('Biblia', undefined, from === 'about' ? '#/about' : '#/account') });
+      view = renderLegalScreen({ doc, which: id, from, topbar: plainBar(appName, undefined, from === 'about' ? '#/about' : '#/account') });
     }
     else { route = 'library'; view = renderLibrary(); }
     root.replaceChildren(view);

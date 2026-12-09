@@ -19,4 +19,6 @@ export const SAMPLE_VERSE: Readonly<Record<BibliaLang, string>> = {
   de: 'Im Anfang schuf Gott den Himmel und die Erde.',
   /** Genesis 1:1, Reina-Valera 1909 */
   es: 'EN el principio cri\u{f3} Dios los cielos y la tierra.',
+  /** Confessiones 1.1.1, its opening words to the first full stop (CSEL 33, in the spelling of the print) */
+  la: 'Magnus es, domine, et laudabilis ualde: magna uirtus tua et sapientiae tuae non est numerus.',
 };

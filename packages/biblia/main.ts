@@ -37,6 +37,13 @@ const isStandalone = (): boolean => document.querySelector('meta[name="biblia-ed
 /** Which edition this build is (vite.config.ts defines it: "hi" for BIBLIA_EDITION=hi, else "original"). */
 declare const __BIBLIA_EDITION__: string;
 const edition = editionOf(typeof __BIBLIA_EDITION__ === 'string' ? __BIBLIA_EDITION__ : undefined);
+/**
+ * Whether this build reads Latin (vite.config.ts defines it: true for the Augustine edition, false for Biblia and the translation editions).
+ * A constant of the build, so the bundler leaves the Latin analyser and its word list out of every build where it is false.
+ */
+declare const __BIBLIA_LATIN__: boolean;
+/** The reader's name where a message names it: Biblia, or an author edition's own name. */
+const appName = edition.wording?.app ?? 'Biblia';
 
 // Biblia: localStorage itself, as always. The Hindi edition: the same storage under its own prefix, so it never touches Biblia's sign-in, queue or settings.
 const storage = ((): Storage | undefined => { try { const s = window.localStorage; s.getItem('biblia:probe'); return namespacedStorage(s, edition.storageNamespace); } catch { return undefined; } })();
@@ -64,6 +71,12 @@ async function standalone(): Promise<{ recorder: AccountRecorder; account: Accou
 }
 
 const started = (async () => {
+  // an author edition in Latin: its analyser and full word list, a chunk of that build alone, installed before the app reads anything
+  const notices: string[] = [];
+  if (__BIBLIA_LATIN__) {
+    const note = await (await import('./src/latin')).installLatin();
+    if (note) notices.push(note);
+  }
   const mobile = createMobileRuntime(window);
   const app = await inApp();
   // The standalone marker wins wherever the GoReview app's session is not present: the hosted web edition, and (2026-10-24) Biblia's own
@@ -81,6 +94,7 @@ const started = (async () => {
   const running = await createBibliaApp({
     win: window, doc: document,
     edition,
+    ...(notices.length ? { notices } : {}),
     source: fetchJsonWith((input, init) => globalThis.fetch(input, init), './'),
     recorder,
     ...(speechAccount ? { createPronouncer: (consent: () => boolean, consentOwner: () => string | undefined) => createBibliaPronouncer({
@@ -116,7 +130,7 @@ const started = (async () => {
 })();
 started.catch((e) => {
   const el = document.getElementById('app');
-  if (el) el.textContent = `Biblia could not start: ${e instanceof Error ? e.message : String(e)}`;
+  if (el) el.textContent = `${appName} could not start: ${e instanceof Error ? e.message : String(e)}`;
 });
 // development only: a handle for inspecting the running app (the card's closed shadow root) from the browser console; never in a build
 if ((import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV) void started.then((app) => { (window as unknown as { __biblia?: unknown }).__biblia = app; });

@@ -27,13 +27,8 @@ import type { UnitKnowledge } from '../../repository-contract/src';
 import { knowledgeInVariety } from '../../repository-contract/src/varieties';
 import type { RepositoryApi } from '../../repository-service/src/api';
 import { LEMMA_MIN_CONFIDENCE } from '../../golearn-extension/src/parser';
-import { heAdapter } from '../../../src/adapters/he';
-import { elAdapter } from '../../../src/adapters/el';
-import { hiAdapter } from '../../../src/adapters/hi';
-import { thAdapter } from '../../../src/adapters/th';
-import { deAdapter } from '../../../src/adapters/de';
-import { esAdapter } from '../../../src/adapters/es';
-import { arcAdapter } from '../../../src/adapters/arc';
+import type { LanguageAdapter } from '../../../src/core';
+import { adapterFor } from './adapters';
 import type { BibliaLang } from './canon';
 
 export const LEVEL_ATTR = 'data-level';
@@ -56,10 +51,9 @@ export interface LevelSite {
   gold?: { lemmaId: string; code: string };
 }
 
-type Adapter = typeof heAdapter | typeof arcAdapter | typeof elAdapter | typeof hiAdapter;
-/** The analyser of each language: for a translation edition the same one the GoLearn extension reads web pages with, so the unit ids are the same. */
-const ADAPTER: Record<BibliaLang | 'arc', Adapter> = { he: heAdapter, arc: arcAdapter, el: elAdapter, hi: hiAdapter, th: thAdapter, de: deAdapter, es: esAdapter };
-const adapterOf = (lang: BibliaLang | 'arc'): Adapter => ADAPTER[lang];
+type Adapter = LanguageAdapter;
+/** The analyser of each language (adapters.ts): for a translation or author edition the same one the GoLearn extension reads web pages with, so the unit ids are the same. */
+const adapterOf = (lang: BibliaLang | 'arc'): Adapter => adapterFor(lang);
 interface VerseReading { text: string; adapter: Adapter; tokens: ReturnType<Adapter['tokenize']>; analyses: ReturnType<Adapter['analyze']> }
 const same = (a: string, b: string): boolean => a.replace(/\s+/gu, ' ').trim() === b.replace(/\s+/gu, ' ').trim();
 

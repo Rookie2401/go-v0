@@ -5,6 +5,8 @@
  *   Greek   { book, chapters: [{ n, verses: [{ n, w: [[printed, lemma, pos, parse?], …] }] }] }   MorphGNT per printed token
  *   a translation edition (Hindi, Thai, German, Spanish)   { book, chapters: [{ n, verses: [{ n, t, p?, d? }] }] }   the edition's wording read from
  *           its publisher's USFM (src/usfm.ts), written by that edition's build
+ *   an author edition (Augustine in Latin)   the same shape, each unit a sentence of the corpus with the optional s / l / h of src/usfm.ts,
+ *           written by that edition's build from the corpus (src/author.ts)
  * The reader shows `t` (Hebrew) or the printed tokens joined by spaces (Greek); the `w` columns are the sources' own readings of those
  * very words, not analysed here (PLAN14 §6: the Go analysers read the text; the full indexes carry the same readings).
  */
@@ -12,7 +14,7 @@ import { installHebrewIndex, type HebrewFormIndex } from '../../../src/adapters/
 import { installGreekIndex, type GreekFormIndex } from '../../../src/adapters/greek/index-store';
 import { createGreekShardLoader, type GreekShardLoader } from '../../../src/adapters/greek/shards';
 import { createHebrewShardLoader, type HebrewShardLoader } from '../../../src/adapters/hebrew/shards';
-import type { BibliaLang, TranslationLang } from './canon';
+import type { AuthorLang, BibliaLang, TranslationLang } from './canon';
 import type { TextBook, TextVerse } from './usfm';
 
 export type HiBook = TextBook;
@@ -26,7 +28,7 @@ export interface GrVerse { n: number; w: GrTok[] }
 export interface Chapter<V> { n: number; verses: V[] }
 export interface HeBook { book: string; chapters: Chapter<HeVerse>[] }
 export interface GrBook { book: string; chapters: Chapter<GrVerse>[] }
-export type AnyBook = ({ lang: 'he' } & HeBook) | ({ lang: 'el' } & GrBook) | ({ lang: TranslationLang } & TextBook);
+export type AnyBook = ({ lang: 'he' } & HeBook) | ({ lang: 'el' } & GrBook) | ({ lang: TranslationLang | AuthorLang } & TextBook);
 
 export interface DataSource { fetchJson(path: string): Promise<unknown>; fetchBytes?(path: string): Promise<Uint8Array> }
 

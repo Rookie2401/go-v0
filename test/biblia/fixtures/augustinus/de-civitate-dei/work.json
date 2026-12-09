@@ -1,0 +1,34 @@
+{
+  "id": "de-civitate-dei",
+  "title": "De civitate Dei",
+  "author": "Aurelius Augustinus",
+  "language": "la",
+  "refScheme": [
+    "book",
+    "chapter"
+  ],
+  "edition": {
+    "editor": "Emmanuel Hoffmann",
+    "series": "Corpus scriptorum ecclesiasticorum Latinorum",
+    "volume": "40",
+    "year": "1899-1900",
+    "publisher": "F. Tempsky; G. Freytag (Prague, Vienna, Leipzig)"
+  },
+  "source": {
+    "repo": "OpenGreekAndLatin/csel-dev",
+    "commit": "2813e3a52b4206df0324299e5110e5bd0d95cee4",
+    "file": "data/stoa0040/stoa003/stoa0040.stoa003.opp-lat3.xml",
+    "sha256": "ee65f8941721f4ccb9425ea90412581334c075238102986c9978fda503a716f4",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "modifications": "Adapted from the source TEI: critical apparatus, footnotes, page and line furniture removed; lines rejoined; a small number of OCR errors corrected against a second witness (every change is logged in CORRECTIONS.json and FURNITURE-REMOVED.json). Wording and orthography otherwise follow the printed edition. In 1.7, letters hidden by an ink blot on the scanned page are supplied inside angle brackets (⟨ill⟩e, ⟨V⟩isitabo) from the Teubner edition of Dombart.",
+  "books": [
+    {
+      "n": 1,
+      "title": "LIBER I.",
+      "file": "book-01.json"
+    }
+  ],
+  "excerpt": "Fixture for tests: book 1 only, chapters pr, 1, 2, 3, 4, 5, 6, 7 (every section of those chapters, word for word as in the corpus). The book counts and checksum of the corpus do not apply to this excerpt and are left out."
+}

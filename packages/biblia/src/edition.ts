@@ -7,12 +7,21 @@
  * library tree, the language read, the numerals, the masthead, the reading-size setting, the attribution its licence asks for and where it
  * keeps its data. The reader, the GoLearn card, the events, the levels and the settings page are the same code. The build picks the edition
  * (--mode <id> / standalone-<id>; vite.config.ts) and passes it to the app; Biblia's own build is unchanged by it.
+ *
+ * A third kind, the AUTHOR edition (2026-12-08): the works of one author in the language they were written in, read from a verified corpus
+ * (author.ts). The first is Augustine in Latin (`augustinus`: the Confessiones and De civitate Dei; augustinus.ts). It reads as a translation
+ * edition does (words cut by the language's analyser, the GoLearn card, events through the Recorder with no variety); its library is work →
+ * part → book → chapter, its reading unit is the sentence, and the words Biblia's pages use for a Bible ("verse", "Biblia Sacra") come from
+ * the edition (`wording`).
  */
-import { TREE, type BibliaLang, type Testament, type TranslationLang } from './canon';
+import { TREE, romanNumeral, type AuthorLang, type BibliaLang, type Testament, type TranslationLang } from './canon';
+import { BOOK_WORD, CHAPTER_LABEL, authorPartId, type AuthorWork } from './author';
+import { AUGUSTINUS_FACTS, AUGUSTINUS_READER_CHANGES, AUGUSTINUS_WORKS } from './augustinus';
 import { IRV_ATTRIBUTION, IRV_OPTIONS } from './irv';
 import type { UsfmOptions } from './usfm';
 
-export type EditionId = 'original' | TranslationLang;
+export type AuthorEditionId = 'augustinus';
+export type EditionId = 'original' | TranslationLang | AuthorEditionId;
 
 /** What the licence of a translation asks to be shown, and what Biblia changed (written beside the data as SOURCES.json too). */
 export interface Attribution {
@@ -35,22 +44,60 @@ export interface Attribution {
   changes: string;
 }
 
-/** A translation edition's text and language (absent on the original edition). */
-export interface Translation {
-  lang: TranslationLang;
+/** What a translation edition and an author edition have in common: one language, read by its analyser, and how the page sets it. */
+export interface EditionText {
+  lang: TranslationLang | AuthorLang;
   /** the language's name in English (the card, the notices, the settings) */
   languageName: string;
   /** the period line above the text */
   readAs: string;
-  attribution: Attribution;
-  /** the build's reading of the publisher's USFM (vite.config.ts and the tests) */
-  usfm: { dir: string; file: RegExp; options: UsfmOptions };
   /** what the type of the page is, for Settings and the Sources page */
   typeNote: string;
   /** a font licence shipped with the edition, linked from Settings */
   fontLicence?: { label: string; href: string };
   /** the default reading size, px */
   size: number;
+}
+
+/** A translation edition's text and language (absent on the original edition). */
+export interface Translation extends EditionText {
+  lang: TranslationLang;
+  attribution: Attribution;
+  /** the build's reading of the publisher's USFM (vite.config.ts and the tests) */
+  usfm: { dir: string; file: RegExp; options: UsfmOptions };
+}
+
+/** An author edition's text and language: the works of one author in the original language, from a verified corpus (author.ts). */
+export interface AuthorCorpus extends EditionText {
+  lang: AuthorLang;
+  /** the author, as the Sources page names him */
+  author: string;
+  works: readonly AuthorWork[];
+  /** where the build finds the corpus: the environment variable that names its folder, and the folder used when it is unset (relative to the repository root) */
+  corpus: { env: string; fallback: string };
+  /** who made the digital text and the corpus, for the Sources page */
+  publisher: string;
+  /** what this reader changed beyond the corpus's own changes */
+  readerChanges: string;
+  /** what a reader must know about the text, stated plainly (the Sources page, SOURCES.json) */
+  facts: readonly string[];
+  /** the marks around letters the corpus supplies inside a word; they are shown, and taken out only for lookup (author.ts withoutMarks) */
+  supplementMarks?: readonly [open: string, close: string];
+  /** who would have to review the analysis, in the sentence "nothing here has been reviewed by …" */
+  reviewer: string;
+}
+
+/** The words of the pages where Biblia's own speak of a Bible; an edition without this keeps Biblia's wording exactly. */
+export interface EditionWording {
+  /** the reader's name in the bars, the notices and the account screen, where Biblia has "Biblia" */
+  app: string;
+  /** the heading of the library under the masthead lines, where Biblia has "Biblia Sacra" */
+  heading: string;
+  /** the reading unit, one and many, where Biblia has "verse" and "verses" */
+  unit: readonly [one: string, many: string];
+  /** the Settings group and row for the numbers shown in the text, where Biblia has "Verses" and "Verse numbers" */
+  numbersGroup: string;
+  numbers: string;
 }
 
 export interface Edition {
@@ -77,6 +124,10 @@ export interface Edition {
   storageNamespace: string;
   /** a translation edition's text and language */
   translation?: Translation;
+  /** an author edition's text and language */
+  author?: AuthorCorpus;
+  /** an author edition's own words where Biblia's pages speak of a Bible; absent: Biblia's wording */
+  wording?: EditionWording;
   /** the site: its folder name on rookie2401.github.io, the page title and the installed app's name */
   site: { slug: string; title: string; appName: string; description: string };
 }
@@ -298,11 +349,66 @@ export const SPANISH_EDITION: Edition = {
 
 export const TRANSLATION_EDITIONS: readonly Edition[] = [HINDI_EDITION, THAI_EDITION, GERMAN_EDITION, SPANISH_EDITION];
 
+/**
+ * An author edition's library tree: each work at the top, its parts as ranges of books under it. A part is titled only by its range
+ * ("Books 1–5", "Libri I–V"): no descriptive title is invented for it.
+ */
+export function authorTree(works: readonly AuthorWork[], lang: AuthorLang): Testament[] {
+  const w = BOOK_WORD[lang];
+  return works.map((work) => ({
+    id: work.prefix.toLowerCase(), title: work.english, native: work.title, lang,
+    divisions: work.parts.map(([from, to], i) => ({
+      id: authorPartId(work, i),
+      title: from === to ? `Book ${from}` : `Books ${from}–${to}`,
+      native: from === to ? `${w.one} ${romanNumeral(from)}` : `${w.many} ${romanNumeral(from)}–${romanNumeral(to)}`,
+      sections: [authorPartId(work, i)],
+    })),
+  }));
+}
+
+export const AUGUSTINUS_EDITION: Edition = {
+  id: 'augustinus',
+  langs: ['la'],
+  tree: authorTree(AUGUSTINUS_WORKS, 'la'),
+  canonPath: 'data/la/canon.json',
+  prefix: 'augustinus:',
+  // the title wording of the CSEL volumes themselves (Sancti Aureli Augustini Opera)
+  masthead: [{ text: 'Sancti Aureli Augustini', lang: 'la' }],
+  subtitle: 'The works of Augustine in Latin with a linguistic apparatus underneath.',
+  fullIndexes: false,
+  // the CSEL numbers the sections of the Confessiones 1, 2, 3; Roman numerals are a choice in Settings (books and chapters always carry them)
+  verseNumbers: 'decimal',
+  nativeNumeralsLabel: 'I, II, III',
+  swatch: 'A',
+  storageNamespace: 'augustinus/',
+  author: {
+    lang: 'la',
+    languageName: 'Latin',
+    author: 'Augustine',
+    readAs: 'Read as Latin (the CSEL editions, in the spelling of the print, with consonantal u), with the analyser GoLearn uses for Latin.',
+    works: AUGUSTINUS_WORKS,
+    corpus: { env: 'BIBLIA_AUGUSTINUS_CORPUS', fallback: '../augustinus/corpus' },
+    publisher: 'Open Greek and Latin',
+    readerChanges: AUGUSTINUS_READER_CHANGES,
+    facts: AUGUSTINUS_FACTS,
+    supplementMarks: ['⟨', '⟩'],
+    reviewer: 'a Latinist',
+    typeNote: 'EB Garamond, under the SIL Open Font License 1.1, copied with its licence.',
+    size: 22,
+  },
+  wording: { app: 'Augustinus', heading: 'Opera', unit: ['sentence', 'sentences'], numbersGroup: 'Sections', numbers: 'Section numbers' },
+  site: { slug: 'augustinus', title: 'Augustinus', appName: 'Augustinus', description: 'The works of Augustine in Latin (the Confessiones and De civitate Dei), read through GoLearn. Sign in with your GoLearn account; every lookup and mark you make is recorded under your Latin enrolment.' },
+};
+
+export const AUTHOR_EDITIONS: readonly Edition[] = [AUGUSTINUS_EDITION];
+/** Every edition a build can choose besides Biblia itself. */
+export const BUILT_EDITIONS: readonly Edition[] = [...TRANSLATION_EDITIONS, ...AUTHOR_EDITIONS];
+
 export function editionOf(id: string | undefined): Edition {
-  return TRANSLATION_EDITIONS.find((e) => e.id === id) ?? ORIGINAL_EDITION;
+  return BUILT_EDITIONS.find((e) => e.id === id) ?? ORIGINAL_EDITION;
 }
 
 /** What a chapter is called in the text's language, before its number (the library's chapter rows, the "Continue reading" line). */
-export const CHAPTER_WORD: Record<BibliaLang, string> = { he: 'פֶּרֶק', el: 'Κεφάλαιον', hi: 'अध्याय', th: 'บทที่', de: 'Kapitel', es: 'Capítulo' };
+export const CHAPTER_WORD: Record<BibliaLang, string> = { he: 'פֶּרֶק', el: 'Κεφάλαιον', hi: 'अध्याय', th: 'บทที่', de: 'Kapitel', es: 'Capítulo', la: CHAPTER_LABEL.la };
 /** The language's name in English, for the card and the notices. */
-export const LANGUAGE_NAME: Record<BibliaLang | 'arc', string> = { he: 'Hebrew', arc: 'Biblical Aramaic', el: 'Greek', hi: 'Hindi', th: 'Thai', de: 'German', es: 'Spanish' };
+export const LANGUAGE_NAME: Record<BibliaLang | 'arc', string> = { he: 'Hebrew', arc: 'Biblical Aramaic', el: 'Greek', hi: 'Hindi', th: 'Thai', de: 'German', es: 'Spanish', la: 'Latin' };

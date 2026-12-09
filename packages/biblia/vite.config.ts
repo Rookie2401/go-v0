@@ -19,14 +19,22 @@
  *          its own manifest (from edition.site), what editions/<id>/ holds (a stylesheet edition-<id>.css with its face, fonts/) and data/<id>/ —
  *          the 66 books, canon.json and SOURCES.json — read from the committed USFM (edition.translation.usfm) by src/usfm.ts at every build
  *          and serve. No lexicon is copied: the language's analyser carries its word list in the bundle, as in the GoLearn extension.
+ *
+ *   --mode augustinus / --mode standalone-augustinus (or BIBLIA_EDITION=augustinus): the author edition (Augustine in Latin;
+ *          docs/ecosystem/BIBLIA-AUGUSTINUS.md) into dist-augustinus/ or dist-standalone-augustinus/, assembled the same way. Its text is NOT in
+ *          this repository: data/la/ (35 books, canon.json, SOURCES.json) is written from the corpus in the folder BIBLIA_AUGUSTINUS_CORPUS names
+ *          (default ../augustinus/corpus beside the repository; author-files.ts), and the build stops when that folder is missing, when the
+ *          corpus's own record of its source differs from the edition's, or when a section's sentences do not join back into its text. Only
+ *          this build carries the Latin analyser and its word list (the constant __BIBLIA_LATIN__; main.ts).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
-import { TRANSLATION_EDITIONS, editionOf, type Edition } from './src/edition';
+import { BUILT_EDITIONS, editionOf, type Edition } from './src/edition';
 import { buildEditionText } from './src/usfm';
+import { corpusDir, loadAuthorText } from './author-files';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
@@ -190,10 +198,13 @@ const editionPublic = (e: Edition): string => path.join(here, `.edition-${e.id}`
  * A translation edition's public folder, assembled afresh: public/ without the original texts, its manifest, what editions/<id>/ holds
  * (stylesheet, face) and its text as Biblia's JSON (data/<id>/<Book>.json, canon.json, SOURCES.json with the attribution, the licence and the
  * changes, as the licence asks). Throws when the USFM is missing or a book does not parse, so a broken text cannot ship.
+ * An author edition's folder is assembled the same way, its text read from its corpus (writeAuthorText).
  */
 export function assembleEditionPublic(e: Edition, out: string = editionPublic(e)): { books: number; verses: number } {
   const tr = e.translation;
-  if (!tr) throw new Error(`${e.id} is not a translation edition`);
+  if (!tr && !e.author) throw new Error(`${e.id} is not a translation or author edition`);
+  // an author edition's corpus is read first: when it is missing nothing is assembled
+  const authorText = e.author ? loadAuthorText(e.author, corpusDir(e.author, repoRoot)) : undefined;
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   for (const d of fs.readdirSync(pwaSource, { withFileTypes: true })) {
@@ -209,6 +220,8 @@ export function assembleEditionPublic(e: Edition, out: string = editionPublic(e)
       else if (d.name.endsWith('.css')) fs.copyFileSync(path.join(own, d.name), path.join(out, d.name));
     }
   }
+  if (e.author && authorText) return writeAuthorText(e, authorText, out);
+  if (!tr) throw new Error(`${e.id} has no text`);
   const dir = path.join(repoRoot, tr.usfm.dir);
   const files = new Map<string, string>();
   for (const f of fs.readdirSync(dir)) {
@@ -228,7 +241,33 @@ export function assembleEditionPublic(e: Edition, out: string = editionPublic(e)
   return { books: books.length, verses: canon.reduce((n, r) => n + r.verses.reduce((a, b) => a + b, 0), 0) };
 }
 
-/** A translation edition's page: its name in the tab, and its own stylesheet (when editions/<id>/ has one) after styles.css. */
+/**
+ * An author edition's text as Biblia's JSON (data/<lang>/<BookId>.json, canon.json) and SOURCES.json: per work the edition, the digital source
+ * with its revision and checksum, the licence and the corpus's statement of changes; then what this reader changed, the facts a reader must
+ * know, and the licence of the files themselves (the same: the text is share-alike).
+ */
+function writeAuthorText(e: Edition, text: ReturnType<typeof loadAuthorText>, out: string): { books: number; verses: number } {
+  const au = e.author!;
+  const data = path.join(out, 'data', au.lang);
+  fs.mkdirSync(data, { recursive: true });
+  for (const b of text.books) fs.writeFileSync(path.join(data, `${b.book}.json`), JSON.stringify({ lang: au.lang, ...b }));
+  fs.writeFileSync(path.join(data, 'canon.json'), JSON.stringify(text.canon));
+  const licences = [...new Set(au.works.map((w) => w.licence))].join(', ');
+  fs.writeFileSync(path.join(data, 'SOURCES.json'), JSON.stringify({
+    author: au.author,
+    works: au.works.map((w) => ({
+      title: w.title, english: w.english, edition: w.edition,
+      source: { publisher: au.publisher, repository: w.source.repo, url: w.source.url, file: w.source.file, commit: w.source.commit, sha256: w.source.sha256, urn: w.source.urn },
+      licence: w.licence, licenceUrl: w.licenceUrl, shareAlike: true, changes: w.changes,
+    })),
+    readerChanges: au.readerChanges,
+    facts: au.facts,
+    files: `The JSON files of this folder are the works as ${e.site.appName} reads them (each section divided into sentences; the unit numbers are the reader's own and are not citations), shared under the same licence (${licences}).`,
+  }, null, 2) + '\n');
+  return { books: text.books.length, verses: text.canon.reduce((n, r) => n + r.verses.reduce((a, b) => a + b, 0), 0) };
+}
+
+/** A translation edition's page: its name in the tab, and its own stylesheet (when editions/<id>/ has one) after styles.css. An author edition's page also names the reader as the edition does where the page's own words say Biblia (the loading mark, the no-script line). */
 function editionHtml(e: Edition): Plugin {
   const css = fs.existsSync(path.join(here, 'editions', e.id, `edition-${e.id}.css`));
   return {
@@ -237,7 +276,8 @@ function editionHtml(e: Edition): Plugin {
       // after Vite's own pass: the stylesheet is a public file, copied as it is, not a module to bundle
       order: 'post',
       handler(html) {
-        const titled = html.replace('<title>Biblia</title>', () => `<title>${e.site.title}</title>`);
+        let titled = html.replace('<title>Biblia</title>', () => `<title>${e.site.title}</title>`);
+        if (e.wording) titled = titled.replace('Opening Biblia…', () => `Opening ${e.wording!.app}…`).replace('Biblia needs JavaScript.', () => `${e.wording!.app} needs JavaScript.`);
         // last in <head>, after the bundled styles.css
         return css ? titled.replace('</head>', () => `<link rel="stylesheet" href="./edition-${e.id}.css">\n</head>`) : titled;
       },
@@ -246,8 +286,8 @@ function editionHtml(e: Edition): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  // --mode <id> / standalone-<id> (the npm scripts) or BIBLIA_EDITION=<id>: a translation edition
-  const ids = TRANSLATION_EDITIONS.map((e) => e.id as string);
+  // --mode <id> / standalone-<id> (the npm scripts) or BIBLIA_EDITION=<id>: a translation edition or an author edition
+  const ids = BUILT_EDITIONS.map((e) => e.id as string);
   const modeId = mode.replace(/^standalone-/, '');
   const id = process.env.BIBLIA_EDITION || (ids.includes(modeId) ? modeId : '');
   if (id && !ids.includes(id)) throw new Error(`BIBLIA_EDITION must be one of ${ids.join(', ')} or unset: ${id}`);
@@ -261,14 +301,17 @@ export default defineConfig(({ mode }) => {
   if (standalone) resolveServiceUrl(process.env.BIBLIA_SERVICE_URL, '');
   if (edition) {
     const { books, verses } = assembleEditionPublic(edition);
-    console.log(`[biblia] ${edition.translation!.languageName} edition: ${books} books, ${verses} verses in ${path.relative(repoRoot, editionPublic(edition))}`);
+    console.log(edition.author
+      ? `[biblia] ${edition.site.appName} (${edition.author.languageName}): ${books} books, ${verses} ${edition.wording?.unit[1] ?? 'units'} in ${path.relative(repoRoot, editionPublic(edition))}, from the corpus at ${corpusDir(edition.author, repoRoot)}`
+      : `[biblia] ${edition.translation!.languageName} edition: ${books} books, ${verses} verses in ${path.relative(repoRoot, editionPublic(edition))}`);
   }
   const publicDir = edition ? editionPublic(edition) : pwaSource;
   return {
     root: here,
     base: './',
     publicDir,
-    define: { __BIBLIA_EDITION__: JSON.stringify(edition ? edition.id : 'original') },
+    // __BIBLIA_LATIN__: only a build that reads Latin carries the Latin analyser and its word list (main.ts; src/adapters.ts)
+    define: { __BIBLIA_EDITION__: JSON.stringify(edition ? edition.id : 'original'), __BIBLIA_LATIN__: JSON.stringify(!!edition && edition.langs.includes('la')) },
     plugins: [
       ...(edition ? [editionHtml(edition)] : [devLexicon(), copyIndexes(outDir)]),
       ...(standalone ? [standaloneFiles(outDir, publicDir, edition ? `${edition.site.slug}-` : 'biblia-'), standaloneHtml(edition ? edition.site.appName : 'Biblia')] : [withoutStandaloneFiles(outDir)]),

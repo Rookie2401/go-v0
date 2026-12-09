@@ -3,11 +3,17 @@
  * New Testament (Gospels, Acts, Paul, General letters, Revelation). Names, sections and verse counts come from public/data/canon.json, copied
  * from the Biblia app's build (it derives them from the text files themselves). Chapter numbers are shown in the text's own numerals.
  */
-export type BibliaLang = 'he' | 'el' | TranslationLang;
+export type BibliaLang = 'he' | 'el' | TranslationLang | AuthorLang;
 /** The languages of Biblia's translation editions (edition.ts): each read from its publisher's USFM (usfm.ts) by the analyser GoLearn uses for it. */
 export type TranslationLang = 'hi' | 'th' | 'de' | 'es';
 export const TRANSLATION_LANGS: readonly TranslationLang[] = ['hi', 'th', 'de', 'es'];
 export const isTranslationLang = (lang: string): lang is TranslationLang => (TRANSLATION_LANGS as readonly string[]).includes(lang);
+/** The languages of Biblia's author editions (edition.ts): an author's works in the language they were written in (Augustine in Latin), read from a verified corpus (author.ts). */
+export type AuthorLang = 'la';
+export const AUTHOR_LANGS: readonly AuthorLang[] = ['la'];
+export const isAuthorLang = (lang: string): lang is AuthorLang => (AUTHOR_LANGS as readonly string[]).includes(lang);
+/** The languages whose books are plain text units (TextBook: usfm.ts), cut into words by the language's analyser: the translation and the author editions. */
+export const isTextLang = (lang: string): lang is TranslationLang | AuthorLang => isTranslationLang(lang) || isAuthorLang(lang);
 
 export interface BookInfo {
   id: string;
@@ -17,6 +23,8 @@ export interface BookInfo {
   section: string;
   /** verses per chapter */
   verses: number[];
+  /** what stands before the chapter number when a chapter is cited (an author edition: "Confessions 1." gives "Confessions 1.7"); absent: "<en> <chapter>" */
+  cite?: string;
 }
 
 export interface Division { id: string; title: string; native: string; sections: string[] }
@@ -58,7 +66,7 @@ export class Canon {
     if (!nb) return undefined;
     return { book: nb.id, ch: dir > 0 ? 1 : nb.verses.length };
   }
-  refLabel(id: string, ch: number): string { const b = this.byId.get(id); return b ? `${b.en} ${ch}` : `${id} ${ch}`; }
+  refLabel(id: string, ch: number): string { const b = this.byId.get(id); return b ? (b.cite !== undefined ? `${b.cite}${ch}` : `${b.en} ${ch}`) : `${id} ${ch}`; }
 }
 
 export function parseCanon(json: unknown): Canon {
@@ -66,9 +74,9 @@ export function parseCanon(json: unknown): Canon {
   const books: BookInfo[] = json.map((b) => {
     if (typeof b !== 'object' || b === null) throw new Error('bad canon row');
     const r = b as Record<string, unknown>;
-    const lang = r.lang === 'he' || r.lang === 'el' || (typeof r.lang === 'string' && isTranslationLang(r.lang)) ? r.lang as BibliaLang : r.lang === 'gr' ? 'el' : undefined;
+    const lang = r.lang === 'he' || r.lang === 'el' || (typeof r.lang === 'string' && isTextLang(r.lang)) ? r.lang as BibliaLang : r.lang === 'gr' ? 'el' : undefined;
     if (!lang || typeof r.id !== 'string' || typeof r.en !== 'string' || typeof r.native !== 'string' || typeof r.section !== 'string' || !Array.isArray(r.verses)) throw new Error(`bad canon row ${String(r.id)}`);
-    return { id: r.id, lang, en: r.en, native: r.native, section: r.section, verses: r.verses.map(Number) };
+    return { id: r.id, lang, en: r.en, native: r.native, section: r.section, verses: r.verses.map(Number), ...(typeof r.cite === 'string' ? { cite: r.cite } : {}) };
   });
   return new Canon(books);
 }
@@ -110,6 +118,16 @@ export function thaiNumeral(n: number): string {
   return Number.isInteger(n) && n >= 0 ? String(n).replace(/[0-9]/g, (d) => String.fromCharCode(0x0e50 + Number(d))) : String(n);
 }
 
-/** The text's own numerals: Hebrew letters, Greek letters, Devanagari or Thai digits; the German and Spanish editions write 1, 2, 3. */
+const ROMAN: ReadonlyArray<readonly [number, string]> = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+/** Roman numeral for 1–3999 in the subtractive notation (IV, IX, XL, XC), the numerals of a Latin text's books and chapters. */
+export function romanNumeral(n: number): string {
+  if (!Number.isInteger(n) || n < 1 || n > 3999) return String(n);
+  let s = '';
+  let r = n;
+  for (const [value, letters] of ROMAN) while (r >= value) { s += letters; r -= value; }
+  return s;
+}
+
+/** The text's own numerals: Hebrew letters, Greek letters, Devanagari or Thai digits, Roman numerals for Latin; the German and Spanish editions write 1, 2, 3. */
 export const numeral = (lang: BibliaLang, n: number): string =>
-  lang === 'he' ? hebrewNumeral(n) : lang === 'el' ? greekNumeral(n) : lang === 'hi' ? devanagariNumeral(n) : lang === 'th' ? thaiNumeral(n) : String(n);
+  lang === 'he' ? hebrewNumeral(n) : lang === 'el' ? greekNumeral(n) : lang === 'hi' ? devanagariNumeral(n) : lang === 'th' ? thaiNumeral(n) : lang === 'la' ? romanNumeral(n) : String(n);

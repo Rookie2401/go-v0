@@ -19,6 +19,15 @@ export interface TextVerse {
   p?: 1;
   /** a superscription that stands before this verse (a Psalm title before verse 1; a letter of Psalm 119); two lines are kept as two */
   d?: string;
+  /**
+   * An author edition only (author.ts), where `n` is the reader's own count of sentences and never a citation: the number the edition itself
+   * prints at this unit (the section number of the Confessiones), shown in place of `n`. Absent: no number is shown at this unit.
+   */
+  s?: string;
+  /** An author edition only: the edition begins a new line at this unit (a line of verse it quotes). */
+  l?: 1;
+  /** An author edition only: a label of the reader's own, not the edition's text, shown above this unit ("Praefatio", "Caput I"). */
+  h?: string;
 }
 export interface TextChapter { n: number; verses: TextVerse[] }
 export interface TextBook { book: string; chapters: TextChapter[] }
@@ -170,7 +179,7 @@ export function parseUsfmBook(usfm: string, id: string, opts: UsfmOptions = {}):
 }
 
 /** A row of an edition's canon.json (the shape the reader's `parseCanon` takes). */
-export interface CanonRow<L extends string = string> { id: string; lang: L; en: string; native: string; section: string; verses: number[] }
+export interface CanonRow<L extends string = string> { id: string; lang: L; en: string; native: string; section: string; verses: number[]; /** an author edition: what stands before the chapter number in a citation (canon.ts BookInfo) */ cite?: string }
 
 /**
  * Every book of the 66 from its file contents (keyed by USFM book code, e.g. `GEN`): the books in canon order and the canon rows. Throws when a

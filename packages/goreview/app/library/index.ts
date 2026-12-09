@@ -139,7 +139,10 @@ export function mountLibrary(host: HTMLElement, view: View, _params: readonly st
     apply(true, false);
   });
   backButton?.addEventListener('click', close);
-  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); close(); } });
+  // on the document, not the Library's own root: Escape must also work while focus stands on the shell's top bar
+  const onKey = (e: KeyboardEvent): void => { if (e.key === 'Escape' && open && view.alive() && !e.defaultPrevented) { e.preventDefault(); close(); } };
+  document.addEventListener('keydown', onKey);
+  view.onDispose(() => document.removeEventListener('keydown', onKey));
   view.onParams?.((next) => { if (!wants(next)) viaClick = false; apply(wants(next), false); });
   apply(wants(_params), true);
 }

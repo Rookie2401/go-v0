@@ -149,13 +149,15 @@ describe('the Biblia hierarchy', () => {
     expect(host.querySelector('.gl-back')!.textContent).toBe('Back to the timeline');
   });
   it('closes on the back control and on Escape, returns focus to the Biblia button and puts the timeline back in reach', () => {
-    for (const how of ['back', 'escape'] as const) {
+    for (const how of ['back', 'escape', 'escape-outside'] as const) {
       document.body.replaceChildren();
       const host = mount();
       const item = host.querySelector<HTMLButtonElement>('.gl-item')!;
       item.click();
       if (how === 'back') host.querySelector<HTMLButtonElement>('.gl-back')!.click();
-      else host.querySelector('#gl-h-editions')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      else if (how === 'escape') host.querySelector('#gl-h-editions')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      // focus on the shell's top bar, outside the Library's own root: Escape still closes
+      else document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       expect(flow(host).dataset.panel, how).toBe('timeline');
       expect(document.activeElement, how).toBe(item);
       expect(item.getAttribute('aria-expanded'), how).toBe('false');

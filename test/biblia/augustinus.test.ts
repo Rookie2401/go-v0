@@ -389,7 +389,8 @@ describe('the Augustine edition of the app', () => {
     const card = app.cardRoot()!;
     expect(card.textContent).toContain('Latin · The City of God 1.7');
     expect(card.textContent).toContain('ille');
-    expect(card.textContent).not.toMatch(/Biblia|:\d/);
+    // the citation is the edition's (book.chapter): the reader's sentence number does not follow it
+    expect(card.textContent).not.toMatch(/The City of God 1\.7[:.]\d/);
     expect(rec.enrolments).toEqual(['la|']);
     expect(rec.events.map((x) => x.kind)).toEqual(['SelectionLookedUp', 'EncounterRecorded']);
     const unit = ille.closest('.verse')!.getAttribute('data-v');
@@ -410,6 +411,26 @@ describe('the Augustine edition of the app', () => {
     await settle();
     expect(rec.events.map((x) => x.kind)).toEqual(['SelectionLookedUp', 'EncounterRecorded', 'SelectionLookedUp']); // the same sentence: no second exposure
     expect(rec.events[2].subject?.itemIds).toEqual(['lemma:la:visito:VERB']);
+  });
+
+  it('the card’s meaning is the analyser’s own word list: a word it knows has a meaning, a word it does not know says so', async () => {
+    app = await start();
+    await app.go('#/read/Conf01/1');
+    [...document.querySelectorAll<HTMLButtonElement>('.reader .prose button.word')].find((b) => b.textContent === 'laudabilis')!.click();
+    await settle();
+    let card = app.cardRoot()!;
+    // the meaning row holds the gloss of the analyser's word list (Whitaker's Words), labelled as the lemma's meaning
+    expect(card.querySelector('[data-row="meaning"]')?.textContent).toBe('praiseworthy');
+    expect(card.textContent).toMatch(/Lemma meaning/);
+    expect(card.textContent).not.toMatch(/Not in the word list/);
+    // Biblia carries no dictionary entries in any edition: the card says so under its deeper sections, in this reader's name
+    expect(card.textContent).not.toMatch(/Biblia does not carry/);
+    // OCR debris of the source ("gaudebant!s o nimium", De civitate Dei 1.3) is shown as the corpus has it and has no reading
+    await app.go('#/read/Civ01/3');
+    [...document.querySelectorAll<HTMLButtonElement>('.reader .prose button.word')].find((b) => b.textContent === 's')!.click();
+    await settle();
+    card = app.cardRoot()!;
+    expect(card.textContent).toMatch(/Not in the word list\.|No meaning given\./);
   });
 
   it('a word in the Confessiones is cited by book, chapter and section; one in a preface as the preface', async () => {

@@ -14,7 +14,7 @@ What the Library does not do, what was not checked, and every place a source dis
 - **The timeline is drawn whole, not as a virtual list.** 190 rows are light enough to draw at once (the page opens from a 243 KB file), and
   drawing them all keeps find-in-page, the age menu and scroll restoration exact. A long shelf is drawn sixty works at a time. A hand-written
   virtual list becomes worth having at perhaps ten times the entries.
-- **Not in the extension.** The copy of GoReview inside the browser extension has no Library; `#/library` there says where it is.
+- **In the extension since 2026-12-09.** The copy of GoReview inside the browser extension carries the Library as the web build does; a reader opened from it is still a web site and needs a connection.
 - **Behind the account.** On the hosted GoReview the Library is reached after sign-in, like every other screen. Nothing in it needs the
   account: opening it to visitors is a one-line change in the shell's router, left for the owner to decide.
 - **Team Luna.** The brief asks for the existing Team Luna workflow "where available". No such workflow is defined in this repository or

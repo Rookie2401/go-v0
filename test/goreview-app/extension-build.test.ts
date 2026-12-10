@@ -2,7 +2,8 @@
 /**
  * `vite build -c packages/goreview/app/vite.config.ts --mode extension` writes GoReview as a page of the GoLearn extension, to
  * packages/golearn-extension/dist/review/: relative asset paths (the page is served from chrome-extension://<id>/review/index.html),
- * the fonts as for the web build, no dictionaries and no word charts (read from the Language Store), the extension binding in the script,
+ * the fonts as for the web build, no dictionaries and no word charts (read from the Language Store), the Great Library as on the web
+ * (since 2026-12-09), the extension binding in the script,
  * nothing else of the extension's dist touched.
  *
  * The build runs in a scratch folder shaped like the extension's dist (GOREVIEW_OUT=<scratch>/dist/review) since 2026-12-02: built in
@@ -93,19 +94,30 @@ describe('the extension build of GoReview', () => {
     expect(code).toContain('golearn:lexicon-file');
     expect(code).toContain('lexicon/el/koine-index.json');
     expect(code).toContain('lexicon/he/biblical-index.json');
-    // with no dictionary and no chart the page is a few megabytes
+    // with no dictionary and no chart the page is a few megabytes (16.9 MiB measured on 2026-12-09, the Great Library's seven pictures being 1.9 of them)
     const bytes = all.reduce((n, f) => n + fs.statSync(path.join(out, f)).size, 0);
-    expect(bytes).toBeLessThan(15 * 1024 * 1024);
+    expect(bytes).toBeLessThan(19 * 1024 * 1024);
   });
 
-  it('carries nothing of the Great Library: no picture, no catalogue, none of its screen or stylesheet (it is part of GoReview on the web and in the app)', () => {
+  it('carries the Great Library as the web build does: its tile, its screen as a chunk of its own, the stage pictures, and nothing of the old picture catalogue', () => {
+    // owner, 2026-12-09: "Put it into the extension". Until then this build swapped the Library out (its old catalogue of pictures was some 21 MB).
     const assets = fs.readdirSync(path.join(out, 'assets'));
-    expect(assets.filter((f) => /^gl-|^library-/.test(f))).toEqual([]); // the Library's files are all named gl-…; its screen's chunk is library-…
+    expect(assets.filter((f) => /^library-[^/]+\.js$/.test(f))).toHaveLength(1); // the screen is fetched when the Library is first opened
+    const pictures = assets.filter((f) => /^gl-/.test(f));
+    // one picture per painting behind a stop, plus the one the tile on the review home wears; library/art (171 pictures) stays out
+    expect(pictures.filter((f) => !/^gl-(?:stage-[a-z-]+|moses)-[^/]+\.webp$/.test(f))).toEqual([]);
+    expect(pictures.filter((f) => f.startsWith('gl-stage-')).length).toBeGreaterThanOrEqual(5);
+    expect(pictures.filter((f) => f.startsWith('gl-moses-'))).toHaveLength(1);
+    expect(pictures.reduce((n, f) => n + fs.statSync(path.join(out, 'assets', f)).size, 0)).toBeLessThan(3 * 1024 * 1024);
     const code = bundle();
-    expect(code).not.toMatch(/gl-chronicle|Opening the Library|entry-library/);
-    expect(code).toContain('The Great Library is part of GoReview on the web and in the GoReview app.'); // what #/library says there
+    expect(code).toContain('entry-library'); // the tile on the review home
+    expect(code).not.toContain('The Great Library is part of GoReview on the web and in the GoReview app.'); // the stand-in is gone
     const css = assets.filter((f) => f.endsWith('.css')).map((f) => read('assets', f)).join('\n');
-    expect(css).not.toMatch(/\.gl-chronicle|\.gl-profile/);
+    expect(css).toMatch(/\.gl-/);
+    // the faces the timeline is set in are beside the stylesheet, each with its licence
+    const faces = fs.readdirSync(path.join(out, 'assets', 'fonts', 'ecclesia'));
+    expect(faces.some((f) => f.endsWith('.woff2'))).toBe(true);
+    expect(faces.filter((f) => f.endsWith('-OFL.txt')).length).toBeGreaterThanOrEqual(3);
   });
 
   it('leaves the rest of the extension’s dist alone (only dist/review is emptied)', () => {

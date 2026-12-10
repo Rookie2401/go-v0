@@ -2,7 +2,7 @@
  * The Great Library's tile on the GoReview home: a door of its own beside the decks, wearing the picture at the Library's head.
  * It is a link (not a button of the home, whose buttons start sessions), and the Library itself is fetched only when it is opened.
  *
- * The copy of GoReview inside the browser extension has no Library: its build swaps this file for library/absent.ts, whose tile is `null`.
+ * Every build carries it, the copy of GoReview inside the browser extension included (owner, 2026-12-09).
  */
 import { h } from '../dom';
 import { icon } from '../icons';

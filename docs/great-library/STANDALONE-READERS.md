@@ -4,9 +4,9 @@ The Great Library (`#/library`) is an illustrated, chronological screen of exact
 
 | Stop | Dates shown | Picture (public domain) | Readers |
 | --- | --- | --- | --- |
-| The Bible | First millennium BC – first century AD | Philippe de Champaigne, Moses with the Ten Commandments (1648), Hermitage | Biblia (Hebrew Bible and Greek New Testament) /biblia/; Spanish (Reina-Valera 1909) /biblia-spanish/; Hindi (IRV 2019) /biblia-hindi/; German (Schlachter 1951) /biblia-german/; Thai (Open Thai Common Version 2025) /biblia-thai/ |
+| The Bible | First millennium BC – first century AD | Rembrandt, Moses with the Ten Commandments (1659), Gemäldegalerie, Berlin | Biblia (Hebrew Bible and Greek New Testament) /biblia/; Spanish (Reina-Valera 1909) /biblia-spanish/; Hindi (IRV 2019) /biblia-hindi/; German (Schlachter 1951) /biblia-german/; Thai (Open Thai Common Version 2025) /biblia-thai/ |
 | Homer | Traditionally the eighth century BC | Rembrandt, Homerus (1663), Mauritshuis | /homer/ (Iliad, Odyssey, Homeric Hymns, in Greek) |
-| Euclid's Elements | About 300 BC | Raphael, School of Athens (geometry group), photograph by Marie-Lan Nguyen | /euclid-elements/ |
+| Euclid's Elements | About 300 BC | Jusepe de Ribera, Euclid (about 1630–1635), J. Paul Getty Museum | /euclid-elements/ |
 
 Order is by the beginning of each span (the Bible's span starts earliest and overlaps the other two). Homer is no longer blocked: https://rookie2401.github.io/homer/ was opened by the release manager on 2026-12-08 (#/read/Iliad/1, #/read/Odyssey/1, #/read/Hymns/1 showed Greek lines). Every address is on the page as a normal link; no App Store link, no placeholder, no other work.
 
@@ -36,3 +36,5 @@ The owner, 2026-12-09, after seeing the timeline: remove the links over it ("GoL
 - **The first picture.** While the heading is in the top half of the screen the Bible's picture stands (on a phone Homer's row otherwise reaches the middle at once); after that, the row in the middle of the screen chooses, as before. Two IntersectionObservers, no scroll handler.
 
 Rights note: the credits and sources are those PR #30 recorded in `greatLibraryCatalogue.ts`. The release manager opened each file's Wikimedia Commons page on 2026-12-08; all three carried the Public Domain Mark, and they are credited in `THIRD-PARTY-NOTICES.md`. The old Rembrandt Moses (`art/gl-moses.webp`) remains for the GoReview home tile.
+
+Two pictures changed on 2026-12-09 (owner: the Ten Commandments painting replaced by "the other Ten Commandments painting (where the commandments are in hebrew)", and "a better painting for Euclid"). The Bible's stop now stands before Rembrandt's Moses, whose tablets are written in Hebrew, in place of Champaigne's, whose tablets are in French. Euclid's stop stands before Ribera's Euclid, a painting of the man holding a book of geometrical figures, in place of the geometry group cut from Raphael's School of Athens; the choice of Ribera is the maker's, not the owner's. Both are the Commons files the catalogue already carried (`art/gl-moses.webp`, checked 2026-12-05; `art/gl-euclid.webp`, checked 2026-12-07; both Public domain), re-encoded larger for the stage from the copies of those files kept on the build machine; Ribera's was trimmed of the photographed edge of its stretcher. `readers.css` lifts the two (both are dark) as it lifts Rembrandt's Homer.

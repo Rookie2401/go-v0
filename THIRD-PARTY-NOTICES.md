@@ -455,12 +455,12 @@ The pictures behind the timeline of the Great Library (GoReview). Each is a file
 
 ### The Great Library: the five pictures of the timeline's stage
 
-The large pictures behind the five stops of the Great Library (`packages/goreview/app/library/stage/`). Each is a file of Wikimedia Commons, resized and re-encoded as WebP. The Commons pages of the Bible's, Homer's and Euclid's pictures carried the Public Domain Mark when they were checked on 2026-12-08. The pictures of Herodotus and Augustine are the same files as `gl-herodotus.webp` and `gl-augustine.webp` in the table above, with the credit and licence recorded there.
+The large pictures behind the five stops of the Great Library (`packages/goreview/app/library/stage/`). Each is a file of Wikimedia Commons, resized and re-encoded as WebP. The Commons page of Homer's picture carried the Public Domain Mark when it was checked on 2026-12-08. The Bible's and Euclid's pictures (since 2026-12-09) and those of Herodotus and Augustine are the same Commons files as `gl-moses.webp`, `gl-euclid.webp`, `gl-herodotus.webp` and `gl-augustine.webp` in the table above, with the licence recorded there.
 
 | File | Credit | Source | Licence |
 |---|---|---|---|
-| `gl-stage-bible.webp` | Philippe de Champaigne, Moses with the Ten Commandments (1648), Hermitage Museum | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Philippe_de_Champaigne_-_Moses_with_the_Ten_Commandments_-_WGA04717.jpg) | Public domain |
+| `gl-stage-bible.webp` | Rembrandt van Rijn, Moses with the Ten Commandments (1659), Gemäldegalerie, Berlin | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg) | Public domain |
 | `gl-stage-homer.webp` | Rembrandt van Rijn, Homerus (1663), Mauritshuis | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Homerus,_Rembrandt_van_Rijn,_1663,_Mauritshuis,_The_Hague.jpg) | Public domain |
-| `gl-stage-euclid.webp` | Raphael, The School of Athens (geometry group, about 1509–1511), photograph by Marie-Lan Nguyen | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:School_of_Athens_Raphael_detail_01.jpg) | Public domain |
+| `gl-stage-euclid.webp` | Jusepe de Ribera, Euclid (about 1630–1635), J. Paul Getty Museum | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Italian_-_Euclid_-_Google_Art_Project.jpg) | Public domain |
 | `gl-stage-herodotus.webp` | Marble bust of Herodotos, Roman, 2nd century AD, The Metropolitan Museum of Art, CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marble_bust_of_Herodotos_MET_DT11742_%28cropped%29.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `gl-stage-augustine.webp` | Sandro Botticelli, Saint Augustine in His Study (c. 1494), Uffizi; public-domain artwork reproduction | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_St_Augustin_dans_son_cabinet_de_travail.jpg) | Public domain |

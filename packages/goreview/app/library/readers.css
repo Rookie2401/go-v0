@@ -60,9 +60,11 @@
   -webkit-mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
   mask-image: radial-gradient(ellipse 100% 80% at center, #000 12%, rgb(0 0 0 / .88) 49%, transparent 100%);
 }
-/* each painting is brought to the same quiet level: Rembrandt's Homer is far darker than the other two, the fresco a little */
+/* each painting is brought to the same quiet level: Rembrandt's Homer and Ribera's Euclid stand in deep shadow and are lifted the most,
+   Rembrandt's Moses a little */
+.gl-art[data-art="bible"] { filter: saturate(.74) contrast(.9) brightness(1.2); }
 .gl-art[data-art="homer"] { filter: saturate(.78) contrast(.92) brightness(1.55); }
-.gl-art[data-art="euclid"] { filter: saturate(.72) contrast(.9) brightness(1.05); }
+.gl-art[data-art="euclid"] { filter: saturate(.78) contrast(.92) brightness(1.5); }
 /* the bust of Herodotus is pale marble photographed against grey, far lighter than any of the paintings: brought down so the text over it reads */
 .gl-art[data-art="herodotus"] { filter: saturate(.6) contrast(.9) brightness(.5); }
 .gl-art.is-current { opacity: 1; z-index: 1; }

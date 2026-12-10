@@ -407,8 +407,18 @@ describe.each(DISTS)('$id', (dist) => {
     const sheets = files.filter((f) => /\.css$/i.test(f));
     const named = sheets.flatMap((c) => [...fs.readFileSync(path.join(abs(dist.dir), c), 'utf8').matchAll(/url\(\s*['"]?(\.\/fonts\/[^'")]+\.woff2)['"]?\s*\)/g)].map((m) => path.posix.join(path.posix.dirname(c), m[1])));
     // the extension dist carries two stylesheets that name them (the setup app's and GoReview's page under practice/), each beside its own fonts/ copy
-    const ebNamed = named.filter((f) => !f.includes('/fonts/ecclesia/'));
+    const ebNamed = named.filter((f) => !f.includes('/fonts/ecclesia/') && !f.includes('/fonts/greek/'));
     expect([...new Set(ebNamed.map((f) => path.posix.basename(f)))].sort(), 'the stylesheets name the three EB Garamond files').toHaveLength(3);
+    // GoReview's stylesheet also names EB Garamond's Greek and Greek Extended cuts (the Great Library's polytonic Greek, 2026-12-09) in
+    // fonts/greek/, the EB Garamond licence text beside them
+    for (const f of named.filter((n) => n.includes('/fonts/greek/'))) {
+      expect(path.posix.basename(f), `${f} is an EB Garamond Greek cut`).toMatch(/^eb-garamond-greek(-ext)?-(400|600)-(normal|italic)\.woff2$/);
+      const ofl = path.posix.join(path.posix.dirname(f), 'EB-Garamond-OFL.txt');
+      expect(files, `${ofl} beside ${f}`).toContain(ofl);
+      const text = fs.readFileSync(path.join(abs(dist.dir), ofl), 'utf8');
+      expect(text).toMatch(/SIL Open Font License, Version 1\.1/);
+      expect(text).toMatch(/The EB Garamond Project Authors/);
+    }
     // GoReview's stylesheet also names Ecclesia's faces (Cormorant Garamond, Source Serif 4, Inter; SIL OFL 1.1) in fonts/ecclesia/,
     // each family's licence text beside its files
     const families: Record<string, RegExp> = { cormorantgaramond: /Copyright 2015 the Cormorant Project Authors/, sourceserif4: /Copyright 2014 The Source Serif 4 Project Authors/, inter: /Copyright 2020 The Inter Project Authors/ };

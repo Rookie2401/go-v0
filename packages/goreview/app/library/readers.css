@@ -23,8 +23,9 @@
   --gl-ivory: #f1e8d7;
   --gl-gold: #b7945d;
   --gl-line: #b7945d9e;
-  --gl-display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
-  --gl-book: 'Source Serif 4', Georgia, serif;
+  /* Greek, accents and breathings included, in EB Garamond's Greek cuts (styles.css: 'Library Greek', Greek ranges only) */
+  --gl-display: 'Library Greek', 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --gl-book: 'Library Greek', 'Source Serif 4', Georgia, serif;
   --gl-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   /* Ecclesia's camera */
   --camera-ease: cubic-bezier(.4, 0, .2, 1);
@@ -349,6 +350,11 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
 .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { transition: opacity .6s var(--camera-ease) .3s, transform .6s var(--camera-ease) .3s; }
 .gl[data-entering] .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { opacity: 0; transform: translateX(44px); transition: opacity 0s, transform 0s; }
 .gl[data-entering] :is(.gl-profile .gl-word, .gl-pin, .gl-dock-line) { transition: transform 0s; }
+/* a word of the page's name that the row does not show has nothing to fly from: it waits, and comes in as the zoom lands; going home it
+   goes first */
+.gl-profile .gl-word[data-unmatched] { transition: transform var(--camera-zoom) var(--camera-ease), opacity .3s ease calc(var(--camera-zoom) - .35s); }
+.gl[data-entering] .gl-profile .gl-word[data-unmatched] { opacity: 0; transition: opacity 0s; }
+.gl[data-returning] .gl-profile .gl-word[data-unmatched] { opacity: 0; transition: opacity .18s ease; }
 .gl[data-entering][data-panel] .gl-flow { transform: none; opacity: 1; transition: opacity 0s, transform 0s; }
 /* zooming back out (index.ts flyHome): the page stays while the name, the date and dot and the line fly home in step with the
    timeline; the rest of the page fades first; the line lands exactly over the timeline's and hands over to it as the page goes; the row

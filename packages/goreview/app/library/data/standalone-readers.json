@@ -130,6 +130,10 @@
       "about": "About this text",
       "dates": "c. 300 BC",
       "title": "Euclid’s Elements",
+      "entry": {
+        "name": "Euclid",
+        "kind": "author"
+      },
       "original": "Στοιχεῖα",
       "originalLang": "grc",
       "intro": "The thirteen books of geometry and number, built from definitions, postulates and proofs, in Greek.",

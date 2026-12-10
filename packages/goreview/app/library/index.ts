@@ -67,7 +67,12 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   const booksOf = (stop: Stop): readonly Reader[] => ('works' in stop ? stop.works : undefined) ?? stop.readers;
   /** A stop's picture and its record; a stop with none recorded yet (the Bibles in translation) has none, and stands on the plain stage. */
   const imageOf = (stop: Stop) => (stop.image ? catalogue.images[stop.image as keyof typeof catalogue.images] : undefined);
-  const isText = (stop: Stop): boolean => stop.shelf.kind === 'text';
+  /** How a stop stands on the timeline: by default its title, marked as its shelf is (an author round, a text square, with a book);
+   *  a stop may name itself otherwise there (Euclid stands as the author, as Homer does, while his page stays the Elements'). */
+  const entryOf = (stop: Stop): { name: string; kind: string } =>
+    ('entry' in stop && stop.entry) || { name: stop.title, kind: stop.shelf.kind };
+  // the dot on the page is the row's dot carried there, so it keeps the row's shape
+  const isText = (stop: Stop): boolean => entryOf(stop).kind === 'text';
 
   // ── the picture behind the page ──
   const stage = h('div', { class: 'gl-stage', role: 'group', 'aria-label': 'Artwork for the stop in view' });
@@ -94,8 +99,8 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   const chronicle = h('section', { class: 'gl-chronicle' }, spine);
   for (const stop of onLine) {
     const marker = h('span', { class: 'gl-marker', 'aria-hidden': 'true' });
-    const label = h('span', { class: 'gl-name-label' }, ...words(stop.title));
-    const name = h('button', { type: 'button', class: 'gl-name', id: `gl-entry-${stop.id}`, 'data-open': stop.shelf.id, 'aria-label': stop.title },
+    const label = h('span', { class: 'gl-name-label' }, ...words(entryOf(stop).name));
+    const name = h('button', { type: 'button', class: 'gl-name', id: `gl-entry-${stop.id}`, 'data-open': stop.shelf.id, 'aria-label': entryOf(stop).name },
       marker, isText(stop) ? glyph(doc, 'scroll', 16, 'gl-kind') : null, label, glyph(doc, 'forward', 15, 'gl-entry-arrow')) as HTMLButtonElement;
     const li = h('li', { class: 'gl-row', 'data-stop': stop.id, 'data-text': String(isText(stop)) },
       h('span', { class: 'gl-date', 'data-long': String(isLongDate(stop.dates)) }, dateText(stop.dates)),
@@ -182,6 +187,10 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   for (const stop of onLine) {
     const image = imageOf(stop);
     const title = h('h2', { id: `gl-h-${stop.id}`, tabindex: -1 }, ...words(stop.title));
+    // words of the page's name with none in the row to fly from (the row says "Euclid", the page "Euclid's Elements") fade in as the zoom
+    // lands, and fade first on the way home (readers.css)
+    const inRow = rows.get(stop.id)!.label.querySelectorAll('.gl-word').length;
+    title.querySelectorAll<HTMLElement>('.gl-word').forEach((w, i) => { if (i >= inRow) w.setAttribute('data-unmatched', ''); });
     const explore = h('button', { type: 'button', class: 'gl-link', 'aria-expanded': 'false', 'aria-controls': `gl-shelf-${stop.shelf.id}`, 'data-open': stop.shelf.id },
       stop.shelf.open, glyph(doc, 'forward', 17)) as HTMLButtonElement;
     const pin = h('span', { class: 'gl-pin' },

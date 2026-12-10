@@ -14,16 +14,16 @@ afterEach(() => { destroyRigs(); document.body.replaceChildren(); vi.unstubAllGl
 const REPO = path.resolve(__dirname, '../..');
 const css = fs.readFileSync(path.join(REPO, 'packages/goreview/app/library/readers.css'), 'utf8');
 const source = fs.readFileSync(path.join(REPO, 'packages/goreview/app/library/index.ts'), 'utf8');
-/** The released readers the Library leads to: the five Bibles, Homer, Euclid and Augustinus (Herodotus's reader has no public address yet). */
+/** The released readers the Library leads to: the five Bibles, Homer, Herodotus, Euclid and Augustinus. */
 const READERS = [
   'https://rookie2401.github.io/biblia/', 'https://rookie2401.github.io/biblia-spanish/', 'https://rookie2401.github.io/biblia-hindi/',
   'https://rookie2401.github.io/biblia-german/', 'https://rookie2401.github.io/biblia-thai/',
-  'https://rookie2401.github.io/homer/', 'https://rookie2401.github.io/euclid-elements/', 'https://rookie2401.github.io/augustinus/',
+  'https://rookie2401.github.io/homer/', 'https://rookie2401.github.io/herodotus/', 'https://rookie2401.github.io/euclid-elements/', 'https://rookie2401.github.io/augustinus/',
 ];
 /** Homer's three works: three addresses inside the one Homer reader (the owner, 2026-12-08: listed apart, "they will all lead to the same app"). */
 const HOMER_WORKS = ['https://rookie2401.github.io/homer/#/read/Iliad/1', 'https://rookie2401.github.io/homer/#/read/Odyssey/1', 'https://rookie2401.github.io/homer/#/read/Hymns/1'];
-/** Augustine's two works: two addresses inside the one Augustinus reader. */
-const AUGUSTINE_WORKS = ['https://rookie2401.github.io/augustinus/#/confessiones', 'https://rookie2401.github.io/augustinus/#/de-civitate-dei'];
+/** Augustine's two works: two addresses inside the one Augustinus reader, each at its first book. */
+const AUGUSTINE_WORKS = ['https://rookie2401.github.io/augustinus/#/read/Conf01/1', 'https://rookie2401.github.io/augustinus/#/read/Civ01/1'];
 const WORKS = [...HOMER_WORKS, ...AUGUSTINE_WORKS];
 const SHELVES = ['biblia', 'homer', 'herodotus', 'euclid', 'augustine'] as const;
 const STOP_OF = { biblia: 'bible', homer: 'homer', herodotus: 'herodotus', euclid: 'euclid', augustine: 'augustine' } as const;
@@ -89,7 +89,7 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     // every linked row leads into one of the released readers, and every reader is reached
     expect([...new Set(rows.map((href) => href.replace(/#.*$/, '')))].sort()).toEqual([...READERS].sort());
     expect(rows.filter((href) => href.includes('#'))).toEqual(WORKS);
-    expect(rows).toHaveLength(11);
+    expect(rows).toHaveLength(12);
     // on the timeline and on a stop's page there are only buttons: no reader is linked from there
     expect(host.querySelectorAll('.gl-chronicle a[href], .gl-profile a[href]')).toHaveLength(0);
     expect(host.querySelectorAll('#gl-shelf-biblia .gl-list-row')).toHaveLength(5);
@@ -105,16 +105,16 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     expect(data.stops.flatMap((s) => ('works' in s ? s.works : undefined) ?? []).map(urlOf)).toEqual(WORKS);
   });
 
-  it('names Herodotus’s Histories without a link: its reader is built but has no public address yet', () => {
+  it('leads from Herodotus’s shelf into his published reader, and leaves no row unlinked', () => {
     const host = mount();
     const shelf = host.querySelector('#gl-shelf-herodotus')!;
-    expect(shelf.querySelectorAll('a')).toHaveLength(0);
-    const row = shelf.querySelector<HTMLElement>('.gl-list-row')!;
-    expect(row.tagName).toBe('DIV');
-    expect(row.classList.contains('gl-list-row--held')).toBe(true);
-    expect(row.querySelector('.gl-list-title')!.textContent).toBe('Histories');
-    expect(row.querySelector('.gl-list-state')!.textContent).toBe('Not yet published');
-    expect(JSON.stringify(data.stops.find((s) => s.id === 'herodotus'))).not.toMatch(/https?:/);
+    const rows = [...shelf.querySelectorAll<HTMLAnchorElement>('.gl-list-row')];
+    expect(rows.map((a) => [a.tagName, a.href])).toEqual([['A', 'https://rookie2401.github.io/herodotus/']]);
+    expect(rows[0].querySelector('.gl-list-title')!.textContent).toBe('Histories');
+    // a reader without an address would be drawn as a row that cannot be pressed ("held"); since 2026-12-09 no reader is
+    expect(host.querySelectorAll('.gl-list-row--held')).toHaveLength(0);
+    expect(host.textContent).not.toMatch(/Not yet published/);
+    expect(JSON.stringify(data)).not.toMatch(/"held"/);
   });
 
   it('shows every picture’s credit, source and licence on its stop’s page and gives it real alt text and reserved space', () => {
@@ -191,7 +191,7 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-biblia :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'biblia', 'biblia-es', 'biblia-hi', 'biblia-de', 'biblia-th']);
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-homer :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'homer-iliad', 'homer-odyssey', 'homer-hymns']);
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-euclid :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'euclid']);
-    expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-herodotus :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back']);
+    expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-herodotus :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'herodotus']);
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-augustine :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'augustinus-confessiones', 'augustinus-de-civitate-dei']);
     expect(host.querySelectorAll('[tabindex]:not([tabindex="0"]):not(h2)')).toHaveLength(0);
   });
@@ -223,7 +223,7 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
       async getSession() { return session; }, async setSession(value) { session = value; }, async clearSession() { session = undefined; } } });
     expect((await rig.app.ctx.signIn({ email: 'ana@example.org', password: 'correct-horse-battery' })).ok).toBe(true);
     await rig.go('library');
-    expect(rig.root.querySelectorAll('a.gl-list-row')).toHaveLength(11);
+    expect(rig.root.querySelectorAll('a.gl-list-row')).toHaveLength(12);
     expect(rig.root.querySelectorAll('.gl-row .gl-name')).toHaveLength(5);
     expect(rig.root.querySelectorAll('.gl-profile .gl-link')).toHaveLength(5);
     expect(rig.root.querySelector('h1')?.textContent).toBe('The Great Library');

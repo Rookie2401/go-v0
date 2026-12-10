@@ -65,6 +65,14 @@ function copyFonts(fontsOut: string, licenceOut: string): void {
     fs.mkdirSync(out, { recursive: true });
     for (const f of fs.readdirSync(ecclesia)) if (f.endsWith('.woff2') || f.endsWith('-OFL.txt')) fs.copyFileSync(path.join(ecclesia, f), path.join(out, f));
   }
+  // EB Garamond's Greek and Greek Extended cuts (the files Biblia ships; SIL OFL 1.1), for the Great Library's polytonic Greek: also in
+  // their own folder, fonts/greek/, so the extension's root-level copy leaves them out; the licence beside them.
+  const greek = path.join(fontsSource, 'greek');
+  if (fs.existsSync(greek)) {
+    const out = path.join(fontsOut, 'greek');
+    fs.mkdirSync(out, { recursive: true });
+    for (const f of fs.readdirSync(greek)) if (f.endsWith('.woff2') || f.endsWith('-OFL.txt')) fs.copyFileSync(path.join(greek, f), path.join(out, f));
+  }
 }
 
 /** Hebrew's Bible and modern tables are loaded by the runtime's sharded lexicon reader. */
@@ -245,7 +253,8 @@ function devFonts(): Plugin {
       server.middlewares.use('/fonts', (req, res, next) => {
         const url = (req.url ?? '').split('?')[0];
         const name = path.basename(url);
-        const file = url.startsWith('/ecclesia/') ? path.join(fontsSource, 'ecclesia', name) : path.join(fontsSource, name);
+        const folder = ['ecclesia', 'greek'].find((d) => url.startsWith(`/${d}/`));
+        const file = folder ? path.join(fontsSource, folder, name) : path.join(fontsSource, name);
         if (!name.endsWith('.woff2') || !fs.existsSync(file)) return next();
         res.setHeader('Content-Type', 'font/woff2');
         res.end(fs.readFileSync(file));

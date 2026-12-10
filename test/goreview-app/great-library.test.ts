@@ -422,7 +422,8 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
       'greek-new-testament': { back: 'Back to text', label: 'The text', title: 'The Greek New Testament' },
       augustine: { back: 'Back to author', label: 'The works of', title: 'Augustine' },
       'masoretic-text': { back: 'Back to text', label: 'The text', title: 'The Masoretic Text' },
-      'reina-valera': { back: 'Back to text', label: 'The text', title: 'Reina-Valera 1909' },
+      // not "Reina-Valera 1909": that is the title of a retired course-library work, which no build may name (test/audit/rights.dist)
+      'reina-valera': { back: 'Back to text', label: 'The text', title: 'Reina-Valera' },
       schlachter: { back: 'Back to text', label: 'The text', title: 'Schlachter Bible 1951' },
       'indian-revised-version': { back: 'Back to text', label: 'The text', title: 'Indian Revised Version' },
       'open-thai-common-version': { back: 'Back to text', label: 'The text', title: 'Open Thai Common Version' },
@@ -763,8 +764,12 @@ describe('the Library stylesheet and script', () => {
     expect(phone.find((r) => r.selector === '.gl-chronicle')?.decls['--date-w']).toBe('125px');
     expect(rules.find((r) => r.selector === '.gl-chronicle' && r.media.length === 0)?.decls['--rail-offset']).toBe('50%');
     expect(rules.find((r) => r.selector === '.gl-chronicle' && r.media.join(' ').includes('max-width: 45rem'))?.decls['--row-h']).toBe('155px');
-    expect(css).toMatch(/--gl-display: 'Cormorant Garamond'/);
-    expect(css).toMatch(/--gl-book: 'Source Serif 4'/);
+    // Ecclesia's faces, after 'Library Greek' (EB Garamond's Greek cuts, Greek ranges only: the Latin is still Ecclesia's)
+    expect(css).toMatch(/--gl-display: 'Library Greek', 'Cormorant Garamond'/);
+    expect(css).toMatch(/--gl-book: 'Library Greek', 'Source Serif 4'/);
+    const app = fs.readFileSync(path.join(process.cwd(), 'packages/goreview/app/styles.css'), 'utf8');
+    const faces = [...app.matchAll(/@font-face \{ font-family: 'Library Greek'; [^}]*unicode-range: ([^;]+);/g)].map((m) => m[1]);
+    expect(faces).toEqual(['U+0370-03FF', 'U+0370-03FF', 'U+0370-03FF', 'U+1F00-1FFF', 'U+1F00-1FFF', 'U+1F00-1FFF']);
   });
   it('sizes text in relative units, reserves the stage’s height with svh (vh before it) and respects the safe areas', () => {
     expect(fontSizes(rules).filter((u) => u.unit === 'px')).toEqual([]);

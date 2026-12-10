@@ -64,7 +64,8 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     const host = mount();
     const rows = [...host.querySelectorAll<HTMLElement>('.gl-chronicle .gl-row')];
     expect(rows.map((r) => r.dataset.stop)).toEqual(STOPS);
-    const names = ['Homer', 'Herodotus', 'Euclid’s Elements', 'The Greek New Testament', 'Augustine', 'The Masoretic Text', 'Reina-Valera', 'Schlachter Bible', 'Indian Revised Version', 'Open Thai Common Version'];
+    // the owner, 2026-12-09: Euclid stands on the line as Homer does, by his name, as an author; his page stays the Elements'
+    const names = ['Homer', 'Herodotus', 'Euclid', 'The Greek New Testament', 'Augustine', 'The Masoretic Text', 'Reina-Valera', 'Schlachter Bible', 'Indian Revised Version', 'Open Thai Common Version'];
     expect(rows.map((r) => r.querySelector('.gl-name')!.getAttribute('aria-label'))).toEqual(names);
     expect(rows.map((r) => plain(r.querySelector('.gl-name-label')!.textContent))).toEqual(names);
     // the owner, 2026-12-09: "c. 700 BC", not "about" or "traditionally"
@@ -75,9 +76,15 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     // a short date keeps its words together; a long one may break
     expect(rows.map((r) => r.querySelector('.gl-date')!.getAttribute('data-long'))).toEqual(['false', 'false', 'false', 'false', 'false', 'true', 'false', 'false', 'false', 'false']);
     expect(rows[2]!.querySelector('.gl-date')!.textContent).toBe('c.\u00a0300\u00a0BC');
-    // a text (the Elements, the two Bible traditions) carries a scroll and Ecclesia's text colour; Homer, Herodotus and Augustine are authors
-    expect(rows.map((r) => r.dataset.text)).toEqual(['false', 'false', 'true', 'true', 'false', 'true', 'true', 'true', 'true', 'true']);
-    expect(rows.map((r) => !!r.querySelector('.gl-kind'))).toEqual([false, false, true, true, false, true, true, true, true, true]);
+    // a text (the Bibles) carries a scroll and Ecclesia's text colour; Homer, Herodotus, Euclid and Augustine are authors (a round dot)
+    expect(rows.map((r) => r.dataset.text)).toEqual(['false', 'false', 'false', 'true', 'false', 'true', 'true', 'true', 'true', 'true']);
+    expect(rows.map((r) => !!r.querySelector('.gl-kind'))).toEqual([false, false, false, true, false, true, true, true, true, true]);
+    // the dot carried to Euclid's page keeps the row's round shape; the page itself is still the text's ("Euclid's Elements")
+    expect(host.querySelector<HTMLElement>('.gl-slice[data-stop="euclid"]')!.dataset.text).toBe('false');
+    expect(plain(host.querySelector('#gl-profile-euclid h2')!.textContent)).toBe('Euclid’s Elements');
+    // the page's word the row does not show ("Elements") has nothing to fly from: it is marked to fade in as the zoom lands
+    expect([...host.querySelectorAll<HTMLElement>('#gl-profile-euclid h2 .gl-word')].map((w) => w.hasAttribute('data-unmatched'))).toEqual([false, true]);
+    expect(host.querySelectorAll('.gl-profile .gl-word[data-unmatched]')).toHaveLength(1);
     // every row has its dot, and an arrow that shows on hover and focus; both are decoration
     for (const r of rows) {
       expect(r.querySelector('.gl-marker')!.getAttribute('aria-hidden')).toBe('true');

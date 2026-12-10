@@ -39,7 +39,6 @@ packages/goreview/app/library/
   glyphs.ts, frames.ts                 drawn marks; animation frames
   library.css                          the Library's stylesheet (Ecclesia's timeline, ported)
   tile.ts                              the tile on the GoReview home
-  absent.ts                            what the extension build puts in place of the tile and the screen
   preview.html, preview.ts             a development page (no build includes it)
 packages/goreview/app/screens/library.ts   the route's door in the shell
 docs/great-library/                    these documents
@@ -97,7 +96,7 @@ its shelf and a work never draws the screen again: the timeline stays where it w
 | --- | --- |
 | web (`vite build -c packages/goreview/app/vite.config.ts`) | included; the screen, the catalogue and the shelves are separate chunks fetched on first use |
 | review (`--mode review`: the installable web app and the native wrappers) | included; the service worker precaches the screen, catalogue and shelves and the one picture of the home tile; the other pictures are cached as they are seen (`goreview-library-art-v1`, 400 entries at most) |
-| extension (`--mode extension`) | left out: the build swaps `library/tile.ts` and `library/index.ts` for `library/absent.ts` (`withoutLibrary` in `vite.config.ts`), so no Library code, stylesheet, data or picture is bundled |
+| extension (`--mode extension`) | included since 2026-12-09 (owner: "Put it into the extension"): the tile, the screen as its own chunk, the stage pictures and the tile's picture, about 2 MiB in all; until then the build swapped the Library out, because its old catalogue of pictures was some 21 MB |
 
 ## Doing things
 
@@ -137,8 +136,8 @@ Automated (`npx vitest run test/goreview-app/great-library`, 46 tests, and one m
 - `great-library.test.ts`: routes, filters and wording; the home tile; the route in the shell; the timeline; the whole journey to a work and
   back with focus and state restored; addresses opened directly and addresses that cannot be shown; a reference work offers no way to read;
   the Scripture cards; no reader, form or score of the Library's own.
-- `great-library-extension.test.ts` and `extension-build.test.ts`: the stand-in, and that the built extension page carries nothing of the
-  Library.
+- `extension-build.test.ts`: that the built extension page carries the Library (tile, screen, stage pictures) and nothing of the old
+  picture catalogue.
 
 By hand in a browser (jsdom has no layout and no animation), last done 2026-12-05 at 1280×800 and 375×812 on the preview page:
 

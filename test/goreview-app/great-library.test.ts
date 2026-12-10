@@ -542,7 +542,9 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     expect(row.hasAttribute('data-selected')).toBe(true);
     for (const word of page.querySelectorAll<HTMLElement>('.gl-word')) expect(word.style.transform).toMatch(/^translate\(-?[\d.]+px, -?[\d.]+px\) scale\([\d.]+\)$/);
     expect(slice.querySelector<HTMLElement>('.gl-pin')!.style.transform).toMatch(/^translate\(/);
-    expect(slice.querySelector<HTMLElement>('.gl-dock-line')!.style.transform).toMatch(/^translateX\(/);
+    expect(slice.querySelector<HTMLElement>('.gl-dock-line')!.style.transform).toMatch(/^translate\(/);
+    // one line: the timeline's own line is put away while the page's flies home over it, and is given back as the page goes
+    expect(css).toMatch(/\.gl\[data-returning\] \.gl-chronicle-spine[^{]*\{ opacity: 0; \}/);
     expect(document.activeElement).not.toBe(nameOf(host, 'homer'));
     // landed: the row has its name back, the page's pieces are at rest again, and focus returns to the name
     vi.advanceTimersByTime(1020);

@@ -208,7 +208,7 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
   cursor: pointer; touch-action: pan-y pinch-zoom; text-shadow: inherit; }
 .gl .gl-slice:hover { background: transparent; }
 .gl-slice[hidden] { display: none; }
-.gl-dock-line { position: absolute; top: 24px; bottom: 24px; left: var(--dock-x); width: 1px; background: var(--gl-line); }
+.gl-dock-line { position: absolute; top: 24px; bottom: 24px; left: var(--dock-x); width: 1px; background: var(--gl-line); transform-origin: 50% 0; }
 .gl-pin { position: absolute; left: 0; top: var(--pin-top, 40%); display: grid; grid-template-columns: var(--dock-x) 0; align-items: start; }
 .gl-pin > .gl-date { grid-area: 1 / 1; justify-self: end; max-width: calc(var(--dock-x) - 4px); padding-inline-end: var(--date-gap); }
 .gl-pin > .gl-marker { grid-area: 1 / 2; justify-self: start; margin-inline-start: calc((1px - var(--dot)) / 2); margin-top: var(--marker-top); }
@@ -336,6 +336,9 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
 .gl-rail { transition: opacity .49s ease; }
 .gl[data-panel]:not([data-panel="timeline"]) .gl-rail { transition-delay: .34s; }
 .gl-track { transition: transform var(--camera-slide) var(--camera-ease); }
+/* one line, as on Ecclesia: while a stop is open, and while its name flies home, the timeline's own line is put away and the page's
+   line, drawn exactly over it (index.ts lineOver), is the line that travels; it is given back in the frame the page goes */
+.gl[data-panel]:not([data-panel="timeline"]) .gl-chronicle-spine, .gl[data-returning] .gl-chronicle-spine { opacity: 0; }
 /* the name, the date and dot, and the line travel from the timeline to the page */
 .gl-profile .gl-word, .gl-pin { transition: transform var(--camera-zoom) var(--camera-ease); }
 .gl-dock-line { transition: transform var(--camera-zoom) var(--camera-ease), opacity .3s ease; }
@@ -345,11 +348,10 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
 .gl[data-entering] :is(.gl-profile .gl-word, .gl-pin, .gl-dock-line) { transition: transform 0s; }
 .gl[data-entering][data-panel] .gl-flow { transform: none; opacity: 1; transition: opacity 0s, transform 0s; }
 /* zooming back out (index.ts flyHome): the page stays while the name, the date and dot and the line fly home in step with the
-   timeline; the rest of the page fades first, the docked line hands over to the timeline's as the rows come back; the row is hidden
-   until its name lands, and the page goes in the same frame (index.ts land) */
+   timeline; the rest of the page fades first; the line lands exactly over the timeline's and hands over to it as the page goes; the row
+   is hidden until its name lands, and the page goes in the same frame (index.ts land) */
 .gl[data-returning] .gl-gallery { opacity: 1; visibility: visible; transition: opacity 0s, visibility 0s; }
 .gl[data-returning] .gl-profile :is(.gl-profile-title > p, .gl-profile-description, .gl-explore, .gl-credit) { opacity: 0; transform: none; transition: opacity .4s ease; }
-.gl[data-returning] .gl-dock-line { opacity: 0; transition: transform var(--camera-zoom) var(--camera-ease), opacity .45s ease .5s; }
 .gl[data-returning] .gl-row[data-selected] { opacity: 0; }
 /* an address opened directly is drawn where it stands, without the journey */
 .gl[data-instant] :is(.gl-flow, .gl-gallery, .gl-rail, .gl-track, .gl-art) { transition-duration: 0s; transition-delay: 0s; }

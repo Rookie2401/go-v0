@@ -411,6 +411,15 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     flow.style.setProperty('--zoom-y', `${(target.y - origin.y).toFixed(1)}px`);
     flow.style.setProperty('--zoom-s', growth > 0 && Number.isFinite(growth) ? growth.toFixed(4) : '2.45');
   };
+  /** The page's line drawn exactly over the timeline's (`spine`, where it stands in the viewport): moved across and down and cut to the
+   *  part of the timeline's line that is in view, so the one line is all the reader sees, travelling and growing to its place, as on
+   *  Ecclesia (whose timeline line is itself the line that docks). `at` is where the page's line stands without a transform. */
+  const lineOver = (at: { left: number; top: number; bottom: number }, spineAt: { x: number; top: number; bottom: number }): string => {
+    const top = Math.max(spineAt.top, at.top), bottom = Math.min(spineAt.bottom, at.bottom), tall = at.bottom - at.top;
+    const dx = (spineAt.x - at.left).toFixed(1);
+    if (!(tall > 0) || !(bottom - top > 1)) return `translate(${dx}px, 0px)`;
+    return `translate(${dx}px, ${(top - at.top).toFixed(1)}px) scaleY(${((bottom - top) / tall).toFixed(4)})`;
+  };
   const moversOf = (p: Profile): HTMLElement[] => [...p.title.querySelectorAll<HTMLElement>('.gl-word'), p.pin, p.line];
 
   /** Zooming back out: the stop's page stays while its name, its date and dot and its line fly home to the row, the timeline shrinking
@@ -430,7 +439,8 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     const rowWords = [...r.label.querySelectorAll<HTMLElement>('.gl-word')].map((w) => { const b = w.getBoundingClientRect(); return home(b.left, b.top); });
     const m = r.marker.getBoundingClientRect();
     const markerAt = home(m.left, m.top);
-    const spineX = home(spine.getBoundingClientRect().left, 0).x;
+    const sp = spine.getBoundingClientRect();
+    const spineHome = { x: home(sp.left, sp.top).x, top: home(sp.left, sp.top).y, bottom: home(sp.left, sp.bottom).y };
     const rowSize = parseFloat(win.getComputedStyle(r.name).fontSize) || 1;
     const titleSize = parseFloat(win.getComputedStyle(p.title).fontSize) || 1;
     // a timeline already faded from sight is set to zoom out from this row (an address opened directly has never zoomed)
@@ -448,7 +458,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       if (to && at) w.style.transform = `translate(${(to.x - (at.left - trackX)).toFixed(1)}px, ${(to.y - at.top).toFixed(1)}px) scale(${s})`;
     });
     p.pin.style.transform = `translate(${(markerAt.x - (pinAt.left - trackX)).toFixed(1)}px, ${(markerAt.y - pinAt.top).toFixed(1)}px)`;
-    p.line.style.transform = `translateX(${(spineX - (lineAt.left - trackX)).toFixed(1)}px)`;
+    p.line.style.transform = lineOver({ left: lineAt.left - trackX, top: lineAt.top, bottom: lineAt.bottom }, spineHome);
     returning = { stop, timer: win.setTimeout(land, ZOOM_MS + 40) };
   };
   /** The name is home: the row takes it back in the same frame as the page goes, and a stop chosen meanwhile opens. */
@@ -493,7 +503,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       words: [...row.label.querySelectorAll('.gl-word')].map((w) => w.getBoundingClientRect()),
       size: parseFloat(win.getComputedStyle(row.name).fontSize) || 0,
       marker: row.marker.getBoundingClientRect(),
-      lineX: spine.getBoundingClientRect().left,
+      spine: ((s: DOMRect) => ({ x: s.left, top: s.top, bottom: s.bottom }))(spine.getBoundingClientRect()),
     } : undefined;
     // the timeline holds still at rest until the zoom's starting places are drawn (readers.css: .gl[data-entering] .gl-flow)
     if (from) root.setAttribute('data-entering', '');
@@ -538,7 +548,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       });
       const dot = profile.pin.querySelector('.gl-marker')!.getBoundingClientRect();
       profile.pin.style.transform = `translate(${Math.round(from.marker.left - dot.left)}px, ${Math.round(from.marker.top - dot.top)}px)`;
-      profile.line.style.transform = `translateX(${Math.round(from.lineX - profile.line.getBoundingClientRect().left)}px)`;
+      profile.line.style.transform = lineOver(profile.line.getBoundingClientRect(), from.spine);
       // the starting places are drawn once, then everything travels to where it belongs
       void root.offsetWidth;
       root.removeAttribute('data-entering');

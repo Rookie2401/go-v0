@@ -215,6 +215,12 @@ Build tooling (Vite, esbuild, TypeScript, Vitest, jsdom and their dependencies) 
   (normal, italic), Source Serif 4 latin, latin-ext and greek (normal, italic), Inter latin (normal); variable weights 400–700.
   Kept in `packages/shared-fonts/ecclesia/`; copied into the GoReview builds as `assets/fonts/ecclesia/` (and `fonts/ecclesia/` beside GoReview's
   stylesheet in the extension's practice page). Used unmodified, as web fonts. The fonts are not sold by themselves.
+- **EB Garamond**, Greek and Greek Extended subsets (regular, italic and semibold; the Great Library's polytonic Greek, 2026-12-09) — SIL Open Font
+  License, Version 1.1. Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12). Licence text:
+  `EB-Garamond-OFL.txt`, beside the files in `fonts/greek/`. Source: the same `@fontsource/eb-garamond` files Biblia ships (`packages/biblia/public/fonts/`):
+  `eb-garamond-greek-400-normal.woff2`, `eb-garamond-greek-400-italic.woff2`, `eb-garamond-greek-600-normal.woff2`, `eb-garamond-greek-ext-400-normal.woff2`,
+  `eb-garamond-greek-ext-400-italic.woff2`, `eb-garamond-greek-ext-600-normal.woff2`. Kept in `packages/shared-fonts/greek/`; copied into the GoReview
+  builds as `assets/fonts/greek/`. Used unmodified, as web fonts, under the family name 'Library Greek' in the Great Library only. The fonts are not sold by themselves.
 
 ## Photography
 

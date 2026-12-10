@@ -5,15 +5,15 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "0a2d7d12bb40f3304e5c18e1ab4292e15bc093b4",
-    "tree": "92773f6aee581f3e9923c63f6b5f7883cc19e3f7",
+    "commit": "078cc5679b371dee8ee6cd92ce16ae829680b102",
+    "tree": "7690a24c5b391e327150b5299f426e005e0237b4",
     "dirty": false
   },
-  "sourceManifestSha256": "df8f43c654dfa891dae7f179d08c501af5d9111f076e9aa5c39c972a491b76e4",
+  "sourceManifestSha256": "09fd4d1a1af23c410c35b038b56f8e51205d3d28a8ff9343f1519dfd21c7a42e",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "872668879245d8c7b57e76dbfa197667cc3b464e877fc1d592779937e4d85e3c"
+      "sha256": "752317db34fe1b281bd8cba19dd581236f4ca0d2de32bd5657300a3a7e5a7f03"
     },
     {
       "path": "docs/legal/PRIVACY-POLICY.md",
@@ -1209,7 +1209,7 @@
     },
     {
       "path": "packages/goreview/app/library/data/standalone-readers.json",
-      "sha256": "b0ec54533b5ab8ebe114bfd533de8a0f4e8edcef1049e723e8b81ed866c42717"
+      "sha256": "5fcdcc5b203940137747d11a49b7160b522fd7f629c0373afd328962bd567417"
     },
     {
       "path": "packages/goreview/app/library/frames.ts",
@@ -1221,7 +1221,7 @@
     },
     {
       "path": "packages/goreview/app/library/index.ts",
-      "sha256": "3e46e1d0437886b4a75fcd5fb7308633a5493485bcf169a71adfc2d16962ad56"
+      "sha256": "89e734c7163b852cf56c122b2e9f08df4c8e5b6a799e69ae5d277ec033b07513"
     },
     {
       "path": "packages/goreview/app/library/library.css",
@@ -1233,7 +1233,7 @@
     },
     {
       "path": "packages/goreview/app/library/menu.ts",
-      "sha256": "1d5504e42aaad7383ed6988a7e9c1df34edf3d9350305cf4f724dab2dc4d70ce"
+      "sha256": "bb30dcd2d521be8fe159c3a7accdcaf96fddcf83f1319e3e18f19947fd4973fd"
     },
     {
       "path": "packages/goreview/app/library/model.ts",
@@ -1253,19 +1253,19 @@
     },
     {
       "path": "packages/goreview/app/library/readers.css",
-      "sha256": "fa42a5f17df4dbb871b352673a2424a425a60a3df52eb9b5610b3e28cbbb1eb3"
+      "sha256": "11845dae15a3d27b65ffa8d8f4cde559b8b69370e5bf7f9a9ede34633cff0292"
     },
     {
       "path": "packages/goreview/app/library/stage/gl-stage-augustine.webp",
       "sha256": "ba8733b30de7cfa8d7c9ce202e1d4e2e274020389e9a6253709fa3601d8819f2"
     },
     {
-      "path": "packages/goreview/app/library/stage/gl-stage-bible.webp",
-      "sha256": "8dbca14a844f823ae0f08d374d4caabde75e9659d1047c659cff49edd3f87095"
-    },
-    {
       "path": "packages/goreview/app/library/stage/gl-stage-euclid.webp",
       "sha256": "23c7fafb021a4982ae0eb8725befb3d607c0614c4ae11613cde36e53783b1fd2"
+    },
+    {
+      "path": "packages/goreview/app/library/stage/gl-stage-greek-new-testament.webp",
+      "sha256": "57faa05637155acfcc55793a0f4b4e213af795dbdb3e158c2327a4a88d8aac93"
     },
     {
       "path": "packages/goreview/app/library/stage/gl-stage-herodotus.webp",
@@ -1274,6 +1274,10 @@
     {
       "path": "packages/goreview/app/library/stage/gl-stage-homer.webp",
       "sha256": "396a9242ae3a2a919e6f199ebe7203590ffc8c123f59f5563f01fb31b795507c"
+    },
+    {
+      "path": "packages/goreview/app/library/stage/gl-stage-masoretic-text.webp",
+      "sha256": "8dbca14a844f823ae0f08d374d4caabde75e9659d1047c659cff49edd3f87095"
     },
     {
       "path": "packages/goreview/app/library/tile.ts",
@@ -9846,7 +9850,7 @@
     "algorithm": "FSRS-6.0",
     "sha256": "4968e995b7b7c3356cf843fc73c6f75cd5f2e1595315bde7caec9d2dd10bb287"
   },
-  "artifactManifestSha256": "54d3c0e989d429072acad1c9820ebae260a5684ada87fb79fc31dd3a4d7512ba",
+  "artifactManifestSha256": "0adc9d337af66231750440191dd5b88f0c4b76b795e345302f8c25cfa9e8bdce",
   "artifactFiles": [
     {
       "path": "EB-Garamond-OFL.txt",
@@ -9854,7 +9858,7 @@
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "872668879245d8c7b57e76dbfa197667cc3b464e877fc1d592779937e4d85e3c"
+      "sha256": "752317db34fe1b281bd8cba19dd581236f4ca0d2de32bd5657300a3a7e5a7f03"
     },
     {
       "path": "assets/ar-B1Iqjo3L.js",
@@ -9981,12 +9985,12 @@
       "sha256": "ba8733b30de7cfa8d7c9ce202e1d4e2e274020389e9a6253709fa3601d8819f2"
     },
     {
-      "path": "assets/gl-stage-bible-C6sa4ubz.webp",
-      "sha256": "8dbca14a844f823ae0f08d374d4caabde75e9659d1047c659cff49edd3f87095"
-    },
-    {
       "path": "assets/gl-stage-euclid-0dhH14nC.webp",
       "sha256": "23c7fafb021a4982ae0eb8725befb3d607c0614c4ae11613cde36e53783b1fd2"
+    },
+    {
+      "path": "assets/gl-stage-greek-new-testament-BcP5-0-C.webp",
+      "sha256": "57faa05637155acfcc55793a0f4b4e213af795dbdb3e158c2327a4a88d8aac93"
     },
     {
       "path": "assets/gl-stage-herodotus-Ckzq9cnv.webp",
@@ -9995,6 +9999,10 @@
     {
       "path": "assets/gl-stage-homer-pWKK8RDR.webp",
       "sha256": "396a9242ae3a2a919e6f199ebe7203590ffc8c123f59f5563f01fb31b795507c"
+    },
+    {
+      "path": "assets/gl-stage-masoretic-text-C6sa4ubz.webp",
+      "sha256": "8dbca14a844f823ae0f08d374d4caabde75e9659d1047c659cff49edd3f87095"
     },
     {
       "path": "assets/go-globe-frame-D8kaNpyf.png",
@@ -10025,16 +10033,16 @@
       "sha256": "d1940ad0216fb0cf1d4a01b60892734106d2e4ae35e21cfb695a57f04936a60d"
     },
     {
-      "path": "assets/index-BpXU9GwP.js",
-      "sha256": "e830da69ffe3dbc13f800627f48cdb99a92543c2884a53f4e35b9e149efb822e"
+      "path": "assets/index-C7vVrZ4h.js",
+      "sha256": "31fdbfa4e5fcf5baccb80616f629bbcb4609a45ecc01ee3e73481ea27be2bd2b"
     },
     {
       "path": "assets/jerusalem-YWyJNBCG.webp",
       "sha256": "36c704fc57e2be69ac10118ef36f476414184c11e2613fa998fd54f6205bf02c"
     },
     {
-      "path": "assets/ko-DwV9SXsl.js",
-      "sha256": "8f50f04800025b665dfdc12f3c6c9a906a84500f2cc5d0d48992ee982c063dc1"
+      "path": "assets/ko-COVsyzQ9.js",
+      "sha256": "faab1f1f8c105f7149c6eccb7607bd4516455c643183fc401dd661f3334a9710"
     },
     {
       "path": "assets/la-CwaQG1iI.js",
@@ -10045,8 +10053,8 @@
       "sha256": "3c89569476ea4d404faff5a14440b0cb581fdd7a07e475ecf81bfbda6794ba47"
     },
     {
-      "path": "assets/lang-ar-Db0_zmDJ.js",
-      "sha256": "343e5a77617d91f7353f94964a668ee0a6cdce12a76cc5ba9d6f895005bdf536"
+      "path": "assets/lang-ar-CYAOWYyz.js",
+      "sha256": "23ab73d4c0a816d1e24d911e1db4fc055b5056a77e5dfbbe1faa228c4f85eeab"
     },
     {
       "path": "assets/lang-arabic-DskV609w.js",
@@ -10057,20 +10065,20 @@
       "sha256": "c7324768bd26c74911f4d583d18cc3d0f62fcbbc14da15668ef4b4cb855bb868"
     },
     {
-      "path": "assets/lang-de-Dm08IBkw.js",
-      "sha256": "6b4109db2258d2442d680a6bd1a8c64a408f2528910da68c376135062c8d58a1"
+      "path": "assets/lang-de-ByTwW-l-.js",
+      "sha256": "c11dacb36d5360bfe3edd7709008909d3fe7fac15215cff7e8d888037f72e0ee"
     },
     {
-      "path": "assets/lang-el-r2rRZveS.js",
-      "sha256": "da5bdbd7bfaef95152e804e125e342000a2540127d3318c33caa3a2fafd03c18"
+      "path": "assets/lang-el-DnpmtMWo.js",
+      "sha256": "3a282e6d6e6fbc6dad62d3c70ec6a171f7f1c28b666daa703a79bba671c0584b"
     },
     {
-      "path": "assets/lang-es-B7FxiSfe.js",
-      "sha256": "6cb57f4b3973ace26e33c11349b4dadd4a4b016d9be6f8a286de8f458e6760f7"
+      "path": "assets/lang-es-fcaz-meS.js",
+      "sha256": "2ff6cd859e2699b437a155ea5c32a45401d52b4ec1eaa89ebe4241ff7d35d0cb"
     },
     {
-      "path": "assets/lang-fr-4yuVC6AY.js",
-      "sha256": "2880ac0bc311d13a44a69e53c949b46c091e86766b1edea984e1b6c37c408092"
+      "path": "assets/lang-fr-BSDYa4QO.js",
+      "sha256": "ffe786f824808446514970b53f680543363cd579426b3c3812acb737e4c93f1a"
     },
     {
       "path": "assets/lang-french-CIGjcOcX.js",
@@ -10081,8 +10089,8 @@
       "sha256": "cacf110d70dd5bd5150466097d9412286d6cc2dbbbb96f617ea9a5754af36c82"
     },
     {
-      "path": "assets/lang-he-BldWjuvZ.js",
-      "sha256": "0269c8a2399764d506600a1f49ccfd9fcd51db309b8db1194d3116648cde2b7a"
+      "path": "assets/lang-he-bvbQjxSe.js",
+      "sha256": "983ebdb4e7c8cb7c115c214d553ed5fee0ce7ad59241ec7a449e91ab63939c1e"
     },
     {
       "path": "assets/lang-hebrew-Bsnip4qd.js",
@@ -10093,24 +10101,24 @@
       "sha256": "fa0a59464851c6d94c25e39cd9a1706bede329c8f8b6d856911a5a63912048a0"
     },
     {
-      "path": "assets/lang-hi-JhkwTPZK.js",
-      "sha256": "f1e50cf1fa750ef72463ab91e53d1ce8f1d2845efaa051715a606d9743245bd9"
+      "path": "assets/lang-hi-EyUCEcDd.js",
+      "sha256": "71714dbcccfed820d672405bf9a5ed68e0c5bc3392bdf3af4ce7afcb15f81b94"
     },
     {
       "path": "assets/lang-hindi-DyM6_O99.js",
       "sha256": "1c7e6f34552d45229be3030177ba78df56300e64ccadf5f6e454c34b24b54548"
     },
     {
-      "path": "assets/lang-ko-BnKu0icV.js",
-      "sha256": "4f5a194b976885eac89591eb9e1fad2534f8285f5f87f3267ac18d4e65511627"
+      "path": "assets/lang-ko-CGe_r4wY.js",
+      "sha256": "5607b807ec3c2bedaf31e0661462efafb6f0f4c9ba0966f7550401d8b8f050ed"
     },
     {
       "path": "assets/lang-korean-C85yTfln.js",
       "sha256": "a124dd65e4bf88d023a69e582510a6e612a2d4bba7a2c479795d625ef50e3055"
     },
     {
-      "path": "assets/lang-la-REjHk23g.js",
-      "sha256": "8d71ce3919dd3a3d75bde1264fb57393942ee03c074054e1862f83164429e643"
+      "path": "assets/lang-la-DSwc4_aM.js",
+      "sha256": "17ab2c7e26565b76e08038f387b749dd113b30616bfca4143548004334dd6939"
     },
     {
       "path": "assets/lang-latin-BIDFCMcr.js",
@@ -10129,24 +10137,24 @@
       "sha256": "8ad39fe26f99b8746c6f6c847dc570015912211c130a986d9126f9db25d08d26"
     },
     {
-      "path": "assets/lang-nb-BhER474E.js",
-      "sha256": "683759376d3d76abf5e65abba6cbeeab07c1514c8b95468e0bba509230434936"
+      "path": "assets/lang-nb-BnSd90iO.js",
+      "sha256": "4f8d04eb2c0c38b54c50dcf55e3c403d543a510538b3c3be054fbc322728d126"
     },
     {
-      "path": "assets/lang-nn-BbDc9w5U.js",
-      "sha256": "31c44bdf4727f728df35e4d3d6e2d532626622bfb348d819afec1f8235e9d9e8"
+      "path": "assets/lang-nn-D41XYryI.js",
+      "sha256": "098c93460de57af3985996d1159643e73945850dfd1fee26eacf51db9b735823"
     },
     {
-      "path": "assets/lang-norwegian-CQfxEH33.js",
-      "sha256": "a0707b1ba75c1460b2d01eff2ae4a51f91038dcc84cbae9fb59531534320b3a0"
+      "path": "assets/lang-norwegian-CjJ2JCQ0.js",
+      "sha256": "3b14fdbc782e0db1d90f98670edb4bd92475d16d7deee404d11ada130c3297d6"
     },
     {
-      "path": "assets/lang-ru-Bf-1U6UU.js",
-      "sha256": "522f3223ba04bbf55a437c0bb2cee491f84f294a7e91e7930f3e2db3c78e81a8"
+      "path": "assets/lang-ru-BGLgLYMc.js",
+      "sha256": "f6849378ca16da6ac499e0609189df15715b012f1e16d07b125e9adfedf2fc4f"
     },
     {
-      "path": "assets/lang-sq-DR6rmhg0.js",
-      "sha256": "d0a949897738a2bc2c3f53293440d71ef9941c4a0bf0540968007a4396d5d0ea"
+      "path": "assets/lang-sq-D6rNavyD.js",
+      "sha256": "9e7e177e696dd9bc894fe49eb42039524121ad9432d2785b3ad6530fc7eb006b"
     },
     {
       "path": "assets/lang-th-PKk-XJpB.js",
@@ -10157,12 +10165,12 @@
       "sha256": "56a6f2a93f2a6677a715110c74adb6220e068ef34cd5c5e7d13072c9b9e84484"
     },
     {
-      "path": "assets/languageChoices-Bxh8KZ-4.js",
-      "sha256": "25577199cf79ea57a9c088ab55c1ca7cd95c4929dd9b9780dee7559f3e44671d"
+      "path": "assets/languageChoices-DZGRRM8c.js",
+      "sha256": "6b8c17ef80eb45f63fa585d41f2b3f3365223525283a86f2e8d97ce1f6d707c2"
     },
     {
-      "path": "assets/library-Uj0oFEV4.js",
-      "sha256": "93eb7cc28050331b06b362398241de3573a5489b23d3e437a3905e756a66dd3a"
+      "path": "assets/library-B0zUhRmy.js",
+      "sha256": "4abb0d74d5944b4efa9b367488af1ddeedf9998be00e7cc0d926fd14fff8ee07"
     },
     {
       "path": "assets/moscow-CML-W2YG.webp",
@@ -10229,16 +10237,16 @@
       "sha256": "aeca1c4f40e20e9177c12ccc4deb1b7c2f36bb7b12ee25fd846c85b228a540a5"
     },
     {
-      "path": "assets/style-B_a41Jp5.css",
-      "sha256": "604f6f6007648e8134b21fcaeeb8d6e870ff93d25bad66aa7b0072bcf4de190d"
+      "path": "assets/style-DBq6Oez3.css",
+      "sha256": "58b9c0f2de4dce14491b44269a6ec3a4624336b9992a75c6ad5bf831ed4b93a9"
     },
     {
       "path": "assets/syntax-CGmPxLTF.js",
       "sha256": "80fa8b92d9c1653a1a67c61db2bc76d90a4008a8368a2a9b7eae8aa043fc4cea"
     },
     {
-      "path": "assets/th-CSP1Prhn.js",
-      "sha256": "b2d5ef399fc202e6f8ac683bda009512daabaff572615cf62b09f1f001d11b44"
+      "path": "assets/th-0rxBlvCB.js",
+      "sha256": "d8c254f6dcccddcc60a4bf06ebfe71134fbef861f4b1974b45b0dbda45d5f4cf"
     },
     {
       "path": "assets/valle-de-angeles-BxOTzEvC.webp",
@@ -10278,7 +10286,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "632a317dd8277665dfb020ef37cfbd8dcc32ddc361e39b3d1799109ab778dd51"
+      "sha256": "ba15c436e2c9c7985c435d6d69de2c85a5016e593531a90e132a9dabf308f8c7"
     },
     {
       "path": "lexicon/ar/standard/621.json.gz",
@@ -13922,7 +13930,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "5425b82755039a0c8a46ab55992a8f311df0ebd541182c508da223553625f693"
+      "sha256": "b41125545be8325ab19239838d42bd6d08afd825adedf36d679c3529965b0642"
     }
   ]
 }

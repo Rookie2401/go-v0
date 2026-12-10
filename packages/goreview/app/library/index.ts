@@ -15,13 +15,14 @@
  *
  * Every step has its own address: #/library (the timeline), #/library/<shelf> (a stop's page), #/library/<shelf>/works (its shelf). Back is
  * one step at a time: the shelf's own link, the docked date on a stop's page, Escape, the left arrow, a sideways swipe, or the browser's Back.
- * All motion is CSS transitions (readers.css): the camera only under prefers-reduced-motion: no-preference; with reduced motion every step
- * is a fade, opacity only, and nothing travels.
+ * All motion is CSS transitions (readers.css). The camera moves for every reader, as Ecclesia's does whatever the motion setting (owner,
+ * 2026-12-09); with reduced motion only the small touches keep still and the picture's fade is short, as on Ecclesia.
  */
 import { h } from '../dom';
 import { glyph } from './glyphs';
 import { dateText, isLongDate } from './logic';
 import { createMenu, menuGroup, type Menu } from './menu';
+import { dropFrame, nextFrame } from './frames';
 import type { View } from '../screens/view';
 import catalogue from './data/standalone-readers.json';
 import './readers.css';
@@ -46,7 +47,9 @@ export function forgetLibrary(): void { /* No account or navigation state belong
 
 type Stop = (typeof catalogue.stops)[number];
 /** A row of a shelf: a reader, or a work inside one. Without `url` its reader has no public address yet (Herodotus): it is named, not linked, and `held` says why. */
-interface Reader { id: string; title: string; edition: string; lang: string; url?: string; held?: string }
+interface Reader { id: string; title: string; edition: string; lang: string; url?: string; held?: string; language?: string }
+/** How the timeline is grouped: by periods of time (its own order), by language, or by subject. */
+type Arrangement = 'time' | 'language' | 'subject';
 /** Where the Library stands, besides the timeline: a stop's own page, or its shelf. */
 interface Place { stop: Stop; panel: 'profile' | 'shelf' }
 
@@ -77,47 +80,101 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   });
   stage.append(h('div', { class: 'gl-scrim', 'aria-hidden': 'true' }));
 
-  // ── the timeline: the ages as caps on one line, a row for each stop ──
+  // ── Holy Scripture: the Bible at the head of the Library, apart from the timeline, as Ecclesia sets it (.scripture): a card for each
+  // edition, each card a link to its reader ──
+  const bible = stops.find((stop) => 'head' in stop && stop.head) as (Stop & { headTitle: string; headNote: string }) | undefined;
+  /** The stops on the timeline itself: every one but the Bible. */
+  const onLine = stops.filter((stop) => stop !== bible);
+  let scripture: HTMLElement | null = null;
+  if (bible) {
+    const image = imageOf(bible);
+    scripture = h('section', { class: 'gl-scripture', 'aria-labelledby': 'gl-scripture-h' },
+      h('div', { class: 'gl-scripture-head' },
+        h('h2', { id: 'gl-scripture-h' }, bible.headTitle),
+        h('p', {}, `${dateText(bible.dates)} · ${bible.headNote}`)),
+      h('ul', { class: 'gl-scripture-editions', 'aria-label': bible.shelf.list }, ...(bible.readers as readonly Reader[]).map((reader) =>
+        h('li', {}, h('a', { href: reader.url, 'data-reader': reader.id },
+          glyph(doc, 'book', 17),
+          h('strong', { lang: reader.lang }, reader.title),
+          h('span', { class: 'gl-scripture-lang' }, reader.language ?? ''),
+          h('span', { class: 'gl-scripture-edition' }, reader.edition))))),
+      h('p', { class: 'gl-credit gl-scripture-credit' }, `Artwork: ${image.credit}. ${image.licence}. Source: `, h('span', { class: 'gl-source' }, image.source.replace(/^https:\/\//, ''))));
+  }
+
+  // ── the timeline: a row for each stop on one line, in groups capped on the line: periods of time, or languages, or subjects ──
   interface Row { li: HTMLElement; name: HTMLButtonElement; label: HTMLElement; marker: HTMLElement }
   const rows = new Map<string, Row>();
   const ages = new Map<string, { section: HTMLElement; menu: Menu }>();
   const menus = menuGroup();
   const spine = h('span', { class: 'gl-chronicle-spine', 'aria-hidden': 'true' });
-  const chronicle = h('section', { class: 'gl-chronicle', 'aria-label': 'The works, in order of time' }, spine);
-  for (const era of catalogue.eras) {
-    const mine = stops.filter((stop) => stop.era === era.id);
-    if (!mine.length) continue;
-    const menu = createMenu(doc, win, menus, {
-      wrapper: 'gl-era-control', trigger: 'gl-era-trigger', value: era.name, label: 'Jump to an age', role: 'menuitem',
-      options: () => catalogue.eras.filter((e) => ages.has(e.id)).map((e) => ({ id: e.id, name: e.name, current: e.id === era.id })),
-      onSelect: (id) => jumpTo(id),
-    });
-    const list = h('ol', { class: 'gl-era-rows' });
-    for (const stop of mine) {
-      const marker = h('span', { class: 'gl-marker', 'aria-hidden': 'true' });
-      const label = h('span', { class: 'gl-name-label' }, ...words(stop.title));
-      const name = h('button', { type: 'button', class: 'gl-name', id: `gl-entry-${stop.id}`, 'data-open': stop.shelf.id, 'aria-label': stop.title },
-        marker, isText(stop) ? glyph(doc, 'scroll', 16, 'gl-kind') : null, label, glyph(doc, 'forward', 15, 'gl-entry-arrow')) as HTMLButtonElement;
-      const li = h('li', { class: 'gl-row', 'data-stop': stop.id, 'data-text': String(isText(stop)) },
-        h('span', { class: 'gl-date', 'data-long': String(isLongDate(stop.dates)) }, dateText(stop.dates)),
-        h('div', { class: 'gl-row-body' }, name));
-      rows.set(stop.id, { li, name, label, marker });
-      list.append(li);
-    }
-    const section = h('section', { class: 'gl-era', id: `gl-era-${era.id}`, 'aria-label': era.name }, h('div', { class: 'gl-cap' }, menu.el), list);
-    ages.set(era.id, { section, menu });
-    chronicle.append(section);
+  const chronicle = h('section', { class: 'gl-chronicle' }, spine);
+  for (const stop of onLine) {
+    const marker = h('span', { class: 'gl-marker', 'aria-hidden': 'true' });
+    const label = h('span', { class: 'gl-name-label' }, ...words(stop.title));
+    const name = h('button', { type: 'button', class: 'gl-name', id: `gl-entry-${stop.id}`, 'data-open': stop.shelf.id, 'aria-label': stop.title },
+      marker, isText(stop) ? glyph(doc, 'scroll', 16, 'gl-kind') : null, label, glyph(doc, 'forward', 15, 'gl-entry-arrow')) as HTMLButtonElement;
+    const li = h('li', { class: 'gl-row', 'data-stop': stop.id, 'data-text': String(isText(stop)) },
+      h('span', { class: 'gl-date', 'data-long': String(isLongDate(stop.dates)) }, dateText(stop.dates)),
+      h('div', { class: 'gl-row-body' }, name));
+    rows.set(stop.id, { li, name, label, marker });
   }
+  /** The ways the timeline can be arranged: each names its groups in order, and says which group a stop is in. Within a group the stops
+   *  stay in order of time. Only the groups that hold a stop are drawn. */
+  const ARRANGE: Record<Arrangement, { name: string; jump: string; heading: string; groups: readonly { id: string; name: string }[]; key(stop: Stop): string }> = {
+    time: { name: 'Time', jump: 'Jump to a period', heading: 'The works, in order of time', groups: catalogue.eras, key: (stop) => stop.era },
+    language: { name: 'Language', jump: 'Jump to a language', heading: 'The works, by language', groups: catalogue.languages, key: (stop) => stop.originalLang },
+    subject: { name: 'Subject', jump: 'Jump to a subject', heading: 'The works, by subject', groups: catalogue.subjects, key: (stop) => stop.subject },
+  };
+  let by: Arrangement = 'time';
+  let arriving = 0;
+  /** Sets the groups of the timeline afresh, the same rows moved into them; a change asked for fades the new groups in (readers.css). */
+  function arrange(next: Arrangement, asked: boolean): void {
+    by = next;
+    menus.closeAll();
+    ages.clear();
+    const way = ARRANGE[next];
+    const sections: HTMLElement[] = [];
+    for (const group of way.groups) {
+      const mine = onLine.filter((stop) => way.key(stop) === group.id);
+      if (!mine.length) continue;
+      const menu = createMenu(doc, win, menus, {
+        wrapper: 'gl-era-control', trigger: 'gl-era-trigger', value: group.name, label: way.jump, role: 'menuitem',
+        options: () => way.groups.filter((g) => ages.has(g.id)).map((g) => ({ id: g.id, name: g.name, current: g.id === group.id })),
+        onSelect: (id) => jumpTo(id),
+      });
+      const section = h('section', { class: 'gl-era', id: `gl-era-${group.id}`, 'aria-label': group.name },
+        h('div', { class: 'gl-cap' }, menu.el), h('ol', { class: 'gl-era-rows' }, ...mine.map((stop) => rows.get(stop.id)!.li)));
+      ages.set(group.id, { section, menu });
+      sections.push(section);
+    }
+    chronicle.setAttribute('aria-label', way.heading);
+    chronicle.setAttribute('data-by', next);
+    // the new groups fade in where they stand (readers.css: opacity only, so the same with reduced motion)
+    if (asked) { dropFrame(win, arriving); chronicle.setAttribute('data-arranging', ''); }
+    chronicle.replaceChildren(spine, ...sections);
+    if (asked) arriving = nextFrame(win, () => chronicle.removeAttribute('data-arranging'));
+  }
+  arrange(by, false);
+  const arrangeMenu = createMenu(doc, win, menus, {
+    wrapper: 'gl-filter gl-arrange', trigger: 'gl-filter-trigger', caption: 'Arrange by', value: ARRANGE[by].name, label: 'Arrange the timeline by', role: 'menuitemradio',
+    options: () => (Object.keys(ARRANGE) as Arrangement[]).map((id) => ({ id, name: ARRANGE[id].name, current: id === by })),
+    onSelect: (id) => {
+      if (id === by) return;
+      arrange(id as Arrangement, true);
+      arrangeMenu.setValue(ARRANGE[by].name);
+      arrangeMenu.trigger.focus({ preventScroll: true });
+    },
+  });
 
   const head = h('header', { class: 'gl-head', 'data-stop': stops[0]!.id },
-    h('h1', {}, 'The Great Library'));
+    h('h1', {}, 'The Great Library'), scripture, arrangeMenu.el);
   const flow = h('div', { class: 'gl-flow' }, head, chronicle);
 
   // ── a stop's own page: the line docked at the left with its date and dot, then the stop ──
   interface Profile { el: HTMLElement; slice: HTMLButtonElement; pin: HTMLElement; line: HTMLElement; title: HTMLElement; explore: HTMLButtonElement }
   const profiles = new Map<string, Profile>();
   const profileSide = h('div', { class: 'gl-panel gl-panel-profile' });
-  for (const stop of stops) {
+  for (const stop of onLine) {
     const image = imageOf(stop);
     const title = h('h2', { id: `gl-h-${stop.id}`, tabindex: -1 }, ...words(stop.title));
     const explore = h('button', { type: 'button', class: 'gl-link', 'aria-expanded': 'false', 'aria-controls': `gl-shelf-${stop.shelf.id}`, 'data-open': stop.shelf.id },
@@ -161,7 +218,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   };
   const shelves = new Map<string, { el: HTMLElement; title: HTMLElement }>();
   const shelfSide = h('div', { class: 'gl-panel gl-panel-shelf' });
-  for (const stop of stops) {
+  for (const stop of onLine) {
     const { shelf } = stop;
     const title = h('h2', { id: `gl-h-shelf-${shelf.id}`, tabindex: -1 }, shelf.title);
     const back = h('button', { type: 'button', class: 'gl-link gl-back', 'aria-keyshortcuts': 'ArrowLeft Escape' }, glyph(doc, 'back', 16), shelf.back) as HTMLButtonElement;
@@ -431,7 +488,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     const before = here;
     if (same(before, next)) return;
     // zooming in from the timeline: where the name, its dot and the line stand before anything moves
-    const row = !before && next && !instant && !reversing && !reduced() ? rows.get(next.stop.id) : undefined;
+    const row = !before && next && !instant && !reversing ? rows.get(next.stop.id) : undefined;
     const from = row ? {
       words: [...row.label.querySelectorAll('.gl-word')].map((w) => w.getBoundingClientRect()),
       size: parseFloat(win.getComputedStyle(row.name).fontSize) || 0,
@@ -451,7 +508,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       for (const [id, p] of profiles) { p.el.hidden = id !== next.stop.id; p.slice.hidden = id !== next.stop.id; }
       for (const [id, s] of shelves) s.el.hidden = id !== next.stop.id;
     }
-    const flight = !!before && !next && !instant && !reduced();
+    const flight = !!before && !next && !instant;
     if (flight) flyHome(before!.stop);
     root.setAttribute('data-panel', panel);
     // the chosen row gives its name to the page; zooming out, it takes the name back only when the name lands
@@ -517,7 +574,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     if (pushed > 0) { pushed--; win.history.back(); } else win.location.hash = addressOf(next);
     apply(next, false);
   }
-  for (const stop of stops) {
+  for (const stop of onLine) {
     rows.get(stop.id)!.name.addEventListener('click', () => go({ stop, panel: 'profile' }));
     const p = profiles.get(stop.id)!;
     p.explore.addEventListener('click', () => go({ stop, panel: 'shelf' }));
@@ -546,9 +603,10 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     if (across > 58 && across > Math.abs(t.clientY - start.y) * 1.5) stepBack();
   }, { passive: true });
 
-  /** `['homer']` is Homer's page, `['homer', 'works']` his shelf; anything else is the timeline. */
+  /** `['homer']` is Homer's page, `['homer', 'works']` his shelf; anything else is the timeline (the Bible's old `biblia` addresses too: its
+   *  editions are at the head of the timeline). */
   const wanted = (p: readonly string[]): Place | undefined => {
-    const stop = stops.find((s) => s.shelf.id === p[0]);
+    const stop = onLine.find((s) => s.shelf.id === p[0]);
     if (!stop || p.length > 2) return undefined;
     if (p.length === 1) return { stop, panel: 'profile' };
     return p[1] === 'works' ? { stop, panel: 'shelf' } : undefined;

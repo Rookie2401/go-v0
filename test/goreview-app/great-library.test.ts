@@ -25,9 +25,12 @@ const HOMER_WORKS = ['https://rookie2401.github.io/homer/#/read/Iliad/1', 'https
 /** Augustine's two works: two addresses inside the one Augustinus reader. */
 const AUGUSTINE_WORKS = ['https://rookie2401.github.io/augustinus/#/confessiones', 'https://rookie2401.github.io/augustinus/#/de-civitate-dei'];
 const WORKS = [...HOMER_WORKS, ...AUGUSTINE_WORKS];
-const SHELVES = ['biblia', 'homer', 'herodotus', 'euclid', 'augustine'] as const;
+/** The stops on the timeline; the Bible stands at the head, apart from it (owner, 2026-12-09). */
+const SHELVES = ['homer', 'herodotus', 'euclid', 'augustine'] as const;
 const STOP_OF = { biblia: 'bible', homer: 'homer', herodotus: 'herodotus', euclid: 'euclid', augustine: 'augustine' } as const;
-const STOPS = ['bible', 'homer', 'herodotus', 'euclid', 'augustine'];
+const STOPS = ['homer', 'herodotus', 'euclid', 'augustine'];
+/** The pictures of the stage, in order: the Bible's first. */
+const PICTURES = ['bible', ...STOPS];
 const urlOf = (r: object): string | undefined => (r as { url?: string }).url;
 let onParams: ((p: string[]) => void) | undefined;
 const mount = (params: string[] = []): HTMLElement => {
@@ -48,51 +51,54 @@ const touch = (type: string, at: { x: number; y: number }[], changed = at): Even
   Object.assign(new Event(type, { bubbles: true }), { touches: at.map((p) => ({ clientX: p.x, clientY: p.y })), changedTouches: changed.map((p) => ({ clientX: p.x, clientY: p.y })) });
 
 describe('the Library timeline, drawn as Ecclesia draws its own', () => {
-  it('has five stops in order of time, one row each under the caps of three ages: the date (as Ecclesia writes it), a dot on the line, the name', () => {
+  it('has four stops in order of time, one row each under the caps of the periods they fall in: the date (as Ecclesia writes it), a dot on the line, the name', () => {
     const host = mount();
     const rows = [...host.querySelectorAll<HTMLElement>('.gl-chronicle .gl-row')];
     expect(rows.map((r) => r.dataset.stop)).toEqual(STOPS);
-    const names = ['The Bible', 'Homer', 'Herodotus', 'Euclid’s Elements', 'Augustine'];
+    const names = ['Homer', 'Herodotus', 'Euclid’s Elements', 'Augustine'];
     expect(rows.map((r) => r.querySelector('.gl-name')!.getAttribute('aria-label'))).toEqual(names);
     expect(rows.map((r) => plain(r.querySelector('.gl-name-label')!.textContent))).toEqual(names);
     // the owner, 2026-12-09: "c. 700 BC", not "about" or "traditionally"
-    expect(rows.map((r) => plain(r.querySelector('.gl-date')!.textContent))).toEqual(['c. 1000 BC – AD 100', 'c. 700 BC', 'c. 430 BC', 'c. 300 BC', 'AD 354–430']);
+    expect(rows.map((r) => plain(r.querySelector('.gl-date')!.textContent))).toEqual(['c. 700 BC', 'c. 430 BC', 'c. 300 BC', 'AD 354–430']);
     expect(host.querySelector('.gl-chronicle')!.textContent).not.toMatch(/about|traditionally|century/i);
-    // a long date is a quieter note; a short one keeps its words together
-    expect(rows.map((r) => r.querySelector('.gl-date')!.getAttribute('data-long'))).toEqual(['true', 'false', 'false', 'false', 'false']);
-    expect(rows[3]!.querySelector('.gl-date')!.textContent).toBe('c.\u00a0300\u00a0BC');
-    // the texts (the Bible, the Elements) carry a scroll and Ecclesia's text colour; Homer, Herodotus and Augustine are authors
-    expect(rows.map((r) => r.dataset.text)).toEqual(['true', 'false', 'false', 'true', 'false']);
-    expect(rows.map((r) => !!r.querySelector('.gl-kind'))).toEqual([true, false, false, true, false]);
+    // a short date keeps its words together
+    expect(rows.map((r) => r.querySelector('.gl-date')!.getAttribute('data-long'))).toEqual(['false', 'false', 'false', 'false']);
+    expect(rows[2]!.querySelector('.gl-date')!.textContent).toBe('c.\u00a0300\u00a0BC');
+    // a text (the Elements) carries a scroll and Ecclesia's text colour; Homer, Herodotus and Augustine are authors
+    expect(rows.map((r) => r.dataset.text)).toEqual(['false', 'false', 'true', 'false']);
+    expect(rows.map((r) => !!r.querySelector('.gl-kind'))).toEqual([false, false, true, false]);
     // every row has its dot, and an arrow that shows on hover and focus; both are decoration
     for (const r of rows) {
       expect(r.querySelector('.gl-marker')!.getAttribute('aria-hidden')).toBe('true');
       expect(r.querySelector('.gl-entry-arrow')!.getAttribute('aria-hidden')).toBe('true');
     }
-    // the ages are the caps of the line, each with its menu
+    // the periods of time are the caps of the line, each with its menu (owner, 2026-12-09: "ancient, classical, medieval, renaissance, etc."); only
+    // those that hold a stop are drawn
     const ages = [...host.querySelectorAll<HTMLElement>('.gl-era')];
-    expect(ages.map((a) => a.id)).toEqual(['gl-era-scripture', 'gl-era-greece', 'gl-era-church']);
-    expect(ages.map((a) => a.querySelector('.gl-era-trigger')!.textContent)).toEqual(['Holy Scripture', 'Ancient Greece', 'Early Church']);
-    expect(ages.map((a) => [...a.querySelectorAll<HTMLElement>('.gl-row')].map((r) => r.dataset.stop))).toEqual([['bible'], ['homer', 'herodotus', 'euclid'], ['augustine']]);
+    expect(ages.map((a) => a.id)).toEqual(['gl-era-ancient', 'gl-era-classical']);
+    expect(ages.map((a) => a.querySelector('.gl-era-trigger')!.textContent)).toEqual(['Ancient', 'Classical']);
+    expect(ages.map((a) => [...a.querySelectorAll<HTMLElement>('.gl-row')].map((r) => r.dataset.stop))).toEqual([['homer'], ['herodotus', 'euclid', 'augustine']]);
+    expect(data.eras.map((e) => e.name)).toEqual(['Ancient', 'Classical', 'Medieval', 'Renaissance', 'Early Modern', 'Modern']);
     expect(host.querySelector('.gl-chronicle-spine')!.getAttribute('aria-hidden')).toBe('true');
     expect(host.querySelectorAll('h1')).toHaveLength(1);
     expect(host.querySelector('h1')!.textContent).toBe('The Great Library');
     expect(host.querySelectorAll('.gl-stage img.gl-art')).toHaveLength(5);
-    expect(data.stops.map((s) => s.era)).toEqual(['scripture', 'greece', 'greece', 'greece', 'church']);
+    expect(data.stops.map((s) => s.era)).toEqual(['scripture', 'ancient', 'classical', 'classical', 'classical']);
     // the owner, 2026-12-09: no links to the other destinations over the Library ("remove them")
     expect(host.querySelectorAll('nav, .gl-destinations')).toHaveLength(0);
   });
 
-  it('links to exactly the released readers, each on its stop’s shelf (Homer’s and Augustine’s by their works), and to nothing else', () => {
+  it('links to exactly the released readers, the Bibles from the head, the rest each on its stop’s shelf (Homer’s and Augustine’s by their works), and to nothing else', () => {
     const host = mount();
-    const rows = [...host.querySelectorAll<HTMLAnchorElement>('a.gl-list-row')].map((a) => a.href);
+    const rows = [...host.querySelectorAll<HTMLAnchorElement>('a.gl-list-row, .gl-scripture a')].map((a) => a.href);
     // every linked row leads into one of the released readers, and every reader is reached
     expect([...new Set(rows.map((href) => href.replace(/#.*$/, '')))].sort()).toEqual([...READERS].sort());
     expect(rows.filter((href) => href.includes('#'))).toEqual(WORKS);
     expect(rows).toHaveLength(11);
     // on the timeline and on a stop's page there are only buttons: no reader is linked from there
     expect(host.querySelectorAll('.gl-chronicle a[href], .gl-profile a[href]')).toHaveLength(0);
-    expect(host.querySelectorAll('#gl-shelf-biblia .gl-list-row')).toHaveLength(5);
+    expect(host.querySelectorAll('.gl-scripture-editions a')).toHaveLength(5);
+    expect(host.querySelectorAll('#gl-shelf-biblia, #gl-profile-bible, .gl-row[data-stop="bible"]')).toHaveLength(0);
     expect([...host.querySelectorAll<HTMLAnchorElement>('#gl-shelf-homer .gl-list-row')].map((a) => a.href)).toEqual(HOMER_WORKS);
     expect(host.querySelectorAll('#gl-shelf-euclid .gl-list-row')).toHaveLength(1);
     expect([...host.querySelectorAll<HTMLAnchorElement>('#gl-shelf-augustine .gl-list-row')].map((a) => a.href)).toEqual(AUGUSTINE_WORKS);
@@ -121,7 +127,7 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     const host = mount();
     for (const stop of data.stops) {
       const image = data.images[stop.image as keyof typeof data.images];
-      const credit = host.querySelector(`#gl-profile-${stop.id} .gl-credit`)!;
+      const credit = host.querySelector(stop.id === 'bible' ? '.gl-scripture-credit' : `#gl-profile-${stop.id} .gl-credit`)!;
       expect(credit.textContent).toContain(image.credit);
       expect(credit.textContent).toContain(image.licence);
       expect(credit.textContent).toContain(image.source.replace('https://', ''));
@@ -132,7 +138,7 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
       expect(Number(img.getAttribute('width'))).toBeGreaterThan(500);
       expect(Number(img.getAttribute('height'))).toBeGreaterThan(500);
     }
-    for (const name of STOPS) expect(fs.statSync(path.join(REPO, `packages/goreview/app/library/stage/gl-stage-${name}.webp`)).size).toBeGreaterThan(50_000);
+    for (const name of PICTURES) expect(fs.statSync(path.join(REPO, `packages/goreview/app/library/stage/gl-stage-${name}.webp`)).size).toBeGreaterThan(50_000);
   });
 
   it('shows the first stop’s picture while the top of the page is in view, then the picture of the row in the middle of the screen', () => {
@@ -181,14 +187,14 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
   it('keeps the controls in a sensible order: the ages and names on the timeline; on a page the way back, then its link; on a shelf the way back, then its books', () => {
     const host = mount();
     expect([...host.querySelectorAll<HTMLElement>('.gl-chronicle :is(a, button)')].map((a) => a.dataset.open ?? a.textContent))
-      .toEqual(['Holy Scripture', 'biblia', 'Ancient Greece', 'homer', 'herodotus', 'euclid', 'Early Church', 'augustine']);
+      .toEqual(['Ancient', 'homer', 'Classical', 'herodotus', 'euclid', 'augustine']);
     for (const s of SHELVES) {
       // the docked date and dot (back to the timeline) come before the page's own link, as they stand on the screen
       const page = [...host.querySelectorAll<HTMLElement>(`.gl-slice[data-stop="${STOP_OF[s]}"], #gl-profile-${STOP_OF[s]} :is(a, button)`)];
       expect(page.map((b) => b.className)).toEqual(['gl-slice', 'gl-link']);
       expect(page[0]!.compareDocumentPosition(page[1]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
-    expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-biblia :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'biblia', 'biblia-es', 'biblia-hi', 'biblia-de', 'biblia-th']);
+    expect([...host.querySelectorAll<HTMLElement>('.gl-head :is(a, button)')].map((a) => a.dataset.reader ?? a.className)).toEqual(['biblia', 'biblia-es', 'biblia-hi', 'biblia-de', 'biblia-th', 'gl-filter-trigger']);
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-homer :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'homer-iliad', 'homer-odyssey', 'homer-hymns']);
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-euclid :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back', 'euclid']);
     expect([...host.querySelectorAll<HTMLElement>('#gl-shelf-herodotus :is(a, button)')].map((a) => a.dataset.reader ?? 'back')).toEqual(['back']);
@@ -200,15 +206,67 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     const host = mount();
     const calls: unknown[] = [];
     window.scrollTo = ((arg: unknown) => { calls.push(arg); }) as typeof window.scrollTo;
-    const trigger = host.querySelector<HTMLButtonElement>('#gl-era-scripture .gl-era-trigger')!;
+    const trigger = host.querySelector<HTMLButtonElement>('#gl-era-ancient .gl-era-trigger')!;
     trigger.click();
-    const items = [...host.querySelectorAll<HTMLButtonElement>('#gl-era-scripture .gl-menu button')];
-    expect(items.map((i) => i.textContent)).toEqual(['Holy Scripture', 'Ancient Greece', 'Early Church']);
-    expect(items.map((i) => i.getAttribute('aria-current'))).toEqual(['true', null, null]);
+    const items = [...host.querySelectorAll<HTMLButtonElement>('#gl-era-ancient .gl-menu button')];
+    expect(items.map((i) => i.textContent)).toEqual(['Ancient', 'Classical']);
+    expect(items.map((i) => i.getAttribute('aria-current'))).toEqual(['true', null]);
     items[1]!.click();
     expect(calls).toHaveLength(1);
-    expect(document.activeElement).toBe(host.querySelector('#gl-era-greece .gl-era-trigger'));
+    expect(document.activeElement).toBe(host.querySelector('#gl-era-classical .gl-era-trigger'));
     window.scrollTo = (() => undefined) as typeof window.scrollTo;
+  });
+
+  it('sets the Bible at the head, apart from the timeline, as Ecclesia sets Holy Scripture: a card for each edition, each a link to its reader', () => {
+    const host = mount();
+    const head = host.querySelector<HTMLElement>('.gl-head .gl-scripture')!;
+    expect(head.querySelector('h2')!.textContent).toBe('Holy Scripture');
+    expect(plain(head.querySelector('.gl-scripture-head p')!.textContent)).toBe('c. 1000 BC – AD 100 · The Bible in five editions');
+    const cards = [...head.querySelectorAll<HTMLAnchorElement>('.gl-scripture-editions > li > a')];
+    expect(cards.map((a) => a.href)).toEqual(READERS.slice(0, 5));
+    expect(cards.map((a) => a.querySelector('strong')!.textContent)).toEqual(['Biblia', 'Biblia en español', 'हिंदी बाइबल', 'Bibel auf Deutsch', 'พระคัมภีร์ภาษาไทย']);
+    expect(cards.map((a) => a.querySelector('strong')!.getAttribute('lang'))).toEqual(['en', 'es', 'hi', 'de', 'th']);
+    expect(cards.map((a) => a.querySelector('.gl-scripture-lang')!.textContent)).toEqual(['Hebrew and Greek', 'Spanish', 'Hindi', 'German', 'Thai']);
+    expect(cards.map((a) => a.querySelector('.gl-scripture-edition')!.textContent)).toEqual([
+      'Hebrew Bible and Greek New Testament, in the original languages', 'Reina-Valera 1909', 'Indian Revised Version, 2019', 'Schlachter 1951', 'Open Thai Common Version, 2025']);
+    expect(head.querySelector('.gl-scripture-editions')!.getAttribute('aria-label')).toBe('Editions of the Bible');
+    // before the timeline, and the Bible's picture stands behind it
+    expect(head.compareDocumentPosition(host.querySelector('.gl-chronicle')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(host.querySelector('.gl-head')!.getAttribute('data-stop')).toBe('bible');
+    expect(root(host).dataset.active).toBe('bible');
+  });
+
+  it('arranges the timeline by time, by language or by subject: the same rows, in order of time within each group, under their own caps', () => {
+    const host = mount();
+    const trigger = host.querySelector<HTMLButtonElement>('.gl-arrange .gl-filter-trigger')!;
+    expect(plain(trigger.textContent)).toBe('Arrange byTime');
+    const groups = (): [string, string[]][] => [...host.querySelectorAll<HTMLElement>('.gl-era')].map((a) =>
+      [a.querySelector('.gl-era-trigger')!.textContent!, [...a.querySelectorAll<HTMLElement>('.gl-row')].map((r) => r.dataset.stop!)]);
+    const choose = (name: string): void => {
+      trigger.click();
+      const items = [...host.querySelectorAll<HTMLButtonElement>('.gl-arrange .gl-menu button')];
+      expect(items.map((i) => i.textContent)).toEqual(['Time', 'Language', 'Subject']);
+      expect(items.every((i) => i.getAttribute('role') === 'menuitemradio')).toBe(true);
+      items.find((i) => i.textContent === name)!.click();
+    };
+    const homer = host.querySelector('.gl-row[data-stop="homer"]');
+    choose('Language');
+    expect(groups()).toEqual([['Greek', ['homer', 'herodotus', 'euclid']], ['Latin', ['augustine']]]);
+    expect(plain(trigger.textContent)).toBe('Arrange byLanguage');
+    expect(host.querySelector('.gl-chronicle')!.getAttribute('aria-label')).toBe('The works, by language');
+    // the rows are the same elements, moved: their names still open their pages
+    expect(host.querySelector('.gl-row[data-stop="homer"]')).toBe(homer);
+    choose('Subject');
+    expect(groups()).toEqual([['Poetry', ['homer']], ['History', ['herodotus']], ['Mathematics', ['euclid']], ['Theology', ['augustine']]]);
+    expect(host.querySelector('#gl-era-theology .gl-era-trigger')!.parentElement!.querySelector('.gl-menu')!.getAttribute('aria-label')).toBe('Jump to a subject');
+    nameOf(host, 'euclid').click();
+    expect(panel(host)).toBe('profile');
+    onParams!([]);
+    // the arrangement stays while the reader goes into a stop and back
+    expect(groups().map(([g]) => g)).toEqual(['Poetry', 'History', 'Mathematics', 'Theology']);
+    choose('Time');
+    expect(groups()).toEqual([['Ancient', ['homer']], ['Classical', ['herodotus', 'euclid', 'augustine']]]);
+    expect(data.stops.filter((s) => s.id !== 'bible').map((s) => [s.originalLang, s.subject])).toEqual([['grc', 'poetry'], ['grc', 'history'], ['grc', 'mathematics'], ['la', 'theology']]);
   });
 
   it('does not render after navigation has disposed the screen', () => {
@@ -223,9 +281,10 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
       async getSession() { return session; }, async setSession(value) { session = value; }, async clearSession() { session = undefined; } } });
     expect((await rig.app.ctx.signIn({ email: 'ana@example.org', password: 'correct-horse-battery' })).ok).toBe(true);
     await rig.go('library');
-    expect(rig.root.querySelectorAll('a.gl-list-row')).toHaveLength(11);
-    expect(rig.root.querySelectorAll('.gl-row .gl-name')).toHaveLength(5);
-    expect(rig.root.querySelectorAll('.gl-profile .gl-link')).toHaveLength(5);
+    expect(rig.root.querySelectorAll('a.gl-list-row')).toHaveLength(6);
+    expect(rig.root.querySelectorAll('.gl-scripture-editions a')).toHaveLength(5);
+    expect(rig.root.querySelectorAll('.gl-row .gl-name')).toHaveLength(4);
+    expect(rig.root.querySelectorAll('.gl-profile .gl-link')).toHaveLength(4);
     expect(rig.root.querySelector('h1')?.textContent).toBe('The Great Library');
   });
 });
@@ -236,7 +295,7 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     expect(panel(host)).toBe('timeline');
     expect(host.querySelector('.gl-gallery')!.hasAttribute('inert')).toBe(true);
     expect(host.querySelector('.gl-flow')!.hasAttribute('inert')).toBe(false);
-    expect(SHELVES.map((s) => explore(host, s).textContent)).toEqual(['Explore Biblia', 'Explore his works', 'Explore his works', 'Explore the text', 'Explore his works']);
+    expect(SHELVES.map((s) => explore(host, s).textContent)).toEqual(['Explore his works', 'Explore his works', 'Explore the text', 'Explore his works']);
     for (const s of SHELVES) {
       const link = explore(host, s);
       expect(link.tagName).toBe('BUTTON');
@@ -250,7 +309,6 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
 
   it('opens a stop’s page on its name: its address, focus on its name, its age and what it is, its introduction, and the date and dot docked beside it', () => {
     const words = {
-      biblia: { label: 'Holy Scripture', about: 'About this text', title: 'The Bible', original: 'Biblia' },
       homer: { label: 'Ancient Greece', about: 'Life & works', title: 'Homer', original: 'Ὅμηρος' },
       herodotus: { label: 'Ancient Greece', about: 'Life & works', title: 'Herodotus', original: 'Ἡρόδοτος' },
       euclid: { label: 'Historical text', about: 'About this text', title: 'Euclid’s Elements', original: 'Στοιχεῖα' },
@@ -288,7 +346,6 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
 
   it('opens the shelf from the page: its address, aria-expanded, focus on its heading, the shelf’s own words', () => {
     const words = {
-      biblia: { back: 'Back to text', label: 'The editions of', title: 'Biblia' },
       homer: { back: 'Back to author', label: 'The works of', title: 'Homer' },
       herodotus: { back: 'Back to author', label: 'The works of', title: 'Herodotus' },
       euclid: { back: 'Back to text', label: 'The text', title: 'Euclid’s Elements' },
@@ -318,33 +375,28 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
   });
 
   it('lists the books as Ecclesia lists an author’s works: one row each, a small bound cover, the title, a line of facts, and Read', () => {
-    const host = mount(['biblia', 'works']);
-    const rows = [...shelfOf(host, 'biblia').querySelectorAll<HTMLAnchorElement>('.gl-list > li > a.gl-list-row')];
-    expect(rows.map((r) => r.querySelector('.gl-list-title')!.textContent)).toEqual(['Biblia', 'Biblia en español', 'हिंदी बाइबल', 'Bibel auf Deutsch', 'พระคัมภีร์ภาษาไทย']);
-    expect(rows.map((r) => r.querySelector('.gl-list-facts')!.textContent)).toEqual([
-      'Hebrew Bible and Greek New Testament, in the original languages', 'Reina-Valera 1909', 'Indian Revised Version, 2019', 'Schlachter 1951', 'Open Thai Common Version, 2025']);
-    expect(rows.map((r) => r.querySelector('.gl-list-state')!.textContent)).toEqual(['Read', 'Read', 'Read', 'Read', 'Read']);
+    const host = mount(['homer', 'works']);
+    // Homer's shelf: his three works, in the words the Homer reader itself uses, with what each holds
+    const rows = [...shelfOf(host, 'homer').querySelectorAll<HTMLAnchorElement>('.gl-list > li > a.gl-list-row')];
+    expect(rows.map((r) => r.querySelector('.gl-list-title')!.textContent)).toEqual(['Iliad', 'Odyssey', 'Homeric Hymns']);
+    expect(rows.map((r) => r.querySelector('.gl-list-facts')!.textContent)).toEqual(['Twenty-four books, in Greek', 'Twenty-four books, in Greek', 'Thirty-three hymns, in Greek']);
+    expect(rows.map((r) => r.querySelector('.gl-list-state')!.textContent)).toEqual(['Read', 'Read', 'Read']);
     // the cover carries the book's own title, is bound in Ecclesia's cloths in turn, and is not read out a second time
     const covers = rows.map((r) => r.querySelector<HTMLElement>('.gl-cover')!);
     expect(covers.map((c) => c.querySelector('.gl-cover-title')!.textContent)).toEqual(rows.map((r) => r.querySelector('.gl-list-title')!.textContent));
-    expect(covers.map((c) => c.getAttribute('aria-hidden'))).toEqual(['true', 'true', 'true', 'true', 'true']);
-    expect(covers.map((c) => c.style.getPropertyValue('--cover'))).toEqual(['#704c3a', '#34473a', '#6d3f3d', '#344958', '#745b37']);
-    expect([...host.querySelectorAll<HTMLElement>('.gl-cover')].map((c) => c.style.getPropertyValue('--cover'))).toHaveLength(12);
+    expect(covers.map((c) => c.getAttribute('aria-hidden'))).toEqual(['true', 'true', 'true']);
+    expect(covers.map((c) => c.style.getPropertyValue('--cover'))).toEqual(['#704c3a', '#34473a', '#6d3f3d']);
+    expect([...host.querySelectorAll<HTMLElement>('.gl-cover')].map((c) => c.style.getPropertyValue('--cover'))).toHaveLength(7);
     expect(new Set([...host.querySelectorAll<HTMLElement>('.gl-cover')].map((c) => c.style.getPropertyValue('--cover'))).size).toBe(7);
-    // a title says its own language; "Read" and the facts are English and stay so
-    expect(rows.map((r) => r.querySelector('.gl-list-title')!.getAttribute('lang'))).toEqual(['en', 'es', 'hi', 'de', 'th']);
-    expect(rows.map((r) => r.getAttribute('lang'))).toEqual([null, null, null, null, null]);
-    expect(shelfOf(host, 'biblia').querySelector('.gl-list')!.getAttribute('aria-label')).toBe('Editions of the Bible');
-    // Homer's shelf: his three works, in the words the Homer reader itself uses, with what each holds
-    const homer = [...shelfOf(host, 'homer').querySelectorAll<HTMLAnchorElement>('.gl-list-row')];
-    expect(homer.map((r) => r.querySelector('.gl-list-title')!.textContent)).toEqual(['Iliad', 'Odyssey', 'Homeric Hymns']);
-    expect(homer.map((r) => r.querySelector('.gl-list-facts')!.textContent)).toEqual(['Twenty-four books, in Greek', 'Twenty-four books, in Greek', 'Thirty-three hymns, in Greek']);
+    // "Read" and the facts are English and stay so
+    expect(rows.map((r) => r.getAttribute('lang'))).toEqual([null, null, null]);
     expect(shelfOf(host, 'homer').querySelector('.gl-list')!.getAttribute('aria-label')).toBe('Works of Homer');
     // the order within a row is Ecclesia's: cover, the title over its facts, then the action
     expect([...rows[0]!.children].map((c) => c.className)).toEqual(['gl-cover', 'gl-list-info', 'gl-list-state']);
   });
 
   it('steps back one place at a time by the way back, Escape, the left arrow and a sideways swipe: shelf to page (focus on its link), page to timeline (focus on the name)', () => {
+    vi.useFakeTimers();
     for (const how of ['link', 'escape', 'escape-outside', 'arrow-left', 'swipe-left', 'swipe-right'] as const) {
       document.body.replaceChildren();
       window.location.hash = '#/library';
@@ -372,6 +424,8 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
       expect(host.querySelector('.gl-panel-shelf')!.hasAttribute('inert'), how).toBe(true);
       back();
       expect(panel(host), how).toBe('timeline');
+      // the name flies home first (as on Ecclesia, whatever the motion setting): focus goes to it once it has landed
+      vi.advanceTimersByTime(1100);
       expect(document.activeElement, how).toBe(nameOf(host, 'homer'));
       expect(host.querySelector('.gl-gallery')!.hasAttribute('inert'), how).toBe(true);
       expect(host.querySelector('.gl-flow')!.hasAttribute('inert'), how).toBe(false);
@@ -387,8 +441,8 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     r.dispatchEvent(touch('touchend', [], [{ x: 80, y: 300 }]));
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(panel(host)).toBe('timeline');
-    nameOf(host, 'biblia').click();
-    explore(host, 'biblia').click();
+    nameOf(host, 'homer').click();
+    explore(host, 'homer').click();
     // a scroll down the list, and a short or slanting movement, are not a swipe
     for (const to of [{ x: 190, y: 80 }, { x: 160, y: 300 }, { x: 120, y: 230 }]) {
       r.dispatchEvent(touch('touchstart', [{ x: 200, y: 300 }]));
@@ -402,16 +456,18 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
   });
 
   it('follows the address: #/library/<shelf> is the stop’s page, #/library/<shelf>/works its shelf, the browser’s Back steps back, unknown addresses settle on the timeline', () => {
-    const host = mount(['biblia', 'works']);
+    vi.useFakeTimers();
+    const host = mount(['herodotus', 'works']);
     expect(panel(host)).toBe('shelf');
-    expect(shown(host, '.gl-shelf')).toEqual(['biblia']);
-    expect(document.activeElement).toBe(shelfOf(host, 'biblia').querySelector('h2'));
-    onParams!(['biblia']);
+    expect(shown(host, '.gl-shelf')).toEqual(['herodotus']);
+    expect(document.activeElement).toBe(shelfOf(host, 'herodotus').querySelector('h2'));
+    onParams!(['herodotus']);
     expect(panel(host)).toBe('profile');
-    expect(document.activeElement).toBe(explore(host, 'biblia'));
+    expect(document.activeElement).toBe(explore(host, 'herodotus'));
     onParams!([]);
     expect(panel(host)).toBe('timeline');
-    expect(document.activeElement).toBe(nameOf(host, 'biblia'));
+    vi.advanceTimersByTime(1100);
+    expect(document.activeElement).toBe(nameOf(host, 'herodotus'));
     onParams!(['homer']);
     expect(panel(host)).toBe('profile');
     expect(shown(host, '.gl-profile')).toEqual(['homer']);
@@ -420,11 +476,13 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     expect(panel(host)).toBe('shelf');
     expect(shown(host, '.gl-shelf')).toEqual(['euclid']);
     expect(document.activeElement).toBe(shelfOf(host, 'euclid').querySelector('h2'));
-    expect(SHELVES.map((x) => explore(host, x).getAttribute('aria-expanded'))).toEqual(['false', 'false', 'false', 'true', 'false']);
+    expect(SHELVES.map((x) => explore(host, x).getAttribute('aria-expanded'))).toEqual(['false', 'false', 'true', 'false']);
     onParams!(['plato', 'works']);
     expect(panel(host)).toBe('timeline');
+    vi.advanceTimersByTime(1100);
     expect(document.activeElement).toBe(nameOf(host, 'euclid'));
-    for (const params of [['nonsense'], ['bible'], ['homer', 'nonsense'], ['homer', 'works', 'iliad']]) {
+    // the Bible's old addresses settle on the timeline too: its editions stand at the head of it
+    for (const params of [['nonsense'], ['bible'], ['biblia'], ['biblia', 'works'], ['homer', 'nonsense'], ['homer', 'works', 'iliad']]) {
       expect(root(mount(params)).dataset.panel, params.join('/')).toBe('timeline'); // a stop's own id is not its address
     }
     expect(root(mount(['euclid'])).dataset.panel).toBe('profile');
@@ -524,13 +582,13 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     const io = watch();
     const host = mount();
     io.top(false);
-    io.middle('bible', true);
+    io.middle('augustine', true);
     nameOf(host, 'euclid').click();
     expect(root(host).dataset.active).toBe('euclid');
     vi.advanceTimersByTime(1500);
     escape();
     // the shrinking rows sweep through the middle of the screen: nothing changes
-    io.middle('bible', false);
+    io.middle('augustine', false);
     io.middle('homer', true);
     expect(root(host).dataset.active).toBe('euclid');
     vi.advanceTimersByTime(1020);
@@ -546,7 +604,7 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
     vi.useFakeTimers();
     const host = mount();
     const arts = [...host.querySelectorAll<HTMLElement>('.gl-art')];
-    const layers = (): string[] => arts.flatMap((a, i) => (a.dataset.layer ? [`${STOPS[i]}:${a.dataset.layer}`] : []));
+    const layers = (): string[] => arts.flatMap((a, i) => (a.dataset.layer ? [`${PICTURES[i]}:${a.dataset.layer}`] : []));
     const focus = (shelf: string): void => { nameOf(host, shelf).dispatchEvent(new FocusEvent('focusin', { bubbles: true })); };
     expect(layers()).toEqual(['bible:front']);
     focus('homer');
@@ -585,23 +643,25 @@ describe('the Library stylesheet and script', () => {
     expect([...source.matchAll(/addEventListener\('touch\w+'[\s\S]*?\}, \{ passive: true \}\)/g)]).toHaveLength(3);
     expect(source).not.toMatch(/touchmove/);
   });
-  it('moves with Ecclesia’s camera, in transforms and opacity only, and only for readers who have not asked for reduced motion; for those, it only fades', () => {
+  it('moves with Ecclesia’s camera, in transforms and opacity only, for every reader as Ecclesia does; with reduced motion only the small touches keep still and the picture’s fade is short', () => {
     const motion = rules.filter((r) => 'transition' in r.decls || 'animation' in r.decls);
     expect(motion.length).toBeGreaterThan(10);
-    const reduced = motion.filter((r) => r.media.join(' ').includes('prefers-reduced-motion: reduce'));
-    expect(reduced.length).toBeGreaterThan(4);
-    for (const r of reduced) {
-      // nothing travels or grows under reduced motion: every part of every transition there is opacity (or visibility, which hides at the end of a fade)
-      for (const part of (r.decls.transition ?? '').split(',')) expect(part.trim(), r.selector).toMatch(/^(opacity|visibility) /);
-      if (r.decls['transition-duration']) expect(r.decls['transition-duration']).toBe('0s');
-    }
-    expect(css).toMatch(/prefers-reduced-motion: reduce\) \{[\s\S]*\.gl-art\[data-layer="front"\] \{ transition: opacity var\(--art-fade\) ease-in-out; \}/);
-    for (const r of motion.filter((m) => !reduced.includes(m))) {
-      expect(r.media.join(' '), r.selector).toContain('prefers-reduced-motion: no-preference');
+    for (const r of motion) {
       // the camera moves by transform, the pictures and pages fade; the small touches change colour, background or glow, never the layout
       expect(r.decls.transition ?? '', r.selector).toMatch(/^(opacity|color|background|transform) /);
       expect(r.decls.animation).toBeUndefined();
     }
+    // the owner, 2026-12-09: "I want the Ecclesia transitions as the timeline zooms in and slides". Ecclesia moves its camera whatever the
+    // reader's motion setting: so the zoom, the flight home and the slide stand outside any media query
+    for (const selector of ['.gl-flow', '.gl-track', '.gl-pin', '.gl-art[data-layer="front"]']) {
+      expect(rules.some((r) => r.selector === selector && !r.media.length && 'transition' in r.decls), selector).toBe(true);
+    }
+    // the small touches wait for no-preference; with reduced motion, Ecclesia's own: a short picture fade, the hover arrows still
+    const touches = motion.filter((r) => r.media.join(' ').includes('no-preference')).map((r) => r.selector);
+    expect(touches).toEqual(expect.arrayContaining(['.gl-entry-arrow', '.gl-link svg', '.gl-chevron', '.gl-menu']));
+    const reduced = rules.filter((r) => r.media.join(' ').includes('prefers-reduced-motion: reduce'));
+    expect(reduced.map((r) => r.selector)).toEqual(['.gl-art[data-layer="front"]', '.gl-entry-arrow', '.gl-link svg']);
+    expect(reduced[0]!.decls['transition-duration']).toBe('.18s, var(--camera-slide)');
     expect(css).not.toMatch(/transition:[^;]*(all|top|left|height|width|margin)/);
     // Ecclesia's own camera: --camera-zoom-time .98s, --camera-slide-time .88s, --camera-ease cubic-bezier(.4, 0, .2, 1), --art-pan clamp(56px, 17vw, 230px)
     expect(css).toMatch(/--camera-ease: cubic-bezier\(\.4, 0, \.2, 1\);/);

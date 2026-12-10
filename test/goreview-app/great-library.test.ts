@@ -240,9 +240,9 @@ describe('the Library timeline, drawn as Ecclesia draws its own', () => {
     expect(mt.querySelector('.gl-intro')!.textContent).toMatch(/as the Masoretes fixed it.*c\. 7th–10th century AD.*Leningrad Codex of AD 1008\/9/);
     expect(nt.querySelector('.gl-intro')!.textContent).toMatch(/mid to late first century.*SBL Greek New Testament/);
     expect([nt, mt].map((p) => p.querySelector('.gl-link')!.textContent)).toEqual(['Explore the text', 'Explore the text']);
-    // the Bible's own picture of each: Papyrus 46 and the Leningrad Codex
+    // a picture of each: Papyrus 46; Rembrandt's Moses, the tablets in Hebrew (owner, 2026-12-09: 'attach the ten commandments to the Masoretic texts')
     expect(host.querySelector<HTMLImageElement>('.gl-art[data-art="greek-new-testament"]')!.alt).toMatch(/Papyrus 46/);
-    expect(host.querySelector<HTMLImageElement>('.gl-art[data-art="masoretic-text"]')!.alt).toMatch(/Leningrad Codex/);
+    expect(host.querySelector<HTMLImageElement>('.gl-art[data-art="masoretic-text"]')!.alt).toMatch(/Ten Commandments.*in Hebrew/);
     expect(data.stops.map((s) => s.discipline)).toEqual(['literature', 'history', 'mathematics', 'bible', 'theology', 'bible']);
     expect(data.stops.map((s) => s.originalLang)).toEqual(['grc', 'grc', 'grc', 'grc', 'la', 'he']);
   });

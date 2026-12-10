@@ -1,0 +1,1 @@
+import{t as e}from"./lang-norwegian-BvBeI8ut.js";var t=e(`nn`);export{t as nnAdapter};

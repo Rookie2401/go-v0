@@ -295,6 +295,12 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
   .gl-explore, .gl-profile > .gl-credit { grid-column: 1; }
 }
 @media (max-width: 35rem) {
+  /* the two filters stay side by side on a phone: two columns, each caption over its value */
+  .gl-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; width: 100%; margin-top: 20px; }
+  .gl-filter { display: flex; justify-content: center; }
+  .gl .gl-filter .gl-filter-trigger { position: relative; flex-direction: column; gap: 4px; padding: 6px 16px; }
+  .gl-filter .gl-filter-trigger > span { white-space: nowrap; }
+  .gl-filter .gl-filter-trigger .gl-chevron { position: absolute; right: -2px; bottom: 15px; }
   .gl { --rail-w: clamp(145px, 42vw, 174px); --dock-x: 118px; --name-gutter: 12px; }
   .gl-chronicle { --date-w: 125px; --era-bar: 181px; }
   .gl-cap > .gl-era-control { width: min(206px, calc(100vw - 24px)); }

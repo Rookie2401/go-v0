@@ -415,7 +415,8 @@ describe('from a name to its page, and from the page to its books, as Ecclesia g
       'greek-new-testament': { back: 'Back to text', label: 'The text', title: 'The Greek New Testament' },
       augustine: { back: 'Back to author', label: 'The works of', title: 'Augustine' },
       'masoretic-text': { back: 'Back to text', label: 'The text', title: 'The Masoretic Text' },
-      'reina-valera': { back: 'Back to text', label: 'The text', title: 'Reina-Valera 1909' },
+      // not "Reina-Valera 1909": that is the title of a retired course-library work, which no build may name (test/audit/rights.dist)
+      'reina-valera': { back: 'Back to text', label: 'The text', title: 'Reina-Valera' },
       schlachter: { back: 'Back to text', label: 'The text', title: 'Schlachter Bible 1951' },
       'indian-revised-version': { back: 'Back to text', label: 'The text', title: 'Indian Revised Version' },
       'open-thai-common-version': { back: 'Back to text', label: 'The text', title: 'Open Thai Common Version' },

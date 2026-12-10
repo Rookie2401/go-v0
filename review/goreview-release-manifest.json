@@ -5,11 +5,11 @@
   "releaseEligible": true,
   "buildMode": "release",
   "git": {
-    "commit": "078cc5679b371dee8ee6cd92ce16ae829680b102",
-    "tree": "7690a24c5b391e327150b5299f426e005e0237b4",
+    "commit": "5d02e128ba91a77c3850040ad8a0015568325918",
+    "tree": "2cabbe1160f008fc34cd261b2d55371b9bb642f9",
     "dirty": false
   },
-  "sourceManifestSha256": "09fd4d1a1af23c410c35b038b56f8e51205d3d28a8ff9343f1519dfd21c7a42e",
+  "sourceManifestSha256": "9f6ddedbe8324202c5522ad76c3c912a6a4388ff351891da0d8424912b1ef4b5",
   "sourceFiles": [
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -381,7 +381,7 @@
     },
     {
       "path": "packages/goreview/app/README.md",
-      "sha256": "c8ad56cd00b921082686390f2ff2aafa2dbfab9edf0dbc3d6870cd4629eb6252"
+      "sha256": "dafc7c4b7ac20ef24a4579ac5807db6dfccf823fb8fe1bae4fdb77371ca0990b"
     },
     {
       "path": "packages/goreview/app/accountClient.ts",
@@ -498,10 +498,6 @@
     {
       "path": "packages/goreview/app/legal.ts",
       "sha256": "bad6bcdb58ee70fd55c6d9b10caa3fc8982d5b5fb0dbfe22ba1f611ed8b84016"
-    },
-    {
-      "path": "packages/goreview/app/library/absent.ts",
-      "sha256": "6d3f92d7dbc6a1112e0b469d8c67f0edbbf212601e139f65ed7f0bc746149b5f"
     },
     {
       "path": "packages/goreview/app/library/art-index.ts",
@@ -1281,7 +1277,7 @@
     },
     {
       "path": "packages/goreview/app/library/tile.ts",
-      "sha256": "03eb696202b96e517192718c73223648d976202bc45bc2c729aa0dcd16531940"
+      "sha256": "c8db6c5d6823a687b6590c12801cde736b493e90e85bd932b9ede9b2b40f9a8a"
     },
     {
       "path": "packages/goreview/app/live.ts",
@@ -1465,7 +1461,7 @@
     },
     {
       "path": "packages/goreview/app/screens/library.ts",
-      "sha256": "7792b1fdee810691822f7e4e29d35d21c0caeb26ce1741e68aa4dc04cd378242"
+      "sha256": "827050d6b5d59bac8dde91ff75800771a91a2f236f296015ae95976962ccc5f9"
     },
     {
       "path": "packages/goreview/app/screens/licences.ts",
@@ -1609,7 +1605,7 @@
     },
     {
       "path": "packages/goreview/app/vite.config.ts",
-      "sha256": "24285063db49c8c37f20b922bf74ecf24b60a5b8cd81f4125b15252c273a9cdc"
+      "sha256": "3461d16443134960557c620be5cec705814bb193b4097eb1f938709298c040ef"
     },
     {
       "path": "packages/goreview/app/workspace.ts",

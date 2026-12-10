@@ -65,7 +65,8 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   const stops = catalogue.stops;
   /** What stands on a stop's shelf: its works where it names them (Homer's three, Augustine's two, each inside its one reader), otherwise its readers. */
   const booksOf = (stop: Stop): readonly Reader[] => ('works' in stop ? stop.works : undefined) ?? stop.readers;
-  const imageOf = (stop: Stop) => catalogue.images[stop.image as keyof typeof catalogue.images];
+  /** A stop's picture and its record; a stop with none recorded yet (the Bibles in translation) has none, and stands on the plain stage. */
+  const imageOf = (stop: Stop) => (stop.image ? catalogue.images[stop.image as keyof typeof catalogue.images] : undefined);
   const isText = (stop: Stop): boolean => stop.shelf.kind === 'text';
 
   // ── the picture behind the page ──
@@ -73,10 +74,11 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   const arts = new Map<string, HTMLElement>();
   stops.forEach((stop, i) => {
     const image = imageOf(stop);
-    const img = h('img', {
+    // without a picture, a plain layer of the stage's own ground takes the picture's place, so the one before fades away the same way
+    const img = image && stop.image ? h('img', {
       class: 'gl-art', 'data-art': stop.image, src: pictures[stop.image], alt: image.alt, width: image.width, height: image.height, decoding: 'async',
       loading: i === 0 ? 'eager' : 'lazy', style: `--pos-d: ${image.focus.desktop}; --pos-m: ${image.focus.mobile}`,
-    });
+    }) : h('div', { class: 'gl-art gl-art--plain', 'data-art': 'none', 'data-stop': stop.id, 'aria-hidden': 'true' });
     arts.set(stop.id, img); stage.append(img);
   });
   stage.append(h('div', { class: 'gl-scrim', 'aria-hidden': 'true' }));
@@ -198,7 +200,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
         h('p', { class: 'gl-label' }, stop.about),
         h('p', { class: 'gl-intro' }, stop.intro)),
       h('p', { class: 'gl-explore' }, explore),
-      h('p', { class: 'gl-credit' }, `Artwork: ${image.credit}. ${image.licence}. Source: `, h('span', { class: 'gl-source' }, image.source.replace(/^https:\/\//, ''))));
+      image ? h('p', { class: 'gl-credit' }, `Artwork: ${image.credit}. ${image.licence}. Source: `, h('span', { class: 'gl-source' }, image.source.replace(/^https:\/\//, ''))) : null);
     profiles.set(stop.id, { el, slice, pin, line, title, explore });
     profileSide.append(slice, el);
   }
@@ -253,6 +255,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     if (state) img.setAttribute('data-layer', state); else img.removeAttribute('data-layer');
   };
   const loaded = (img: HTMLImageElement): Promise<void> => {
+    if (!(img instanceof win.HTMLImageElement)) return Promise.resolve();
     if (img.complete && img.naturalWidth > 0) return Promise.resolve();
     img.loading = 'eager';
     return typeof img.decode === 'function' ? img.decode() : Promise.resolve();
@@ -292,7 +295,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       for (const [key, img] of arts) {
         const on = key === id;
         img.classList.toggle('is-current', on);
-        if (on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+        if (on && img.tagName === 'IMG') img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
       }
     }
     showPicture(id, delayMs, instant);

@@ -75,6 +75,8 @@
 /* the bust of Herodotus is pale marble photographed against grey, far lighter than any of the paintings: brought down so the text over it reads */
 .gl-art[data-art="herodotus"] { filter: saturate(.6) contrast(.9) brightness(.5); }
 /* index.ts lays at most two pictures: the one in front, fading in, over the one it covers (data-layer) */
+/* a stop without a picture: the stage's own ground, laid like a picture */
+.gl-art--plain { background: var(--gl-ground); filter: none; }
 .gl-art[data-layer="back"] { opacity: 1; z-index: 1; }
 .gl-art[data-layer="front"] { opacity: 1; z-index: 2; }
 .gl[data-panel="shelf"] .gl-art { transform: translateX(calc(-1 * var(--art-pan))); }
@@ -301,6 +303,10 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
   .gl .gl-filter .gl-filter-trigger { position: relative; flex-direction: column; gap: 4px; padding: 6px 16px; }
   .gl-filter .gl-filter-trigger > span { white-space: nowrap; }
   .gl-filter .gl-filter-trigger .gl-chevron { position: absolute; right: -2px; bottom: 15px; }
+  /* each menu opens from its own side of the screen, so neither runs off the edge */
+  .gl-filter-language .gl-menu { left: 0; transform: translateY(-4px) scale(.99); transform-origin: top left; }
+  .gl-filter-discipline .gl-menu { left: auto; right: 0; transform: translateY(-4px) scale(.99); transform-origin: top right; }
+  .gl-filter-language .gl-menu[data-open="true"], .gl-filter-discipline .gl-menu[data-open="true"] { transform: none; }
   .gl { --rail-w: clamp(145px, 42vw, 174px); --dock-x: 118px; --name-gutter: 12px; }
   .gl-chronicle { --date-w: 125px; --era-bar: 181px; }
   .gl-cap > .gl-era-control { width: min(206px, calc(100vw - 24px)); }

@@ -6,7 +6,8 @@
 import { dropFrame, nextFrame } from './frames';
 import { glyph } from './glyphs';
 
-export interface MenuOption { id: string; name: string; current?: boolean }
+/** `count`: how many things the choice holds, shown small beside its name (a filter's choices). */
+export interface MenuOption { id: string; name: string; current?: boolean; count?: number }
 
 export interface MenuSpec {
   /** Class of the wrapper: `gl-era-control` or `gl-filter`. */
@@ -95,6 +96,13 @@ export function createMenu(doc: Document, win: Window, group: MenuGroup, spec: M
       const name = doc.createElement('span');
       name.textContent = option.name;
       item.append(name);
+      if (option.count !== undefined) {
+        const count = doc.createElement('small');
+        count.className = 'gl-count';
+        count.textContent = String(option.count);
+        name.append(count);
+        if (option.count === 0) item.setAttribute('data-empty', '');
+      }
       if (option.current) item.append(glyph(doc, 'check', 13));
       item.addEventListener('click', () => { close(); spec.onSelect(option.id); });
       return item;

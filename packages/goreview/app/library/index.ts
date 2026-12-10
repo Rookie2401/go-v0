@@ -28,11 +28,12 @@ import catalogue from './data/standalone-readers.json';
 import './readers.css';
 
 const pictures: Record<string, string> = {
-  bible: new URL('./stage/gl-stage-bible.webp', import.meta.url).href,
   homer: new URL('./stage/gl-stage-homer.webp', import.meta.url).href,
   herodotus: new URL('./stage/gl-stage-herodotus.webp', import.meta.url).href,
   euclid: new URL('./stage/gl-stage-euclid.webp', import.meta.url).href,
+  'greek-new-testament': new URL('./stage/gl-stage-greek-new-testament.webp', import.meta.url).href,
   augustine: new URL('./stage/gl-stage-augustine.webp', import.meta.url).href,
+  'masoretic-text': new URL('./stage/gl-stage-masoretic-text.webp', import.meta.url).href,
 };
 /** The cloth of the small covers, in turn: Ecclesia's own seven (accentColors in its components/library.tsx). */
 const CLOTH = ['#704c3a', '#34473a', '#6d3f3d', '#344958', '#745b37', '#454239', '#523a4b'];
@@ -47,9 +48,9 @@ export function forgetLibrary(): void { /* No account or navigation state belong
 
 type Stop = (typeof catalogue.stops)[number];
 /** A row of a shelf: a reader, or a work inside one. Without `url` its reader has no public address yet (Herodotus): it is named, not linked, and `held` says why. */
-interface Reader { id: string; title: string; edition: string; lang: string; url?: string; held?: string; language?: string }
-/** How the timeline is grouped: by periods of time (its own order), by language, or by subject. */
-type Arrangement = 'time' | 'language' | 'subject';
+interface Reader { id: string; title: string; edition: string; lang: string; url?: string; held?: string }
+/** The two filters over the timeline, side by side; they work together (owner, 2026-12-09: "two adjacent filters, not either or"). */
+type Facet = 'language' | 'discipline';
 /** Where the Library stands, besides the timeline: a stop's own page, or its shelf. */
 interface Place { stop: Stop; panel: 'profile' | 'shelf' }
 
@@ -80,28 +81,9 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
   });
   stage.append(h('div', { class: 'gl-scrim', 'aria-hidden': 'true' }));
 
-  // ── Holy Scripture: the Bible at the head of the Library, apart from the timeline, as Ecclesia sets it (.scripture): a card for each
-  // edition, each card a link to its reader ──
-  const bible = stops.find((stop) => 'head' in stop && stop.head) as (Stop & { headTitle: string; headNote: string }) | undefined;
-  /** The stops on the timeline itself: every one but the Bible. */
-  const onLine = stops.filter((stop) => stop !== bible);
-  let scripture: HTMLElement | null = null;
-  if (bible) {
-    const image = imageOf(bible);
-    scripture = h('section', { class: 'gl-scripture', 'aria-labelledby': 'gl-scripture-h' },
-      h('div', { class: 'gl-scripture-head' },
-        h('h2', { id: 'gl-scripture-h' }, bible.headTitle),
-        h('p', {}, `${dateText(bible.dates)} · ${bible.headNote}`)),
-      h('ul', { class: 'gl-scripture-editions', 'aria-label': bible.shelf.list }, ...(bible.readers as readonly Reader[]).map((reader) =>
-        h('li', {}, h('a', { href: reader.url, 'data-reader': reader.id },
-          glyph(doc, 'book', 17),
-          h('strong', { lang: reader.lang }, reader.title),
-          h('span', { class: 'gl-scripture-lang' }, reader.language ?? ''),
-          h('span', { class: 'gl-scripture-edition' }, reader.edition))))),
-      h('p', { class: 'gl-credit gl-scripture-credit' }, `Artwork: ${image.credit}. ${image.licence}. Source: `, h('span', { class: 'gl-source' }, image.source.replace(/^https:\/\//, ''))));
-  }
+  const onLine = stops;
 
-  // ── the timeline: a row for each stop on one line, in groups capped on the line: periods of time, or languages, or subjects ──
+  // ── the timeline: a row for each stop on one line, in order of time, under caps on the line for the periods ──
   interface Row { li: HTMLElement; name: HTMLButtonElement; label: HTMLElement; marker: HTMLElement }
   const rows = new Map<string, Row>();
   const ages = new Map<string, { section: HTMLElement; menu: Menu }>();
@@ -118,56 +100,77 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
       h('div', { class: 'gl-row-body' }, name));
     rows.set(stop.id, { li, name, label, marker });
   }
-  /** The ways the timeline can be arranged: each names its groups in order, and says which group a stop is in. Within a group the stops
-   *  stay in order of time. Only the groups that hold a stop are drawn. */
-  const ARRANGE: Record<Arrangement, { name: string; jump: string; heading: string; groups: readonly { id: string; name: string }[]; key(stop: Stop): string }> = {
-    time: { name: 'Time', jump: 'Jump to a period', heading: 'The works, in order of time', groups: catalogue.eras, key: (stop) => stop.era },
-    language: { name: 'Language', jump: 'Jump to a language', heading: 'The works, by language', groups: catalogue.languages, key: (stop) => stop.originalLang },
-    subject: { name: 'Subject', jump: 'Jump to a subject', heading: 'The works, by subject', groups: catalogue.subjects, key: (stop) => stop.subject },
+  /** The filters: each names its choices and says which a stop has. A stop is shown when it has every choice made. */
+  const FACETS: Record<Facet, { caption: string; all: string; label: string; groups: readonly { id: string; name: string }[]; key(stop: Stop): string }> = {
+    language: { caption: 'Language', all: 'All languages', label: 'Show the works in one language', groups: catalogue.languages, key: (stop) => stop.originalLang },
+    discipline: { caption: 'Discipline', all: 'All disciplines', label: 'Show the works of one discipline', groups: catalogue.disciplines, key: (stop) => stop.discipline },
   };
-  let by: Arrangement = 'time';
+  const FACET_IDS = Object.keys(FACETS) as Facet[];
+  const want: Record<Facet, string> = { language: 'all', discipline: 'all' };
+  /** Whether a stop has every choice made (`except` one filter: what the other filter leaves, for that filter's counts). */
+  const shows = (stop: Stop, except?: Facet): boolean => FACET_IDS.every((f) => f === except || want[f] === 'all' || FACETS[f].key(stop) === want[f]);
+  const nameOf = (f: Facet): string => FACETS[f].groups.find((g) => g.id === want[f])?.name ?? FACETS[f].all;
+  const none = h('p', { class: 'gl-none', role: 'status', hidden: true });
   let arriving = 0;
-  /** Sets the groups of the timeline afresh, the same rows moved into them; a change asked for fades the new groups in (readers.css). */
-  function arrange(next: Arrangement, asked: boolean): void {
-    by = next;
+  /** Draws the timeline afresh for the filters: in order of time, under the periods that still hold a stop; the rows are the same, the ones
+   *  filtered out hidden. A change asked for fades the timeline in where it stands (readers.css). */
+  function lay(asked: boolean): void {
     menus.closeAll();
     ages.clear();
-    const way = ARRANGE[next];
     const sections: HTMLElement[] = [];
-    for (const group of way.groups) {
-      const mine = onLine.filter((stop) => way.key(stop) === group.id);
-      if (!mine.length) continue;
+    for (const era of catalogue.eras) {
+      const mine = onLine.filter((stop) => stop.era === era.id);
+      for (const stop of mine) rows.get(stop.id)!.li.hidden = !shows(stop);
+      if (!mine.some((stop) => shows(stop))) continue;
       const menu = createMenu(doc, win, menus, {
-        wrapper: 'gl-era-control', trigger: 'gl-era-trigger', value: group.name, label: way.jump, role: 'menuitem',
-        options: () => way.groups.filter((g) => ages.has(g.id)).map((g) => ({ id: g.id, name: g.name, current: g.id === group.id })),
+        wrapper: 'gl-era-control', trigger: 'gl-era-trigger', value: era.name, label: 'Jump to a period', role: 'menuitem',
+        options: () => catalogue.eras.filter((g) => ages.has(g.id)).map((g) => ({ id: g.id, name: g.name, current: g.id === era.id })),
         onSelect: (id) => jumpTo(id),
       });
-      const section = h('section', { class: 'gl-era', id: `gl-era-${group.id}`, 'aria-label': group.name },
+      const section = h('section', { class: 'gl-era', id: `gl-era-${era.id}`, 'aria-label': era.name },
         h('div', { class: 'gl-cap' }, menu.el), h('ol', { class: 'gl-era-rows' }, ...mine.map((stop) => rows.get(stop.id)!.li)));
-      ages.set(group.id, { section, menu });
+      ages.set(era.id, { section, menu });
       sections.push(section);
     }
-    chronicle.setAttribute('aria-label', way.heading);
-    chronicle.setAttribute('data-by', next);
-    // the new groups fade in where they stand (readers.css: opacity only, so the same with reduced motion)
+    const lang = want.language === 'all' ? '' : `${nameOf('language')} `;
+    none.textContent = want.discipline === 'all' ? `No works in ${nameOf('language')} yet.` : `No ${lang}works in ${nameOf('discipline')} yet.`;
+    none.hidden = sections.length > 0;
+    chronicle.toggleAttribute('data-empty', !sections.length);
+    chronicle.setAttribute('aria-label', 'The works, in order of time');
+    // the timeline fades in where it stands (readers.css: opacity only)
     if (asked) { dropFrame(win, arriving); chronicle.setAttribute('data-arranging', ''); }
-    chronicle.replaceChildren(spine, ...sections);
+    chronicle.replaceChildren(spine, ...sections, none);
     if (asked) arriving = nextFrame(win, () => chronicle.removeAttribute('data-arranging'));
   }
-  arrange(by, false);
-  const arrangeMenu = createMenu(doc, win, menus, {
-    wrapper: 'gl-filter gl-arrange', trigger: 'gl-filter-trigger', caption: 'Arrange by', value: ARRANGE[by].name, label: 'Arrange the timeline by', role: 'menuitemradio',
-    options: () => (Object.keys(ARRANGE) as Arrangement[]).map((id) => ({ id, name: ARRANGE[id].name, current: id === by })),
-    onSelect: (id) => {
-      if (id === by) return;
-      arrange(id as Arrangement, true);
-      arrangeMenu.setValue(ARRANGE[by].name);
-      arrangeMenu.trigger.focus({ preventScroll: true });
-    },
-  });
+  lay(false);
+  const filterMenus = {} as Record<Facet, Menu>;
+  for (const f of FACET_IDS) {
+    const facet = FACETS[f];
+    filterMenus[f] = createMenu(doc, win, menus, {
+      wrapper: `gl-filter gl-filter-${f}`, trigger: 'gl-filter-trigger', caption: facet.caption, value: facet.all, label: facet.label, role: 'menuitemradio',
+      // each choice says how many works it holds among those the other filter leaves
+      options: () => [{ id: 'all', name: facet.all, current: want[f] === 'all', count: onLine.filter((s) => shows(s, f)).length },
+        ...facet.groups.map((g) => ({ id: g.id, name: g.name, current: want[f] === g.id, count: onLine.filter((s) => shows(s, f) && facet.key(s) === g.id).length }))],
+      onSelect: (id) => {
+        if (id === want[f]) return;
+        want[f] = id;
+        lay(true);
+        filterMenus[f].setValue(nameOf(f));
+        filterMenus[f].trigger.focus({ preventScroll: true });
+      },
+    });
+  }
+  /** A stop opened by its address while the filters hide it: the filters are cleared, so its row is there to come back to. */
+  const reveal = (stop: Stop): void => {
+    if (shows(stop)) return;
+    for (const f of FACET_IDS) { want[f] = 'all'; filterMenus[f].setValue(FACETS[f].all); }
+    lay(false);
+  };
+  const firstShown = (): string => (onLine.find((stop) => shows(stop)) ?? onLine[0]!).id;
 
   const head = h('header', { class: 'gl-head', 'data-stop': stops[0]!.id },
-    h('h1', {}, 'The Great Library'), scripture, arrangeMenu.el);
+    h('h1', {}, 'The Great Library'),
+    h('div', { class: 'gl-filters', role: 'group', 'aria-label': 'Filter the works' }, ...FACET_IDS.map((f) => filterMenus[f].el)));
   const flow = h('div', { class: 'gl-flow' }, head, chronicle);
 
   // ── a stop's own page: the line docked at the left with its date and dot, then the stop ──
@@ -324,7 +327,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     // nothing is chosen while a stop is open or the camera is on its way back: the zooming rows sweep through the middle band
     const choose = (): void => {
       if (here || returning || holding) return;
-      const id = atTop ? stops[0]!.id : middle[middle.length - 1];
+      const id = atTop ? firstShown() : middle[middle.length - 1];
       if (id) focusOn(id);
     };
     // back on the timeline, the picture stays the stop's until the rows move under the reader's own scroll (a change reported once the
@@ -497,6 +500,7 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     }
     const before = here;
     if (same(before, next)) return;
+    if (next) reveal(next.stop);
     // zooming in from the timeline: where the name, its dot and the line stand before anything moves
     const row = !before && next && !instant && !reversing ? rows.get(next.stop.id) : undefined;
     const from = row ? {
@@ -613,8 +617,8 @@ export function mountLibrary(host: HTMLElement, view: View, params: readonly str
     if (across > 58 && across > Math.abs(t.clientY - start.y) * 1.5) stepBack();
   }, { passive: true });
 
-  /** `['homer']` is Homer's page, `['homer', 'works']` his shelf; anything else is the timeline (the Bible's old `biblia` addresses too: its
-   *  editions are at the head of the timeline). */
+  /** `['homer']` is Homer's page, `['homer', 'works']` his shelf; anything else is the timeline (the Bible's old `biblia` addresses too:
+   *  its traditions now stand on the line, each at its own date). */
   const wanted = (p: readonly string[]): Place | undefined => {
     const stop = onLine.find((s) => s.shelf.id === p[0]);
     if (!stop || p.length > 2) return undefined;

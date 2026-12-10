@@ -90,29 +90,22 @@
 .gl-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; }
 .gl-head h1 { margin-top: .6rem; color: #f0e5d2; text-align: center; font: 500 clamp(2.625rem, 5vw, 3.75rem)/1 var(--gl-display); letter-spacing: -.025em; }
 
-/* Holy Scripture at the head of the Library, apart from the timeline: Ecclesia's .scripture, a card for each edition, each card a link */
-.gl-scripture { width: 100%; max-width: 900px; margin: 30px auto 34px; text-align: center; }
-.gl-scripture-head h2 { margin: 0; color: #eddfc6; text-align: center; font: 500 clamp(1.5625rem, 3.5vw, 2.25rem)/1 var(--gl-display); }
-.gl-scripture-head p { margin: 9px 0 23px; color: #c1ae91; font: italic .8125rem/1.5 var(--gl-book); }
-.gl-scripture-editions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 22px; margin: 0 0 16px; padding: 0; list-style: none; }
-.gl-scripture-editions a { display: grid; justify-items: center; align-content: start; gap: 5px; box-sizing: border-box; height: 100%; padding: 15px 2px 12px;
-  color: #eadac0; text-decoration: none; border-top: 1px solid #ac8a5355; -webkit-tap-highlight-color: transparent; }
-.gl-scripture-editions a:hover, .gl-scripture-editions a:focus-visible { color: #ffe4ac; border-color: #e2bd79; }
-.gl-scripture-editions svg { color: #c8a56b; }
-.gl-scripture-editions strong { font: 500 clamp(1.25rem, 2.4vw, 1.6875rem)/1.2 var(--gl-display); overflow-wrap: anywhere; }
-.gl-scripture-lang { color: #c1ae91; font: .625rem/1.3 var(--gl-sans); letter-spacing: .04em; }
-.gl-scripture-edition { color: #a69a88; font: italic .75rem/1.4 var(--gl-book); }
-.gl-scripture-credit { max-width: 36rem; margin-inline: auto; }
-
-/* Arrange by Time, Language or Subject (menu.ts: a choice that stays), just over the timeline */
-.gl-arrange { position: relative; z-index: 5; }
-.gl-arrange:has([aria-expanded="true"]) { z-index: 6; }
+/* the two filters, side by side (owner, 2026-12-09); each is the Library's own menu */
+.gl-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(14px, 5vw, 40px); margin-top: 26px; }
+.gl-filter { position: relative; z-index: 5; }
+.gl-filter:has([aria-expanded="true"]) { z-index: 6; }
 .gl .gl-filter-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 8px 4px; color: #c8ad7b; border: 0; border-radius: 0;
   background: transparent; font: 500 1.0625rem/1.15 var(--gl-book); cursor: pointer; text-shadow: none; -webkit-tap-highlight-color: transparent; }
 .gl .gl-filter-trigger:hover, .gl .gl-filter-trigger[aria-expanded="true"] { color: #f0d59c; }
 .gl-filter-trigger small { color: #a69a88; font: 600 .6875rem/1 var(--gl-sans); letter-spacing: .15em; text-transform: uppercase; }
-.gl-arrange .gl-menu { left: 50%; width: max(100%, 220px); transform: translate(-50%, -4px) scale(.99); transform-origin: top center; }
-.gl-arrange .gl-menu[data-open="true"] { transform: translate(-50%, 0) scale(1); }
+.gl-filter .gl-menu { left: 50%; width: max(100%, 230px); transform: translate(-50%, -4px) scale(.99); transform-origin: top center; }
+.gl-filter .gl-menu[data-open="true"] { transform: translate(-50%, 0) scale(1); }
+.gl-menu .gl-count { margin-inline-start: .55em; color: #a69a88; font: .75rem/1 var(--gl-sans); font-variant-numeric: tabular-nums; }
+.gl .gl-menu button[data-empty] { color: #8f8474; }
+/* filtered out: the row is not drawn; nothing left: a line of text instead of the timeline */
+.gl-row[hidden] { display: none; }
+.gl-chronicle[data-empty] .gl-chronicle-spine { display: none; }
+.gl-none { margin: 10px auto 40px; color: #c1ae91; text-align: center; font: italic 1.0625rem/1.5 var(--gl-book); }
 
 .gl-chronicle {
   --date-w: 154px;
@@ -285,7 +278,6 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
     linear-gradient(180deg, rgb(28 25 21 / .9), transparent 24%, transparent 77%, rgb(28 25 21 / .9)); }
 }
 @media (max-width: 45rem) {
-  .gl-scripture-editions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gl { --rail-gap: 4px; --name-gutter: 14px; --label-gap: 7px; }
   .gl-flow { padding: 29px max(20px, env(safe-area-inset-right, 0px)) calc(45px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
   .gl-head { margin-bottom: 20px; }
@@ -301,9 +293,6 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
   .gl-explore, .gl-profile > .gl-credit { grid-column: 1; }
 }
 @media (max-width: 35rem) {
-  .gl-scripture { margin-top: 17px; }
-  .gl-scripture-editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gl-scripture-editions > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .gl { --rail-w: clamp(145px, 42vw, 174px); --dock-x: 118px; --name-gutter: 12px; }
   .gl-chronicle { --date-w: 125px; --era-bar: 181px; }
   .gl-cap > .gl-era-control { width: min(206px, calc(100vw - 24px)); }
@@ -322,7 +311,7 @@ body:has(.gl[data-returning]) { overflow-y: hidden; }
 /* ── motion: Ecclesia's camera, for every reader, as on Ecclesia's own Library (owner, 2026-12-09: "I want the Ecclesia transitions as
    the timeline zooms in and slides"); Ecclesia moves its camera whatever the reader's motion setting, and so does this screen. Only the
    small touches below wait for no-preference, and with reduced motion the picture's fade is short (Ecclesia's .greatBackdrop, 180ms). ── */
-/* arranged afresh (by time, language or subject), the timeline fades in where it stands */
+/* filtered afresh, the timeline fades in where it stands */
 .gl-chronicle { transition: opacity .45s ease; }
 .gl-chronicle[data-arranging] { opacity: 0; transition: opacity 0s; }
 /* the picture in front fades in over the one behind; the one behind is taken away at once, once it is covered (index.ts) */

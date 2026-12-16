@@ -1,5 +1,5 @@
 {
-  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and licences are those recorded by PR #30 (greatLibraryCatalogue.ts); each file's Commons page carried the Public Domain Mark when it was checked on 2026-12-08 (THIRD-PARTY-NOTICES.md). Euclid stands before Ribera's Euclid since 2026-12-09 (owner), a Commons file the catalogue already carried, its licence checked on 2026-12-07 (library-sources/images.json). Each stop opens a shelf of its readers the way Ecclesia opens an author’s works: the wording of the link, the label over the name and the way back are Ecclesia’s (\"Explore his works\", \"The works of\", \"Back to author\"; \"Explore the text\", \"The text\", \"Back to text\"), the Bible’s being its own (\"Explore Biblia\", \"The editions of\"). A stop’s shelf lists its \"works\" where it has them, otherwise its \"readers\": Homer’s three works (owner, 2026-12-08) all lead into the one Homer reader, each at its first book or hymn; those three addresses were opened and showed Greek lines on 2026-12-08. Herodotus and Augustine (owner, 2026-12-08 and 2026-12-09; carried over from branch design/great-library-herodotus-augustine-2026-12-08, 339ee3004): Augustine’s two works lead into the published Augustinus reader, each at its first book (#/read/Conf01/1, #/read/Civ01/1: the reader became the Augustinus edition of Biblia on 2026-12-09, and its old addresses now open only its list of works); the Herodotus reader was published on 2026-12-09 (owner: \"Find Herodotus and publish it please so that the great library has something to link\"), and his Histories lead into it. Those three addresses were opened on 2026-12-09 and showed the Latin and the Greek text. Dates are written as Ecclesia writes them, \"c. 700 BC\" (owner, 2026-12-09: not \"about\" or \"traditionally\"); The timeline’s headings are periods of time (owner, 2026-12-09: “ancient, classical, medieval, renaissance, etc.”); only the periods that hold a stop are drawn. Two filters stand side by side over it, Language and Discipline, and work together (owner, 2026-12-09: “two adjacent filters, not either or”, disciplines The Bible, Theology, History, Philosophy, Literature, Mathematics, Sciences). The Bible stands on the line as its traditions, each at its own date (owner, 2026-12-09, through the release manager): the Greek New Testament (mid to late 1st century) before the Masoretic Text (fixed c. 7th–10th century AD; the Leningrad Codex AD 1008/9), dates as GoLearn Ecclesia records them (library-sources: entities.json, ecclesia.json); both open Biblia, at Matthew 1 and at Genesis 1. The four Bibles in translation stand at the years of the editions their readers give (owner, 2026-12-09: “Add the Thai, spanish, hindi and german bibles to their cooresponding place in the timeline”): the Reina-Valera in its 1909 revision, Schlachter 1951, the Indian Revised Version 2019, the Open Thai Common Version 2025, each as its reader’s README records it (dev/biblia-<language>-pages); no picture is recorded for them yet, so they stand on the plain stage (image null). The Greek New Testament’s picture, Papyrus 46, is the one recorded in library-sources/images.json (checked at Commons 2026-12-07); the Masoretic Text’s is Rembrandt’s Moses with the tablets in Hebrew (owner, 2026-12-09: “just attach the ten commandments to the Masoretic texts”). The Septuagint and the Vulgate stand on the line as Bible traditions of their own since 2026-12-09 (owner: “add each as its own entry in the Great Library’s Bible discipline: Septuagint under Greek and Vulgate under Latin”), each opening its own reader, Septuaginta and Vulgata, published that day (both addresses were opened on 2026-12-09 and showed the Greek and the Latin text); their dates are those GoLearn Ecclesia records (library-sources/ecclesia.json: “3rd–1st century BC”; “c. 382–405 (largely Jerome); Clementine edition 1592–1598”). No stage picture is prepared for them yet, so they stand on the plain stage (image null); library-sources/images.json records a picture for each tradition (Papyrus Rylands 458; Codex Sangallensis 63). This change is preview only until the owner approves it.",
+  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and licences are those recorded by PR #30 (greatLibraryCatalogue.ts); each file's Commons page carried the Public Domain Mark when it was checked on 2026-12-08 (THIRD-PARTY-NOTICES.md). Euclid stands before Ribera's Euclid since 2026-12-09 (owner), a Commons file the catalogue already carried, its licence checked on 2026-12-07 (library-sources/images.json). Each stop opens a shelf of its readers the way Ecclesia opens an author’s works: the wording of the link, the label over the name and the way back are Ecclesia’s (\"Explore his works\", \"The works of\", \"Back to author\"; \"Explore the text\", \"The text\", \"Back to text\"), the Bible’s being its own (\"Explore Biblia\", \"The editions of\"). A stop’s shelf lists its \"works\" where it has them, otherwise its \"readers\": Homer’s three works (owner, 2026-12-08) all lead into the one Homer reader, each at its first book or hymn; those three addresses were opened and showed Greek lines on 2026-12-08. Herodotus and Augustine (owner, 2026-12-08 and 2026-12-09; carried over from branch design/great-library-herodotus-augustine-2026-12-08, 339ee3004): Augustine’s two works lead into the published Augustinus reader, each at its first book (#/read/Conf01/1, #/read/Civ01/1: the reader became the Augustinus edition of Biblia on 2026-12-09, and its old addresses now open only its list of works); the Herodotus reader was published on 2026-12-09 (owner: \"Find Herodotus and publish it please so that the great library has something to link\"), and his Histories lead into it. Those three addresses were opened on 2026-12-09 and showed the Latin and the Greek text. Dates are written as Ecclesia writes them, \"c. 700 BC\" (owner, 2026-12-09: not \"about\" or \"traditionally\"); The timeline’s headings are periods of time (owner, 2026-12-09: “ancient, classical, medieval, renaissance, etc.”); only the periods that hold a stop are drawn. Two filters stand side by side over it, Language and Discipline, and work together (owner, 2026-12-09: “two adjacent filters, not either or”, disciplines The Bible, Theology, History, Philosophy, Literature, Mathematics, Sciences). The Bible stands on the line as its traditions, each at its own date (owner, 2026-12-09, through the release manager): the Greek New Testament (mid to late 1st century) before the Masoretic Text (fixed c. 7th–10th century AD; the Leningrad Codex AD 1008/9), dates as GoLearn Ecclesia records them (library-sources: entities.json, ecclesia.json); both open Biblia, at Matthew 1 and at Genesis 1. The four Bibles in translation stand at the years of the editions their readers give (owner, 2026-12-09: “Add the Thai, spanish, hindi and german bibles to their cooresponding place in the timeline”): the Reina-Valera in its 1909 revision, Schlachter 1951, the Indian Revised Version 2019, the Open Thai Common Version 2025, each as its reader’s README records it (dev/biblia-<language>-pages); no picture is recorded for them yet, so they stand on the plain stage (image null). The Greek New Testament’s picture, Papyrus 46, is the one recorded in library-sources/images.json (checked at Commons 2026-12-07); the Masoretic Text’s is Rembrandt’s Moses with the tablets in Hebrew (owner, 2026-12-09: “just attach the ten commandments to the Masoretic texts”). The Septuagint and the Vulgate stand on the line as Bible traditions of their own since 2026-12-09 (owner: “add each as its own entry in the Great Library’s Bible discipline: Septuagint under Greek and Vulgate under Latin”), each opening its own reader, Septuaginta and Vulgata, published that day (both addresses were opened on 2026-12-09 and showed the Greek and the Latin text); their dates are those GoLearn Ecclesia records (library-sources/ecclesia.json: “3rd–1st century BC”; “c. 382–405 (largely Jerome); Clementine edition 1592–1598”). No stage picture is prepared for them yet, so they stand on the plain stage (image null); library-sources/images.json records a picture for each tradition (Papyrus Rylands 458; Codex Sangallensis 63). This change is preview only until the owner approves it. Archimedes and Cicero stand on the line as authors since 2026-12-16, each opening the reader published for him; every address of both was opened that day and showed its text. Neither has a picture yet (image null): none has been approved by the owner.",
   "eras": [
     {
       "id": "ancient",
@@ -160,6 +160,136 @@
       "discipline": "mathematics"
     },
     {
+      "id": "archimedes",
+      "era": "classical",
+      "discipline": "mathematics",
+      "label": "Ancient Greece",
+      "about": "Life & works",
+      "dates": "3rd century BC",
+      "title": "Archimedes",
+      "original": "Ἀρχιμήδης",
+      "originalLang": "grc",
+      "intro": "Twelve titled works and the securely ascribed fragments, in the Greek of Heiberg’s second edition beside Heath’s English, with the figures redrawn. Where the Greek is lost the surviving Latin stands, labelled. The Book of Lemmas and the Cattle Problem are disputed and say so.",
+      "image": null,
+      "shelf": {
+        "id": "archimedes",
+        "kind": "author",
+        "open": "Explore his works",
+        "label": "The works of",
+        "title": "Archimedes",
+        "back": "Back to author",
+        "list": "Works of Archimedes"
+      },
+      "readers": [
+        {
+          "id": "archimedes",
+          "title": "Archimedes",
+          "edition": "Heiberg’s Greek (1910–15), with Heath’s English",
+          "lang": "en",
+          "url": "https://rookie2401.github.io/archimedes/",
+          "verifiedOn": "2026-12-16"
+        }
+      ],
+      "works": [
+        {
+          "id": "archimedes-sphere-cylinder",
+          "title": "On the Sphere and Cylinder",
+          "edition": "Two books, in Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/5/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-circle",
+          "title": "Measurement of a Circle",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/7/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-conoids",
+          "title": "On Conoids and Spheroids",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/8/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-spirals",
+          "title": "On Spirals",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/9/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-planes",
+          "title": "On the Equilibrium of Planes",
+          "edition": "Two books, in Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/1/prop-6",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-sand-reckoner",
+          "title": "The Sand-Reckoner",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/10/c1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-parabola",
+          "title": "Quadrature of the Parabola",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/11/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-floating-bodies",
+          "title": "On Floating Bodies",
+          "edition": "Two books: Greek where it survives, otherwise Moerbeke’s Latin",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/3/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-stomachion",
+          "title": "Stomachion",
+          "edition": "A Greek fragment",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/12/f1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-method",
+          "title": "The Method",
+          "edition": "In Greek, with gaps",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/13/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-lemmas",
+          "title": "Book of Lemmas",
+          "edition": "Disputed: not by Archimedes in its present form. Latin from the Arabic",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/archimedes/#/read/14/prop-1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "archimedes-cattle",
+          "title": "The Cattle Problem",
+          "edition": "Disputed: the verse form may not be his. In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/archimedes/#/read/15/epigram",
+          "verifiedOn": "2026-12-16"
+        }
+      ]
+    },
+    {
       "id": "septuagint",
       "era": "classical",
       "discipline": "bible",
@@ -190,6 +320,160 @@
           "verifiedOn": "2026-12-09"
         }
       ]
+    },
+    {
+      "id": "cicero",
+      "era": "classical",
+      "label": "Roman Republic",
+      "about": "Life & works",
+      "dates": "106–43 BC",
+      "title": "Cicero",
+      "original": "Marcus Tullius Cicero",
+      "originalLang": "la",
+      "intro": "His philosophy, rhetoric, speeches and letters in Latin, the speeches and some of the philosophy with English beside them.",
+      "image": null,
+      "readers": [
+        {
+          "id": "cicero",
+          "title": "Cicero",
+          "edition": "Sixty works in Latin, thirty-eight with English, and the fragments of lost works",
+          "lang": "en",
+          "url": "https://rookie2401.github.io/cicero/",
+          "verifiedOn": "2026-12-16"
+        }
+      ],
+      "works": [
+        {
+          "id": "cicero-de-officiis",
+          "title": "De officiis",
+          "edition": "On Duties: three books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/DeOff01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-re-publica",
+          "title": "De re publica",
+          "edition": "On the Commonwealth: what survives of six books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Rep01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-legibus",
+          "title": "De legibus",
+          "edition": "On the Laws: three books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Leg01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-tusculanae-disputationes",
+          "title": "Tusculanae disputationes",
+          "edition": "Tusculan Disputations: five books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Tusc01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-finibus",
+          "title": "De finibus bonorum et malorum",
+          "edition": "On the Ends of Good and Evil: five books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Fin01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-natura-deorum",
+          "title": "De natura deorum",
+          "edition": "On the Nature of the Gods: three books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/ND01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-senectute",
+          "title": "Cato Maior de senectute",
+          "edition": "On Old Age, in Latin with English",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Sen01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-amicitia",
+          "title": "Laelius de amicitia",
+          "edition": "On Friendship, in Latin with English",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Amic01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-de-oratore",
+          "title": "De oratore",
+          "edition": "On the Orator: three books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/DeOrat01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-in-catilinam",
+          "title": "In L. Catilinam",
+          "edition": "Against Catiline: four speeches, in Latin with English",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Catil01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-pro-archia",
+          "title": "Pro Archia poeta",
+          "edition": "For Archias the Poet, in Latin with English",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Arch01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-in-verrem",
+          "title": "In C. Verrem",
+          "edition": "Against Verres: the two actions against Verres, in Latin with English",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Ver01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-philippicae",
+          "title": "Philippicae",
+          "edition": "Philippics: fourteen speeches, in Latin with English",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Phil01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-ad-atticum",
+          "title": "Epistulae ad Atticum",
+          "edition": "Letters to Atticus: sixteen books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Att01/1",
+          "verifiedOn": "2026-12-16"
+        },
+        {
+          "id": "cicero-ad-familiares",
+          "title": "Epistulae ad familiares",
+          "edition": "Letters to his Friends: sixteen books, in Latin",
+          "lang": "la",
+          "url": "https://rookie2401.github.io/cicero/#/read/Fam01/1",
+          "verifiedOn": "2026-12-16"
+        }
+      ],
+      "shelf": {
+        "id": "cicero",
+        "kind": "author",
+        "open": "Explore his works",
+        "label": "The works of",
+        "title": "Cicero",
+        "back": "Back to author",
+        "list": "Works of Cicero"
+      },
+      "discipline": "philosophy"
     },
     {
       "id": "greek-new-testament",

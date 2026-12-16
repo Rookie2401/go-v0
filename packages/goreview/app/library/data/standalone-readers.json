@@ -169,7 +169,7 @@
       "title": "Archimedes",
       "original": "Ἀρχιμήδης",
       "originalLang": "grc",
-      "intro": "Twelve titled works and the securely ascribed fragments, in the Greek of Heiberg’s second edition beside Heath’s English, with the figures redrawn. Where the Greek is lost the surviving Latin stands, labelled. The Book of Lemmas and the Cattle Problem are disputed and say so.",
+      "intro": "Twelve titled works and the securely ascribed fragments, in the Greek of Heiberg’s second edition, with the figures redrawn. Where the Greek is lost the surviving Latin stands, labelled. The Book of Lemmas and the Cattle Problem are disputed and say so.",
       "image": null,
       "shelf": {
         "id": "archimedes",
@@ -184,7 +184,7 @@
         {
           "id": "archimedes",
           "title": "Archimedes",
-          "edition": "Heiberg’s Greek (1910–15), with Heath’s English",
+          "edition": "Heiberg’s Greek (1910–15)",
           "lang": "en",
           "url": "https://rookie2401.github.io/archimedes/",
           "verifiedOn": "2026-12-16"

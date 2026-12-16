@@ -89,7 +89,7 @@ The owner, 2026-12-09: "Once the Septuagint and Vulgate readers are finished and
 
 The owner asked for both as author entries matching Homer and Euclid, each only after its own reader had passed live checks. Archimedes (3rd century BC, Greek, Mathematics) stands after Euclid; Cicero (106–43 BC, Latin, Philosophy) after the Septuagint. Each opens its own public reader: `https://rookie2401.github.io/archimedes/` and `https://rookie2401.github.io/cicero/`.
 
-- **What the pages say and do not say.** Neither says "complete". Cicero's shelf names fifteen works; his reader holds sixty works and the fragments of lost works. The English of De officiis and of the letters is not in the public reader because the terms of its digital files are not settled.
+- **What the pages say and do not say.** Neither says "complete". Cicero's shelf names fifteen works; his reader holds sixty works and the fragments of lost works. The reader is in Latin only, as Biblia is in its own languages (the owner, 2026-12-16), so nothing on his page or shelf speaks of a translation.
 - **No picture yet.** Both stand on the plain stage (`image` null): no picture has been approved by the owner for either.
 
 Rights note: the credits and sources are those PR #30 recorded in `greatLibraryCatalogue.ts`. The release manager opened each file's Wikimedia Commons page on 2026-12-08; all three carried the Public Domain Mark, and they are credited in `THIRD-PARTY-NOTICES.md`. The old Rembrandt Moses (`art/gl-moses.webp`) remains for the GoReview home tile.

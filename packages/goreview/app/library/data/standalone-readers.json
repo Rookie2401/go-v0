@@ -330,13 +330,13 @@
       "title": "Cicero",
       "original": "Marcus Tullius Cicero",
       "originalLang": "la",
-      "intro": "His philosophy, rhetoric, speeches and letters in Latin, the speeches and some of the philosophy with English beside them.",
+      "intro": "His philosophy, rhetoric, speeches and letters in Latin.",
       "image": null,
       "readers": [
         {
           "id": "cicero",
           "title": "Cicero",
-          "edition": "Sixty works in Latin, thirty-eight with English, and the fragments of lost works",
+          "edition": "Sixty works in Latin, and the fragments of lost works",
           "lang": "en",
           "url": "https://rookie2401.github.io/cicero/",
           "verifiedOn": "2026-12-16"
@@ -394,7 +394,7 @@
         {
           "id": "cicero-de-senectute",
           "title": "Cato Maior de senectute",
-          "edition": "On Old Age, in Latin with English",
+          "edition": "On Old Age, in Latin",
           "lang": "la",
           "url": "https://rookie2401.github.io/cicero/#/read/Sen01/1",
           "verifiedOn": "2026-12-16"
@@ -402,7 +402,7 @@
         {
           "id": "cicero-de-amicitia",
           "title": "Laelius de amicitia",
-          "edition": "On Friendship, in Latin with English",
+          "edition": "On Friendship, in Latin",
           "lang": "la",
           "url": "https://rookie2401.github.io/cicero/#/read/Amic01/1",
           "verifiedOn": "2026-12-16"
@@ -418,7 +418,7 @@
         {
           "id": "cicero-in-catilinam",
           "title": "In L. Catilinam",
-          "edition": "Against Catiline: four speeches, in Latin with English",
+          "edition": "Against Catiline: four speeches, in Latin",
           "lang": "la",
           "url": "https://rookie2401.github.io/cicero/#/read/Catil01/1",
           "verifiedOn": "2026-12-16"
@@ -426,7 +426,7 @@
         {
           "id": "cicero-pro-archia",
           "title": "Pro Archia poeta",
-          "edition": "For Archias the Poet, in Latin with English",
+          "edition": "For Archias the Poet, in Latin",
           "lang": "la",
           "url": "https://rookie2401.github.io/cicero/#/read/Arch01/1",
           "verifiedOn": "2026-12-16"
@@ -434,7 +434,7 @@
         {
           "id": "cicero-in-verrem",
           "title": "In C. Verrem",
-          "edition": "Against Verres: the two actions against Verres, in Latin with English",
+          "edition": "Against Verres: the two actions against Verres, in Latin",
           "lang": "la",
           "url": "https://rookie2401.github.io/cicero/#/read/Ver01/1",
           "verifiedOn": "2026-12-16"
@@ -442,7 +442,7 @@
         {
           "id": "cicero-philippicae",
           "title": "Philippicae",
-          "edition": "Philippics: fourteen speeches, in Latin with English",
+          "edition": "Philippics: fourteen speeches, in Latin",
           "lang": "la",
           "url": "https://rookie2401.github.io/cicero/#/read/Phil01/1",
           "verifiedOn": "2026-12-16"

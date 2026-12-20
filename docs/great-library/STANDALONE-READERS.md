@@ -101,6 +101,7 @@ The release manager's instruction of 2026-12-18 (relayed from the owner): add th
 | Hesiod (Ἡσίοδος) | c. 700 BC | Literature | 3 | `https://rookie2401.github.io/hesiod/` |
 | Aeschylus (Αἰσχύλος) | c. 525–456 BC | Literature | 7 | `https://rookie2401.github.io/aeschylus/` |
 | Sophocles (Σοφοκλῆς) | c. 496–406 BC | Literature | 7 | `https://rookie2401.github.io/sophocles/` |
+| Aristophanes (Ἀριστοφάνης) | c. 446–c. 386 BC | Literature | 11 | `https://rookie2401.github.io/aristophanes/` |
 
 - **Order.** By the beginning of each span, as the catalogue's note says; the 14 existing stops keep their order and their words. Herodotus stands at "c. 430 BC", so authors whose span begins earlier (Aeschylus, Sophocles, Euripides, Thucydides, Aristophanes) stand before him.
 - **What the pages say and do not say.** None says "complete" or "all", and none names a translation: the readers give the Greek only. Where a reader holds many works the shelf names a selection and says so (Plato, Aristotle and Plutarch).

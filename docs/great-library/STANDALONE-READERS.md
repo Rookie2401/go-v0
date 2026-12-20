@@ -92,6 +92,22 @@ The owner asked for both as author entries matching Homer and Euclid, each only 
 - **What the pages say and do not say.** Neither says "complete". Archimedes' reader gives the original text only, without a translation, since 2026-12-16. Cicero's shelf names fifteen works; his reader holds sixty works and the fragments of lost works. The reader is in Latin only, as Biblia is in its own languages (the owner, 2026-12-16), so nothing on his page or shelf speaks of a translation.
 - **No picture yet.** Both stand on the plain stage (`image` null): no picture has been approved by the owner for either.
 
+## Greek authors on the line (2026-12-20)
+
+The release manager's instruction of 2026-12-18 (relayed from the owner): add the Greek author readers built by the Orthotext pipeline to the Great Library, each only once its own reader has been published and opened. Each address below was opened on 2026-12-20 and showed its text.
+
+| Stop | Dates | Discipline | Rows | Opens |
+| --- | --- | --- | --- | --- |
+| Hesiod (Ἡσίοδος) | c. 700 BC | Literature | 3 | `https://rookie2401.github.io/hesiod/` |
+| Aeschylus (Αἰσχύλος) | c. 525–456 BC | Literature | 7 | `https://rookie2401.github.io/aeschylus/` |
+| Sophocles (Σοφοκλῆς) | c. 496–406 BC | Literature | 7 | `https://rookie2401.github.io/sophocles/` |
+
+- **Order.** By the beginning of each span, as the catalogue's note says; the 14 existing stops keep their order and their words. Herodotus stands at "c. 430 BC", so authors whose span begins earlier (Aeschylus, Sophocles, Euripides, Thucydides, Aristophanes) stand before him.
+- **What the pages say and do not say.** None says "complete" or "all", and none names a translation: the readers give the Greek only. Where a reader holds many works the shelf names a selection and says so (Plato, Aristotle and Plutarch).
+- **Works only traditionally ascribed.** Where a work is transmitted under an author's name but doubted (Prometheus Bound, Rhesus, the Shield of Heracles, ten works of Plato, eleven of Aristotle), the row or the introduction says so in modest words, and for Plato, Aristotle, Hesiod, Aeschylus and Euripides the reader's sources page records the tradition and the doubt (DECISIONS 30 of the Orthotext record). For the writings transmitted with Plutarch's Moralia the page says only that some are doubtful: the reader's sources page does not yet record them one by one. No doubted work is among the rows named for Plato, Aristotle (but the Athenian Constitution, marked as ascribed), Plutarch and the others.
+- **No picture yet.** All stand on the plain stage (`image` null): no picture has been approved by the owner.
+- **Rights.** The readers' Greek is shared under CC BY-SA 4.0 with the attribution their sources pages carry; no work is release-cleared outside the United States (Orthotext DECISIONS 25).
+
 Rights note: the credits and sources are those PR #30 recorded in `greatLibraryCatalogue.ts`. The release manager opened each file's Wikimedia Commons page on 2026-12-08; all three carried the Public Domain Mark, and they are credited in `THIRD-PARTY-NOTICES.md`. The old Rembrandt Moses (`art/gl-moses.webp`) remains for the GoReview home tile.
 
 Two pictures changed on 2026-12-09 (owner: the Ten Commandments painting replaced by "the other Ten Commandments painting (where the commandments are in hebrew)", and "a better painting for Euclid"). The Bible's stop now stands before Rembrandt's Moses, whose tablets are written in Hebrew, in place of Champaigne's, whose tablets are in French. Euclid's stop stands before Ribera's Euclid, a painting of the man holding a book of geometrical figures, in place of the geometry group cut from Raphael's School of Athens; the choice of Ribera is the maker's, not the owner's. Both are the Commons files the catalogue already carried (`art/gl-moses.webp`, checked 2026-12-05; `art/gl-euclid.webp`, checked 2026-12-07; both Public domain), re-encoded larger for the stage from the copies of those files kept on the build machine; Ribera's was trimmed of the photographed edge of its stretcher. `readers.css` lifts the two (both are dark) as it lifts Rembrandt's Homer.

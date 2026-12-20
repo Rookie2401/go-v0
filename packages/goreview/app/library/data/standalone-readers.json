@@ -1,5 +1,5 @@
 {
-  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and licences are those recorded by PR #30 (greatLibraryCatalogue.ts); each file's Commons page carried the Public Domain Mark when it was checked on 2026-12-08 (THIRD-PARTY-NOTICES.md). Euclid stands before Ribera's Euclid since 2026-12-09 (owner), a Commons file the catalogue already carried, its licence checked on 2026-12-07 (library-sources/images.json). Each stop opens a shelf of its readers the way Ecclesia opens an author’s works: the wording of the link, the label over the name and the way back are Ecclesia’s (\"Explore his works\", \"The works of\", \"Back to author\"; \"Explore the text\", \"The text\", \"Back to text\"), the Bible’s being its own (\"Explore Biblia\", \"The editions of\"). A stop’s shelf lists its \"works\" where it has them, otherwise its \"readers\": Homer’s three works (owner, 2026-12-08) all lead into the one Homer reader, each at its first book or hymn; those three addresses were opened and showed Greek lines on 2026-12-08. Herodotus and Augustine (owner, 2026-12-08 and 2026-12-09; carried over from branch design/great-library-herodotus-augustine-2026-12-08, 339ee3004): Augustine’s two works lead into the published Augustinus reader, each at its first book (#/read/Conf01/1, #/read/Civ01/1: the reader became the Augustinus edition of Biblia on 2026-12-09, and its old addresses now open only its list of works); the Herodotus reader was published on 2026-12-09 (owner: \"Find Herodotus and publish it please so that the great library has something to link\"), and his Histories lead into it. Those three addresses were opened on 2026-12-09 and showed the Latin and the Greek text. Dates are written as Ecclesia writes them, \"c. 700 BC\" (owner, 2026-12-09: not \"about\" or \"traditionally\"); The timeline’s headings are periods of time (owner, 2026-12-09: “ancient, classical, medieval, renaissance, etc.”); only the periods that hold a stop are drawn. Two filters stand side by side over it, Language and Discipline, and work together (owner, 2026-12-09: “two adjacent filters, not either or”, disciplines The Bible, Theology, History, Philosophy, Literature, Mathematics, Sciences). The Bible stands on the line as its traditions, each at its own date (owner, 2026-12-09, through the release manager): the Greek New Testament (mid to late 1st century) before the Masoretic Text (fixed c. 7th–10th century AD; the Leningrad Codex AD 1008/9), dates as GoLearn Ecclesia records them (library-sources: entities.json, ecclesia.json); both open Biblia, at Matthew 1 and at Genesis 1. The four Bibles in translation stand at the years of the editions their readers give (owner, 2026-12-09: “Add the Thai, spanish, hindi and german bibles to their cooresponding place in the timeline”): the Reina-Valera in its 1909 revision, Schlachter 1951, the Indian Revised Version 2019, the Open Thai Common Version 2025, each as its reader’s README records it (dev/biblia-<language>-pages); no picture is recorded for them yet, so they stand on the plain stage (image null). The Greek New Testament’s picture, Papyrus 46, is the one recorded in library-sources/images.json (checked at Commons 2026-12-07); the Masoretic Text’s is Rembrandt’s Moses with the tablets in Hebrew (owner, 2026-12-09: “just attach the ten commandments to the Masoretic texts”). The Septuagint and the Vulgate stand on the line as Bible traditions of their own since 2026-12-09 (owner: “add each as its own entry in the Great Library’s Bible discipline: Septuagint under Greek and Vulgate under Latin”), each opening its own reader, Septuaginta and Vulgata, published that day (both addresses were opened on 2026-12-09 and showed the Greek and the Latin text); their dates are those GoLearn Ecclesia records (library-sources/ecclesia.json: “3rd–1st century BC”; “c. 382–405 (largely Jerome); Clementine edition 1592–1598”). No stage picture is prepared for them yet, so they stand on the plain stage (image null); library-sources/images.json records a picture for each tradition (Papyrus Rylands 458; Codex Sangallensis 63). This change is preview only until the owner approves it. Archimedes and Cicero stand on the line as authors since 2026-12-16, each opening the reader published for him; every address of both was opened that day and showed its text. Neither has a picture yet (image null): none has been approved by the owner.",
+  "note": "Stops of the Library timeline, in order of time (by the beginning of each span). Every address was opened and showed real text on 2026-12-08. Picture credits, sources and licences are those recorded by PR #30 (greatLibraryCatalogue.ts); each file's Commons page carried the Public Domain Mark when it was checked on 2026-12-08 (THIRD-PARTY-NOTICES.md). Euclid stands before Ribera's Euclid since 2026-12-09 (owner), a Commons file the catalogue already carried, its licence checked on 2026-12-07 (library-sources/images.json). Each stop opens a shelf of its readers the way Ecclesia opens an author’s works: the wording of the link, the label over the name and the way back are Ecclesia’s (\"Explore his works\", \"The works of\", \"Back to author\"; \"Explore the text\", \"The text\", \"Back to text\"), the Bible’s being its own (\"Explore Biblia\", \"The editions of\"). A stop’s shelf lists its \"works\" where it has them, otherwise its \"readers\": Homer’s three works (owner, 2026-12-08) all lead into the one Homer reader, each at its first book or hymn; those three addresses were opened and showed Greek lines on 2026-12-08. Herodotus and Augustine (owner, 2026-12-08 and 2026-12-09; carried over from branch design/great-library-herodotus-augustine-2026-12-08, 339ee3004): Augustine’s two works lead into the published Augustinus reader, each at its first book (#/read/Conf01/1, #/read/Civ01/1: the reader became the Augustinus edition of Biblia on 2026-12-09, and its old addresses now open only its list of works); the Herodotus reader was published on 2026-12-09 (owner: \"Find Herodotus and publish it please so that the great library has something to link\"), and his Histories lead into it. Those three addresses were opened on 2026-12-09 and showed the Latin and the Greek text. Dates are written as Ecclesia writes them, \"c. 700 BC\" (owner, 2026-12-09: not \"about\" or \"traditionally\"); The timeline’s headings are periods of time (owner, 2026-12-09: “ancient, classical, medieval, renaissance, etc.”); only the periods that hold a stop are drawn. Two filters stand side by side over it, Language and Discipline, and work together (owner, 2026-12-09: “two adjacent filters, not either or”, disciplines The Bible, Theology, History, Philosophy, Literature, Mathematics, Sciences). The Bible stands on the line as its traditions, each at its own date (owner, 2026-12-09, through the release manager): the Greek New Testament (mid to late 1st century) before the Masoretic Text (fixed c. 7th–10th century AD; the Leningrad Codex AD 1008/9), dates as GoLearn Ecclesia records them (library-sources: entities.json, ecclesia.json); both open Biblia, at Matthew 1 and at Genesis 1. The four Bibles in translation stand at the years of the editions their readers give (owner, 2026-12-09: “Add the Thai, spanish, hindi and german bibles to their cooresponding place in the timeline”): the Reina-Valera in its 1909 revision, Schlachter 1951, the Indian Revised Version 2019, the Open Thai Common Version 2025, each as its reader’s README records it (dev/biblia-<language>-pages); no picture is recorded for them yet, so they stand on the plain stage (image null). The Greek New Testament’s picture, Papyrus 46, is the one recorded in library-sources/images.json (checked at Commons 2026-12-07); the Masoretic Text’s is Rembrandt’s Moses with the tablets in Hebrew (owner, 2026-12-09: “just attach the ten commandments to the Masoretic texts”). The Septuagint and the Vulgate stand on the line as Bible traditions of their own since 2026-12-09 (owner: “add each as its own entry in the Great Library’s Bible discipline: Septuagint under Greek and Vulgate under Latin”), each opening its own reader, Septuaginta and Vulgata, published that day (both addresses were opened on 2026-12-09 and showed the Greek and the Latin text); their dates are those GoLearn Ecclesia records (library-sources/ecclesia.json: “3rd–1st century BC”; “c. 382–405 (largely Jerome); Clementine edition 1592–1598”). No stage picture is prepared for them yet, so they stand on the plain stage (image null); library-sources/images.json records a picture for each tradition (Papyrus Rylands 458; Codex Sangallensis 63). This change is preview only until the owner approves it. Archimedes and Cicero stand on the line as authors since 2026-12-16, each opening the reader published for him; every address of both was opened that day and showed its text. Neither has a picture yet (image null): none has been approved by the owner. Hesiod, Aeschylus and Sophocles stand on the line as authors since 2026-12-20, each opening the reader published for him; every address of them was opened that day and showed its text. None has a picture yet (image null): none has been approved by the owner. A work only traditionally ascribed to its author says so in its row or in the stop's introduction.",
   "eras": [
     {
       "id": "ancient",
@@ -90,6 +90,244 @@
         }
       ],
       "discipline": "literature"
+    },
+    {
+      "id": "hesiod",
+      "era": "ancient",
+      "discipline": "literature",
+      "label": "Ancient Greece",
+      "about": "Life & works",
+      "dates": "c. 700 BC",
+      "title": "Hesiod",
+      "original": "Ἡσίοδος",
+      "originalLang": "grc",
+      "intro": "The Theogony, Works and Days and the Shield of Heracles, in Greek. The Shield is transmitted under his name and is generally held not to be his.",
+      "image": null,
+      "shelf": {
+        "id": "hesiod",
+        "kind": "author",
+        "open": "Explore his works",
+        "label": "The works of",
+        "title": "Hesiod",
+        "back": "Back to author",
+        "list": "Works of Hesiod"
+      },
+      "readers": [
+        {
+          "id": "hesiod",
+          "title": "Hesiod",
+          "edition": "Evelyn-White’s Greek text (1914), three works, in Greek",
+          "lang": "en",
+          "url": "https://rookie2401.github.io/hesiod/",
+          "verifiedOn": "2026-12-20"
+        }
+      ],
+      "works": [
+        {
+          "id": "hesiod-theogony",
+          "title": "Theogony",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/hesiod/#/read/HesTheogony/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "hesiod-works-and-days",
+          "title": "Works and Days",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/hesiod/#/read/HesWorksAndDays/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "hesiod-shield-of-heracles",
+          "title": "Shield of Heracles",
+          "edition": "Transmitted under his name; generally held not to be his. In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/hesiod/#/read/HesShieldOfHeracles/1",
+          "verifiedOn": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "aeschylus",
+      "era": "classical",
+      "discipline": "literature",
+      "label": "Ancient Greece",
+      "about": "Life & works",
+      "dates": "c. 525–456 BC",
+      "title": "Aeschylus",
+      "original": "Αἰσχύλος",
+      "originalLang": "grc",
+      "intro": "Seven tragedies, in Greek: the Persians, the Seven Against Thebes, the Suppliants, the three plays of the Oresteia and Prometheus Bound. Tradition ascribes Prometheus Bound to him; some scholars doubt it.",
+      "image": null,
+      "shelf": {
+        "id": "aeschylus",
+        "kind": "author",
+        "open": "Explore his works",
+        "label": "The works of",
+        "title": "Aeschylus",
+        "back": "Back to author",
+        "list": "Works of Aeschylus"
+      },
+      "readers": [
+        {
+          "id": "aeschylus",
+          "title": "Aeschylus",
+          "edition": "Smyth’s Greek text (1922–26), seven plays, in Greek",
+          "lang": "en",
+          "url": "https://rookie2401.github.io/aeschylus/",
+          "verifiedOn": "2026-12-20"
+        }
+      ],
+      "works": [
+        {
+          "id": "aeschylus-persians",
+          "title": "Persians",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschPersians/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "aeschylus-seven-against-thebes",
+          "title": "Seven Against Thebes",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschSevenAgainstThe/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "aeschylus-suppliants",
+          "title": "Suppliants",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschSuppliants/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "aeschylus-agamemnon",
+          "title": "Agamemnon",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschAgamemnon/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "aeschylus-libation-bearers",
+          "title": "Libation Bearers",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschLibationBearers/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "aeschylus-eumenides",
+          "title": "Eumenides",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschEumenides/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "aeschylus-prometheus-bound",
+          "title": "Prometheus Bound",
+          "edition": "Ascribed to Aeschylus by tradition; some scholars doubt it. In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/aeschylus/#/read/AeschPrometheusBound/1",
+          "verifiedOn": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "sophocles",
+      "era": "classical",
+      "discipline": "literature",
+      "label": "Ancient Greece",
+      "about": "Life & works",
+      "dates": "c. 496–406 BC",
+      "title": "Sophocles",
+      "original": "Σοφοκλῆς",
+      "originalLang": "grc",
+      "intro": "Seven tragedies, in Greek: Ajax, Antigone, Oedipus Tyrannus, Electra, Trachiniae, Philoctetes and Oedipus at Colonus.",
+      "image": null,
+      "shelf": {
+        "id": "sophocles",
+        "kind": "author",
+        "open": "Explore his works",
+        "label": "The works of",
+        "title": "Sophocles",
+        "back": "Back to author",
+        "list": "Works of Sophocles"
+      },
+      "readers": [
+        {
+          "id": "sophocles",
+          "title": "Sophocles",
+          "edition": "Storr’s Greek text (1912–13), seven plays, in Greek",
+          "lang": "en",
+          "url": "https://rookie2401.github.io/sophocles/",
+          "verifiedOn": "2026-12-20"
+        }
+      ],
+      "works": [
+        {
+          "id": "sophocles-ajax",
+          "title": "Ajax",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophAjax/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "sophocles-antigone",
+          "title": "Antigone",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophAntigone/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "sophocles-oedipus-tyrannus",
+          "title": "Oedipus Tyrannus",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophOedipusTyrannus/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "sophocles-electra",
+          "title": "Electra",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophElectra/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "sophocles-trachiniae",
+          "title": "Trachiniae",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophTrachiniae/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "sophocles-philoctetes",
+          "title": "Philoctetes",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophPhiloctetes/1",
+          "verifiedOn": "2026-12-20"
+        },
+        {
+          "id": "sophocles-oedipus-at-colonus",
+          "title": "Oedipus at Colonus",
+          "edition": "In Greek",
+          "lang": "grc",
+          "url": "https://rookie2401.github.io/sophocles/#/read/SophOedipusAtColonus/1",
+          "verifiedOn": "2026-12-20"
+        }
+      ]
     },
     {
       "id": "herodotus",

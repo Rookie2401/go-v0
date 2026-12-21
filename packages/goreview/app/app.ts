@@ -100,7 +100,7 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
   const langWrap = h('div', { class: 'language' });
   const syncEl = h('p', { id: 'sync-indicator', class: 'sync', role: 'status', 'aria-live': 'polite' });
   const acctEl = h('p', { class: 'account', id: 'account' });
-  const brandLink = h('a', { class: 'go-brand header-icon', href: '#/review', 'aria-label': 'Home', title: 'Home' }, headerIcon(deps.doc, 'home'));
+  const brandLink = h('a', { class: 'go-brand header-icon', href: '#/review', 'aria-label': 'GoReview home', title: 'Home' }, headerIcon(deps.doc, 'home'));
   const libraryLink = h('a', { class: 'header-icon', id: 'header-library', href: '#/library', 'aria-label': 'The Great Library', title: 'The Great Library' }, headerIcon(deps.doc, 'library'));
   const header = h('header', { class: 'topbar icon-topbar' }, brandLink, libraryLink, syncEl, acctEl);
   const cog = h('a', { href: '#/settings', id: 'settings-link', class: 'cog header-icon', 'aria-label': 'Settings', title: 'Settings' });

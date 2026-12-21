@@ -32,7 +32,7 @@ describe('the hash router', () => {
     const rig = await makeRig({ signedIn: true });
     expect(rig.app.current()).toBe('review');
     expect(rig.root.querySelector('.topnav')).toBeNull();
-    expect([...rig.root.querySelectorAll('header a')].map((a) => a.getAttribute('aria-label'))).toEqual(['Home', 'The Great Library', 'Language', 'User settings', 'Settings']);
+    expect([...rig.root.querySelectorAll('header a')].map((a) => a.getAttribute('aria-label'))).toEqual(['GoReview home', 'The Great Library', 'Language', 'User settings', 'Settings']);
     expect(rig.root.querySelectorAll('header a svg[aria-hidden="true"]')).toHaveLength(5);
     expect(rig.q('header .go-brand').getAttribute('aria-current')).toBe('page');
     expect(rig.q('#header-library').getAttribute('href')).toBe('#/library');

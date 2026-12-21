@@ -330,7 +330,8 @@ function staticFiles(outDir: string, pwa = false, extension = false): Plugin {
       }
       // The word charts: the web and review builds carry their own. The extension's GoReview carries none (owner, 2026-12-05): its page asks
       // the extension's worker, which reads them from the Language Store (extensionLexicon.ts, main.ts).
-      if (!extension) {
+      // The hosted release can retain its existing lexicon tree while rebuilding only the app shell.
+      if (!extension && process.env.GOREVIEW_SKIP_LEXICON_COPY !== '1') {
         copyHebrewLexicons(outDir);
         copyGreekLexicons(outDir);
         copyRussianLexicon(outDir);

@@ -30,7 +30,7 @@ describe('on the device, with no account', () => {
     // the header is the language, the person (the account page) and the Settings cog; the account offer lives on the account page
     expect(rig.root.querySelector('.topnav')).toBeNull();
     expect(rig.q('#settings-link').getAttribute('aria-label')).toBe('Settings');
-    expect(rig.q('#header-account').getAttribute('aria-label')).toBe('Account');
+    expect(rig.q('#header-account').getAttribute('aria-label')).toBe('User settings');
     expect(rig.q('#sync-indicator').textContent).toBe('On this device only');
     expect(rig.root.querySelector('#account-link')).toBeNull();
     await rig.go('account');

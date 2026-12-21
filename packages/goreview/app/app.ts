@@ -40,6 +40,7 @@ import { shortDate } from './dom';
 import { dismissSplash } from './splash';
 import { loadingMark } from './loading';
 import { homePhoto, welcomePhoto } from './homePhotos';
+import { headerIcon } from './header-icons';
 
 export interface RouteDef {
   id: 'review' | 'tell' | 'vocabulary' | 'settings' | 'account' | 'languages' | 'developer' | 'signin' | 'setup' | 'privacy' | 'terms' | 'help' | 'library';
@@ -62,51 +63,6 @@ export const ROUTES: readonly RouteDef[] = [
   { id: 'help', title: 'Help', render: helpScreen.render },
   { id: 'library', title: 'The Great Library', render: libraryScreen.render },
 ];
-// The Go mark in the top bar returns to the GoReview home from every screen.
-
-/** The Settings cog: a plain SVG (no icon font, nothing fetched), named for assistive technology by the link. */
-function cogIcon(doc: Document): Element {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = doc.createElementNS(ns, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
-  const circle = doc.createElementNS(ns, 'circle');
-  for (const [k, v] of Object.entries({ cx: '12', cy: '12', r: '3' })) circle.setAttribute(k, v);
-  const path = doc.createElementNS(ns, 'path');
-  path.setAttribute('d', 'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z');
-  svg.append(circle, path);
-  return svg;
-}
-
-/**
- * The Languages globe (the outline, the equator and one meridian; the same drawing as the GoLearn setup page's, app/barIcons.ts): a plain
- * SVG, named for assistive technology by the link. The tab was the word "Languages" until the owner, 2026-11-26, after GoLearn's bar took
- * the symbol: "Change the language icon in GoReview as well."
- */
-function globeIcon(doc: Document): Element {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = doc.createElementNS(ns, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
-  const outline = doc.createElementNS(ns, 'circle');
-  for (const [k, v] of Object.entries({ cx: '12', cy: '12', r: '9' })) outline.setAttribute(k, v);
-  const lines = doc.createElementNS(ns, 'path');
-  lines.setAttribute('d', 'M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z');
-  svg.append(outline, lines);
-  return svg;
-}
-
-/** The Account person (a head over shoulders, the same drawing as Biblia's): a plain SVG, named for assistive technology by the link. */
-function personIcon(doc: Document): Element {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = doc.createElementNS(ns, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
-  const head = doc.createElementNS(ns, 'circle');
-  for (const [k, v] of Object.entries({ cx: '12', cy: '8.5', r: '3.5' })) head.setAttribute(k, v);
-  const shoulders = doc.createElementNS(ns, 'path');
-  shoulders.setAttribute('d', 'M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6');
-  svg.append(head, shoulders);
-  return svg;
-}
-
 export interface ParsedRoute { id: RouteDef['id']; params: string[]; path: string }
 
 /** `#/review/history/card%3Ax` → { id: 'review', params: ['history', 'card%3Ax'] }; undefined for an unknown route. */
@@ -144,15 +100,11 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
   const langWrap = h('div', { class: 'language' });
   const syncEl = h('p', { id: 'sync-indicator', class: 'sync', role: 'status', 'aria-live': 'polite' });
   const acctEl = h('p', { class: 'account', id: 'account' });
-  // the Go mark (the G and the globe, packages/shared-brand) as a silhouette filled with the accent colour: the Western Canon brown on paper, the lighter brown of the dark theme
-  const logoUrl = new URL('../../shared-brand/go-logo.png', import.meta.url).href;
-  // the top bar carries the Go mark alone (the launch screen showed the full GO / REVIEW wordmark); the link's label says the name
-  const brandLink = h('a', { class: 'go-brand', href: '#/review', 'aria-label': 'GoReview home' },
-    h('span', { class: 'go-brand-mark', 'aria-hidden': 'true', style: `--go-brand-mask: url("${logoUrl}")` }));
-  // the top bar is the same on every screen: the Go mark, the sync line (visually hidden unless it errs), the account and Settings icons
-  const header = h('header', { class: 'topbar' }, brandLink, syncEl, acctEl);
-  const cog = h('a', { href: '#/settings', id: 'settings-link', class: 'cog', 'aria-label': 'Settings', title: 'Settings' });
-  cog.append(cogIcon(deps.doc));
+  const brandLink = h('a', { class: 'go-brand header-icon', href: '#/review', 'aria-label': 'Home', title: 'Home' }, headerIcon(deps.doc, 'home'));
+  const libraryLink = h('a', { class: 'header-icon', id: 'header-library', href: '#/library', 'aria-label': 'The Great Library', title: 'The Great Library' }, headerIcon(deps.doc, 'library'));
+  const header = h('header', { class: 'topbar icon-topbar' }, brandLink, libraryLink, syncEl, acctEl);
+  const cog = h('a', { href: '#/settings', id: 'settings-link', class: 'cog header-icon', 'aria-label': 'Settings', title: 'Settings' });
+  cog.append(headerIcon(deps.doc, 'settings'));
   let settingsReturn = 'review';
 
   function updateCog(): void {
@@ -268,12 +220,13 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     }
     paintSync(await ctx.syncView(), mode);
     // the account is offered any time, never required
+    libraryLink.hidden = mode === 'none';
     if (mode !== 'none') {
       // Languages is its own top-right tab alongside Account and Settings.
-      const languages = h('a', { href: '#/languages', id: 'header-languages', class: 'cog header-languages', 'aria-label': 'Languages', title: 'Languages', ...(route === 'languages' ? { 'aria-current': 'page' } : {}) });
-      languages.append(globeIcon(deps.doc));
-      const who = h('a', { href: '#/account', id: 'header-account', class: 'cog', 'aria-label': 'Account', title: 'Account', ...(route === 'account' ? { 'aria-current': 'page' } : {}) });
-      who.append(personIcon(deps.doc));
+      const languages = h('a', { href: '#/languages', id: 'header-languages', class: 'header-icon', 'aria-label': 'Language', title: 'Language', ...(route === 'languages' ? { 'aria-current': 'page' } : {}) });
+      languages.append(headerIcon(deps.doc, 'language'));
+      const who = h('a', { href: '#/account', id: 'header-account', class: 'header-icon', 'aria-label': 'User settings', title: 'User settings', ...(route === 'account' ? { 'aria-current': 'page' } : {}) });
+      who.append(headerIcon(deps.doc, 'user'));
       updateCog();
       acctEl.replaceChildren(languages, who, cog);
     } else clear(acctEl);
@@ -332,6 +285,10 @@ export function createApp(root: HTMLElement, deps: Deps): AppHandle {
     if (my !== seq) return;
     const def = ROUTES.find((r) => r.id === target)!;
     route = [def.id, ...subs].join('/');
+    brandLink.toggleAttribute('aria-current', def.id === 'review');
+    if (def.id === 'review') brandLink.setAttribute('aria-current', 'page');
+    libraryLink.toggleAttribute('aria-current', def.id === 'library');
+    if (def.id === 'library') libraryLink.setAttribute('aria-current', 'page');
     updateCog();
     deps.doc.title = def.id === 'review' ? brand : `${brand} — ${def.title}`;
     clear(main);

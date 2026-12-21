@@ -28,19 +28,14 @@ describe('the hash router', () => {
     expect(rig.q('#sync-indicator').textContent).toBe('Not signed in');
   });
 
-  it('after sign-in the header has the Go logo, the account and Settings icons, and is the same on every screen (no language, no "← GoReview"; the logo is the way home)', async () => {
+  it('after sign-in the header has five icon destinations and marks the selected one', async () => {
     const rig = await makeRig({ signedIn: true });
     expect(rig.app.current()).toBe('review');
     expect(rig.root.querySelector('.topnav')).toBeNull();
-    expect([...rig.root.querySelectorAll('header a')].map((a) => a.getAttribute('aria-label'))).toEqual(['GoReview home', 'Languages', 'Account', 'Settings']); // Languages: its own tab since #26, a globe since 2026-11-26
-    // the Go mark (the G and the globe) as a silhouette the accent colour fills, beside the name
-    const mark = rig.q<HTMLElement>('header .go-brand-mark');
-    expect(mark.getAttribute('aria-hidden')).toBe('true');
-    expect(mark.style.getPropertyValue('--go-brand-mask')).toMatch(/go-logo\.png/);
-    expect(rig.root.querySelector('header .go-brand img')).toBeNull();
-    expect(rig.q('header .go-brand').textContent).toBe(''); // the mark alone: the launch screen showed GO over REVIEW
-    expect(rig.root.querySelector('.go-brand-word')).toBeNull();
-    expect(rig.q('header .go-brand').getAttribute('aria-label')).toBe('GoReview home');
+    expect([...rig.root.querySelectorAll('header a')].map((a) => a.getAttribute('aria-label'))).toEqual(['Home', 'The Great Library', 'Language', 'User settings', 'Settings']);
+    expect(rig.root.querySelectorAll('header a svg[aria-hidden="true"]')).toHaveLength(5);
+    expect(rig.q('header .go-brand').getAttribute('aria-current')).toBe('page');
+    expect(rig.q('#header-library').getAttribute('href')).toBe('#/library');
     expect(rig.q('#home-language #language-name')).toBeTruthy(); // the language stands on the home, never in the top bar
     expect(rig.root.querySelector('header .language')).toBeNull();
     expect(rig.root.querySelector('#back-home')).toBeNull();

@@ -36,6 +36,8 @@ describe('the hash router', () => {
     expect(rig.root.querySelectorAll('header a svg[aria-hidden="true"]')).toHaveLength(5);
     expect(rig.q('header .go-brand').getAttribute('aria-current')).toBe('page');
     expect(rig.q('#header-library').getAttribute('href')).toBe('#/library');
+    expect(rig.root.querySelector('#review-home #entry-library, #review-home .library-entry')).toBeNull();
+    expect(rig.q('#current-deck').nextElementSibling?.querySelector('#entry-vocab')).toBeTruthy();
     expect(rig.q('#home-language #language-name')).toBeTruthy(); // the language stands on the home, never in the top bar
     expect(rig.root.querySelector('header .language')).toBeNull();
     expect(rig.root.querySelector('#back-home')).toBeNull();
@@ -47,6 +49,9 @@ describe('the hash router', () => {
     expect(rig.root.querySelector('#back-home, .crumb')).toBeNull();
     expect(rig.root.querySelector('header .language, header #language-name, header #language-select')).toBeNull();
     expect(headerOf()).toBe(homeHeader); // the top bar does not change between screens
+    await rig.go('library');
+    expect(rig.q('#header-library').getAttribute('aria-current')).toBe('page');
+    expect(rig.q('header .go-brand').getAttribute('aria-current')).toBeNull();
     await rig.go('vocabulary');
     expect(rig.q('main h1').textContent).toBe('My Vocabulary');
     expect(rig.root.querySelector('#back-home, .crumb')).toBeNull();

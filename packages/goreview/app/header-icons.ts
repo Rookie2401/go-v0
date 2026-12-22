@@ -18,18 +18,15 @@ export function headerIcon(doc: Document, kind: HeaderIcon): SVGSVGElement {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = doc.createElementNS(ns, 'svg');
   for (const [key, value] of Object.entries({ viewBox: '0 0 32 32', width: '26', height: '26', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.65', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(key, value);
-  const artwork = doc.createElementNS(ns, 'g');
-  artwork.setAttribute('transform', 'translate(5.28 0) scale(0.67 1)');
-  svg.append(artwork);
   for (const [cx, cy, r] of circles[kind] ?? []) {
     const circle = doc.createElementNS(ns, 'circle');
     for (const [key, value] of Object.entries({ cx, cy, r })) circle.setAttribute(key, String(value));
-    artwork.append(circle);
+    svg.append(circle);
   }
   for (const d of paths[kind]) {
     const path = doc.createElementNS(ns, 'path');
     path.setAttribute('d', d);
-    artwork.append(path);
+    svg.append(path);
   }
   return svg;
 }

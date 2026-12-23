@@ -109,6 +109,16 @@ The release manager's instruction of 2026-12-18 (relayed from the owner): add th
 - **No picture yet.** All stand on the plain stage (`image` null): no picture has been approved by the owner.
 - **Rights.** The readers' Greek is shared under CC BY-SA 4.0 with the attribution their sources pages carry; no work is release-cleared outside the United States (Orthotext DECISIONS 25).
 
+## Plato on the line (2026-12-22)
+
+Plato (Πλάτων, c. 428–c. 348 BC, Greek, Philosophy) stands after Herodotus and opens `https://rookie2401.github.io/plato/` (Rookie2401/plato at 9644b3a569bc4130448fd3a61b77d50d81417142).
+
+- **Works.** Unlike the selection foreseen above, his shelf names all thirty-six, in the order of Stephanus' edition as the reader gives them. The Republic and the Laws are one row each and open at their first book.
+- **Works only traditionally ascribed.** Ten rows say so: Theages, Lovers, Alcibiades 1, Alcibiades 2, Hipparchus, Minos, Epinomis, Greater Hippias, Letters and Cleitophon, each as the reader's sources page records it.
+- **How the addresses were checked.** On 2026-12-22 all 89 files of the published reader were fetched and matched its build record; the thirty-six addresses were then opened in that same build, served locally.
+- **No picture yet** (`image` null), as for Hesiod, Aeschylus, Sophocles, Aristophanes and Archimedes: no picture has been approved by the owner. A public-domain one is on file (`library-sources/images.json`, `gl-plato`).
+- **Rights.** Published without a rights sign-off for any of the thirty-six works, as the reader itself says.
+
 Rights note: the credits and sources are those PR #30 recorded in `greatLibraryCatalogue.ts`. The release manager opened each file's Wikimedia Commons page on 2026-12-08; all three carried the Public Domain Mark, and they are credited in `THIRD-PARTY-NOTICES.md`. The old Rembrandt Moses (`art/gl-moses.webp`) remains for the GoReview home tile.
 
 Two pictures changed on 2026-12-09 (owner: the Ten Commandments painting replaced by "the other Ten Commandments painting (where the commandments are in hebrew)", and "a better painting for Euclid"). The Bible's stop now stands before Rembrandt's Moses, whose tablets are written in Hebrew, in place of Champaigne's, whose tablets are in French. Euclid's stop stands before Ribera's Euclid, a painting of the man holding a book of geometrical figures, in place of the geometry group cut from Raphael's School of Athens; the choice of Ribera is the maker's, not the owner's. Both are the Commons files the catalogue already carried (`art/gl-moses.webp`, checked 2026-12-05; `art/gl-euclid.webp`, checked 2026-12-07; both Public domain), re-encoded larger for the stage from the copies of those files kept on the build machine; Ribera's was trimmed of the photographed edge of its stretcher. `readers.css` lifts the two (both are dark) as it lifts Rembrandt's Homer.
